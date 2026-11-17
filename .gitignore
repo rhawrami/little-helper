@@ -10,3 +10,6 @@ config/local.yaml
 data/*
 !data/manifests/
 !data/selection/
+
+# Local secrets and machine settings (Space name, region)
+.env
