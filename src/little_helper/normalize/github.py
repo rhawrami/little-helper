@@ -224,8 +224,12 @@ def normalize_repo(project: config.Project, repo: config.Repo) -> dict[str, pl.D
     out["gh_repo_facts"] = facts.sort("retrieved_at").tail(1) if facts.height else facts
     if out["cp_files"].height:
         out["cp_files"] = path_rules.add_flags(out["cp_files"], overrides=project.paths)
-    if cps.height and out["cp_labels"].height:
-        labels = out["cp_labels"].group_by("parent_id").agg(pl.col("label").alias("labels"))
+    if cps.height:
+        # Always add `labels` (null when a PR has none), so every project's partition has the
+        # same columns and the table reads across projects.
+        labels = (out["cp_labels"].group_by("parent_id").agg(pl.col("label").cast(pl.String).alias("labels"))
+                  if out["cp_labels"].height
+                  else pl.DataFrame(schema={"parent_id": pl.String, "labels": pl.List(pl.String)}))
         out["change_proposals"] = cps.join(labels.rename({"parent_id": "id"}), on="id", how="left")
     return {k: _finish(v, repo.github) for k, v in out.items()}
 

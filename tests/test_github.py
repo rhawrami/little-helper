@@ -121,6 +121,16 @@ def test_full_pass_with_timeout_and_overflow(setup):
     assert (paths.raw_dir("github", "github.com/o/r", "20260101T000000Z") / "queries.json").exists()
 
 
+def test_labels_column_present_when_no_pr_has_labels(setup):
+    # zlib has no labelled PRs: its change_proposals partition must still have `labels`,
+    # or reading the table across projects fails on the missing column.
+    project, repo = setup
+    crawl(project, repo, FakeGitHub([{**pr(i), "labels": conn([])} for i in range(1, 4)]), "20260101T000000Z")
+    cps = ghn.normalize_repo(project, repo)["change_proposals"]
+    assert cps.height == 3
+    assert cps.schema["labels"] == pl.List(pl.String) and cps["labels"].null_count() == 3
+
+
 def test_resume_after_crash_then_refresh(setup, monkeypatch):
     project, repo = setup
     s = dict(ghc.settings(), pr_page_size=5, chunk_pages=1)
