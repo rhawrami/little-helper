@@ -71,8 +71,8 @@ def cmd_projects(args):
 
 
 def cmd_selection(args):
-    from .selection import audit, export, harvest, pilot, probe, render, score, signals
-    steps = {"harvest": lambda: harvest.main(args.names), "signals": lambda: signals.main(args.names),
+    from .selection import audit, census, export, harvest, pilot, probe, render, score, signals
+    steps = {"census": lambda: census.main(args.names[0] if args.names else "pool", args.limit),"harvest": lambda: harvest.main(args.names), "signals": lambda: signals.main(args.names),
              "score": score.main, "probe": probe.main, "audit": audit.main, "pilot": pilot.main,
              "render": render.main, "export": lambda: export.main(fetch_sizes=not args.no_sizes)}
     if args.step == "rebuild":
@@ -283,8 +283,9 @@ def main(argv: list[str] | None = None):
 
     p = sub.add_parser("selection", help="sample-selection steps")
     p.add_argument("step", choices=["harvest", "signals", "score", "probe", "audit", "pilot", "render", "export",
-                                    "rebuild"])
-    p.add_argument("names", nargs="*", help="harvest: sources; signals: lenses")
+                                    "rebuild", "census"])
+    p.add_argument("names", nargs="*", help="harvest: sources; signals: lenses; census: stage")
+    p.add_argument("--limit", type=int, help="census lookup: fetch at most this many")
     p.add_argument("--no-sizes", action="store_true", help="export: skip fetching GitHub repo sizes")
     p.set_defaults(fn=cmd_selection)
 

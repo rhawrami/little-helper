@@ -122,6 +122,35 @@ def harvest_ecosystems():
     rec.close()
 
 
+# Census nomination: the top N packages of each registry by each reliance measure.
+# The registry-wide top 1% (the T2 tier) is 61k packages on npm, so the cap, not the
+# tier, decides how many each registry nominates (docs/sample_selection.md §10).
+TOP_N = 1000
+TOP_SORTS = ["dependent_packages_count", "dependent_repos_count", "downloads", "docker_dependents_count"]
+NO_DOWNLOADS = {"proxy.golang.org", "repo1.maven.org"}  # ecosyste.ms has no download counts for these
+
+
+def harvest_ecosystems_top():
+    rec = Recorder("ecosystems_top")
+    with client() as c:
+        for reg in ECOSYSTEMS_REGISTRIES:
+            for sort in TOP_SORTS:
+                if sort == "downloads" and reg in NO_DOWNLOADS:
+                    continue
+                for page in range(1, TOP_N // 100 + 1):
+                    url = (f"https://packages.ecosyste.ms/api/v1/registries/{reg}/packages"
+                           f"?sort={sort}&order=desc&per_page=100&page={page}")
+                    r = get(c, url)
+                    rows = r.json()
+                    if not rows:
+                        break
+                    rec.save(f"{reg}_{sort}_p{page:02d}.json", url, r.content, compress=True,
+                             registry=reg, sort=sort, page=page)
+                    time.sleep(0.5)
+                print(f"  {reg} by {sort}: done")
+    rec.close()
+
+
 def harvest_debian():
     rec = Recorder("debian")
     with client() as c:
@@ -215,6 +244,17 @@ def harvest_ossfuzz():
     rec.close()
 
 
+def harvest_spdx():
+    """SPDX licence list: which licence ids are OSI-approved (census eligibility)."""
+    rec = Recorder("spdx")
+    with client() as c:
+        url = "https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json"
+        r = get(c, url)
+        rec.save("licenses.json", url, r.content, compress=True,
+                 license_list_version=r.json().get("licenseListVersion"))
+    rec.close()
+
+
 SOURCES = {
     "debian": harvest_debian,
     "popcon": harvest_popcon,
@@ -223,6 +263,8 @@ SOURCES = {
     "ossfuzz": harvest_ossfuzz,
     "repology": harvest_repology,
     "ecosystems": harvest_ecosystems,
+    "ecosystems_top": harvest_ecosystems_top,
+    "spdx": harvest_spdx,
 }
 
 def main(wanted: list[str] | None = None):

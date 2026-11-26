@@ -82,16 +82,30 @@ def load_projects() -> dict[str, Project]:
     return out
 
 
+def sets_dir() -> Path:
+    return paths.config_dir() / "sets"
+
+
+def set_members(name: str) -> list[str]:
+    """A named set, in order: config/study.yaml `sets`, else config/sets/<name>.txt
+    (one id per line, # comments), for sets too long to keep in study.yaml."""
+    sets = study().get("sets", {})
+    if name in sets:
+        return list(sets[name])
+    f = sets_dir() / f"{name}.txt"
+    if f.exists():
+        return [ln.split("#", 1)[0].strip() for ln in f.read_text().splitlines() if ln.split("#", 1)[0].strip()]
+    files = sorted(x.stem for x in sets_dir().glob("*.txt")) if sets_dir().exists() else []
+    raise SystemExit(f"unknown set {name!r}; defined: {', '.join([*sets, *files])}")
+
+
 def select(ids: list[str] | None = None, set_name: str | None = None, all_: bool = False) -> list[Project]:
     projects = load_projects()
     if all_:
         return list(projects.values())
     wanted = list(ids or [])
     if set_name:
-        sets = study().get("sets", {})
-        if set_name not in sets:
-            raise SystemExit(f"unknown set {set_name!r}; defined: {', '.join(sets)}")
-        wanted += sets[set_name]
+        wanted += set_members(set_name)
     if not wanted:
         raise SystemExit("name projects, or pass --set NAME or --all")
     missing = [i for i in wanted if i not in projects]

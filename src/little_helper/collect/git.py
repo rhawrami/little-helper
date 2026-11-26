@@ -512,7 +512,9 @@ def run(projects: list[config.Project], *, jobs: int | None = None, keep: bool =
                 skipped.append({"project": p.id, "repo": r.key, "status": "skipped (already extracted)"})
             else:
                 todo.append(Job(p, r))
-    todo.sort(key=lambda j: j.size_mb, reverse=True)  # biggest first, while the disk is emptiest
+    # In the order given: a named set is ordered on purpose (the census set runs shortest
+    # first, so data accumulates steadily). Clones are deleted after extraction, so the
+    # disk does not fill up as the run goes on; big clones still run alone.
     run_id = paths.new_run_id()
     manifest = store.Manifest(SOURCE, run_id)
     log(f"[git] run {run_id}: {len(todo)} repos to extract, {len(skipped)} already done; "

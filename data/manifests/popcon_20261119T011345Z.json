@@ -1,0 +1,13 @@
+{
+  "source": "popcon",
+  "run_id": "20261119T011345Z",
+  "entries": [
+    {
+      "url": "https://popcon.debian.org/source/by_inst",
+      "file": "raw/popcon/20261119T011345Z/source_by_inst.txt.gz",
+      "retrieved_at": "2026-11-19T01:14:14+00:00",
+      "bytes": 4248678,
+      "sha256": "c42541106b9caa5b3462b204d0eedd5c6c0192f15d56a5b9d4933010224fba89"
+    }
+  ]
+}

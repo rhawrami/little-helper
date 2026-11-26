@@ -1,0 +1,60 @@
+# Docker official images -> upstream project, for the census containers channel.
+#
+# Only images at T2 or better (>= 100M pulls, Docker Hub 2026-11-19) are mapped; below
+# that an image adds nothing to a project's tier. Images listed in candidates.yaml
+# (`docker:`) are already mapped there and are not repeated here.
+#
+#   repo:     upstream repository (a GitHub mirror where the canonical forge isn't one
+#             the census can probe; the probe follows renames)
+#   project:  a candidates.yaml id, for images that are a build of a candidate
+#   exclude:  why the image is not evidence for any upstream project
+#
+# Licence and fork status are checked later, by the eligibility step, not here.
+
+alpine: {exclude: "distribution base image"}
+ubuntu: {exclude: "distribution base image"}
+debian: {exclude: "distribution base image"}
+centos: {exclude: "distribution base image"}
+fedora: {exclude: "distribution base image"}
+amazonlinux: {exclude: "distribution base image"}
+buildpack-deps: {exclude: "Debian/Ubuntu base image with build packages, not one project"}
+hello-world: {exclude: "sample image"}
+teamspeak: {exclude: "proprietary server"}
+percona: {exclude: "Percona Server, a MySQL fork; MySQL is out (decision 2026-11-14)"}
+
+registry: {repo: "https://github.com/distribution/distribution"}
+wordpress: {repo: "https://github.com/WordPress/wordpress-develop"}
+sonarqube: {repo: "https://github.com/SonarSource/sonarqube"}
+influxdb: {repo: "https://github.com/influxdata/influxdb"}
+consul: {repo: "https://github.com/hashicorp/consul"}
+nextcloud: {repo: "https://github.com/nextcloud/server"}
+maven: {repo: "https://github.com/apache/maven"}
+caddy: {repo: "https://github.com/caddyserver/caddy"}
+eclipse-mosquitto: {repo: "https://github.com/eclipse/mosquitto"}
+telegraf: {repo: "https://github.com/influxdata/telegraf"}
+vault: {repo: "https://github.com/hashicorp/vault"}
+adminer: {repo: "https://github.com/vrana/adminer"}
+ghost: {repo: "https://github.com/TryGhost/Ghost"}
+kong: {repo: "https://github.com/Kong/kong"}
+solr: {repo: "https://github.com/apache/solr"}
+neo4j: {repo: "https://github.com/neo4j/neo4j"}
+gradle: {repo: "https://github.com/gradle/gradle"}
+mongo-express: {repo: "https://github.com/mongo-express/mongo-express"}
+nats: {repo: "https://github.com/nats-io/nats-server"}
+nats-streaming: {repo: "https://github.com/nats-io/nats-streaming-server"}
+composer: {repo: "https://github.com/composer/composer"}
+kibana: {repo: "https://github.com/elastic/kibana"}
+drupal: {repo: "https://github.com/drupal/drupal"}
+couchdb: {repo: "https://github.com/apache/couchdb"}
+logstash: {repo: "https://github.com/elastic/logstash"}
+chronograf: {repo: "https://github.com/influxdata/chronograf"}
+jenkins: {repo: "https://github.com/jenkinsci/jenkins"}
+matomo: {repo: "https://github.com/matomo-org/matomo"}
+sentry: {repo: "https://github.com/getsentry/sentry"}
+phpmyadmin: {repo: "https://github.com/phpmyadmin/phpmyadmin"}
+
+# Builds of OpenJDK.
+eclipse-temurin: {project: openjdk}
+amazoncorretto: {project: openjdk}
+adoptopenjdk: {project: openjdk}
+java: {project: openjdk}

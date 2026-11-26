@@ -288,38 +288,67 @@ def build_ossfuzz() -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
-def build_ecosystems() -> pl.DataFrame:
-    run = latest("ecosystems_critical")
-    rows = []
-    for f in sorted(p for p in run.glob("*.json.gz") if not p.name.startswith("._")):
-        for p in json.loads(read(f)):
-            rm = p.get("repo_metadata") or {}
-            rk = p.get("rankings") or {}
-            rows.append(
-                {
-                    "registry": f.name.rsplit("_p", 1)[0],
-                    "name": p["name"],
-                    "repository_url": (p.get("repository_url") or "").lower().rstrip("/"),
-                    "licenses": p.get("licenses"),
-                    "dependent_packages_count": p.get("dependent_packages_count"),
-                    "dependent_repos_count": p.get("dependent_repos_count"),
-                    "downloads": p.get("downloads"),
-                    "downloads_period": p.get("downloads_period"),
-                    "docker_dependents_count": p.get("docker_dependents_count"),
-                    "rank_dependent_packages": rk.get("dependent_packages_count"),
-                    "rank_dependent_repos": rk.get("dependent_repos_count"),
-                    "rank_downloads": rk.get("downloads"),
-                    "repo_full_name": rm.get("full_name"),
-                    "repo_created_at": rm.get("created_at"),
-                    "repo_size_kb": rm.get("size"),
-                    "repo_archived": rm.get("archived"),
-                }
-            )
+def _eco_row(p: dict, registry: str) -> dict:
+    rm = p.get("repo_metadata") or {}
+    rk = p.get("rankings") or {}
+    return {
+        "registry": registry,
+        "name": p["name"],
+        "repository_url": (p.get("repository_url") or "").lower().rstrip("/"),
+        "homepage": p.get("homepage"),
+        "licenses": p.get("licenses"),
+        "normalized_licenses": ",".join(p.get("normalized_licenses") or []) or None,
+        "first_release": p.get("first_release_published_at"),
+        "critical": p.get("critical"),
+        "dependent_packages_count": p.get("dependent_packages_count"),
+        "dependent_repos_count": p.get("dependent_repos_count"),
+        "downloads": p.get("downloads"),
+        "downloads_period": p.get("downloads_period"),
+        "docker_dependents_count": p.get("docker_dependents_count"),
+        "rank_dependent_packages": rk.get("dependent_packages_count"),
+        "rank_dependent_repos": rk.get("dependent_repos_count"),
+        "rank_downloads": rk.get("downloads"),
+        "rank_docker": rk.get("docker_dependents_count"),
+        "repo_full_name": rm.get("full_name"),
+        "repo_created_at": rm.get("created_at"),
+        "repo_size_kb": rm.get("size"),
+        "repo_archived": rm.get("archived"),
+        "repo_fork": rm.get("fork"),
+    }
+
+
+def _eco_frame(rows: list[dict]) -> pl.DataFrame:
     df = pl.DataFrame(rows, infer_schema_length=None)
     return df.with_columns(
         (pl.col("dependent_packages_count").rank("average").over("registry")
          / pl.col("dependent_packages_count").count().over("registry")).alias("dependent_packages_pct_in_registry")
     )
+
+
+def build_ecosystems() -> pl.DataFrame:
+    run = latest("ecosystems_critical")
+    rows = []
+    for f in sorted(p for p in run.glob("*.json.gz") if not p.name.startswith("._")):
+        rows += [_eco_row(p, f.name.rsplit("_p", 1)[0]) for p in json.loads(read(f))]
+    return _eco_frame(rows)
+
+
+def build_ecosystems_top() -> pl.DataFrame:
+    """Census nomination: the critical set plus each registry's top N by every reliance measure."""
+    rows, seen = [], set()
+    entries = manifest("ecosystems_top")["entries"]
+    run = latest("ecosystems_top")
+    for e in entries:
+        for p in json.loads(read(run / Path(e["file"]).name)):
+            k = (e["registry"], p["name"])
+            if k not in seen:
+                seen.add(k)
+                rows.append({**_eco_row(p, e["registry"]), "nominated_by": e["sort"]})
+    crit = build_ecosystems()
+    extra = crit.filter(~pl.struct("registry", "name").is_in(
+        pl.DataFrame(list(seen), schema=["registry", "name"], orient="row").to_struct()))
+    df = pl.concat([_eco_frame(rows), extra.with_columns(pl.lit("critical").alias("nominated_by"))], how="diagonal_relaxed")
+    return df
 
 
 def main(lenses: list[str] | None = None):
@@ -333,6 +362,7 @@ def main(lenses: list[str] | None = None):
         "criticality": build_criticality,
         "ossfuzz": build_ossfuzz,
         "ecosystems": build_ecosystems,
+        "ecosystems_top": build_ecosystems_top,
     }
     for name, fn in jobs.items():
         if wanted and name not in wanted:
