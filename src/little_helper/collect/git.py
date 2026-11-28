@@ -63,7 +63,9 @@ def _git_env() -> dict:
     # Read os.environ per call. Do not strip GIT_CONFIG_PARAMETERS: some shells set
     # safe.bareRepository=explicit there, which is why every call names the repo with --git-dir.
     return {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "echo", "LC_ALL": "C"}
-BATCH_COMMITS = 200_000
+# Commits held in memory between parquet parts. 50,000 keeps the extractor well under the
+# collector's memory cap (deploy/supervise.py) on repos with hundreds of thousands of commits.
+BATCH_COMMITS = 50_000
 
 COMMIT_COLS = ["sha", "parents", "author_name", "author_email", "author_date",
                "committer_name", "committer_email", "committer_date", "message"]
@@ -503,6 +505,7 @@ def run(projects: list[config.Project], *, jobs: int | None = None, keep: bool =
         log=print) -> list[dict]:
     jobs = jobs or int(settings().get("jobs", 2))
     big = float(settings().get("big_clone_mb", 2048))
+    defer_mb = settings().get("defer_over_mb")
     todo, skipped = [], []
     for p in projects:
         if not p.wants("git"):
@@ -510,6 +513,9 @@ def run(projects: list[config.Project], *, jobs: int | None = None, keep: bool =
         for r in p.repos:
             if not force and successful_runs(r.key):
                 skipped.append({"project": p.id, "repo": r.key, "status": "skipped (already extracted)"})
+            elif defer_mb is not None and r.size_mb is not None and r.size_mb > float(defer_mb):
+                # Held back by rule, not dropped: raise git.defer_over_mb to collect them.
+                skipped.append({"project": p.id, "repo": r.key, "status": f"deferred (clone over {defer_mb} MB)"})
             else:
                 todo.append(Job(p, r))
     # In the order given: a named set is ordered on purpose (the census set runs shortest
@@ -517,8 +523,11 @@ def run(projects: list[config.Project], *, jobs: int | None = None, keep: bool =
     # disk does not fill up as the run goes on; big clones still run alone.
     run_id = paths.new_run_id()
     manifest = store.Manifest(SOURCE, run_id)
-    log(f"[git] run {run_id}: {len(todo)} repos to extract, {len(skipped)} already done; "
-        f"work dir {paths.work_dir()}, data dir {paths.data_dir()}")
+    deferred = [r["repo"] for r in skipped if r["status"].startswith("deferred")]
+    log(f"[git] run {run_id}: {len(todo)} repos to extract, {len(skipped) - len(deferred)} already done, "
+        f"{len(deferred)} deferred; work dir {paths.work_dir()}, data dir {paths.data_dir()}")
+    if deferred:
+        log(f"[git] deferred (git.defer_over_mb = {defer_mb}): {', '.join(deferred)}")
     slots = _Slots(jobs)
     lock = threading.Lock()
 

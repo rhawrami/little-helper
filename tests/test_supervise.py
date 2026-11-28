@@ -74,3 +74,25 @@ def test_one_supervisor_per_kind(tmp_path):
     assert supervise.try_lock(lock) is None and supervise.locked(lock)
     held.close()
     assert not supervise.locked(lock)
+
+
+def test_a_run_killed_at_the_memory_cap_is_restarted_then_given_up(tmp_path):
+    calls = iter(range(1000))  # the kill counter rises during every run: each one hit the cap
+    sup, _ = make(tmp_path, "import sys; sys.exit(137)", restart_sec=0, max_oom_restarts=3,
+                  oom_count=lambda: next(calls))
+    assert sup.run() == 137
+    assert sup.state["status"] == "stopped: memory cap" and sup.state["runs"] == 3
+
+
+def test_failures_not_from_the_cap_keep_restarting(tmp_path):
+    script = ("import pathlib,sys; p=pathlib.Path('n'); n=int(p.read_text()) if p.exists() else 0; "
+              "p.write_text(str(n+1)); sys.exit(0 if n >= 4 else 1)")
+    sup, _ = make(tmp_path, script, restart_sec=0, max_oom_restarts=2, oom_count=lambda: 0)
+    assert sup.run() == 0 and sup.state["runs"] == 5
+
+
+def test_scope_command_caps_memory_and_survives_the_kill():
+    cmd = supervise.scope_cmd("git", "1536M")
+    assert cmd[:3] == ["systemd-run", "--user", "--scope"] and cmd[-1] == "--"
+    assert "MemoryMax=1536M" in cmd and "OOMPolicy=continue" in cmd and "--unit=lh-collect-git" in cmd
+    assert not any(c.startswith(("--uid", "--system")) for c in cmd)  # never another user's or root's manager

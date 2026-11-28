@@ -110,6 +110,17 @@ def test_policy_regex_matches_expected_paths():
     assert not any(rx.search(p) for p in misses), [p for p in misses if rx.search(p)]
 
 
+def test_repos_over_the_size_limit_are_deferred_not_collected(lh_env, project, monkeypatch):
+    s = {**gitc.settings(), "defer_over_mb": 100}
+    monkeypatch.setattr(gitc, "settings", lambda: s)
+    big = config.Repo(key="example.org/demo/huge", clone_urls=["/nonexistent"], size_mb=5000)
+    unknown = config.Repo(key="example.org/demo/tiny", clone_urls=project.repos[0].clone_urls, size_mb=None)
+    p = config.Project(id="demo", name="Demo", regime="A", repos=[big, unknown], collect={"git": True})
+    rows = {r["repo"]: r["status"] for r in gitc.run([p], log=lambda m: None)}
+    assert rows == {"example.org/demo/huge": "deferred (clone over 100 MB)",
+                    "example.org/demo/tiny": "ok"}  # an unknown size is not deferred
+
+
 def test_works_when_bare_repos_must_be_explicit(lh_env, project, monkeypatch):
     # The Claude desktop terminal sets this; `git -C <bare repo>` then fails.
     monkeypatch.setenv("GIT_CONFIG_PARAMETERS", "'safe.bareRepository=explicit'")

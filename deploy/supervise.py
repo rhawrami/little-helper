@@ -18,6 +18,14 @@ shell (and an SSH logout, unless logind's KillUserProcesses=yes):
 - The run's output (the journal, in systemd terms) and the supervisor's own events go
   to <data_dir>/logs/supervise-<kind>.log. lh still writes its own <kind>-<time>.log.
 
+- start puts the supervisor and its run in their own systemd user scope
+  (systemd-run --user --scope: your own per-user systemd, no root), lh-collect-<kind>,
+  with a memory cap (MEMORY_MAX; --memory-max to change it). A run that hits the cap is
+  killed alone, not the tmux pane or session it was started from, and not other users'
+  processes; the supervisor survives it (OOMPolicy=continue) and restarts the run. After
+  MAX_OOM_RESTARTS kills in a row it stops instead of looping. --no-scope starts it as
+  before, without systemd. The scope ends with your last login session (no linger).
+
 Not covered: starting again after a reboot. Run `start` again (or add an @reboot
 crontab line); the lock makes a second start harmless.
 
@@ -30,6 +38,7 @@ import argparse
 import fcntl
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -42,6 +51,10 @@ KINDS = ("git", "github")
 RESTART_SEC = 300
 STOP_TIMEOUT = 180
 NICE = 5
+# Caps per kind, for the 3.9 GB droplet shared with other users (2026-11-27: an uncapped git
+# extraction of Linux ran the machine out of memory and took the whole tmux scope down).
+MEMORY_MAX = {"git": "1536M", "github": "768M"}
+MAX_OOM_RESTARTS = 3
 
 
 def state_dir() -> Path:
@@ -102,6 +115,49 @@ def try_lock(path: Path):
     return f
 
 
+def cgroup_dir(pid: int | str = "self") -> Path | None:
+    """The cgroup v2 directory of a process, or None (no cgroup v2, or the process is gone)."""
+    try:
+        for line in Path(f"/proc/{pid}/cgroup").read_text().splitlines():
+            if line.startswith("0::"):
+                return Path("/sys/fs/cgroup") / line[3:].lstrip("/")
+    except OSError:
+        pass
+    return None
+
+
+def oom_kills(pid: int | str = "self") -> int:
+    """Processes the kernel has killed for hitting this cgroup's memory cap."""
+    d = cgroup_dir(pid)
+    try:
+        for line in (d / "memory.events").read_text().splitlines():
+            if line.startswith("oom_kill "):
+                return int(line.split()[1])
+    except (OSError, TypeError, ValueError):
+        pass
+    return 0
+
+
+def memory_line(pid) -> str:
+    d = cgroup_dir(pid)
+    vals = {}
+    for f in ("memory.current", "memory.peak", "memory.max"):
+        try:
+            v = (d / f).read_text().strip()
+            vals[f] = v if v == "max" else f"{int(v) / 2**20:,.0f} MB"
+        except (OSError, TypeError, ValueError):
+            return ""
+    return (f"memory {vals['memory.current']} now, {vals['memory.peak']} peak, cap {vals['memory.max']}; "
+            f"OOM kills {oom_kills(pid)} ({d.name})")
+
+
+def scope_cmd(kind: str, memory_max: str) -> list[str]:
+    """The systemd-run prefix that gives a supervisor its own capped user scope."""
+    return ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit=lh-collect-{kind}",
+            f"--description=little-helper {kind} collection (deploy/supervise.py)",
+            "-p", f"MemoryMax={memory_max}", "-p", "MemorySwapMax=0", "-p", "OOMPolicy=continue", "--"]
+
+
 def locked(path: Path) -> bool:
     f = try_lock(path)
     if f is None:
@@ -114,9 +170,11 @@ class Supervisor:
     """Run `cmd` until it exits 0, restarting it `restart_sec` after any other exit."""
 
     def __init__(self, cmd: list[str], out, state_file: Path, *, restart_sec: float = RESTART_SEC,
-                 stop_timeout: float = STOP_TIMEOUT, nice: int = NICE, cwd: Path = REPO):
+                 stop_timeout: float = STOP_TIMEOUT, nice: int = NICE, cwd: Path = REPO,
+                 oom_count=oom_kills, max_oom_restarts: int = MAX_OOM_RESTARTS):
         self.cmd, self.out, self.state_file = cmd, out, state_file
         self.restart_sec, self.stop_timeout, self.nice, self.cwd = restart_sec, stop_timeout, nice, cwd
+        self.oom_count, self.max_oom_restarts = oom_count, max_oom_restarts
         self.child: subprocess.Popen | None = None
         self.stopping = False
         self.state = {"pid": os.getpid(), "cmd": cmd, "started": now(), "restarts": 0,
@@ -169,7 +227,9 @@ class Supervisor:
             time.sleep(min(1.0, end - time.monotonic()))
 
     def run(self) -> int:
+        oom_streak = 0
         while True:
+            ooms_before = self.oom_count()
             self.state["runs"] += 1
             self.child = self._spawn()
             self.event(f"run {self.state['runs']} started (pid {self.child.pid}): {' '.join(self.cmd)}",
@@ -185,6 +245,16 @@ class Supervisor:
             if rc == 0:
                 self.event("run finished cleanly (exit 0); supervisor done", status="finished", child_pid=None)
                 return 0
+            if self.oom_count() > ooms_before:
+                oom_streak += 1
+                if oom_streak >= self.max_oom_restarts:
+                    self.event(f"run exited with status {rc}, killed at the memory cap {oom_streak} runs in a row; "
+                               "not restarting (see the run's log for the repo it was on)",
+                               status="stopped: memory cap", child_pid=None)
+                    return rc
+                self.event(f"run hit the memory cap ({oom_streak} in a row)")
+            else:
+                oom_streak = 0
             self.state["restarts"] += 1
             self.event(f"run exited with status {rc}; restart {self.state['restarts']} in {self.restart_sec:.0f}s",
                        status="waiting to restart", child_pid=None)
@@ -214,19 +284,26 @@ def do_run(kind: str, project_set: str) -> int:
         return sup.run()
 
 
-def do_start(kind: str, project_set: str) -> int:
+def do_start(kind: str, project_set: str, memory_max: str | None = None, scope: bool = True) -> int:
     sd = state_dir()
     if locked(sd / f"{kind}.lock"):
         print(f"{kind}: already running (pid {_read_json(sd / f'{kind}.json').get('pid')})")
         return 0
+    cmd = [sys.executable, str(Path(__file__).resolve()), "run", kind, "--set", project_set]
+    if scope:
+        if not shutil.which("systemd-run"):
+            print(f"{kind}: systemd-run not found; use --no-scope to start without a memory cap", file=sys.stderr)
+            return 1
+        cmd = scope_cmd(kind, memory_max or MEMORY_MAX[kind]) + cmd
     with open(log_path(kind), "a") as out:
-        p = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "run", kind, "--set", project_set],
+        p = subprocess.Popen(cmd,
                              cwd=REPO, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                              start_new_session=True, close_fds=True)
     for _ in range(50):
         time.sleep(0.1)
         if locked(sd / f"{kind}.lock"):
-            print(f"{kind}: started supervisor pid {p.pid}; log {log_path(kind)}")
+            cap = f" in scope lh-collect-{kind}.scope, memory cap {memory_max or MEMORY_MAX[kind]}" if scope else ""
+            print(f"{kind}: started supervisor pid {p.pid}{cap}; log {log_path(kind)}")
             return 0
         if p.poll() is not None:
             break
@@ -264,6 +341,8 @@ def do_status(kinds) -> int:
         print(f"{kind}: {status}; supervisor pid {st.get('pid')} since {st.get('started')}; "
               f"runs {st.get('runs')}, restarts {st.get('restarts')}, last exit {st.get('last_exit')}")
         print(f"  last event: {st.get('event')}")
+        if running and memory_line(st.get("pid")):
+            print(f"  {memory_line(st.get('pid'))}")
         print(f"  log: {log_path(kind)}")
     return 0
 
@@ -275,11 +354,14 @@ def main(argv=None) -> int:
         p = sub.add_parser(action)
         p.add_argument("kind", choices=KINDS)
         p.add_argument("--set", default=os.environ.get("LH_SET", "slice"), dest="project_set")
+        if action == "start":
+            p.add_argument("--memory-max", help="memory cap for the scope, e.g. 2G (default: MEMORY_MAX)")
+            p.add_argument("--no-scope", action="store_true", help="start without systemd-run (no memory cap)")
     sub.add_parser("stop").add_argument("kind", choices=KINDS)
     sub.add_parser("status").add_argument("kind", choices=KINDS, nargs="*")
     a = ap.parse_args(argv)
     if a.action == "start":
-        return do_start(a.kind, a.project_set)
+        return do_start(a.kind, a.project_set, a.memory_max, scope=not a.no_scope)
     if a.action == "run":
         return do_run(a.kind, a.project_set)
     if a.action == "stop":
