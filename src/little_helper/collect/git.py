@@ -48,6 +48,9 @@ from .. import config, paths, store
 EXTRACTOR_VERSION = 1
 SOURCE = "git"
 _RS, _FS = b"\x1e", "\x1f"
+# A record starts at \x1e only when a commit hash (SHA-1 or SHA-256) and \x1f follow: commit
+# messages can contain \x1e themselves (scikit-learn 904b560 quotes a server error that does).
+_RECORD_START = re.compile(rb"\x1e(?=[0-9a-f]{40}(?:[0-9a-f]{24})?\x1f)")
 LOG_FORMAT = "%x1e%H%x1f%P%x1f%an%x1f%ae%x1f%aI%x1f%cn%x1f%ce%x1f%cI%x1f%B%x1f"
 CLONE_MARKER = "lh-clone-complete"  # written into a bare clone once `git clone` succeeds
 REUSE_CLONE_HOURS = 24  # a kept clone younger than this is reused instead of downloaded again
@@ -66,6 +69,9 @@ def _git_env() -> dict:
 # Commits held in memory between parquet parts. 50,000 keeps the extractor well under the
 # collector's memory cap (deploy/supervise.py) on repos with hundreds of thousands of commits.
 BATCH_COMMITS = 50_000
+# ...and file rows: generated-code commits touch thousands of files each, so 50,000 commits of
+# google-cloud-java held more file rows than the cap allows (killed 3 times on 2026-11-29).
+BATCH_FILE_ROWS = 500_000
 
 COMMIT_COLS = ["sha", "parents", "author_name", "author_email", "author_date",
                "committer_name", "committer_email", "committer_date", "message"]
@@ -167,7 +173,7 @@ def iter_log(gitdir: Path) -> Iterator[tuple[dict, list]]:
         assert proc.stdout is not None
         for chunk in iter(lambda: proc.stdout.read(1 << 20), b""):
             buf += chunk
-            parts = buf.split(_RS)
+            parts = _RECORD_START.split(buf)
             buf = parts.pop()
             for rec in parts:
                 if rec:
@@ -234,7 +240,7 @@ def extract(gitdir: Path, out: Path, policy_rx: re.Pattern, log=print) -> dict:
                 policy_hits.append((sha, p))
         n_commits += 1
         n_files += len(files)
-        if len(cols["sha"]) >= BATCH_COMMITS:
+        if len(cols["sha"]) >= BATCH_COMMITS or len(fcols["sha"]) >= BATCH_FILE_ROWS:
             flush()
     flush()
     t_log = time.time() - t0
@@ -435,8 +441,10 @@ def collect_repo(job: Job, run_id: str, manifest: store.Manifest, *, keep: bool 
         if t_clone:
             log(f"[git] {key}: cloned {clone_bytes / 1e6:,.0f} MB from {url} in {t_clone:.0f}s")
 
-        if tmp_out.exists():
-            shutil.rmtree(tmp_out)
+        # Clear unfinished output of this repo, including other runs' (a run killed outright,
+        # e.g. at the memory cap, never reaches the cleanup below and leaves its .partial behind).
+        for stale in final.parent.glob("*.partial") if final.parent.exists() else ():
+            shutil.rmtree(stale, ignore_errors=True)
         facts = extract(clone_dir, tmp_out, policy_regex(job.project.policy_paths), log=log)
         meta = {"status": "ok", "project": job.project.id, "repo": key, "run_id": run_id, "clone_url": url,
                 "cloned_at": cloned_at, "seconds_clone": round(t_clone, 1), "clone_bytes": clone_bytes,

@@ -121,6 +121,49 @@ def test_repos_over_the_size_limit_are_deferred_not_collected(lh_env, project, m
                     "example.org/demo/tiny": "ok"}  # an unknown size is not deferred
 
 
+def _commit(repo: Path, message: str, n_files: int = 1):
+    import subprocess
+    for i in range(n_files):
+        (repo / f"f{i}.txt").write_text(message[:20] + str(i))
+    env = {"GIT_AUTHOR_NAME": "A", "GIT_AUTHOR_EMAIL": "a@x", "GIT_COMMITTER_NAME": "A", "GIT_COMMITTER_EMAIL": "a@x"}
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, env={**gitc._git_env(), **env})
+    (repo / ".msg").write_bytes(message.encode())
+    subprocess.run(["git", "-C", str(repo), "commit", "-q", "-F", str(repo / ".msg")], check=True,
+                   env={**gitc._git_env(), **env})
+
+
+def test_a_record_separator_inside_a_commit_message_does_not_split_the_commit(tiny_repo, tmp_path):
+    msg = "Update URL\n\nRoot URL responds with: mysql://\ufffd\x1e:@localhost failed for user '\x1e'"
+    _commit(tiny_repo, msg)
+    facts = gitc.extract(tiny_repo / ".git", tmp_path / "out", gitc.policy_regex())
+    commits = pl.read_parquet(tmp_path / "out" / "commits-*.parquet")
+    assert facts["commits"] == commits.height  # extract also checks this against rev-list
+    assert msg + "\n" in commits["message"].to_list()
+
+
+def test_parts_are_cut_by_file_rows_as_well_as_commits(tiny_repo, tmp_path, monkeypatch):
+    whole = gitc.extract(tiny_repo / ".git", tmp_path / "whole", gitc.policy_regex())
+    monkeypatch.setattr(gitc, "BATCH_FILE_ROWS", 2)
+    split = gitc.extract(tiny_repo / ".git", tmp_path / "split", gitc.policy_regex())
+    assert whole["parts"] == 1 and split["parts"] > 1
+    for t in ("commits", "files"):
+        a = pl.read_parquet(tmp_path / "whole" / f"{t}-*.parquet").sort(pl.all())
+        b = pl.read_parquet(tmp_path / "split" / f"{t}-*.parquet").sort(pl.all())
+        assert a.equals(b), t
+
+
+def test_unfinished_output_of_killed_runs_is_cleared(lh_env, project):
+    key = project.repos[0].key
+    stale = [paths.raw_dir(gitc.SOURCE, key, f"2026010{i}T000000Z.partial") for i in (1, 2)]
+    for d in stale:
+        d.mkdir(parents=True)
+        (d / "commits-00000.parquet").write_bytes(b"left by a run killed mid-extraction")
+    rows = gitc.run([project], log=lambda m: None)
+    assert rows[0]["status"] == "ok"
+    assert not any(d.exists() for d in stale)
+    assert len(gitc.successful_runs(key)) == 1
+
+
 def test_works_when_bare_repos_must_be_explicit(lh_env, project, monkeypatch):
     # The Claude desktop terminal sets this; `git -C <bare repo>` then fails.
     monkeypatch.setenv("GIT_CONFIG_PARAMETERS", "'safe.bareRepository=explicit'")

@@ -336,8 +336,8 @@ def do_status(kinds) -> int:
         if not st:
             print(f"{kind}: never started")
             continue
-        status = st.get("status") if running else (st.get("status") if st.get("status") in ("finished", "stopped")
-                                                   else f"DEAD (last status: {st.get('status')})")
+        ended = str(st.get("status")).startswith(("finished", "stopped"))  # incl. "stopped: memory cap"
+        status = st.get("status") if running or ended else f"DEAD (last status: {st.get('status')})"
         print(f"{kind}: {status}; supervisor pid {st.get('pid')} since {st.get('started')}; "
               f"runs {st.get('runs')}, restarts {st.get('restarts')}, last exit {st.get('last_exit')}")
         print(f"  last event: {st.get('event')}")

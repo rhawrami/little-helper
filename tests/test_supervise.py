@@ -96,3 +96,11 @@ def test_scope_command_caps_memory_and_survives_the_kill():
     assert cmd[:3] == ["systemd-run", "--user", "--scope"] and cmd[-1] == "--"
     assert "MemoryMax=1536M" in cmd and "OOMPolicy=continue" in cmd and "--unit=lh-collect-git" in cmd
     assert not any(c.startswith(("--uid", "--system")) for c in cmd)  # never another user's or root's manager
+
+
+def test_status_reports_a_stop_at_the_cap_as_stopped_not_dead(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(supervise, "state_dir", lambda: tmp_path)
+    supervise._write_json(tmp_path / "git.json", {"pid": 1, "status": "stopped: memory cap", "event": "e"})
+    supervise.do_status(["git"])
+    out = capsys.readouterr().out
+    assert "git: stopped: memory cap" in out and "DEAD" not in out
