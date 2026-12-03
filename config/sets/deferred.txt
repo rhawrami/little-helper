@@ -1,0 +1,6 @@
+# The census repos held back by git.defer_over_mb (clones over 4 GB), smallest clone first.
+# 2026-12-01: tried on the droplet with the git scope's memory cap raised (2.5 GB, then 2 GB).
+llvm                     # 4,394 MB
+google-api-ruby-client   # 5,068 MB
+# linux                  # 6,318 MB: 2026-12-01 extraction went over a 2.5 GB cap; left for a larger machine
+webkit                   # 13,051 MB

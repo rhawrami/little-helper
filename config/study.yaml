@@ -9,7 +9,8 @@ git:
   unknown_size_mb: 4096      # assumed size when a repo has no GitHub diskUsage
   # Repos whose known clone size is over this are held back (logged as deferred, not dropped):
   # 2026-11-27 Linux's history ran the 3.9 GB droplet out of memory. Remove or raise to collect them.
-  defer_over_mb: 4000
+  # 2026-12-01 raised to try them (config/sets/deferred.txt) under a 2.5 GB scope cap.
+  defer_over_mb: 14000
   reserve_free_gb: 10        # never let a clone push LH_WORK_DIR below this much free space
   tree_snapshots: yearly     # yearly | quarterly listings of the default branch tree
   policy_files:
