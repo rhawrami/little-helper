@@ -92,6 +92,22 @@ def test_normalize_git_tables(lh_env, project):
     assert pol["committer_time"].null_count() == 0
 
 
+def test_normalize_writes_each_table_before_reading_the_next_big_one(lh_env, project, monkeypatch):
+    # A big repo's tables do not fit in memory together (WebKit), so each must be written and
+    # dropped before the next one is read.
+    gitc.run([project], log=lambda m: None)
+    events = []
+    read, write = gitn._read, gitn.write_partition
+    monkeypatch.setattr(gitn, "_read", lambda run, pattern: (events.append(("read", pattern)), read(run, pattern))[1])
+    monkeypatch.setattr(gitn, "write_partition",
+                        lambda name, pid, df: (events.append(("write", name)), write(name, pid, df))[1])
+    res = gitn.normalize_project(project)
+    assert events.index(("write", "commits")) < events.index(("read", "files-*.parquet"))
+    assert events.index(("write", "commit_files")) < events.index(("read", "trees.parquet"))
+    assert events.index(("write", "trees")) < events.index(("read", "policy_files.parquet"))
+    assert res["commits"] == 6 and res["commit_files"] > 0 and res["trees"] > 0 and res["policy_files"] == 3
+
+
 def test_snapshot_dates():
     from datetime import datetime, timezone
     now = datetime(2024, 5, 1, tzinfo=timezone.utc)
