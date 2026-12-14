@@ -85,6 +85,6 @@ def test_a_child_table_cannot_be_frozen_without_its_parent():
         freeze.apply({"cp_reviews": pl.DataFrame({"parent_id": ["p1"]})}, AT)
 
 
-def test_the_study_freeze_is_the_end_of_october_2026():
+def test_the_study_freeze_is_the_end_of_november_2026():
     f = freeze.study_freeze()
-    assert f.at == AT and f.name == "2026-10"
+    assert f.at == datetime(2026, 12, 1, tzinfo=timezone.utc) and f.name == "2026-11"

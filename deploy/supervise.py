@@ -6,6 +6,7 @@ shell (and an SSH logout, unless logind's KillUserProcesses=yes):
 
     python3 deploy/supervise.py start github      # lh collect github --set slice, detached
     python3 deploy/supervise.py start git --set slice
+    python3 deploy/supervise.py start git --set census --refresh   # re-extract repos cloned before the freeze
     python3 deploy/supervise.py status            # both kinds: running?, restarts, last event
     python3 deploy/supervise.py stop github       # like Ctrl-C: open chunk committed, cursor saved
 
@@ -266,30 +267,31 @@ class Supervisor:
 
 # ------------------------------------------------------------------ commands
 
-def cmd_for(kind: str, project_set: str) -> list[str]:
-    return [uv(), "run", "--frozen", "lh", "collect", kind, "--set", project_set]
+def cmd_for(kind: str, project_set: str, refresh: bool = False) -> list[str]:
+    return [uv(), "run", "--frozen", "lh", "collect", kind, "--set", project_set] + (["--refresh"] if refresh else [])
 
 
-def do_run(kind: str, project_set: str) -> int:
+def do_run(kind: str, project_set: str, refresh: bool = False) -> int:
     sd = state_dir()
     lock = try_lock(sd / f"{kind}.lock")
     if lock is None:
         print(f"a {kind} supervisor is already running", file=sys.stderr)
         return 2
     with open(log_path(kind), "a") as out:
-        sup = Supervisor(cmd_for(kind, project_set), out, sd / f"{kind}.json")
+        sup = Supervisor(cmd_for(kind, project_set, refresh), out, sd / f"{kind}.json")
         signal.signal(signal.SIGTERM, sup.request_stop)
         signal.signal(signal.SIGINT, sup.request_stop)
         signal.signal(signal.SIGHUP, signal.SIG_IGN)
         return sup.run()
 
 
-def do_start(kind: str, project_set: str, memory_max: str | None = None, scope: bool = True) -> int:
+def do_start(kind: str, project_set: str, memory_max: str | None = None, scope: bool = True,
+             refresh: bool = False) -> int:
     sd = state_dir()
     if locked(sd / f"{kind}.lock"):
         print(f"{kind}: already running (pid {_read_json(sd / f'{kind}.json').get('pid')})")
         return 0
-    cmd = [sys.executable, str(Path(__file__).resolve()), "run", kind, "--set", project_set]
+    cmd = [sys.executable, str(Path(__file__).resolve()), "run", kind, "--set", project_set] + (["--refresh"] if refresh else [])
     if scope:
         if not shutil.which("systemd-run"):
             print(f"{kind}: systemd-run not found; use --no-scope to start without a memory cap", file=sys.stderr)
@@ -354,6 +356,8 @@ def main(argv=None) -> int:
         p = sub.add_parser(action)
         p.add_argument("kind", choices=KINDS)
         p.add_argument("--set", default=os.environ.get("LH_SET", "slice"), dest="project_set")
+        p.add_argument("--refresh", action="store_true",
+                       help="git: re-extract only repos cloned before the study freeze (lh collect git --refresh)")
         if action == "start":
             p.add_argument("--memory-max", help="memory cap for the scope, e.g. 2G (default: MEMORY_MAX)")
             p.add_argument("--no-scope", action="store_true", help="start without systemd-run (no memory cap)")
@@ -361,9 +365,9 @@ def main(argv=None) -> int:
     sub.add_parser("status").add_argument("kind", choices=KINDS, nargs="*")
     a = ap.parse_args(argv)
     if a.action == "start":
-        return do_start(a.kind, a.project_set, a.memory_max, scope=not a.no_scope)
+        return do_start(a.kind, a.project_set, a.memory_max, scope=not a.no_scope, refresh=a.refresh)
     if a.action == "run":
-        return do_run(a.kind, a.project_set)
+        return do_run(a.kind, a.project_set, refresh=a.refresh)
     if a.action == "stop":
         return do_stop(a.kind)
     return do_status(a.kind or KINDS)

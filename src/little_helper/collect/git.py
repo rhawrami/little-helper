@@ -509,8 +509,20 @@ class _Slots:
             self.cv.notify_all()
 
 
+def cloned_at(key: str) -> datetime | None:
+    """When the newest successful extract of a repo was cloned (None if it has none)."""
+    runs = successful_runs(key)
+    if not runs:
+        return None
+    meta = json.loads((runs[-1] / "meta.json").read_text())
+    return datetime.fromisoformat(meta["cloned_at"]).astimezone(timezone.utc)
+
+
 def run(projects: list[config.Project], *, jobs: int | None = None, keep: bool = False, force: bool = False,
-        log=print) -> list[dict]:
+        refresh_before: datetime | None = None, log=print) -> list[dict]:
+    """Extract each repo once. `force` re-extracts every repo; `refresh_before` re-extracts only the
+    repos whose newest extract was cloned before that instant (the study freeze), and skips repos
+    never extracted, so a refresh never starts a repo a normal run held back."""
     jobs = jobs or int(settings().get("jobs", 2))
     big = float(settings().get("big_clone_mb", 2048))
     defer_mb = settings().get("defer_over_mb")
@@ -519,7 +531,15 @@ def run(projects: list[config.Project], *, jobs: int | None = None, keep: bool =
         if not p.wants("git"):
             continue
         for r in p.repos:
-            if not force and successful_runs(r.key):
+            if refresh_before is not None and not force:
+                when = cloned_at(r.key)
+                if when is None:
+                    skipped.append({"project": p.id, "repo": r.key, "status": "skipped (never extracted)"})
+                    continue
+                if when >= refresh_before:
+                    skipped.append({"project": p.id, "repo": r.key, "status": "skipped (cloned after the freeze)"})
+                    continue
+            if not force and refresh_before is None and successful_runs(r.key):
                 skipped.append({"project": p.id, "repo": r.key, "status": "skipped (already extracted)"})
             elif defer_mb is not None and r.size_mb is not None and r.size_mb > float(defer_mb):
                 # Held back by rule, not dropped: raise git.defer_over_mb to collect them.

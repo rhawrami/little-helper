@@ -1,9 +1,9 @@
 """Freezes: analyses read the canonical tables as of one fixed instant (docs/data_collection_plan.md §7.4).
 
 Collection has no end date: each project holds whatever existed when its clone or crawl ran, and those
-runs are spread over weeks. A freeze truncates every table at one instant earlier than the first
-collection, so every project covers the same span and a later refresh never changes published numbers.
-The study's freeze is `freeze` in config/study.yaml.
+runs are spread over weeks. A freeze truncates every table at one instant, so every project covers the
+same span and a later refresh never changes published numbers. Every repo must have been collected after
+that instant (`lh status` lists any that are not). The study's freeze is `freeze` in config/study.yaml.
 
     from little_helper import freeze
     t = freeze.read_project("curl", {"commits": ["sha", "author_time", "author_is_bot"],

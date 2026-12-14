@@ -2,13 +2,14 @@
 # LH_MANIFEST_DIR in src/little_helper/paths.py.
 
 # The study's freeze (docs/data_collection_plan.md §7.4). Collection has no end date: each project
-# holds what existed when its clone or crawl ran (2026-11-15 to mid-December 2026). Analyses read the
-# canonical tables through little_helper.freeze, which drops everything at or after `at`, so every
-# project covers the same span. `at` must be earlier than the first collection run.
-# 2026-12-05: set to the end of October 2026 (data through 2026-10).
+# holds what existed when its clone or crawl ran. Analyses read the canonical tables through
+# little_helper.freeze, which drops everything at or after `at`, so every project covers the same span.
+# Every repo must be collected after `at`: `lh status` lists the ones that are not yet
+# (`lh collect git --refresh` re-extracts them; a GitHub re-run refreshes completed crawls).
+# 2026-12-05: set to the end of October 2026. 2026-12-09: moved to the end of November 2026.
 freeze:
-  name: "2026-10"
-  at: "2026-11-01T00:00:00Z"
+  name: "2026-11"
+  at: "2026-12-01T00:00:00Z"
 
 git:
   # Clones in flight; clones >= big_clone_mb run alone. Measured 2026-11-15: four parallel

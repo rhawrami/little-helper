@@ -121,7 +121,12 @@ def cmd_collect(args):
     try:
         if args.source == "git":
             from .collect import git
-            rows = git.run(projects, jobs=args.jobs, keep=args.keep, force=args.force, log=log)
+            refresh_before = None
+            if args.refresh:
+                from . import freeze
+                refresh_before = freeze.study_freeze().at
+            rows = git.run(projects, jobs=args.jobs, keep=args.keep, force=args.force,
+                           refresh_before=refresh_before, log=log)
             _table(rows, ["project", "repo", "status", "commits", "file_rows", "policy_versions", "clone_mb",
                           "kept_mb", "seconds", "error"])
         else:
@@ -205,7 +210,11 @@ def r_totals(repo, kind: str) -> int | None:
 def cmd_status(args):
     from . import store
     objects.preflight()
+    from . import freeze
     from .collect.git import successful_runs
+    # Coverage of the study freeze: a source covers it once a complete pass (or clone) started at or after it.
+    at = freeze.study_freeze().at
+    behind: dict[str, int] = {}
     rows = []
     totals = {"prs": [0, 0], "issues": [0, 0]}
     timed = {"prs": [0, 0.0], "issues": [0, 0.0]}  # items, seconds of full passes
@@ -217,8 +226,11 @@ def cmd_status(args):
             if runs:
                 meta = json.loads((runs[-1] / "meta.json").read_text())
                 row["git"] = f"{meta['run_id']} ({meta['commits']:,} commits)"
+                if datetime.fromisoformat(meta["cloned_at"]) < at:
+                    row.setdefault("before_freeze", []).append("git")
             elif p.wants("git"):
                 row["git"] = "-"
+                row.setdefault("before_freeze", []).append("git")
             if r.github and (p.wants("github_prs") or p.wants("github_issues")):
                 st = store.load_state(paths.state_dir("github", f"github.com/{r.github}".lower() + ".json"))
                 for k, want in (("prs", p.wants("github_prs")), ("issues", p.wants("github_issues"))):
@@ -237,12 +249,22 @@ def cmd_status(args):
                                 - datetime.fromisoformat(s["run_started_at"])).total_seconds()
                         current[k][0] += s["run_items"]
                         current[k][1] += max(0.0, secs)
+                    wm = s.get("watermark") if s.get("complete") else None
+                    if not wm or datetime.fromisoformat(wm) < at:
+                        row.setdefault("before_freeze", []).append(k)
                     row[k] = ("complete" if s.get("complete") else
                               f"{done:,}/{total:,}" if total else (f"{done:,}" if s else "-"))
                 if st.get("heavy"):
                     row["heavy"] = len(st["heavy"])
+            for k in row.get("before_freeze", []):
+                behind[k] = behind.get(k, 0) + 1
+            row["before_freeze"] = ",".join(row.get("before_freeze", []))
             rows.append(row)
-    _table(rows, ["project", "repo", "git", "prs", "issues", "heavy"])
+    _table(rows, ["project", "repo", "git", "prs", "issues", "heavy", "before_freeze"])
+    print(f"freeze {freeze.study_freeze().name} ({at:%Y-%m-%d %H:%M}Z): "
+          + ("every repo collected after it" if not behind else
+             "repos last collected before it (not yet covering it): "
+             + ", ".join(f"{k} {n:,}" for k, n in sorted(behind.items()))))
     # PRs and issues are collected one request at a time, so their times add up. Each kind
     # gets its own rate: issue pages are about four times faster than PR pages.
     hours_left, unknown = 0.0, []
@@ -295,6 +317,8 @@ def main(argv: list[str] | None = None):
     p.add_argument("--jobs", type=int, help="git: clones in flight (default from config/study.yaml)")
     p.add_argument("--keep", action="store_true", help="git: keep the clones in LH_WORK_DIR")
     p.add_argument("--force", action="store_true", help="git: re-extract repos that already have an extract")
+    p.add_argument("--refresh", action="store_true",
+                   help="git: re-extract only repos whose newest extract was cloned before the study freeze")
     p.add_argument("--only", choices=["prs", "issues"], help="github: collect only PRs or only issues")
     p.set_defaults(fn=cmd_collect)
 

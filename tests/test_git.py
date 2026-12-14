@@ -228,3 +228,26 @@ def test_clone_retries_network_errors_but_not_interrupts(tmp_path, monkeypatch):
     monkeypatch.setattr(gitc.subprocess, "run", lambda cmd, **kw: sp.CompletedProcess(cmd, -2, b"", b"early EOF"))
     with pytest.raises(gitc.GitError, match="interrupted"):
         gitc._clone(["https://example.org/r.git"], tmp_path / "s.git", log=lambda m: None)
+
+
+def test_refresh_re_extracts_only_repos_cloned_before_the_freeze(lh_env, project, monkeypatch):
+    from datetime import datetime, timezone
+    assert gitc.run([project], log=lambda m: None)[0]["status"] == "ok"
+    cloned = gitc.cloned_at("example.org/demo/tiny")
+    never = config.Repo(key="example.org/demo/never", clone_urls=["/nonexistent"], size_mb=1)
+    p = config.Project(id="demo", name="Demo", regime="A", repos=[project.repos[0], never], collect={"git": True})
+
+    # Cloned after the freeze: nothing to do; a repo never extracted is left alone.
+    rows = {r["repo"]: r["status"] for r in gitc.run([p], refresh_before=datetime(2020, 1, 1, tzinfo=timezone.utc),
+                                                     log=lambda m: None)}
+    assert rows == {"example.org/demo/tiny": "skipped (cloned after the freeze)",
+                    "example.org/demo/never": "skipped (never extracted)"}
+
+    # Cloned before the freeze: re-extracted, and the new extract is the one the normalizer uses.
+    import time
+    time.sleep(1.1)  # run ids and clone times have one-second resolution
+    later = datetime(2100, 1, 1, tzinfo=timezone.utc)
+    rows = {r["repo"]: r["status"] for r in gitc.run([p], refresh_before=later, log=lambda m: None)}
+    assert rows["example.org/demo/tiny"] == "ok"
+    assert len(gitc.successful_runs("example.org/demo/tiny")) == 2
+    assert gitc.cloned_at("example.org/demo/tiny") > cloned
