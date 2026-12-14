@@ -227,3 +227,52 @@ def test_status_totals_before_any_pass_come_from_the_committed_probe(lh_env, cap
     out = capsys.readouterr().out
     cli._probe.cache_clear()
     assert "prs: 0 of 19,027 collected (0%)" in out and "issues: 0 of 14,185 collected (0%)" in out
+
+
+def test_normalize_holds_one_chunk_of_rows_and_writes_each_table_before_reading_the_next(setup, monkeypatch):
+    # The biggest projects' rows do not fit in memory as Python dicts (kubernetes, pytorch, llvm on
+    # 2026-12-13), so each raw chunk is turned into tables before the next is read, and each table is
+    # written and dropped before the next one is loaded.
+    project, repo = setup
+    s = dict(ghc.settings(), pr_page_size=5, chunk_pages=1)
+    monkeypatch.setattr(ghc, "settings", lambda: s)
+    crawl(project, repo, FakeGitHub([pr(i) for i in range(1, 31)]), "20260101T000000Z")  # 6 chunks of 5 PRs
+
+    held = []
+    add = ghn._Acc.add
+    monkeypatch.setattr(ghn._Acc, "add", lambda self, t, row: (add(self, t, row),
+                                                              held.append(sum(map(len, self.rows.values()))))[0])
+    events = []
+    load, write = getattr(ghn, "_load", None), ghn.write_partition
+    monkeypatch.setattr(ghn, "_load", lambda tmp, t: (events.append(("load", t)), load(tmp, t))[1], raising=False)
+    monkeypatch.setattr(ghn, "write_partition", lambda t, pid, df: (events.append(("write", t)), write(t, pid, df))[1])
+    res = ghn.normalize_project(project)
+
+    assert res["change_proposals"] == 30 and res["cp_reviews"] == 31 and res["cp_files"] == 30
+    assert max(held) <= 5 * 9  # one chunk: 5 PRs and their nested rows, not all 30
+    assert events.index(("write", "change_proposals")) < events.index(("load", "cp_reviews"))
+    assert events.index(("write", "cp_files")) < events.index(("load", "cp_events"))
+    assert events.index(("write", "cp_events")) < events.index(("load", "issue_comments"))
+
+
+def test_child_tables_resolved_in_buckets_match_the_one_piece_result(setup, monkeypatch):
+    project, repo = setup
+    s = dict(ghc.settings(), pr_page_size=5, chunk_pages=1)
+    monkeypatch.setattr(ghc, "settings", lambda: s)
+    prs = [pr(i) for i in range(1, 31)]
+    crawl(project, repo, FakeGitHub(prs), "20260101T000000Z")
+    prs[1] = pr(2, updated="2030-01-01T00:00:00Z", title="t2 edited")  # a second version of PR2 and its children
+    crawl(project, repo, FakeGitHub([prs[1]] + prs[:1] + prs[2:]), "20260101T000200Z")
+    whole = ghn.normalize_repo(project, repo)
+    calls = []
+    versioned = ghn._versioned_children
+    monkeypatch.setattr(ghn, "_versioned_children", lambda c, p, t: (calls.append(t), versioned(c, p, t))[1])
+    monkeypatch.setattr(ghn, "BUCKET_BYTES", 2048)  # a few buckets per child table
+    buckets = ghn.normalize_repo(project, repo)
+    assert calls.count("cp_events") > 2  # resolved in several buckets
+    for t in ghn.TABLES:
+        a, b = buckets[t], whole[t]
+        if t in ("change_proposals", "issues") and a.height:  # _latest does not keep an order; children do
+            a, b = a.sort("id"), b.sort("id")
+        assert a.equals(b), t  # same rows, columns and order
+    assert whole["cp_reviews"].filter(pl.col("parent_id") == "PR2").height == 1

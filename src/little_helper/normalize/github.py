@@ -17,7 +17,11 @@ Tables (partitioned by project):
 
 from __future__ import annotations
 
+import contextlib
+import tempfile
 from collections import defaultdict
+from collections.abc import Iterator
+from pathlib import Path
 
 import polars as pl
 
@@ -189,6 +193,35 @@ def _versioned_children(child: pl.DataFrame, parents: pl.DataFrame, table: str) 
     return out.unique(subset=keys, keep="first", maintain_order=True)
 
 
+# Spilled bytes (zstd Arrow) per bucket when resolving a child table: kubernetes' PR events
+# (1.5M rows kept) took ~1.9 GB to filter and deduplicate in one piece on 2026-12-14.
+BUCKET_BYTES = 24 * 2**20
+
+
+def _load_children(tmp: Path, table: str, parents: pl.DataFrame) -> pl.DataFrame:
+    """_versioned_children over a spilled table, in buckets of parent ids, so only one bucket's
+    raw rows and copies are in memory at once. Rows sharing an identity share a parent, so each
+    bucket deduplicates on its own; the result is put back in the order the rows were read."""
+    files = sorted((tmp / table).glob("*.arrow")) if (tmp / table).exists() else []
+    k = 1 + sum(f.stat().st_size for f in files) // BUCKET_BYTES
+    if k == 1 or parents.height == 0:
+        return _versioned_children(_load(tmp, table), parents, table)
+    parts, offset, sizes = [], 0, []
+    for f in files:  # row numbers in read order, to restore it at the end
+        sizes.append(offset)
+        offset += pl.scan_ipc(f).select(pl.len()).collect().item()
+    for b in range(k):
+        rows = [pl.read_ipc(f).with_row_index("_row", offset=o)
+                .filter(pl.col("parent_id").hash(seed=0) % k == b) for f, o in zip(files, sizes)]
+        part = pl.concat(rows, how="diagonal_relaxed")
+        del rows
+        parts.append(_versioned_children(part, parents, table))
+        del part
+    out = pl.concat(parts, how="diagonal_relaxed")
+    del parts
+    return out.sort("_row").drop("_row")
+
+
 def _finish(df: pl.DataFrame, repo: str) -> pl.DataFrame:
     if df.height == 0:
         return df
@@ -196,42 +229,92 @@ def _finish(df: pl.DataFrame, repo: str) -> pl.DataFrame:
                            *[ts(c).alias(c) for c in _TIME_COLS if c in df.columns and df[c].dtype == pl.Utf8])
 
 
-def normalize_repo(project: config.Project, repo: config.Repo) -> dict[str, pl.DataFrame]:
-    key = f"github.com/{repo.github}".lower()
-    base = paths.raw_dir(SOURCE, key)
-    acc = _Acc()
+def _spill(repo: config.Repo, tmp: Path) -> None:
+    """Read a repo's raw chunks in run order. Each chunk's rows become small Arrow files under
+    tmp/<table>/ before the next chunk is read: as Python dicts the rows of a big project take
+    several GB (pandas: 1.4M rows, ~960 MB as dicts vs ~210 MB as tables; kubernetes, rust, pytorch
+    and llvm have several times that), more than the 2 GB normalize scope."""
+    base = paths.raw_dir(SOURCE, f"github.com/{repo.github}".lower())
+    n = 0
     for run_dir in objects.subdirs(base):  # local and object storage
         for chunk in objects.list_files(run_dir, "*.jsonl.zst"):
+            acc = _Acc()
             with objects.local_copies([chunk]):  # one chunk on disk at a time
                 for rec in store.iter_records(chunk):
                     _ingest(acc, rec, run_dir.name)
-    out: dict[str, pl.DataFrame] = {}
-    cps = _latest(acc.frame("change_proposals")) if acc.rows.get("change_proposals") else pl.DataFrame()
-    iss = _latest(acc.frame("issues")) if acc.rows.get("issues") else pl.DataFrame()
-    out["change_proposals"], out["issues"] = cps, iss
-    for t in ("cp_reviews", "cp_comments", "cp_commits", "cp_files", "cp_events", "cp_labels"):
-        out[t] = _versioned_children(acc.frame(t), cps, t)
-    for t in ("issue_comments", "issue_events", "issue_labels"):
-        out[t] = _versioned_children(acc.frame(t), iss, t)
-    markers = acc.frame("gh_ai_markers")
-    if markers.height:
-        both = pl.concat([x.select("id", "run") for x in (cps, iss) if x.height]) if (cps.height or iss.height) else None
-        if both is not None:
-            markers = markers.join(both.rename({"id": "parent_id"}), on=["parent_id", "run"], how="semi")
-        markers = markers.unique(subset=_CHILD_KEYS["gh_ai_markers"], keep="first", maintain_order=True)
-    out["gh_ai_markers"] = markers
-    facts = acc.frame("gh_repo_facts")
-    out["gh_repo_facts"] = facts.sort("retrieved_at").tail(1) if facts.height else facts
-    if out["cp_files"].height:
-        out["cp_files"] = path_rules.add_flags(out["cp_files"], overrides=project.paths)
+            for t in acc.rows:
+                (tmp / t).mkdir(parents=True, exist_ok=True)
+                acc.frame(t).write_ipc(tmp / t / f"{n:06d}.arrow", compression="zstd")
+            n += 1
+
+
+def _load(tmp: Path, table: str) -> pl.DataFrame:
+    """One table's spilled rows, in the order they were read."""
+    files = sorted((tmp / table).glob("*.arrow"))
+    if not files:
+        return pl.DataFrame()
+    return pl.concat([pl.read_ipc(f) for f in files], how="diagonal_relaxed")
+
+
+# The order tables are resolved and written in: parents before their children.
+ORDER = ["change_proposals", "cp_labels", "cp_reviews", "cp_comments", "cp_commits", "cp_files", "cp_events",
+         "issues", "issue_comments", "issue_events", "issue_labels", "gh_ai_markers", "gh_repo_facts"]
+
+
+def _tables(project: config.Project, repo: config.Repo, tmp: Path) -> Iterator[tuple[str, pl.DataFrame]]:
+    """Yield a repo's finished tables one at a time, in ORDER, from its spilled rows. Each is
+    dropped here once yielded; only the parents' (id, run) keys are kept for the children."""
+    cps = _latest(_load(tmp, "change_proposals")) if (tmp / "change_proposals").exists() else pl.DataFrame()
+    cp_keys = cps.select("id", "run") if cps.height else pl.DataFrame()
+    labels_rows = _load_children(tmp, "cp_labels", cp_keys)
     if cps.height:
         # Always add `labels` (null when a PR has none), so every project's partition has the
         # same columns and the table reads across projects.
-        labels = (out["cp_labels"].group_by("parent_id").agg(pl.col("label").cast(pl.String).alias("labels"))
-                  if out["cp_labels"].height
+        labels = (labels_rows.group_by("parent_id").agg(pl.col("label").cast(pl.String).alias("labels"))
+                  if labels_rows.height
                   else pl.DataFrame(schema={"parent_id": pl.String, "labels": pl.List(pl.String)}))
-        out["change_proposals"] = cps.join(labels.rename({"parent_id": "id"}), on="id", how="left")
-    return {k: _finish(v, repo.github) for k, v in out.items()}
+        cps = cps.join(labels.rename({"parent_id": "id"}), on="id", how="left")
+        del labels
+    yield "change_proposals", _finish(cps, repo.github)
+    del cps
+    yield "cp_labels", _finish(labels_rows, repo.github)
+    del labels_rows
+    for t in ("cp_reviews", "cp_comments", "cp_commits", "cp_files", "cp_events"):
+        df = _load_children(tmp, t, cp_keys)
+        if t == "cp_files" and df.height:
+            df = path_rules.add_flags(df, overrides=project.paths)
+        yield t, _finish(df, repo.github)
+        del df
+    iss = _latest(_load(tmp, "issues")) if (tmp / "issues").exists() else pl.DataFrame()
+    iss_keys = iss.select("id", "run") if iss.height else pl.DataFrame()
+    yield "issues", _finish(iss, repo.github)
+    del iss
+    for t in ("issue_comments", "issue_events", "issue_labels"):
+        df = _load_children(tmp, t, iss_keys)
+        yield t, _finish(df, repo.github)
+        del df
+    markers = _load(tmp, "gh_ai_markers")
+    if markers.height:
+        both = [x for x in (cp_keys, iss_keys) if x.height]
+        if both:
+            markers = markers.join(pl.concat(both).rename({"id": "parent_id"}), on=["parent_id", "run"], how="semi")
+        markers = markers.unique(subset=_CHILD_KEYS["gh_ai_markers"], keep="first", maintain_order=True)
+    yield "gh_ai_markers", _finish(markers, repo.github)
+    del markers
+    facts = _load(tmp, "gh_repo_facts")
+    yield "gh_repo_facts", _finish(facts.sort("retrieved_at").tail(1) if facts.height else facts, repo.github)
+
+
+def _tmpdir() -> tempfile.TemporaryDirectory:
+    paths.work_dir().mkdir(parents=True, exist_ok=True)
+    return tempfile.TemporaryDirectory(prefix="gh-normalize-", dir=paths.work_dir())
+
+
+def normalize_repo(project: config.Project, repo: config.Repo) -> dict[str, pl.DataFrame]:
+    """All of one repo's tables in memory (small repos and tests; normalize_project streams)."""
+    with _tmpdir() as tmp:
+        _spill(repo, Path(tmp))
+        return dict(_tables(project, repo, Path(tmp)))
 
 
 TABLES = ["change_proposals", "cp_reviews", "cp_comments", "cp_commits", "cp_files", "cp_events", "cp_labels",
@@ -239,16 +322,24 @@ TABLES = ["change_proposals", "cp_reviews", "cp_comments", "cp_commits", "cp_fil
 
 
 def normalize_project(project: config.Project) -> dict:
-    frames: dict[str, list[pl.DataFrame]] = {t: [] for t in TABLES}
-    for r in project.repos:
-        if not r.github:
-            continue
-        for t, df in normalize_repo(project, r).items():
-            if df.height:
-                frames[t].append(df)
-    counts = {t: write_partition(t, project.id, pl.concat(fs, how="diagonal_relaxed") if fs else None)
-              for t, fs in frames.items()}
-    return {"project": project.id, **counts}
+    """Write each table across the project's repos before the next table is read."""
+    repos = [r for r in project.repos if r.github]
+    counts = {}
+    with contextlib.ExitStack() as stack:
+        dirs = [Path(stack.enter_context(_tmpdir())) for _ in repos]
+        for r, d in zip(repos, dirs):
+            _spill(r, d)
+        gens = [_tables(project, r, d) for r, d in zip(repos, dirs)]
+        for t in ORDER:
+            frames = []
+            for g in gens:
+                name, df = next(g)
+                assert name == t, (name, t)
+                if df.height:
+                    frames.append(df)
+            counts[t] = write_partition(t, project.id, pl.concat(frames, how="diagonal_relaxed") if frames else None)
+            del frames
+    return {"project": project.id, **{t: counts[t] for t in TABLES}}
 
 
 def run(projects: list[config.Project], log=print) -> list[dict]:
