@@ -50,11 +50,8 @@ Then, as the user who will run the collection:
 ```bash
 git clone https://github.com/rhawrami/little-helper.git
 cd little-helper
-git switch collection-pipeline
 LH_S3_BUCKET=<space> LH_S3_ENDPOINT=https://<region>.digitaloceanspaces.com bash deploy/bootstrap.sh
 ```
-
-The `git switch` line is needed until that branch is merged into main.
 
 The bootstrap does the following, and is safe to re-run:
 

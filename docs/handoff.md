@@ -15,7 +15,7 @@ Where the census collection stands after the droplet run, and what is left to do
 
 Linux (a 6.3 GB clone) is the one repo left. Its extraction went over a 2.5 GB memory cap on the 3.9 GB droplet, so it runs on a machine with more RAM.
 
-1. Clone the repo, `git switch collection-pipeline`, `uv sync`.
+1. Clone the repo and run `uv sync`.
 2. Write `config/local.yaml` from [deploy/local.yaml.example](../deploy/local.yaml.example) with the same bucket settings (`s3_bucket`, `s3_endpoint`, `s3_prefix: little-helper`, `s3_profile`), and give the machine its own Spaces key in `~/.aws/credentials`. No GitHub token is needed.
 3. `uv run lh sync pull`: downloads only the cursors, selection tables and git `meta.json` files. Collecting refuses to start without it.
 4. **Get the owner's explicit go-ahead before the next step.** With the bucket configured, `lh collect` and `lh normalize` upload as they commit, and the standing rule is that data reaches the bucket only from the droplet unless the owner makes an exception.
@@ -34,7 +34,7 @@ The project owner's standing rules for anyone (or any agent) running the pipelin
 - **Bucket:** keep the Space private; don't change its access, ACL or CDN settings. Don't write the Space's name or region into committed files or logs you share.
 - **Long runs** go under a supervisor (`deploy/supervise.py` or the systemd service), never an interactive shell.
 - **Failures:** diagnose from the logs and propose a fix with a test; ask before changing code or restarting a run.
-- **Git:** commit only when asked, on `collection-pipeline`; don't push without being asked. Only `data/manifests/` and `data/selection/` hold data in git; `config/local.yaml` and `.env` stay uncommitted.
+- **Git:** commit only when asked; don't push without being asked. Only `data/manifests/` and `data/selection/` hold data in git; `config/local.yaml` and `.env` stay uncommitted.
 - **Privacy:** anything published identifies people only by salted hashes, with the salt kept outside the repo. No salt exists yet: the dashboard publishes only counts and project names.
 - **Inclusion** is rule-based, never by hand.
 
