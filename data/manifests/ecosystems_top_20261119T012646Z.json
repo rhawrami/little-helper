@@ -1,0 +1,3006 @@
+{
+  "source": "ecosystems_top",
+  "run_id": "20261119T012646Z",
+  "entries": [
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:26:47+00:00",
+      "bytes": 14424712,
+      "sha256": "80645714c661a9f40732ca21050d88489c99ed4e98a851d104af8373a7fd53ef",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:26:48+00:00",
+      "bytes": 15732136,
+      "sha256": "9db10533a5e2c7b7c9b3ac9835505f9a4d066f4c092b89efdaa2d2c8ec8813b7",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:26:49+00:00",
+      "bytes": 11697053,
+      "sha256": "71c7e192d80a26c09c393729884b5524200957f46c518fd2db4665a423192a12",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:26:51+00:00",
+      "bytes": 9972772,
+      "sha256": "55e5f13efe80148a38d2115f9375231f5cfbf3c0c583957acdb11ecee45f352d",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:26:52+00:00",
+      "bytes": 12974724,
+      "sha256": "6d4f3c5215d678fc802018e9b89fd903ad661729ab07428773b16c1c0e029cac",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:26:53+00:00",
+      "bytes": 8638613,
+      "sha256": "01275762f2ac62bc82bfd82a11be87cea0c5eb9b03f4e69cc95eaafad1ca5d83",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:26:54+00:00",
+      "bytes": 10091524,
+      "sha256": "82a26db72baaa2db0c91f3d07194995d19a91ed92890c6cab6655ec914ba31d5",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:26:55+00:00",
+      "bytes": 7706148,
+      "sha256": "96c34441a2fa7ef8710515622734973699f8e04c44b6ef2eb7c8ebf1d33c20ca",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:26:57+00:00",
+      "bytes": 10173620,
+      "sha256": "e779e701f28a59e119b79d179eb9905e5ba80a8b085d4dc9bab21ef8b878fc31",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:26:58+00:00",
+      "bytes": 9530780,
+      "sha256": "2ed2465bbec0e7204595354379f19d0f5f5044e44d950f56772e7701f736f899",
+      "registry": "pypi.org",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:27:09+00:00",
+      "bytes": 11845094,
+      "sha256": "3299da47265da9904e4759fe25ca860ed5b9fdfb4209cec6eb38c11653b31b11",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:27:14+00:00",
+      "bytes": 13297028,
+      "sha256": "157acffb79689c0cc97ebafc9f77b3bf2af3d19dc5c94676bcbadf7382ed2908",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:27:16+00:00",
+      "bytes": 11861944,
+      "sha256": "49cd8403411df0a73bab43cf8de444915c2264b6564075d890bd2f0588e5d82c",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:27:18+00:00",
+      "bytes": 11522316,
+      "sha256": "38bf6ab3f3d2eb6d0680efd415635f41b30abdfab4190603a1c48b07129de17e",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:27:20+00:00",
+      "bytes": 9627051,
+      "sha256": "37748922c3417add27834a5f53e6746f62dadd6e331710eacaaf2987e211400a",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:27:21+00:00",
+      "bytes": 6642357,
+      "sha256": "876622bf25e16840addb556c725a67f354ee0df7da08fcabc8980118e12baa87",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:27:25+00:00",
+      "bytes": 8674125,
+      "sha256": "49d380c239ec0f4b529d2c482b362cec360f9d0cda55ade9cbcf71f68c2b1993",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:27:27+00:00",
+      "bytes": 6832739,
+      "sha256": "adc9eb0ccd7dc9105d77fd36376570916eb6fc30a71533082a8b2c6dd1189882",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:27:28+00:00",
+      "bytes": 9162874,
+      "sha256": "d472c666c7ac77d984285cfbbeb658a6f73545fe821408fc0dda0bf1559975af",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:27:29+00:00",
+      "bytes": 7634944,
+      "sha256": "5e9e33a0f508f84817d1b0f9454781ab3638d6729adcc9c5a0c940907733cc48",
+      "registry": "pypi.org",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:27:31+00:00",
+      "bytes": 14864913,
+      "sha256": "251959f126e34fb1decbf4abcd9438623a033f4b4837da893ead5073a6291bc5",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:27:32+00:00",
+      "bytes": 14504309,
+      "sha256": "95fe3246be1125ad83a7bd44442b666651f61bf20d429690a1793dbcde0c128f",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:27:34+00:00",
+      "bytes": 16288500,
+      "sha256": "4e784153ef2b06ee394776ffab39ec1f650c876d4c3d321353f1330465a48eba",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:27:35+00:00",
+      "bytes": 11207116,
+      "sha256": "015ab6bc67351c7191e4eb2f88185c5994475e8a578607d29e951d526341bb3c",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:27:36+00:00",
+      "bytes": 14825224,
+      "sha256": "47d69838ec82f1b30405906815c7258e44547bdf8c434d2e7f37f578eb5eb2c2",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:27:38+00:00",
+      "bytes": 16356721,
+      "sha256": "edc402d89f61552a0fb6b04d8eb54e426841a3c3b3dca1649212401859dfab1c",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:27:40+00:00",
+      "bytes": 12400891,
+      "sha256": "bc4c9ab2517e18731694dda43420d745de18b5ee819a200a05943c3fe5b41f29",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:27:41+00:00",
+      "bytes": 12952886,
+      "sha256": "cea9d031b2a8035687d0af2db8942c822ee1284597206e372408dec95973d593",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:27:43+00:00",
+      "bytes": 10991884,
+      "sha256": "021ac4a759260fd9630a60fb22dc7372cb82606332bc9adf2752c7f28684ac27",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=downloads&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_downloads_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:27:44+00:00",
+      "bytes": 12474959,
+      "sha256": "276ff6c92d52af84261876016628d465542dc5e483dac474f79186348963982e",
+      "registry": "pypi.org",
+      "sort": "downloads",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:27:48+00:00",
+      "bytes": 9863893,
+      "sha256": "b35b016b516e27dda74e2d12fe2ff8b46eec9a72fcacbec7798c3e63e66ed4b9",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:27:53+00:00",
+      "bytes": 13481629,
+      "sha256": "c8744a555e8de0d069bc3cd59425957f89b8a031d25daf0c2afa759c7da58acd",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:27:58+00:00",
+      "bytes": 11237600,
+      "sha256": "246169a8dda5637ac43cee3ee16235386eae9b7ea6d8fc68ec1da849c952a6ef",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:28:02+00:00",
+      "bytes": 16553723,
+      "sha256": "232f75ec5e72e6df968235243caea83926275ab66df05e4df416828aece4b02a",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:28:10+00:00",
+      "bytes": 40236728,
+      "sha256": "f338dcd998135e31b23a468227f16b2f3489e7310efb728ca707a5a32e56ed8a",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:28:14+00:00",
+      "bytes": 11846162,
+      "sha256": "ff31271c133d4a18013e87539a4c1c94b572354f63e2a0d2db530eddb4eb6a24",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:28:18+00:00",
+      "bytes": 11860982,
+      "sha256": "caf690b958455b8b03ffd36bf0272970e7d10d098195aa8b36d035a43231ea66",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:28:22+00:00",
+      "bytes": 10217906,
+      "sha256": "9db95735f1bdc5473ac40121dd9c002ad0069974c54cc94baf21147244b33094",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:28:26+00:00",
+      "bytes": 11643229,
+      "sha256": "c7f47fe6a14a17c2a663f7b675e1b8ae585359482efad94d6c1a08e2d245324a",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/pypi.org_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:28:27+00:00",
+      "bytes": 8758481,
+      "sha256": "6ec87d5066635a030ee7c9b8a4e3f6edcd7d981b09bf57c090aba653c797827e",
+      "registry": "pypi.org",
+      "sort": "docker_dependents_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:28:29+00:00",
+      "bytes": 21005625,
+      "sha256": "e759b96ffcfce731b3b4db809858ff40ede352fcd1de9fd91072ef3e9cfe65ba",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:28:31+00:00",
+      "bytes": 25499322,
+      "sha256": "c6129fea99e77e564e12fd9d7d6c82f8a131cbb91f3940fd2a32954137bd108f",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:28:33+00:00",
+      "bytes": 19342891,
+      "sha256": "7dec025d0ae6a39f9e12cd11073f8c39b8998ddd8ca36a55131e098ff53f89ad",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:28:34+00:00",
+      "bytes": 18982794,
+      "sha256": "0626afa36e1b6f2f761ad8deff548a920d49cd6508d509fec786006e8d320367",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:28:36+00:00",
+      "bytes": 15477624,
+      "sha256": "80ed238d2f3df055b080db49bc1f4007eb38ffa5ed859dbaaff73b72cb0f427e",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:28:38+00:00",
+      "bytes": 14893125,
+      "sha256": "a12bdc316a740b3e7cf5ceaf06467bcbef14e039f60ea82c522188689fdc3f4d",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:28:53+00:00",
+      "bytes": 14741263,
+      "sha256": "fffb8d822b842b53a8cec230278c2af45409a97bedd5d8bbf6a8b31bd7fefd80",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:28:55+00:00",
+      "bytes": 16142142,
+      "sha256": "0fb7bfa7c6e12f347ccc03ff96a65080107622be3e6a602e52637d86cb202be9",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:28:56+00:00",
+      "bytes": 14356499,
+      "sha256": "e37ca7b9ada586d929de935ba70d78514382f59511a1798c83ba8f79c758d493",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:29:49+00:00",
+      "bytes": 17569675,
+      "sha256": "27150bad89c780ed6c219a084d81ceb4bfcb41e4c092080021bf250c394add24",
+      "registry": "npmjs.org",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:29:56+00:00",
+      "bytes": 31328849,
+      "sha256": "7a42ca7cef2513bb8c0702cbe3ef4b4b8eec1ccce7272ce5fcd47ad604154195",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:29:59+00:00",
+      "bytes": 19935562,
+      "sha256": "e30f0b4cd94cddfcf8d7423be117134885c8bed83494b10211bfb7a09198eba9",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:30:01+00:00",
+      "bytes": 12953386,
+      "sha256": "193a3abca23868e94e677d02357864f1ae752614258189e8cfca52e9d89c21ae",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:30:06+00:00",
+      "bytes": 31507056,
+      "sha256": "429d5965c4c2820ca094748b1cd1b22dbf1db02a00988e5198c725b1229b6883",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:30:09+00:00",
+      "bytes": 11621333,
+      "sha256": "efd9a2216708438281f384c0a56f1d20bd0299115fd92273c1e37ef1c2d561c5",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:30:11+00:00",
+      "bytes": 11182616,
+      "sha256": "0b795c824d6124cde471f46827b0a2d81e43c87e6a6f5d8a0aade5e9aab10d2d",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:30:18+00:00",
+      "bytes": 11799505,
+      "sha256": "f26e4a2edab5b75021cc420ca19caaaea37c9f6af2c6b7bcc1e631e0bd2b92b1",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:30:20+00:00",
+      "bytes": 9586060,
+      "sha256": "a3ad749cb0cb0573e37826e5deddebedaca6a1ac6b940a52f1e4c69698e3a3b6",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:30:22+00:00",
+      "bytes": 6746958,
+      "sha256": "318ca80a9a36dc15ac4048632e08fd23e02d1d1e237f7824ec93925ece64dcbd",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:30:24+00:00",
+      "bytes": 11336177,
+      "sha256": "bc6501069879828362cad414236942d333766ed608b045e876a7fe4e311c65bb",
+      "registry": "npmjs.org",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:30:26+00:00",
+      "bytes": 11261682,
+      "sha256": "dc1a9ef52b73a4908405e419a66da95166cc60c45db101b5629dde46d71e4546",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:30:28+00:00",
+      "bytes": 14876777,
+      "sha256": "d419371756be6cb0f1f700c3f39c8f3833362c85540cbc2010a1d90c22b7a5f0",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:30:29+00:00",
+      "bytes": 7748091,
+      "sha256": "5ab25cdb7ab270c62ad6c4a855234c28260eee87cfb94b4e26b8ea9b6a59481a",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:30:31+00:00",
+      "bytes": 10747657,
+      "sha256": "6271bf821725936ef5ad08efcad3800464a73dd1986044ebb95e97e56e84f236",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:30:32+00:00",
+      "bytes": 15454456,
+      "sha256": "33a586c21f6086279c34e1eea58eec08d15d1f7d4994f5ae471555291b19e859",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:30:34+00:00",
+      "bytes": 10199239,
+      "sha256": "cd155c4fec2ba50f7dadab3c3b906ecad8d258d6a0474af7e978e514cead2f49",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:30:36+00:00",
+      "bytes": 19781380,
+      "sha256": "fcd53ce32246d7187a356ea9fd573e542d40035cdf5e445605ed05f2809e5673",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:30:38+00:00",
+      "bytes": 15462897,
+      "sha256": "4180cbc191a95b5d65a07fdd0921fab444dd8f8aadf9c5f4b38def80571f2876",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:30:40+00:00",
+      "bytes": 10341754,
+      "sha256": "7be930831c0f9c6501dff539d95df7ab732f0a9b41931e4255134bddbff3b4e0",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_downloads_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:30:46+00:00",
+      "bytes": 15198062,
+      "sha256": "826869eb9fcd7060cd46a481478a84b6ec3e21bd1321980da3cc37f3f90f997e",
+      "registry": "npmjs.org",
+      "sort": "downloads",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:30:59+00:00",
+      "bytes": 5171773,
+      "sha256": "c421cf84cd03d79d31d3db30de1f557ee849d662dcd250c6f56bde1d3c2db682",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:31:11+00:00",
+      "bytes": 8275022,
+      "sha256": "178d5db8a94d8f58512f693523a08274847332f9172a76b5fa21d76a715fcf12",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:31:24+00:00",
+      "bytes": 6535883,
+      "sha256": "ccc67f5aac30d22fffe39c4fb777789be8c4470f21a49c617dcf7ffcbf3e53ef",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:31:36+00:00",
+      "bytes": 8240620,
+      "sha256": "540e10c65c72eb5080ee17b55c526c0c5ae7140559a41d21ef73121b9f046d8f",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:31:43+00:00",
+      "bytes": 6858603,
+      "sha256": "837d8dd4deed7c287c9e33ca1e135db989cfe1b3f18a10a687f51fdb4276e342",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:31:50+00:00",
+      "bytes": 10320359,
+      "sha256": "a453c18047942d4eaba0052f64b7e10db2c36b2f5dbe17444f6f6a47f64216b6",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:31:58+00:00",
+      "bytes": 14577091,
+      "sha256": "62234ff31bec3de902d33200fd4099018d2d4663f2fddfd31db8487ac93d92c3",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:32:06+00:00",
+      "bytes": 11219304,
+      "sha256": "8a47fd41ab75f3a09d462f2e101848fff2eea3f4b7091b10c3aa9c10acfc564e",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:32:14+00:00",
+      "bytes": 11237077,
+      "sha256": "753393b3bc9f2e41a84a5011dc961e456669358255dfb42bf51d449dbb72a72b",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/npmjs.org_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:32:21+00:00",
+      "bytes": 9384712,
+      "sha256": "291924a0299a11607721df76e482a7c91408be59c568e97393476924567c0ccf",
+      "registry": "npmjs.org",
+      "sort": "docker_dependents_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:32:23+00:00",
+      "bytes": 10027983,
+      "sha256": "accb0893ec6d5d7537e8fc4016ab2d8f7c1131c8cad9e6d5eed3aae1718360b6",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:32:25+00:00",
+      "bytes": 7899149,
+      "sha256": "579d4a15b6042b45e8c2ccc35b08f37eaac29bc182407837cde521be5662f4bf",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:32:27+00:00",
+      "bytes": 9216135,
+      "sha256": "4846513019d52acd4030a48af7cff4552ba29a260e94cc4c7e265218affb33aa",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:32:29+00:00",
+      "bytes": 9361500,
+      "sha256": "7fb48bd6cf7302295e35788981acaa22c0468867843153cd25dfd335df751230",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:32:32+00:00",
+      "bytes": 8023348,
+      "sha256": "c69e355a2e31c0a9ec429bcdac6c07f805c0bf6a8e4e3813d2080aa80f252622",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:32:34+00:00",
+      "bytes": 12844859,
+      "sha256": "baa86856c2ecc4eacc4793eed192fe765ddc7f7edd403553f97881c5ba3736f7",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:32:37+00:00",
+      "bytes": 10118811,
+      "sha256": "196a35b44e36b1707fc3ba9e34a392e7ec35ead39de5c1c7ece33fd323e7afbe",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:32:39+00:00",
+      "bytes": 9809583,
+      "sha256": "6d0fce783dfa6c5652bc1e93c3e94af7a22182015a4eac1cc161ed76d5f3b4c2",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:32:40+00:00",
+      "bytes": 8331435,
+      "sha256": "6c0786f3427543dcc858a09fd591f24a60db999290faeba60c054066f3387846",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:32:42+00:00",
+      "bytes": 8561565,
+      "sha256": "38f29ec3bda2eb6fecff353ec5f9ba981a597f4e81a0f030e6c6647b8e6f98fa",
+      "registry": "crates.io",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:32:45+00:00",
+      "bytes": 8788721,
+      "sha256": "f45da2bec3bdf6f6bdc7778f001faaf74f52f64fcd8614765104850c33d473a6",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:32:47+00:00",
+      "bytes": 9315674,
+      "sha256": "36727ddce3795124ff8bdd36da7c640ed7cbe71ebf9baaf113cb6125951b2ee9",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:32:49+00:00",
+      "bytes": 7077626,
+      "sha256": "fa2c995c8cf14cc91a396b404b1544efe545e551958a31557c9088e81fb29156",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:32:50+00:00",
+      "bytes": 5065339,
+      "sha256": "87db465c3d7d5317e541bd3f5fc98242aebabda7d75e635d8be566c7a3184fed",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:32:52+00:00",
+      "bytes": 8244190,
+      "sha256": "6ad2d0615249d4e87807b9185639e3242601745aa264d04d2ecb80784e19686b",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:32:54+00:00",
+      "bytes": 7743815,
+      "sha256": "bf2936da569ab8598ea48d9ac1b199c07eb088340470483b5225ad2ac5361198",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:32:55+00:00",
+      "bytes": 7782511,
+      "sha256": "3cbd1647eb51a6b188101c3ce0cc16bf1d6f999f990c602cf1d0117630bd26e9",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:32:58+00:00",
+      "bytes": 13114085,
+      "sha256": "d9ffb333551bf0d72acbcec98f080bb439d345d3afa023d7f460743f47132567",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:33:00+00:00",
+      "bytes": 7908272,
+      "sha256": "54d1a555cb969cf57656efa8d419cf9f34fc3712ba4c6192cc3ed76a036c1aaf",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:33:02+00:00",
+      "bytes": 6521326,
+      "sha256": "a38004cb0793cd46100526f26b66fd45ca87707739d6133bbc930c984126ff8a",
+      "registry": "crates.io",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:33:05+00:00",
+      "bytes": 11675636,
+      "sha256": "f60707d208aeb489d5ec6173cad653361ecd1ad1333e7d7c529a722074155f35",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:33:07+00:00",
+      "bytes": 9094933,
+      "sha256": "519459964caed3e9db647be0562053474de265618054cc1e443aa327fea1de26",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:33:09+00:00",
+      "bytes": 8221191,
+      "sha256": "4c23926278908ec41758b541b30561b13b95472b85745ee24fdc007842c59162",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:33:11+00:00",
+      "bytes": 7772497,
+      "sha256": "e6cc2e3589fe125e9d3c06c7de6733788b79ca81b3c57230ef327a9cf209e609",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:33:13+00:00",
+      "bytes": 8492851,
+      "sha256": "baf297cd55a82ed077b08788fc5ab7841a3d5660c15b4a57f7b2a8abf9ccd508",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:33:14+00:00",
+      "bytes": 6783868,
+      "sha256": "400edcb4b9145ee0b8775d9d0e555b0b297db1d3c610b10a706b2d6b3ca3cb97",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:33:15+00:00",
+      "bytes": 6292134,
+      "sha256": "9f4a75e2120001de57e5d8d91bfc85e58dd05b32dd816c44819d9112f0ad764b",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:33:18+00:00",
+      "bytes": 10290908,
+      "sha256": "7eb2912a3a8fc2a99395bfa4001abd007193403d0d31cc2d4b2804530fb32ac3",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:33:19+00:00",
+      "bytes": 9302964,
+      "sha256": "0bed246c9346231e27a785ee307bde069190d7c4506a8a351d3858e236bbaa04",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=downloads&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_downloads_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:33:21+00:00",
+      "bytes": 7287110,
+      "sha256": "8c3fd9ccc17a3eda1144fe15218f56f76fa596318374e8f39b0a4abc4f35efc5",
+      "registry": "crates.io",
+      "sort": "downloads",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:33:24+00:00",
+      "bytes": 8494747,
+      "sha256": "c7a53db3b415169a16dcd1e20a2ea13b313cc9ce1c9882e4d7dcd78498d86396",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:33:26+00:00",
+      "bytes": 7971765,
+      "sha256": "da2413ae868fa45ee9c49df7c350e7ea19ff8708e3b414801ab1c7215f59d917",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:33:30+00:00",
+      "bytes": 7415171,
+      "sha256": "f2222e0ee15bf7b1bc4508453b7208f808e8cf45ba7d5145531686d5e85dab71",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:33:32+00:00",
+      "bytes": 6050085,
+      "sha256": "a50bc08e4b5932f218c44544e1de96687acc2eb4d74c27529d0999ae7f665dd9",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:33:36+00:00",
+      "bytes": 5544393,
+      "sha256": "3a837263ee154f713299b2e9491a510c59e8cec61c93c7ebe24c53f9d9c6e026",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:33:38+00:00",
+      "bytes": 6573835,
+      "sha256": "5870cc083d442edb94b5e1571f5cfa40982b0d043a0d7aa3ee8ac4a78241b27a",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:33:41+00:00",
+      "bytes": 7859968,
+      "sha256": "e61a8c23b15a3fb0c4e7fa99fe694e35e7ca838f52cad47f93531b49b6b69220",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:33:47+00:00",
+      "bytes": 7960010,
+      "sha256": "fde1e5c9a423359002ec11c9e2eb984b5a6d1fe82b80060ec7cfcc319a460308",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:33:49+00:00",
+      "bytes": 8842719,
+      "sha256": "36c3393e76f9e4ea7d1cf91db58384f1ad8eb0b71d95ac274d41079491485b80",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/crates.io/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/crates.io_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:33:52+00:00",
+      "bytes": 13680752,
+      "sha256": "c5f64048d47c52b5c8ce2703278c0242e760a4defe9988acd02750722ffac336",
+      "registry": "crates.io",
+      "sort": "docker_dependents_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:33:55+00:00",
+      "bytes": 16859924,
+      "sha256": "2e1bca085a5173bfc6d33747a4ba6b28f4722a716c406d1fa85ff932f2ee8733",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:33:57+00:00",
+      "bytes": 13824863,
+      "sha256": "90ca7ec2bdd8840da23b302cf8f04ea1008428ce55e922d1add50e09d8152e8d",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:34:05+00:00",
+      "bytes": 14282863,
+      "sha256": "bde01ff7cf5dcac9aaec3d9258a964b76eb48d41fefaa89ce395629b80a1c355",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:34:07+00:00",
+      "bytes": 14474947,
+      "sha256": "68949a34605d208948d6bd035c44a36d6dd37c0ea3514d7b7d9ab86f05ded07f",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:34:09+00:00",
+      "bytes": 13493213,
+      "sha256": "bb022bb27060e95b99dea89f0a00b64ce2e5c7dfe9e3567c9aa9dfba5e67842a",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:34:12+00:00",
+      "bytes": 16019766,
+      "sha256": "adb582e8b28b06c26221af2bdfd3f05263a90e940302528a117b3b4021374e98",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:34:15+00:00",
+      "bytes": 14662555,
+      "sha256": "56e1433195cb11dc073613acea6efdd75e93aa0abe965e3d48c9fcab16c75a91",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:34:16+00:00",
+      "bytes": 11269044,
+      "sha256": "18ab622c454ea642945893e4a14b16a89a11efbd8ec71dc4e6d1d7cf107078c1",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:34:19+00:00",
+      "bytes": 14048436,
+      "sha256": "6056b79766ebe3a17f86717b4b502fe641a7742773d9e9c5e5388005d0460de7",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:34:21+00:00",
+      "bytes": 16233162,
+      "sha256": "76f3b31b2036b02b53fb86e0325a1dc9dc51cfe09a50a2b7e1ebe4621f46a622",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:34:30+00:00",
+      "bytes": 18636492,
+      "sha256": "47b04180f7d0cf4a7291f5aba599ee827bb71bcb49d95bee45cba84d20a3ae3e",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:34:33+00:00",
+      "bytes": 15379295,
+      "sha256": "1ae82c3479f141b8fc615b599a64a17bbec66ad6e91f620c61266f1750969381",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:34:35+00:00",
+      "bytes": 12646242,
+      "sha256": "89d791b842d4226c3a9f8ab75b2a5e16c7eebb64b42b3cca72823e8b0131b731",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:34:39+00:00",
+      "bytes": 15021518,
+      "sha256": "72f9149fb614b27222451620f8a94070ffba97542d447dc0ff1b6ce581bf8494",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:34:41+00:00",
+      "bytes": 13025828,
+      "sha256": "c0960727fb33161ff104d0b690acecbc4e73e6b90542365cbd0b790aca4a34bd",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:34:43+00:00",
+      "bytes": 13405726,
+      "sha256": "ff2ecb882a675a9eb3e67e627cafb6a3e2f812fd26a4dcbcb79a60417879935a",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:34:45+00:00",
+      "bytes": 11605726,
+      "sha256": "8e69b1784233f49fe92bb8417dd02130381a58392eeaaf99d0d8fc35e43df62f",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:34:52+00:00",
+      "bytes": 10842597,
+      "sha256": "3055fc41670c2e5b7cd09d8e40473931eb9dfb370e698942339481a9ea73c87b",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:34:54+00:00",
+      "bytes": 11302848,
+      "sha256": "3782e166ab2506317e6989e11d320dfa28fcbddfa8a8c892b4beaab0e632a5b6",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:34:55+00:00",
+      "bytes": 11313851,
+      "sha256": "2ae424d945cfda7c3c0b118130a5d12c9b69a1dae6ab2a89d42ef1f56bcee0ba",
+      "registry": "repo1.maven.org",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:34:59+00:00",
+      "bytes": 15209822,
+      "sha256": "f1a3cd6883cab963e71e0c4ff3772e3e57f0962f52ff4fe82cb93a929f80aabd",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:35:04+00:00",
+      "bytes": 14799212,
+      "sha256": "c3d5655f5afd6b2f582179c60e56d2a689dcb46d884487a19946f86bfad92faa",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:35:07+00:00",
+      "bytes": 13201737,
+      "sha256": "719f79f3168bd7aaf86bbe34f1ef0df6a1a4eaad937c4ed259772e517d572026",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:35:11+00:00",
+      "bytes": 12758816,
+      "sha256": "1439499079f8c10883768823d867af4edf4a6f4194e74bca72e2da224b710480",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:35:15+00:00",
+      "bytes": 19033721,
+      "sha256": "4630cca21b56b0beafe8e59a0c551e27e78d879e32b59daa2dda112c0839f9d2",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:35:18+00:00",
+      "bytes": 13404903,
+      "sha256": "c3cf7616289685c90c4b64333d17b0bedf77af6a129174bac9ba4e8f842acb2c",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:35:22+00:00",
+      "bytes": 13152727,
+      "sha256": "5e707111c637d71a46cdf86969b793750208f24f186804698c3e542443a83eaf",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:35:25+00:00",
+      "bytes": 11871464,
+      "sha256": "3f967b5e665d59b04f48411673b7cc2340a49016e312c2969f16eadfb80028a3",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:35:33+00:00",
+      "bytes": 19103394,
+      "sha256": "471048e6d91556d490235dfeb5ee9a29bc7234afcb8f06037ae928bb9aaa582f",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/repo1.maven.org_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:35:40+00:00",
+      "bytes": 41839971,
+      "sha256": "77e0a97ba4a6fa30c78c4625a48fc31b9bcb7fc3686ed912d20558ab0e7b9dd4",
+      "registry": "repo1.maven.org",
+      "sort": "docker_dependents_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:35:42+00:00",
+      "bytes": 6840121,
+      "sha256": "330eff20881e81572adcf273e32bae1b95de40a67b48df96488314b7dd1ab391",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:35:43+00:00",
+      "bytes": 8182348,
+      "sha256": "6be319b1d1245de3fc12fd4105d5f2d090873cc2af995c5b94c1616691807adb",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:35:46+00:00",
+      "bytes": 16631659,
+      "sha256": "f3cad4338faf1ad5949e3a8c1fe3bfb6641601a4b88b8c9589ee6561e6664131",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:35:47+00:00",
+      "bytes": 9861637,
+      "sha256": "287e8c9aebcdec1336085e84974a16fd6fc09e0866df1de7b89bb440f4144948",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:35:55+00:00",
+      "bytes": 10117703,
+      "sha256": "3265ae191c89d0b0a850c7172de9458f00398a1503d6e224bd0fa14d92092493",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:35:57+00:00",
+      "bytes": 9401068,
+      "sha256": "9a1cdcc896ca7c061d1814c2aa3dbc633dbc84fa1b5452126c6fa60f0d1d8b35",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:35:59+00:00",
+      "bytes": 11237771,
+      "sha256": "d707f3789a8f649d507946f61d56f7659c5c1f0cec6bbf82101b495f8ff6e741",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:36:01+00:00",
+      "bytes": 10804866,
+      "sha256": "a2a620b51a0824965251e224440d4c352d6d78a2e3e902750ddf1bff2355cd9a",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:36:04+00:00",
+      "bytes": 10065741,
+      "sha256": "0eb177d9b5739f16d4e2b8e98c317227d4cfa2d2f8769c46d182f803cc89a39e",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:36:05+00:00",
+      "bytes": 5437238,
+      "sha256": "b8b2501afbfd4031786fca6b0caa8a73950846403222692c8d7c9b6f47c0b54c",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:36:06+00:00",
+      "bytes": 4312500,
+      "sha256": "d33398022290e9e7596d6fd6c68bdea5e7d58b90754cbb62fc14f8d125a6d0e9",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:36:08+00:00",
+      "bytes": 8246984,
+      "sha256": "2d4599c7f74668da359617ed3d4ebe59c10a2079defc9ddeeae0873d24f967e2",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:36:10+00:00",
+      "bytes": 10277675,
+      "sha256": "4398033d74b0ccdad79d635d8115d46e3023a9193a14f3b598436986113bc784",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:36:12+00:00",
+      "bytes": 10749284,
+      "sha256": "bff462ae1b841a2b258b5d44ff2f62b20039a1df43e914e89e61abd94b49bfcf",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:36:14+00:00",
+      "bytes": 8673107,
+      "sha256": "26030d2ba0eaa0f23007b24a4673e152632264c2bb55603ce60bca4f5ed38411",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:36:16+00:00",
+      "bytes": 9818087,
+      "sha256": "145b0efcfc220bbd4709842f041d0e235634b7b4e3fc874a35e64a89e8093d80",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:36:18+00:00",
+      "bytes": 14268651,
+      "sha256": "04fffa69d30f6f1d590a85e05d42b6a81035e36c0d1b6a2ea3a163c54aae8a6c",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:36:21+00:00",
+      "bytes": 6369600,
+      "sha256": "3b7d00417c2a4c8bc1c2b99be8c4b33c09ac07d4499951e3f587196883a45205",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:36:22+00:00",
+      "bytes": 7590485,
+      "sha256": "68238f43876b35abac511f6c3cead633186ce05256dd11d669e7700e4d39a94e",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:36:24+00:00",
+      "bytes": 10864347,
+      "sha256": "79864be9a7ee87b48f90a314c7eead8d5521fa00d6d9f4e8947da22d09b25e8b",
+      "registry": "proxy.golang.org",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:36:31+00:00",
+      "bytes": 9428214,
+      "sha256": "cc7acc6110b092d9c80eca068e8e0bce5ff4ce905d16e511d1e9529d4eb8d0f9",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:36:37+00:00",
+      "bytes": 13986366,
+      "sha256": "5287c26d703e582226242b97dacd424d23860d0f432dda0230d11c26e2f93ac1",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:36:44+00:00",
+      "bytes": 17590945,
+      "sha256": "56c5acb23e6257471df5ac632145903672e2300df0c8d31ce48e6d32db1ff826",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:36:52+00:00",
+      "bytes": 9667199,
+      "sha256": "9962e27fb8090e68d884e01c6a5bbf9de2bf83de711906e988d5db99756bb9a3",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:37:00+00:00",
+      "bytes": 10472480,
+      "sha256": "29f723b58847f2be3c5f3989dbd75161cd7681c9730c2c060d1f6663dcf4b4ae",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:37:11+00:00",
+      "bytes": 9137704,
+      "sha256": "0be51e956f1fafa47d781fc9ecf698dda1a6218deda9c8bba13adb258c536149",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:37:18+00:00",
+      "bytes": 10124188,
+      "sha256": "3109a932b3e241cf2effd50cff7429a30ebc092a86f7a44bb3714a4d7d0e0946",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:37:25+00:00",
+      "bytes": 13920074,
+      "sha256": "fb0a4b600bd623ad65b6c5aa88a3c898f31e85062fa206c6a27c35269ea64ae8",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:37:35+00:00",
+      "bytes": 10251213,
+      "sha256": "f16e37d909ec36376a0c373f671133244194398681b657c96c09b5d7ba1a70bb",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/proxy.golang.org_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:37:40+00:00",
+      "bytes": 11305778,
+      "sha256": "9824be51f2eeac9d86192abcac7d4c2fcd1d13ae1d02ee77a8414b429b386bd2",
+      "registry": "proxy.golang.org",
+      "sort": "docker_dependents_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:37:42+00:00",
+      "bytes": 3325468,
+      "sha256": "526bde91a97d0012fe0e2f7ec795e1beece380a6449c4da080e983a53bca4007",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:37:42+00:00",
+      "bytes": 622204,
+      "sha256": "46e2da34d3ff36111ff2288c662b4ca6242b5d381c5bc9e06d5c605919965bfc",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:37:43+00:00",
+      "bytes": 612673,
+      "sha256": "01f758d56ec9b4bb138742a360042c225b41bb6d6821d9548e64a2ca84208abf",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:37:44+00:00",
+      "bytes": 2557264,
+      "sha256": "ee6aaaadec5ee484e71379f847ea74ce70d0aa45041c04f64e48882065f320ad",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:37:46+00:00",
+      "bytes": 4560159,
+      "sha256": "d091a2028ca266709a9cb75dab8a448c6c00992b1e959b9f9b4bb8d6e455f261",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:37:48+00:00",
+      "bytes": 7084998,
+      "sha256": "11d4c8dad569d7165352964bc7b3c6203a3b05742f7fe0d8d0ae5cec3a3199b6",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:37:49+00:00",
+      "bytes": 705489,
+      "sha256": "78aaaa16b540be78dfd22ce83f3e31a9a81fc3c63069bf8fd4c29ecabe753bf0",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:37:50+00:00",
+      "bytes": 5565316,
+      "sha256": "4b9169fc141db7b1a877eb21c8623ad3068bdcfc35a0cc51ba0008f73637a49e",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:37:53+00:00",
+      "bytes": 6604798,
+      "sha256": "67615aef9ae5ecb91bd6ec6fe6b359fec05d5a9564599fcb038acab78e8ff0df",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:37:54+00:00",
+      "bytes": 5571949,
+      "sha256": "54c9e2d656f087ee7906798fa765f5e912605b1853e1b188bf2daba925b9ee76",
+      "registry": "rubygems.org",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:37:56+00:00",
+      "bytes": 9668690,
+      "sha256": "0cb813ce2920f00ffb003016799ffc65e7291a93edd219317cfdcbc930169bca",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:37:58+00:00",
+      "bytes": 6654408,
+      "sha256": "65126a93ede5326013f560dbbfae77651a873f475709944c0407f76c7a58b6c5",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:37:59+00:00",
+      "bytes": 5877189,
+      "sha256": "0b7a43fd1219afeddb3c1ace2fad2289a275b5dccff71fe6a5b0c9a5175fd126",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:38:02+00:00",
+      "bytes": 9318462,
+      "sha256": "3ceca90fcaf18853b6b1bb5a1278a6824c52ab8f5cfafd0cba92e5d09a4c0e63",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:38:04+00:00",
+      "bytes": 7490602,
+      "sha256": "cfcc35640884b97de2cd4702447473325ca07c8c1b5f82263966757ec2365c3c",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:38:06+00:00",
+      "bytes": 7144872,
+      "sha256": "6d257e6cb4ebea22e675f3329cc125b1e951025cc86ed1ff52d6704a9462d9a7",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:38:07+00:00",
+      "bytes": 4677292,
+      "sha256": "2748f324c933965d3055c2b5a3cbf9667eafff37b53eaabb5a149dcd2d085881",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:38:09+00:00",
+      "bytes": 5734116,
+      "sha256": "1b920b07f7e1830a982eea5c2541cdf7dc92749950b20e28a877a32f3b40f389",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:38:10+00:00",
+      "bytes": 4050731,
+      "sha256": "f371b88e7b0aec8da4e9134af55e770781905339804f3b9f837ca7260b5e43e5",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:38:12+00:00",
+      "bytes": 9864797,
+      "sha256": "aafbae7625e8ada974aa3ba972259fc02c32fd89135d66b88a5b07c56def56ef",
+      "registry": "rubygems.org",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:38:16+00:00",
+      "bytes": 15488150,
+      "sha256": "b485f1adf9d70769299b9f369de99e2da735f5960b9b198c9f8a93cddc2136c8",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:38:18+00:00",
+      "bytes": 10719089,
+      "sha256": "f60ca1725116b18b6f5019f798f0a9a0899659ecefccc210a8fc133df415ca23",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:38:20+00:00",
+      "bytes": 10787087,
+      "sha256": "aa899ad07e7ce1cf7a846f7390fcc8ad31fe698acb80cb93d4ce510a79f07342",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:38:22+00:00",
+      "bytes": 12220889,
+      "sha256": "c5d652127566f7ef8e3780563464c432af2ea2faa6a76405057bf390b5fc5133",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:38:24+00:00",
+      "bytes": 11528457,
+      "sha256": "6bfad0b3411855d2b2ed9859aeab01e302acc9b3091b899360999e7ee63b0f11",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:38:28+00:00",
+      "bytes": 21860775,
+      "sha256": "b1ced314e7e7c271524ba57a90abb9326e231494423502159336f3d57ded5caa",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:38:34+00:00",
+      "bytes": 49201492,
+      "sha256": "0cc107cd3c92cff03e46770d2e2bf38817fc575f385e4f97cd00023598e69a34",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:38:39+00:00",
+      "bytes": 34439186,
+      "sha256": "4585104fe115fed580d0c5f7ce4a30b13ec4d9ad8fac6a025170686f35dac34d",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:38:42+00:00",
+      "bytes": 27156544,
+      "sha256": "5b38e7ed8ec08ff847a2fa3922c89b7d4281dce2687f60b6ab39b76bf21ee46f",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_downloads_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:38:46+00:00",
+      "bytes": 27261456,
+      "sha256": "9a4c602a33f0513fdb499c73474f43e7d0edd643c15f0ef4d6adef8fea4c4326",
+      "registry": "rubygems.org",
+      "sort": "downloads",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:38:48+00:00",
+      "bytes": 5810759,
+      "sha256": "217ae598ab64a73275f3e88df6c74e9d85313534a1342d4f9c74d15486dc642d",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:38:50+00:00",
+      "bytes": 8632400,
+      "sha256": "f5adca7ddbaa59d1859dad9cd3de861b478635e83954a9d4d2bf25f482b24295",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:38:53+00:00",
+      "bytes": 9596736,
+      "sha256": "78bd4abe9362d3d226a7fd7e3a0ccc154fab28156336564d82d5617e92963f05",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:38:55+00:00",
+      "bytes": 7306276,
+      "sha256": "3e80bce4cc291fe7ac05ac443b6ff046b6903b1d84b83f70f47c5366974146bd",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:38:58+00:00",
+      "bytes": 6768891,
+      "sha256": "fcd3d49f4eb949d0ac269709dc027b9cba13a8557c8b0ca42608a85f154ab8d2",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:39:03+00:00",
+      "bytes": 4910474,
+      "sha256": "8b94271cfa804baf36952dfa3195b7675db6912bf9c022ab5cdf45acc16d9c5f",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:39:05+00:00",
+      "bytes": 8127389,
+      "sha256": "aae3e82e947d878986d316e0808989394acf35e9558ddae81405326aeb1a976b",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:39:07+00:00",
+      "bytes": 7575828,
+      "sha256": "f36baa654b4441444104854bb19e4754c6e5a05f77ff36c4523164df09dccfda",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:39:13+00:00",
+      "bytes": 4784823,
+      "sha256": "4902645c9853acfba80bcf3c0b59c71560f78ce201cbbbb7692ef2cf09e94ad7",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/rubygems.org_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:39:27+00:00",
+      "bytes": 2490655,
+      "sha256": "d6f83ddf23474ef4431e61f85b2c700a0fbee4ed7347f8f59c84a015e06cc477",
+      "registry": "rubygems.org",
+      "sort": "docker_dependents_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:39:28+00:00",
+      "bytes": 12816871,
+      "sha256": "6dbf49f5b4e3d46bf3c327c7ea0bc6736503eadc15127ea95af88a9324024b64",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:39:30+00:00",
+      "bytes": 13709240,
+      "sha256": "982477bf11fff38f3fe7b061dcce3aa10dd2956f7d52cfc6229b8446f9119cf6",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:39:32+00:00",
+      "bytes": 14424241,
+      "sha256": "d30bf80957ad362cf0389ab5ea37907c1c4423370cc867cbcab8f41b38ed8952",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:39:34+00:00",
+      "bytes": 11876301,
+      "sha256": "b150ccef031fee3c7a578ce4a41deb147f10c1f9099f8a880f134ee15d7ce816",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:39:36+00:00",
+      "bytes": 13740668,
+      "sha256": "fab3664619d8bccc257040234b63b5a01aab650126d5f0f0c5ee9aeee04f3948",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:39:38+00:00",
+      "bytes": 14358322,
+      "sha256": "4723fde802bf4b510b13d8149afc63dd22fe880239893bba21addb257d345a27",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:39:48+00:00",
+      "bytes": 14327209,
+      "sha256": "82ac0152c7d652d3e7c8626105ada301e79b762e9ab6de839fa4411001e80cde",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:39:50+00:00",
+      "bytes": 13582801,
+      "sha256": "203c14082efc1d0e63aab3a6b89775f48300e0158a474acc95d786c35b36e635",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:39:53+00:00",
+      "bytes": 11828924,
+      "sha256": "0b09c5f4a39a5bf0488cef2b5f2567da2fee85502392f35b98f3fd8a7e8aaa68",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:39:55+00:00",
+      "bytes": 10967594,
+      "sha256": "b2cb9c7acd86b346d2a9150561d0325107d1041b84222526ed50c48028330a9f",
+      "registry": "nuget.org",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:39:56+00:00",
+      "bytes": 4124219,
+      "sha256": "6ebac1756af875d334ac782e1f5cd220e09d8727e86043d4c9dbd35a23d021e7",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:40:00+00:00",
+      "bytes": 3785854,
+      "sha256": "e40cb3de80bb45537bf31e054eaeaf0c26112046d7abffc0f7a6bfb150b14323",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:40:01+00:00",
+      "bytes": 2711843,
+      "sha256": "e6e2e55d639236894f2019b8f50f3a9ecc8462c33087a867b624f3540cdc01ad",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:40:02+00:00",
+      "bytes": 3601060,
+      "sha256": "a82c06eccacd8d6834078cfa0caff2b1f99757c97cefe2fcf28fcca2153161b5",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:40:04+00:00",
+      "bytes": 3382433,
+      "sha256": "316f393a72094d2d84bab6df0eb6a16903095f992debde2caab54b4dd76891f9",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:40:06+00:00",
+      "bytes": 2221587,
+      "sha256": "fc38492c7d2ab85bab5c213f6b7c0c8f180919ef51faecb90867f839436a8070",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:40:07+00:00",
+      "bytes": 3561196,
+      "sha256": "299c60d9d29190443528337869c4c9faa42ff05766c69ed7d752afc8b3cd84fe",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:40:10+00:00",
+      "bytes": 2951143,
+      "sha256": "2da15c128d335e8383cb32b10e9a8c574afb667b1cb99d28b1e3bf82d9a35888",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:40:11+00:00",
+      "bytes": 2515050,
+      "sha256": "89eb4900ac42a093fd0b595426337775d416d24d6bcc906bbb395de57ef79484",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:40:12+00:00",
+      "bytes": 1589051,
+      "sha256": "a529da825a3677b7d9aca979b5920d38c35efdbb3a06bae198c341f570f9e47b",
+      "registry": "nuget.org",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:40:13+00:00",
+      "bytes": 9353541,
+      "sha256": "359113e43a54cbc7ce3ae73e76cbf08b405e39ea96a95959cf83baedadf3817a",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:40:15+00:00",
+      "bytes": 13923123,
+      "sha256": "65eb83f820e27b2958e9ab2a638d75a236889c9f24bf41585f4d5f0fc4a79447",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:40:17+00:00",
+      "bytes": 15385406,
+      "sha256": "5c41c6eb12851e10a5ae033e60d2929ada6ede6b37720807a0ec7fc1f24fe5bd",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:40:19+00:00",
+      "bytes": 15078057,
+      "sha256": "821dc8e817c636d02b01f57c89f0e868327013422b80a43679366ecd73bf4887",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:40:23+00:00",
+      "bytes": 18817468,
+      "sha256": "4e37054027a6bfe59f8426b5a4a52fb0367f8d390c2fd6b1da5a2c16f33c23cc",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:40:25+00:00",
+      "bytes": 17308520,
+      "sha256": "08614d36a2a1fb730e87f9345189ed78b19fa576905905a59ffa1bdf74c7fc5f",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:40:28+00:00",
+      "bytes": 19278519,
+      "sha256": "030c0ef5f2614e40c83ddd586aef8d1c80d556bdc231cdb449b727648b262483",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:40:30+00:00",
+      "bytes": 11493141,
+      "sha256": "c82cf4c36133b4e617cdfddebec952fc9c2ff5722272220973e2e6985f41463b",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:40:40+00:00",
+      "bytes": 20829692,
+      "sha256": "db2d74a633220bdf0c29ab441bcbf2c22f74f856472647d9640f8a75ce2daf8d",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=downloads&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_downloads_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:40:43+00:00",
+      "bytes": 23206203,
+      "sha256": "f1e814e3e7113edf5af2970f37854785061564428cb4bc72c0ec2e22fd18d07a",
+      "registry": "nuget.org",
+      "sort": "downloads",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:40:46+00:00",
+      "bytes": 4242833,
+      "sha256": "b347b1e0de265e1cafb7fd36a9e384c672e55f04514e36b5d034da30b9270ee6",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:40:48+00:00",
+      "bytes": 2514836,
+      "sha256": "ad84bfca0e95e783f1db0e543fa981e09e5e614fd5e8b95642fe4eaff3892ed4",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:40:52+00:00",
+      "bytes": 15775671,
+      "sha256": "edec5c665403e2d5c0ef83e447be77749c7f5c796b26b1a1c7ad25a27e0329c2",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:40:56+00:00",
+      "bytes": 8324259,
+      "sha256": "3a27840ff8b5f1f70d7b96a0f1cf8290e55c73e08b7488750489e707c2cc846c",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:40:59+00:00",
+      "bytes": 1841571,
+      "sha256": "6b658c258c67df5fff469a7d4a5b15349bba8906d40a4ce71b5afccb608cc438",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:41:01+00:00",
+      "bytes": 2876932,
+      "sha256": "755265419980fbbc17472af2e45040694c6b592cf624164b2ba5ed71abadb3b4",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:41:06+00:00",
+      "bytes": 2180005,
+      "sha256": "8384fac56ec7aba7fda89bb05c275bac279cd8bc7b77be827b2dde277dcd38d8",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:41:09+00:00",
+      "bytes": 5646845,
+      "sha256": "fa927a5b521d7eebfa671888e2d24aa494bb87f3f26af6eedddf5b4745928b6f",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:41:12+00:00",
+      "bytes": 3563793,
+      "sha256": "35728a01d10110072460bd85dd4ba8da3225f9f822c790a9ec0f77ff7166a3b2",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/nuget.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/nuget.org_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:41:14+00:00",
+      "bytes": 1956557,
+      "sha256": "31aaf649993b77c5e8a04a67c993b2f90cab1a74defdfc077da70d81ac9a9ccd",
+      "registry": "nuget.org",
+      "sort": "docker_dependents_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:41:18+00:00",
+      "bytes": 28499014,
+      "sha256": "a42983ecd15492c86bb7bc10a4d9259bd9bb550aea3d1d783102814f4cd1d164",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:41:20+00:00",
+      "bytes": 15082293,
+      "sha256": "4b491ca619faf9d802ea78fd23650d947c0d32375970ea58878c6aafe0a75939",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:41:22+00:00",
+      "bytes": 11478377,
+      "sha256": "4fc267eb3df900e8fe708da4f8882f489c0a25e7f8718893c9c387325ddbf6ae",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:41:24+00:00",
+      "bytes": 8439160,
+      "sha256": "169eddbed62d8db21939fd8c19478b99bb653971f30b5eea9b0c92ed839b512b",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:41:26+00:00",
+      "bytes": 10038603,
+      "sha256": "89cbea454a6131b1425d6ae543c5eb33bcf5ecd75cdb3e3246c37e3c4bceb6f1",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:41:27+00:00",
+      "bytes": 8942030,
+      "sha256": "016e328d30e2204e367ccf701f94f997e9fe37f2f00c42f648200066aef5e75e",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:41:29+00:00",
+      "bytes": 7472464,
+      "sha256": "e4253a68ce678854ae0397358772a3d9ec9b4c8495afb9626afc675ff83beb68",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:41:31+00:00",
+      "bytes": 8315018,
+      "sha256": "7c7228762284ea999cfbc65951a3bf1441d01107114385c72cab74b4c6143e18",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:41:33+00:00",
+      "bytes": 6770557,
+      "sha256": "d40e60ee54ce2ce091d10a766a0f26c1d8f857ab0f6b642e7886dbb5d6dcac08",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_packages_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:41:34+00:00",
+      "bytes": 7552587,
+      "sha256": "a24c0b87d8e2be2c0e47b3d977965d889eb176facae8cf025e7c904344e9dcec",
+      "registry": "packagist.org",
+      "sort": "dependent_packages_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:41:36+00:00",
+      "bytes": 11896432,
+      "sha256": "c08075b3a9143bf841350d41be4bbac5d0d166dd6ad99ec0c2a71260ed7b6718",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:41:39+00:00",
+      "bytes": 15723849,
+      "sha256": "2238a906445fd08946b1593d83239c13999143e2c20610a132e8c75cbca02175",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:41:41+00:00",
+      "bytes": 14207532,
+      "sha256": "9ddf4ff6a340eb07f8b7132b60e6ab2ee208c6fd7d64a7546b77c4f79261bc25",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:41:45+00:00",
+      "bytes": 11312948,
+      "sha256": "cc2b88a4599e9090c9c2e6a9f44001805fedc8645295233ebc3af790937a90bd",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:41:47+00:00",
+      "bytes": 10346194,
+      "sha256": "b0004f70fa94640dee460de1a927d570e45e64b873b040bc1a33cb7dbc903e65",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:41:49+00:00",
+      "bytes": 8530771,
+      "sha256": "a8d5dd59f644e325e050706ea379311489685d982a3b5af1736bd720a91223ef",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:41:51+00:00",
+      "bytes": 10446556,
+      "sha256": "4b1518669aca2cd9fa1fd0862b529f2afa4e7e54407395e88fdb0696304eee11",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:41:52+00:00",
+      "bytes": 8212278,
+      "sha256": "78ee2a8747910791fa46d9118aeca85994a679cff18b37514c193d09d133fc0a",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:41:54+00:00",
+      "bytes": 5742075,
+      "sha256": "143a7a85cf5dd1d376a8cb8f95518d31fa40a3344faad0630c92852ef998fd32",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=dependent_repos_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_dependent_repos_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:41:55+00:00",
+      "bytes": 4971502,
+      "sha256": "a4e40bd2c4d660986cd30cee4ce0b18d7a8620022a855f48ce62f01498bbcb9b",
+      "registry": "packagist.org",
+      "sort": "dependent_repos_count",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:41:57+00:00",
+      "bytes": 12735176,
+      "sha256": "59f51020c4b442c0bf8603ea2235f1b18d9c24e93ce454d3e9ec44a378baede7",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:41:59+00:00",
+      "bytes": 12881079,
+      "sha256": "a87d3b4f8e9067a9d4335a1c429f89c7ac84bdebbea7d883ecacd20f473fd6b5",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:42:01+00:00",
+      "bytes": 11786987,
+      "sha256": "5404127655065fe6ce7ab44f68d35164c1fd75762ef6f3963cdbe8de3e863358",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:42:03+00:00",
+      "bytes": 8115154,
+      "sha256": "9d24923be785911be3b4d3a7d6df6b63f732374b67558a5bf6ecd89846e93c89",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:42:05+00:00",
+      "bytes": 8419426,
+      "sha256": "bdbc1721cd7c08423ad60f9b9db7d4c08808a4d6aa4992082bdfd4a4a270e3ea",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:42:06+00:00",
+      "bytes": 9721862,
+      "sha256": "a627526d42b4aad4a309bb799d8d735b134a9228b96cc31781e058c4e2f7542d",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:42:08+00:00",
+      "bytes": 11647616,
+      "sha256": "8200aff9523b1c0e316e2e14c21dbe59a13204b8cdf9da3e7876da6b75b358c8",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:42:10+00:00",
+      "bytes": 8327007,
+      "sha256": "bc4d8cb40e928bdf8d603c8278886c06fa0673b8b345348ea8c8a372727f8f88",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:42:12+00:00",
+      "bytes": 8327143,
+      "sha256": "e022ce74ae959e821290b3a91d71dae969237693d0c1d44510e1bcd605f36cac",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=downloads&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_downloads_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:42:13+00:00",
+      "bytes": 5434456,
+      "sha256": "92413c2d8764b6d3d6e8f1812112e0e44113b114d94033e79ae57ead8bbdccf9",
+      "registry": "packagist.org",
+      "sort": "downloads",
+      "page": 10
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=1",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p01.json.gz",
+      "retrieved_at": "2026-11-19T01:42:17+00:00",
+      "bytes": 11909467,
+      "sha256": "184337bc174df7b3d3bb8b3672f503a063ff1148ecf29829d929369944073590",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 1
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=2",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p02.json.gz",
+      "retrieved_at": "2026-11-19T01:42:20+00:00",
+      "bytes": 9512941,
+      "sha256": "718a945c72eeb8260ff7578eb814173b2345c199fdaf8df0d01a0b82758b1d54",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 2
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=3",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p03.json.gz",
+      "retrieved_at": "2026-11-19T01:42:24+00:00",
+      "bytes": 13690694,
+      "sha256": "92edcc7cd0c18a99f3ef0b5ea1a64c582b1262ec8df62d21fceff90023e3d685",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 3
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=4",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p04.json.gz",
+      "retrieved_at": "2026-11-19T01:42:34+00:00",
+      "bytes": 16103121,
+      "sha256": "964fd7008b636acb859f03e03680b27ffdbc3c844780d7fa73afe2fddc967c0c",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 4
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=5",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p05.json.gz",
+      "retrieved_at": "2026-11-19T01:42:37+00:00",
+      "bytes": 11359976,
+      "sha256": "03acd58a980ca3c9814c5bac140f60b1493fb2fdb2fa7b8f43f5797b494528e8",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 5
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=6",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p06.json.gz",
+      "retrieved_at": "2026-11-19T01:42:41+00:00",
+      "bytes": 7668430,
+      "sha256": "cddd93373807558277813ec7b199614d636a43a4a3fd04c8affb14d21b4fb914",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 6
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=7",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p07.json.gz",
+      "retrieved_at": "2026-11-19T01:42:44+00:00",
+      "bytes": 5069813,
+      "sha256": "9d48ea32e24cbeb5371ad0308fded22b9f692a7393db8501b2115e08770ed9b2",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 7
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=8",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p08.json.gz",
+      "retrieved_at": "2026-11-19T01:42:47+00:00",
+      "bytes": 6621070,
+      "sha256": "aefd189afc188abc8170bf8fcf68eb698f7d5ad85213386561ba9ace4355ae85",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 8
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=9",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p09.json.gz",
+      "retrieved_at": "2026-11-19T01:42:50+00:00",
+      "bytes": 4018657,
+      "sha256": "113ece2b12872671b23f5ffa6e852a4d41b10b74caad34035a96706aca9a0e3c",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 9
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/packagist.org/packages?sort=docker_dependents_count&order=desc&per_page=100&page=10",
+      "file": "raw/ecosystems_top/20261119T012646Z/packagist.org_docker_dependents_count_p10.json.gz",
+      "retrieved_at": "2026-11-19T01:42:53+00:00",
+      "bytes": 3643833,
+      "sha256": "ce5adce63ece1b1f41b6b6805b135297a79bc2d8f629ff755211a83a63b6c82c",
+      "registry": "packagist.org",
+      "sort": "docker_dependents_count",
+      "page": 10
+    }
+  ]
+}

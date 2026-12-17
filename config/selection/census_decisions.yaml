@@ -1,0 +1,11 @@
+# Project-level decisions for the census, applied after the mechanical rules.
+#
+#   <project id>: {decision: in|out|check, reason: "..."}
+#
+# `out` removes a project the rules would admit; `in` admits one they would drop (each
+# must say why, and the selection report lists every one); `check` keeps it in the
+# proposal but flags it for review.
+
+mysql: {decision: out, reason: "MySQL is out (decision 2026-11-14)"}
+definitelytyped: {decision: check, reason: "an aggregate of independent type packages, not one project's code"}
+bash: {decision: check, reason: "the default branch carries only releases (192 commits before the cutoff); development happens on the devel branch"}

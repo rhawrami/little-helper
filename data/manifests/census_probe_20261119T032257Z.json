@@ -1,0 +1,33 @@
+{
+  "source": "census_probe",
+  "run_id": "20261119T032257Z",
+  "entries": [
+    {
+      "url": "https://api.github.com/graphql",
+      "file": "raw/census_probe/20261119T032257Z/batch_00000.json.gz",
+      "retrieved_at": "2026-11-19T03:23:02+00:00",
+      "bytes": 13201,
+      "sha256": "60abfae4dc3f4f59f1bf12c57f92c5801bb48d65a22efd3152608dcee831657c",
+      "repos": [
+        "bats-core/bats-core",
+        "dotnet/sdk",
+        "esri/lerc",
+        "gnutls/nettle",
+        "jquery/jquery-ui",
+        "mathjax/mathjax-src",
+        "microsoft/windowsappsdk",
+        "nose-devs/nose2",
+        "paritytech/polkadot-sdk",
+        "pulumi/pulumi",
+        "rails/webpacker",
+        "readthedocs/sphinx-notfound-page",
+        "scalameta/scalameta",
+        "shimat/opencvsharp",
+        "sphinx-contrib/sphinxcontrib-towncrier",
+        "swagger-api/swagger-ui",
+        "tcmetzger/sphinx-favicon",
+        "twbs/bootstrap-sass"
+      ]
+    }
+  ]
+}

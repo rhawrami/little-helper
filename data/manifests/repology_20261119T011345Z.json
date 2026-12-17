@@ -1,0 +1,110 @@
+{
+  "source": "repology",
+  "run_id": "20261119T011345Z",
+  "entries": [
+    {
+      "url": "https://repology.org/api/v1/projects/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p001.json.gz",
+      "retrieved_at": "2026-11-19T01:14:39+00:00",
+      "bytes": 12901081,
+      "sha256": "5d3c4bbc520d731264105644cdfc346591fde4d8475d9aab48f1c9f00ea088aa",
+      "page": 1
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/cups-filters/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p002.json.gz",
+      "retrieved_at": "2026-11-19T01:14:49+00:00",
+      "bytes": 15167233,
+      "sha256": "8cb9cd3ad0b2517e33c4d84d47205705a757c3eccd05b3ad9db4c9e140ab94c6",
+      "page": 2
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/ghc/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p003.json.gz",
+      "retrieved_at": "2026-11-19T01:14:59+00:00",
+      "bytes": 13019834,
+      "sha256": "a58ce0aa5121b45db2c8d084a4755b8a5f22662fb0b5958e4c256c81ce3622fa",
+      "page": 3
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/iwd/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p004.json.gz",
+      "retrieved_at": "2026-11-19T01:15:08+00:00",
+      "bytes": 11647457,
+      "sha256": "7cf4a9ab3d7d29287748a50f44141569f9245a77ed45b17959ff75363cc0205c",
+      "page": 4
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/leveldb/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p005.json.gz",
+      "retrieved_at": "2026-11-19T01:15:17+00:00",
+      "bytes": 10438221,
+      "sha256": "17f151bc0686b7048fe2f7e2841967292195b6211ff6c694debad8f038645235",
+      "page": 5
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/libogg/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p006.json.gz",
+      "retrieved_at": "2026-11-19T01:15:29+00:00",
+      "bytes": 15063030,
+      "sha256": "8463a7191692c79294ead02dbd694be70503a2ec5b14f3e723992181ec292f35",
+      "page": 6
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/lynx/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p007.json.gz",
+      "retrieved_at": "2026-11-19T01:17:47+00:00",
+      "bytes": 13004030,
+      "sha256": "3383bbf200f3c3c79bb5dc8674c731c3b74c5eb28d5a298c6a19d836a76e629d",
+      "page": 7
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/oxygen-icons/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p008.json.gz",
+      "retrieved_at": "2026-11-19T01:17:55+00:00",
+      "bytes": 10500095,
+      "sha256": "fda83bfd7c8f7db56c0d4239310eb1392341f4f1b68d05c86ff7ccd5904ac169",
+      "page": 8
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/perl:xml-namespacesupport/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p009.json.gz",
+      "retrieved_at": "2026-11-19T01:18:04+00:00",
+      "bytes": 12720549,
+      "sha256": "d7037e9b9cee37912a78552686c3f8e33abd190631ea7dd0c3d9f928e1a8927d",
+      "page": 9
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/python:numpy/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p010.json.gz",
+      "retrieved_at": "2026-11-19T01:18:13+00:00",
+      "bytes": 15820547,
+      "sha256": "d7861d4e3451e001ffb6c72d2206eba1a9f04c47322a23148c98afb6024bd121",
+      "page": 10
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/rtmpdump/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p011.json.gz",
+      "retrieved_at": "2026-11-19T01:18:22+00:00",
+      "bytes": 12965782,
+      "sha256": "c7f9ac50e98a313ae2ef0f36584a447dad9458b91846f2f2f7c1159a2ed8d463",
+      "page": 11
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/unshield/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p012.json.gz",
+      "retrieved_at": "2026-11-19T01:18:31+00:00",
+      "bytes": 11137894,
+      "sha256": "958d0d0e822804e2806aefc076c9c771a6db680215bbbb2684e6929a01cb2303",
+      "page": 12
+    },
+    {
+      "url": "https://repology.org/api/v1/projects/zstd/?families=30-",
+      "file": "raw/repology/20261119T011345Z/projects_p013.json.gz",
+      "retrieved_at": "2026-11-19T01:18:33+00:00",
+      "bytes": 208196,
+      "sha256": "dd8a60facac2ee50e8fee720ad60083821c4cacbc7ff764eb52a5a2a58540e23",
+      "page": 13
+    }
+  ]
+}

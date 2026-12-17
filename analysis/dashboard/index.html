@@ -1,0 +1,461 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .cf { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 1100px; }
+  .cf-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .cf-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .cf-lede { font-size: var(--cds-font-size-body); margin: 0; max-width: 68ch; line-height: 1.5; }
+  .cf-lede b, .cf-text b { font-variant-numeric: tabular-nums; }
+  .cf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .cf-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius);
+             padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .cf-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cf-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title);
+                   font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .cf-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cf-section { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .cf-section h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .cf-text { margin: 0; max-width: 72ch; color: var(--color-fg-muted); line-height: 1.5; }
+  .cf-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption);
+               color: var(--color-fg-muted); margin: 0; padding: 0; list-style: none; }
+  .cf-legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .cf-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--cds-chart-muted); }
+  .cf-sw-line { height: 2px; width: 14px; border-radius: 1px; }
+  .cf-chart { position: relative; min-height: 260px; width: 100%; }
+  .cf-chart.cf-short { min-height: 200px; }
+  .cf-chart svg { display: block; overflow: visible; }
+  .cf-chart .cf-grid line { stroke: var(--cds-chart-grid); }
+  .cf-chart .cf-axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .cf-chart .cf-axis line, .cf-chart .cf-axis path { stroke: var(--cds-chart-axis); }
+  .cf-chart .cf-ref line { stroke: var(--cds-chart-reference); stroke-dasharray: 4 3; }
+  .cf-chart .cf-ref text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .cf-chart .cf-cross { stroke: var(--cds-chart-axis); }
+  .cf-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border);
+            box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption);
+            min-width: 140px; z-index: 2; font-variant-numeric: tabular-nums; }
+  .cf-tip-head { color: var(--cds-text-secondary); margin-bottom: 4px; }
+  .cf-tip-row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+  .cf-tip-row span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+  .cf-msg { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .cf-table-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .cf-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .cf-table th, .cf-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .cf-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .cf-table td.cf-num, .cf-table th.cf-num { text-align: right; }
+  .cf-table tbody tr:last-child td { border-bottom: 0; }
+  .cf-notes summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .cf-notes ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 75ch; line-height: 1.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cf-chart path.cf-line { transition: opacity var(--cds-dur-slow) var(--cds-ease-out); }
+  }
+</style>
+
+<div class="cf">
+  <header class="cf-head" id="top">
+    <h1 class="cf-title">Census early findings</h1>
+    <p class="cf-lede" data-read lang="en">In <b data-draw="last-month" data-source="summary" data-field="last_month" data-row="0">—</b>, <b data-draw="ai-share-last" data-source="summary" data-field="ai_share_last_month" data-row="0">—</b> of commits on the main branches of the projects collected so far carried a visible AI marker, against <b data-draw="ai-share-year" data-source="summary" data-field="ai_share_year_before" data-row="0">—</b> a year earlier. <b data-draw="ai-projects" data-source="summary" data-field="projects_with_ai_commit_last12" data-row="0">—</b> of the <b data-draw="with-commits" data-source="summary" data-field="projects_with_commits" data-row="0">—</b> projects had at least one AI-marked commit in the last 12 months. Human commits on main branches ran at <b data-draw="post" data-source="summary" data-field="human_commits_per_month_last12" data-row="0">—</b> a month over the last 12 months, against <b data-draw="h1" data-source="summary" data-field="human_commits_per_month_2025h1" data-row="0">—</b> in the first half of 2025 and <b data-draw="pre" data-source="summary" data-field="human_commits_per_month_pre" data-row="0">—</b> in the three years before ChatGPT.</p>
+    <p class="cf-text">All figures are as of the study's data freeze: only what happened before 1 December 2026, so the data run through November 2026. A pull request merged or closed after that counts as still open, so every project covers the same period however late it was collected.</p>
+  </header>
+
+  <section class="cf-tiles" id="tiles" aria-label="Collection so far">
+    <div class="cf-tile" id="tile-complete">
+      <span class="cf-tile-label">Projects fully collected</span>
+      <span class="cf-tile-value dash-skeleton" data-draw="complete" data-source="summary" data-field="projects_complete" data-row="0"></span>
+      <span class="cf-tile-note">of <span data-draw="total" data-source="summary" data-field="projects_total" data-row="0">—</span> in the census</span>
+    </div>
+    <div class="cf-tile" id="tile-commits">
+      <span class="cf-tile-label">Commits collected</span>
+      <span class="cf-tile-value dash-skeleton" data-draw="commits" data-source="summary" data-field="commits_total" data-row="0"></span>
+      <span class="cf-tile-note">from <span data-draw="git-done" data-source="summary" data-field="projects_git_done" data-row="0">—</span> projects' git history, all branches</span>
+    </div>
+    <div class="cf-tile" id="tile-prs">
+      <span class="cf-tile-label">Pull requests collected</span>
+      <span class="cf-tile-value dash-skeleton" data-draw="prs" data-source="summary" data-field="prs_total" data-row="0"></span>
+      <span class="cf-tile-note">and <span data-draw="issues" data-source="summary" data-field="issues_total" data-row="0">—</span> issues, from GitHub</span>
+    </div>
+    <div class="cf-tile" id="tile-files">
+      <span class="cf-tile-label">Projects with an AI instruction file</span>
+      <span class="cf-tile-value dash-skeleton" data-draw="files" data-source="summary" data-field="projects_with_ai_file" data-row="0"></span>
+      <span class="cf-tile-note">AGENTS.md, CLAUDE.md, Copilot or Cursor rules, or an AI policy</span>
+    </div>
+  </section>
+
+  <section class="cf-section" id="progress">
+    <h2>Collection progress by data regime</h2>
+    <p class="cf-text">The GitHub crawl is complete, and git history is in for every project except Linux, whose history is too large for the collection server and will be collected on a larger machine. Projects hosted on other forges or run over mailing lists count as collected once their git history is in; their review activity needs collectors that are not built yet, so it is not shown.</p>
+    <ul class="cf-legend">
+      <li><span class="cf-sw" data-color="0"></span>Fully collected</li>
+      <li><span class="cf-sw"></span>Still to collect</li>
+    </ul>
+    <div class="cf-chart cf-short" id="chart-progress" data-draw="progress" data-source="progress" role="img" aria-label="Projects fully collected and still to collect, by data regime"></div>
+  </section>
+
+  <section class="cf-section" id="activity">
+    <h2>Human commits per month</h2>
+    <p class="cf-text">Non-merge commits by authors that are not bots, on each project's main branch, across all projects with git history so far. Other branches are left out: they hold backports that copy main-branch fixes, drafts of stacked pull requests and unmerged work, which would inflate some projects many times over. The dashed line marks ChatGPT's release on 30 November 2022.</p>
+    <div class="cf-chart" id="chart-commits" data-draw="commits-chart" data-source="commits_monthly" role="img" aria-label="Human commits per month since 2016"></div>
+  </section>
+
+  <section class="cf-section" id="ai-commits">
+    <h2>Share of commits with a visible AI marker, by tool</h2>
+    <p class="cf-text">A marker is a trace someone left: an Assisted-by or Co-authored-by trailer naming an AI tool, a "Generated with Claude Code" signature, or similar. It is a lower bound on AI use, since most use leaves no trace. Shares are of main-branch commits.</p>
+    <ul class="cf-legend">
+      <li><span class="cf-sw" data-color="0"></span>Claude</li>
+      <li><span class="cf-sw" data-color="1"></span>Copilot</li>
+      <li><span class="cf-sw" data-color="2"></span>Codex</li>
+      <li><span class="cf-sw" data-color="3"></span>OpenAI (other)</li>
+      <li><span class="cf-sw" data-color="4"></span>Cursor</li>
+      <li><span class="cf-sw" data-color="5"></span>Gemini</li>
+      <li><span class="cf-sw" data-color="6"></span>Other or unnamed</li>
+    </ul>
+    <div class="cf-chart" id="chart-tools" data-draw="tools-chart" data-source="ai_tools_monthly" role="img" aria-label="Share of commits carrying an AI marker, by tool, since 2022"></div>
+  </section>
+
+  <section class="cf-section" id="ai-breadth">
+    <h2>Projects with at least one AI-marked commit that month</h2>
+    <p class="cf-text">How widely markers appear, as opposed to how many commits carry one.</p>
+    <div class="cf-chart cf-short" id="chart-breadth" data-draw="breadth-chart" data-source="commits_monthly" role="img" aria-label="Number of projects with at least one AI-marked commit per month"></div>
+  </section>
+
+  <section class="cf-section" id="ai-files">
+    <h2>Projects that have added an AI instruction file</h2>
+    <p class="cf-text">Cumulative count of projects whose main branch contains each kind of file, by the month it first appeared there.</p>
+    <ul class="cf-legend">
+      <li><span class="cf-sw cf-sw-line" data-color="0"></span>AGENTS.md</li>
+      <li><span class="cf-sw cf-sw-line" data-color="1"></span>CLAUDE.md</li>
+      <li><span class="cf-sw cf-sw-line" data-color="2"></span>Copilot instructions</li>
+      <li><span class="cf-sw cf-sw-line" data-color="3"></span>Cursor rules</li>
+      <li><span class="cf-sw cf-sw-line" data-color="4"></span>GEMINI.md</li>
+      <li><span class="cf-sw cf-sw-line" data-color="5"></span>AI policy document</li>
+    </ul>
+    <div class="cf-chart" id="chart-files" data-draw="files-chart" data-source="ai_files_cumulative" role="img" aria-label="Cumulative number of projects with each kind of AI instruction file"></div>
+  </section>
+
+  <section class="cf-section" id="prs">
+    <h2>Pull requests: bots, AI markers and AI reviewers</h2>
+    <p class="cf-text">Share of pull requests opened each month, in the census projects hosted on GitHub. An AI reviewer is a review or comment by an AI review bot, such as Copilot's reviewer or CodeRabbit.</p>
+    <ul class="cf-legend">
+      <li><span class="cf-sw cf-sw-line" data-color="0"></span>Opened by a bot</li>
+      <li><span class="cf-sw cf-sw-line" data-color="1"></span>Carries an AI marker</li>
+      <li><span class="cf-sw cf-sw-line" data-color="2"></span>Has an AI reviewer</li>
+    </ul>
+    <div class="cf-chart" id="chart-prs" data-draw="prs-chart" data-source="prs_monthly" role="img" aria-label="Share of pull requests opened by bots, with AI markers, and with AI reviewers, per month"></div>
+  </section>
+
+  <section class="cf-section" id="leaders">
+    <h2>Projects with the highest share of AI-marked commits</h2>
+    <p class="cf-text">Main-branch commits in the last 12 full months, among projects with at least 200 of them.</p>
+    <div class="cf-table-wrap">
+      <table class="cf-table" data-source="top_ai_projects" data-row-key="project">
+        <thead>
+          <tr>
+            <th data-field="project">Project</th>
+            <th data-field="regime">Regime</th>
+            <th class="cf-num" data-field="commits_last12">Commits</th>
+            <th class="cf-num" data-field="ai_commits_last12">AI-marked</th>
+            <th class="cf-num" data-field="ai_share_last12">Share</th>
+            <th data-field="first_ai_month">First marker</th>
+            <th data-field="ai_instruction_files">AI instruction files</th>
+          </tr>
+        </thead>
+        <tbody data-draw="leaders"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="cf-notes" id="notes">
+    <summary>How to read these numbers</summary>
+    <ul data-read lang="en">
+      <li>The census has 1,179 projects. These charts cover what was collected by 30 November 2026, and only full months up to October 2026.</li>
+      <li>Four very large git repositories (Linux, LLVM, WebKit and google-api-ruby-client) are held back for now, and about 130 of the busiest projects are still in the GitHub queue, so the biggest projects are missing from the pull-request chart and from the project counts.</li>
+      <li>AI markers, AI instruction files and AI reviewers are all lower bounds. Disclosure norms differ by project and change over time.</li>
+      <li>Bots are detected from names, emails and logins with a small, explicit pattern list. Some bots will be counted as people.</li>
+      <li>Projects in regimes C and D review changes outside GitHub, so they appear in the git charts but not in the pull-request chart.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  // Shared chart helpers. Every chart is drawn into an element stored empty and sized from its own width.
+  window.CF = (function () {
+    const parse = d3.utcParse('%Y-%m');
+    const fmtMonth = d3.utcFormat('%b %Y');
+    const pct = (v) => (v == null ? '—' : (v < 0.001 && v > 0 ? '<0.1%' : d3.format('.1%')(v)));
+    const pct0 = (v) => (v == null ? '—' : d3.format('.0%')(v));
+    const num = (v) => (v == null ? '—' : d3.format(',')(Math.round(v)));
+    const short = (v) => (v == null ? '—' : v >= 1e6 ? d3.format('.3~s')(v).replace('G', 'B') : d3.format(',')(Math.round(v)));
+    const color = (i) => (dash.colors && dash.colors[i % dash.colors.length]) || 'currentColor';
+    const REF = parse('2022-11');
+
+    function status(el, src, minRows) {
+      const d = dash.data(src);
+      if (d.status === 'ok' && (d.data || []).length >= (minRows || 1)) return d;
+      el.replaceChildren();
+      const p = document.createElement('p');
+      p.className = 'cf-msg';
+      p.textContent = d.status === 'error' ? 'This chart could not load its data.' : d.status === 'ok' ? 'No data yet.' : '—';
+      el.appendChild(p);
+      return null;
+    }
+
+    function measure(svg, texts) {
+      const t = svg.append('text').attr('class', 'cf-measure').style('font-size', 'var(--cds-font-size-caption)');
+      let w = 0;
+      for (const s of texts) { t.text(s); w = Math.max(w, t.node().getComputedTextLength()); }
+      t.remove();
+      return w;
+    }
+
+    // rows: [{_d: Date, values: {key: number}}]; series: [{key, label, ci}]
+    function lines(el, rows, series, o) {
+      el.replaceChildren();
+      const W = Math.max(280, el.clientWidth || 600), H = o.height || 260;
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+        .attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
+      const ymax = o.stacked ? d3.max(rows, (r) => d3.sum(series, (s) => r.values[s.key] || 0))
+                             : d3.max(rows, (r) => d3.max(series, (s) => r.values[s.key] ?? 0));
+      const y = d3.scaleLinear().domain([0, (ymax || 0) * 1.05 || 1]).nice();
+      const ticks = y.ticks(4);
+      const m = { t: 18, r: 14, b: 26, l: Math.ceil(measure(svg, ticks.map(o.yFormat))) + 10 };
+      y.range([H - m.b, m.t]);
+      const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r._d)).range([m.l, W - m.r]);
+      svg.append('g').attr('class', 'cf-grid').selectAll('line').data(ticks).join('line')
+        .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
+      const ya = svg.append('g').attr('class', 'cf-axis').attr('transform', `translate(${m.l},0)`)
+        .call(d3.axisLeft(y).tickValues(ticks).tickFormat(o.yFormat).tickSize(0).tickPadding(8));
+      ya.select('.domain').remove();
+      const nx = Math.max(2, Math.floor((W - m.l - m.r) / 80));
+      const xa = svg.append('g').attr('class', 'cf-axis').attr('transform', `translate(0,${H - m.b})`)
+        .call(d3.axisBottom(x).ticks(nx).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0));
+      xa.select('.domain').attr('stroke', 'var(--cds-chart-axis)');
+      if (REF >= x.domain()[0] && REF <= x.domain()[1]) {
+        const g = svg.append('g').attr('class', 'cf-ref');
+        g.append('line').attr('x1', x(REF)).attr('x2', x(REF)).attr('y1', m.t - 4).attr('y2', H - m.b);
+        const label = g.append('text').attr('y', m.t - 8).text('ChatGPT');
+        const lw = label.node().getComputedTextLength();
+        label.attr('x', Math.min(x(REF) + 4, W - m.r - lw));
+      }
+      if (o.stacked) {
+        const keys = series.map((s) => s.key);
+        const stack = d3.stack().keys(keys).value((r, k) => r.values[k] || 0)(rows);
+        const area = d3.area().x((d) => x(d.data._d)).y0((d) => y(d[0])).y1((d) => y(d[1]));
+        svg.append('g').selectAll('path').data(stack).join('path')
+          .attr('d', area).style('fill', (d, i) => color(series[i].ci))
+          .style('stroke', 'var(--color-bg)').style('stroke-width', 1);
+      } else {
+        for (const s of series) {
+          const line = d3.line().defined((r) => r.values[s.key] != null).x((r) => x(r._d)).y((r) => y(r.values[s.key]));
+          svg.append('path').attr('class', 'cf-line').attr('d', line(rows)).style('fill', 'none')
+            .style('stroke', color(s.ci)).style('stroke-width', 2).style('stroke-linejoin', 'round');
+        }
+      }
+      // Hover: crosshair, dots and a tooltip kept inside the chart.
+      const cross = svg.append('line').attr('class', 'cf-cross').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+      const dots = svg.append('g');
+      const tip = document.createElement('div');
+      tip.className = 'cf-tip';
+      tip.hidden = true;
+      el.appendChild(tip);
+      const bis = d3.bisector((r) => r._d).center;
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', Math.max(0, H - m.t - m.b))
+        .style('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev);
+          const r = rows[bis(rows, x.invert(px))];
+          if (!r) return;
+          const cx = x(r._d);
+          cross.attr('x1', cx).attr('x2', cx).style('opacity', 1);
+          let acc = 0;
+          const pts = series.map((s) => {
+            const v = r.values[s.key];
+            acc += v || 0;
+            return { s, v, yy: o.stacked ? y(acc) : v == null ? null : y(v) };
+          });
+          dots.selectAll('circle').data(pts.filter((p) => p.yy != null)).join('circle')
+            .attr('cx', cx).attr('cy', (p) => p.yy).attr('r', 4)
+            .style('fill', (p) => color(p.s.ci)).style('stroke', 'var(--color-bg)').style('stroke-width', 2);
+          tip.replaceChildren();
+          const head = document.createElement('div');
+          head.className = 'cf-tip-head';
+          head.textContent = fmtMonth(r._d);
+          tip.appendChild(head);
+          const shown = o.stacked ? pts.slice().reverse() : pts;
+          for (const p of shown) {
+            const row = document.createElement('div');
+            row.className = 'cf-tip-row';
+            const a = document.createElement('span');
+            const sw = document.createElement('i');
+            sw.className = 'cf-sw' + (o.stacked ? '' : ' cf-sw-line');
+            sw.style.background = color(p.s.ci);
+            a.append(sw, document.createTextNode(p.s.label));
+            const b = document.createElement('span');
+            b.textContent = o.tipFormat(p.v);
+            row.append(a, b);
+            tip.appendChild(row);
+          }
+          if (o.stacked) {
+            const row = document.createElement('div');
+            row.className = 'cf-tip-row';
+            const a = document.createElement('span'); a.textContent = 'All markers';
+            const b = document.createElement('span'); b.textContent = o.tipFormat(acc);
+            row.append(a, b);
+            tip.appendChild(row);
+          }
+          tip.hidden = false;
+          const tw = tip.offsetWidth;
+          tip.style.left = Math.max(0, Math.min(cx + 12, W - tw)) + 'px';
+          if (cx + 12 + tw > W) tip.style.left = Math.max(0, cx - 12 - tw) + 'px';
+          tip.style.top = m.t + 'px';
+        })
+        .on('pointerleave', () => { cross.style('opacity', 0); dots.selectAll('circle').remove(); tip.hidden = true; });
+    }
+
+    function byMonth(rows, keys, from) {
+      return rows.filter((r) => !from || r.month >= from).map((r) => {
+        const values = {};
+        for (const k of keys) values[k] = r[k] == null ? null : +r[k];
+        return { _d: parse(r.month), values };
+      });
+    }
+
+    return { parse, fmtMonth, pct, pct0, num, short, color, status, lines, byMonth };
+  })();
+
+  // Legend swatches take the chart colors (a style, set outside the drawings).
+  for (const sw of document.querySelectorAll('.cf [data-color]')) {
+    sw.style.background = CF.color(+sw.getAttribute('data-color'));
+  }
+</script>
+
+<script>
+  const one = (field, fmt) => (el) => {
+    const d = dash.data('summary');
+    if (d.status !== 'ok' || !d.data.length) {
+      if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.textContent = '—';
+      return;
+    }
+    el.classList.remove('dash-skeleton');
+    el.textContent = fmt(d.data[0][field]);
+  };
+  dash.draw('last-month', one('last_month', (v) => (v ? CF.fmtMonth(CF.parse(v)) : '—')));
+  dash.draw('ai-share-last', one('ai_share_last_month', CF.pct));
+  dash.draw('ai-share-year', one('ai_share_year_before', CF.pct));
+  dash.draw('post', one('human_commits_per_month_last12', CF.num));
+  dash.draw('pre', one('human_commits_per_month_pre', CF.num));
+  dash.draw('h1', one('human_commits_per_month_2025h1', CF.num));
+  dash.draw('complete', one('projects_complete', CF.num));
+  dash.draw('total', one('projects_total', CF.num));
+  dash.draw('commits', one('commits_total', CF.short));
+  dash.draw('git-done', one('projects_git_done', CF.num));
+  dash.draw('prs', one('prs_total', CF.short));
+  dash.draw('issues', one('issues_total', CF.short));
+  dash.draw('files', one('projects_with_ai_file', CF.num));
+  dash.draw('ai-projects', one('projects_with_ai_commit_last12', CF.num));
+  dash.draw('with-commits', one('projects_with_commits', CF.num));
+</script>
+
+<script>
+  dash.draw('progress', (el) => {
+    const d = CF.status(el, 'progress');
+    if (!d) return;
+    el.replaceChildren();
+    const rows = d.data;
+    const W = Math.max(280, el.clientWidth || 600), rowH = 30, H = rows.length * rowH + 8;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img').attr('aria-label', el.getAttribute('aria-label'));
+    const labels = rows.map((r) => r.label);
+    const ends = rows.map((r) => `${CF.num(r.complete)} of ${CF.num(r.projects)}`);
+    const t = svg.append('text').style('font-size', 'var(--cds-font-size-caption)');
+    const wl = Math.max(...labels.map((s) => (t.text(s), t.node().getComputedTextLength())));
+    const we = Math.max(...ends.map((s) => (t.text(s), t.node().getComputedTextLength())));
+    t.remove();
+    const narrow = W < 520;
+    const l = narrow ? 0 : wl + 12, r = we + 12;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (q) => q.projects)]).range([l, W - r]);
+    const g = svg.selectAll('g').data(rows).join('g').attr('transform', (q, i) => `translate(0,${i * rowH + 4})`);
+    const barY = narrow ? 14 : 4, barH = narrow ? 10 : 18;
+    if (narrow) {
+      g.append('text').attr('class', 'cf-axis-label').attr('y', 10).text((q) => q.label)
+        .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)');
+    } else {
+      g.append('text').attr('x', 0).attr('y', barY + barH / 2 + 4).text((q) => q.label)
+        .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)');
+    }
+    g.append('rect').attr('x', l).attr('y', barY).attr('height', barH).attr('rx', 3)
+      .attr('width', (q) => Math.max(0, x(q.projects) - l)).style('fill', 'var(--cds-chart-muted)');
+    g.append('rect').attr('x', l).attr('y', barY).attr('height', barH).attr('rx', 3)
+      .attr('width', (q) => Math.max(0, x(q.complete) - l - (q.complete < q.projects ? 2 : 0))).style('fill', CF.color(0));
+    g.append('text').attr('x', (q) => x(q.projects) + 8).attr('y', barY + barH / 2 + 4).text((q, i) => ends[i])
+      .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)')
+      .style('font-variant-numeric', 'tabular-nums');
+  });
+
+  dash.draw('commits-chart', (el) => {
+    const d = CF.status(el, 'commits_monthly', 2);
+    if (!d) return;
+    CF.lines(el, CF.byMonth(d.data, ['human_commits']), [{ key: 'human_commits', label: 'Human commits', ci: 0 }],
+      { yFormat: (v) => d3.format('~s')(v), tipFormat: CF.num });
+  });
+
+  dash.draw('breadth-chart', (el) => {
+    const d = CF.status(el, 'commits_monthly', 2);
+    if (!d) return;
+    CF.lines(el, CF.byMonth(d.data, ['projects_with_ai_marker'], '2021-01'),
+      [{ key: 'projects_with_ai_marker', label: 'Projects', ci: 0 }],
+      { height: 200, yFormat: (v) => d3.format(',')(v), tipFormat: CF.num });
+  });
+
+  const TOOLS = [['claude', 'Claude'], ['copilot', 'Copilot'], ['codex', 'Codex'], ['openai', 'OpenAI (other)'],
+                 ['cursor', 'Cursor'], ['gemini', 'Gemini'], ['other', 'Other or unnamed']];
+  dash.draw('tools-chart', (el) => {
+    const d = CF.status(el, 'ai_tools_monthly', 2);
+    if (!d) return;
+    const by = d3.group(d.data, (r) => r.month);
+    const rows = Array.from(by, ([month, rs]) => {
+      const values = {};
+      for (const r of rs) values[r.tool] = r.share == null ? 0 : +r.share;
+      return { _d: CF.parse(month), values };
+    }).sort((a, b) => a._d - b._d);
+    CF.lines(el, rows, TOOLS.map(([key, label], ci) => ({ key, label, ci })),
+      { stacked: true, yFormat: (v) => d3.format('.1~%')(v), tipFormat: CF.pct });
+  });
+
+  const FILES = ['AGENTS.md', 'CLAUDE.md', 'Copilot instructions', 'Cursor rules', 'GEMINI.md', 'AI policy document'];
+  dash.draw('files-chart', (el) => {
+    const d = CF.status(el, 'ai_files_cumulative', 2);
+    if (!d) return;
+    CF.lines(el, CF.byMonth(d.data, FILES, '2023-01'), FILES.map((key, ci) => ({ key, label: key, ci })),
+      { yFormat: (v) => d3.format(',')(v), tipFormat: CF.num });
+  });
+
+  dash.draw('prs-chart', (el) => {
+    const d = CF.status(el, 'prs_monthly', 2);
+    if (!d) return;
+    const keys = ['bot_share', 'ai_marked_share', 'ai_reviewer_share'];
+    const labels = ['Opened by a bot', 'Carries an AI marker', 'Has an AI reviewer'];
+    CF.lines(el, CF.byMonth(d.data, keys, '2019-01'), keys.map((key, ci) => ({ key, label: labels[ci], ci })),
+      { yFormat: (v) => d3.format('.0%')(v), tipFormat: CF.pct });
+  });
+
+  dash.draw('leaders', (tb) => {
+    const d = dash.data('top_ai_projects');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const cells = [
+        [r.project], [r.regime], [CF.num(r.commits_last12), 1], [CF.num(r.ai_commits_last12), 1],
+        [CF.pct(r.ai_share_last12), 1], [r.first_ai_month ? CF.fmtMonth(CF.parse(r.first_ai_month)) : '—'],
+        [r.ai_instruction_files || '—'],
+      ];
+      for (const [v, n] of cells) {
+        const td = document.createElement('td');
+        if (n) td.className = 'cf-num';
+        td.textContent = v == null ? '—' : String(v);
+        tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+  });
+</script>

@@ -1,0 +1,250 @@
+# Hand mappings for the census: identifiers the sources don't tie to a repository.
+#
+# Written 2026-11-19 for the gate-passing projects that had no repository after the
+# automatic links (package repository URLs and homepages, Debian homepages,
+# debian/upstream/metadata, Repology). Keys are census node ids:
+#   deb:<Debian source>   pkg:<registry>:<package>   rep:<Repology project>
+#
+#   repo:     canonical repository (any git host; GitHub mirrors only where the
+#             project itself publishes there)
+#   mirror:   a GitHub mirror, used only to probe history when `repo` is elsewhere
+#   project:  join this identifier to a project: a candidates.yaml id, or a group name
+#             for one community that develops in several repositories
+#   exclude:  why it is not a census project
+#   check:    the mapping is a best guess; verify before freezing
+#
+# Groups: xorg (X.Org client libraries and protocol headers), netfilter, gnupg
+# (GnuPG and its libraries), qt, tcl-tk; Go's golang.org/x repos join `go`.
+
+# ---------------------------------------------------------------- not projects
+deb:emacsen-common: {exclude: "Debian infrastructure"}
+deb:java-common: {exclude: "Debian infrastructure"}
+deb:sgml-base: {exclude: "Debian infrastructure"}
+deb:xml-core: {exclude: "Debian infrastructure"}
+deb:linux-base: {exclude: "Debian infrastructure"}
+deb:lsb-release-minimal: {exclude: "Debian infrastructure"}
+deb:xorg: {exclude: "Debian metapackage"}
+deb:usb.ids: {exclude: "data file, not software"}
+deb:scowl: {exclude: "word list, not software"}
+deb:aspell-en: {exclude: "dictionary data, not software"}
+deb:fonts-dejavu: {exclude: "font data, not software"}
+deb:fonts-liberation: {exclude: "font data, not software"}
+deb:fonts-noto: {exclude: "font data, not software"}
+deb:texlive-base: {exclude: "TeX Live is a distribution of TeX packages"}
+deb:texlive-bin: {exclude: "TeX Live is a distribution of TeX packages"}
+deb:texlive-extra: {exclude: "TeX Live is a distribution of TeX packages"}
+deb:tcp-wrappers: {exclude: "no public development history; unmaintained upstream"}
+deb:db5.3: {exclude: "Berkeley DB: no public development history"}
+deb:jbigkit: {exclude: "no public development history (release tarballs only)", check: true}
+deb:lzo2: {exclude: "no public development history (release tarballs only)"}
+deb:unzip: {exclude: "Info-ZIP: no public development history; unmaintained"}
+deb:libedit: {exclude: "no public development history (tarballs derived from NetBSD)", check: true}
+deb:lynx: {exclude: "no public development history (release snapshots only)", check: true}
+deb:bc: {exclude: "GNU bc: no public development history", check: true}
+pkg:npmjs.org:child_process: {exclude: "npm placeholder package (reserved name)"}
+pkg:npmjs.org:crypto: {exclude: "npm placeholder package (deprecated; now a Node.js core module)"}
+pkg:pypi.org:wsgiref: {exclude: "obsolete standard-library backport (2006)"}
+pkg:repo1.maven.org:aopalliance:aopalliance: {exclude: "no public development history; inactive since 2004"}
+
+# ---------------------------------------------------------------- GNU (Savannah)
+deb:acl: {repo: "https://git.savannah.nongnu.org/git/acl.git"}
+deb:attr: {repo: "https://git.savannah.nongnu.org/git/attr.git"}
+deb:autoconf: {repo: "https://git.savannah.gnu.org/git/autoconf.git"}
+deb:automake: {repo: "https://git.savannah.gnu.org/git/automake.git"}
+deb:bison: {repo: "https://git.savannah.gnu.org/git/bison.git"}
+deb:cpio: {repo: "https://git.savannah.gnu.org/git/cpio.git"}
+deb:dejagnu: {repo: "https://git.savannah.gnu.org/git/dejagnu.git"}
+deb:diffutils: {repo: "https://git.savannah.gnu.org/git/diffutils.git"}
+deb:emacs: {repo: "https://git.savannah.gnu.org/git/emacs.git"}
+deb:findutils: {repo: "https://git.savannah.gnu.org/git/findutils.git"}
+deb:gawk: {repo: "https://git.savannah.gnu.org/git/gawk.git"}
+deb:gettext: {repo: "https://git.savannah.gnu.org/git/gettext.git"}
+deb:gperf: {repo: "https://git.savannah.gnu.org/git/gperf.git"}
+deb:grep: {repo: "https://git.savannah.gnu.org/git/grep.git"}
+deb:groff: {repo: "https://git.savannah.gnu.org/git/groff.git"}
+deb:grub2: {repo: "https://git.savannah.gnu.org/git/grub.git"}
+deb:gsl: {repo: "https://git.savannah.gnu.org/git/gsl.git"}
+deb:guile-3.0: {repo: "https://git.savannah.gnu.org/git/guile.git"}
+deb:gzip: {repo: "https://git.savannah.gnu.org/git/gzip.git"}
+deb:help2man: {repo: "https://git.savannah.gnu.org/git/help2man.git", check: true}
+deb:libsigsegv: {repo: "https://git.savannah.gnu.org/git/libsigsegv.git"}
+deb:libtool: {repo: "https://git.savannah.gnu.org/git/libtool.git"}
+deb:libunistring: {repo: "https://git.savannah.gnu.org/git/libunistring.git"}
+deb:m4: {repo: "https://git.savannah.gnu.org/git/m4.git"}
+deb:patch: {repo: "https://git.savannah.gnu.org/git/patch.git"}
+deb:readline: {repo: "https://git.savannah.gnu.org/git/readline.git"}
+deb:sed: {repo: "https://git.savannah.gnu.org/git/sed.git"}
+deb:tar: {repo: "https://git.savannah.gnu.org/git/tar.git"}
+deb:texinfo: {repo: "https://git.savannah.gnu.org/git/texinfo.git"}
+deb:time: {repo: "https://git.savannah.gnu.org/git/time.git"}
+deb:wget: {repo: "https://git.savannah.gnu.org/git/wget.git"}
+deb:gdbm: {repo: "https://git.gnu.org.ua/gdbm.git", check: true}
+deb:gdb: {project: binutils}  # gdb and binutils share the binutils-gdb repository
+
+# ---------------------------------------------------------------- kernel.org, sourceware, other hosts
+deb:bluez: {repo: "https://git.kernel.org/pub/scm/bluetooth/bluez.git", mirror: "https://github.com/bluez/bluez"}
+deb:dash: {repo: "https://git.kernel.org/pub/scm/utils/dash/dash.git"}
+deb:e2fsprogs: {repo: "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git", mirror: "https://github.com/tytso/e2fsprogs"}
+deb:iproute2: {repo: "https://git.kernel.org/pub/scm/network/iproute2/iproute2.git"}
+deb:keyutils: {repo: "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git"}
+deb:libcap2: {repo: "https://git.kernel.org/pub/scm/libs/libcap/libcap.git"}
+deb:kmod: {repo: "https://github.com/kmod-project/kmod"}
+deb:elfutils: {repo: "https://sourceware.org/git/elfutils.git"}
+deb:aom: {repo: "https://aomedia.googlesource.com/aom"}
+deb:ghostscript: {repo: "https://cgit.ghostscript.com/ghostpdl.git"}
+deb:giflib: {repo: "https://git.code.sf.net/p/giflib/code"}
+deb:isl: {repo: "https://repo.or.cz/isl.git"}
+deb:libtirpc: {repo: "git://git.linux-nfs.org/projects/steved/libtirpc.git", check: true}
+deb:libcanberra: {repo: "git://git.0pointer.net/libcanberra.git", check: true}
+deb:slang2: {repo: "git://git.jedsoft.org/git/slang.git", check: true}
+deb:nettle: {repo: "https://git.lysator.liu.se/nettle/nettle", mirror: "https://github.com/gnutls/nettle"}
+deb:openldap: {repo: "https://git.openldap.org/openldap/openldap"}
+deb:lmdb: {repo: "https://git.openldap.org/openldap/openldap", check: true}  # LMDB is developed in the OpenLDAP tree (libraries/liblmdb)
+deb:dav1d: {repo: "https://code.videolan.org/videolan/dav1d"}
+deb:vlc: {repo: "https://code.videolan.org/videolan/vlc"}
+deb:newt: {repo: "https://pagure.io/newt.git", check: true}
+deb:xmlto: {repo: "https://pagure.io/xmlto", check: true}
+deb:fakeroot: {repo: "https://salsa.debian.org/clint/fakeroot"}
+deb:hostname: {repo: "https://salsa.debian.org/meskes/hostname", check: true}
+deb:gmp: {repo: "https://gmplib.org/repo/gmp/", check: true}  # Mercurial
+deb:nss: {repo: "https://hg.mozilla.org/projects/nss", mirror: "https://github.com/nss-dev/nss", check: true}  # Mercurial
+deb:mercurial: {repo: "https://foss.heptapod.net/mercurial/mercurial-devel", check: true}  # Mercurial
+deb:r-base: {repo: "https://svn.r-project.org/R/", mirror: "https://github.com/wch/r-source", check: true}  # Subversion
+deb:lame: {repo: "https://svn.code.sf.net/p/lame/svn/", check: true}  # Subversion
+deb:netpbm-free: {repo: "https://svn.code.sf.net/p/netpbm/code/", check: true}  # Subversion; Debian's netpbm-free is a fork
+deb:python-docutils: {repo: "https://svn.code.sf.net/p/docutils/code/", check: true}  # Subversion
+pkg:pypi.org:openpyxl: {repo: "https://foss.heptapod.net/openpyxl/openpyxl", check: true}  # Mercurial
+pkg:pypi.org:ruamel.yaml.clib: {repo: "https://sourceforge.net/p/ruamel-yaml-clib/code/", check: true}  # Mercurial
+
+# ---------------------------------------------------------------- forges the sources didn't link
+cand:bzip2: {repo: "https://gitlab.com/bzip2/bzip2"}
+cand:bash: {repo: "https://git.savannah.gnu.org/git/bash.git"}  # the bminor/bash mirror is gone
+cand:binutils: {repo: "https://sourceware.org/git/binutils-gdb.git"}  # the bminor/binutils-gdb mirror is gone
+cand:gnutls: {repo: "https://gitlab.com/gnutls/gnutls"}
+cand:libtiff: {repo: "https://gitlab.com/libtiff/libtiff"}
+deb:apparmor: {repo: "https://gitlab.com/apparmor/apparmor"}
+deb:lvm2: {repo: "https://gitlab.com/lvmteam/lvm2"}
+deb:samba: {repo: "https://gitlab.com/samba-team/samba"}
+deb:bind9: {repo: "https://gitlab.isc.org/isc-projects/bind9"}
+deb:libglu: {repo: "https://gitlab.freedesktop.org/mesa/glu"}
+deb:pixman: {repo: "https://gitlab.freedesktop.org/pixman/pixman"}
+deb:network-manager: {repo: "https://gitlab.freedesktop.org/NetworkManager/NetworkManager"}
+deb:mpclib3: {repo: "https://gitlab.inria.fr/mpc/mpc"}
+deb:mpfr4: {repo: "https://gitlab.inria.fr/mpfr/mpfr"}
+pkg:repo1.maven.org:asm:asm: {repo: "https://gitlab.ow2.org/asm/asm"}
+deb:alsa-lib: {repo: "https://github.com/alsa-project/alsa-lib"}
+deb:appstream: {repo: "https://github.com/ximion/appstream"}
+deb:aspell: {repo: "https://github.com/GNUAspell/aspell"}
+deb:audit: {repo: "https://github.com/linux-audit/audit-userspace"}
+deb:gpm: {repo: "https://github.com/telmich/gpm"}
+deb:lcms2: {repo: "https://github.com/mm2/Little-CMS"}
+deb:less: {repo: "https://github.com/gwsw/less"}
+deb:libconfig: {repo: "https://github.com/hyperrealm/libconfig"}
+deb:libgd2: {repo: "https://github.com/libgd/libgd"}
+deb:libusb-1.0: {repo: "https://github.com/libusb/libusb"}
+deb:libxkbcommon: {repo: "https://github.com/xkbcommon/libxkbcommon"}
+deb:lua5.4: {repo: "https://github.com/lua/lua"}
+deb:nasm: {repo: "https://github.com/netwide-assembler/nasm"}
+deb:net-snmp: {repo: "https://github.com/net-snmp/net-snmp"}
+deb:ocaml: {repo: "https://github.com/ocaml/ocaml"}
+deb:rsync: {repo: "https://github.com/RsyncProject/rsync"}
+deb:haskell-pandoc: {repo: "https://github.com/jgm/pandoc"}
+deb:webkit2gtk: {repo: "https://github.com/WebKit/WebKit"}
+deb:ant: {repo: "https://github.com/apache/ant"}
+deb:apr-util: {repo: "https://github.com/apache/apr-util"}
+deb:beautifulsoup4: {repo: "https://git.launchpad.net/beautifulsoup", check: true}
+deb:libogg: {repo: "https://gitlab.xiph.org/xiph/ogg"}
+deb:opus: {repo: "https://gitlab.xiph.org/xiph/opus"}
+
+# ---------------------------------------------------------------- multi-repository communities
+deb:libice: {repo: "https://gitlab.freedesktop.org/xorg/lib/libice", project: xorg}
+deb:libsm: {repo: "https://gitlab.freedesktop.org/xorg/lib/libsm", project: xorg}
+deb:libx11: {repo: "https://gitlab.freedesktop.org/xorg/lib/libx11", project: xorg}
+deb:libxau: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxau", project: xorg}
+deb:libxaw: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxaw", project: xorg}
+deb:libxcb: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxcb", project: xorg}
+deb:libxcomposite: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxcomposite", project: xorg}
+deb:libxcursor: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxcursor", project: xorg}
+deb:libxdmcp: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxdmcp", project: xorg}
+deb:libxfixes: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxfixes", project: xorg}
+deb:libxinerama: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxinerama", project: xorg}
+deb:libxmu: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxmu", project: xorg}
+deb:libxpm: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxpm", project: xorg}
+deb:libxrender: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxrender", project: xorg}
+deb:libxt: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxt", project: xorg}
+deb:libxtst: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxtst", project: xorg}
+deb:libxxf86vm: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxxf86vm", project: xorg}
+deb:libpciaccess: {repo: "https://gitlab.freedesktop.org/xorg/lib/libpciaccess", project: xorg}
+deb:xtrans: {repo: "https://gitlab.freedesktop.org/xorg/lib/libxtrans", project: xorg}
+deb:xorgproto: {repo: "https://gitlab.freedesktop.org/xorg/proto/xorgproto", project: xorg}
+deb:xauth: {repo: "https://gitlab.freedesktop.org/xorg/app/xauth", project: xorg}
+deb:iptables: {repo: "https://git.netfilter.org/iptables", project: netfilter}
+deb:nftables: {repo: "https://git.netfilter.org/nftables", project: netfilter}
+deb:libmnl: {repo: "https://git.netfilter.org/libmnl", project: netfilter}
+deb:gnupg2: {repo: "https://dev.gnupg.org/source/gnupg.git", mirror: "https://github.com/gpg/gnupg", project: gnupg}
+deb:libgpg-error: {repo: "https://dev.gnupg.org/source/libgpg-error.git", mirror: "https://github.com/gpg/libgpg-error", project: gnupg}
+deb:pinentry: {repo: "https://dev.gnupg.org/source/pinentry.git", mirror: "https://github.com/gpg/pinentry", project: gnupg}
+deb:qt6-base: {repo: "https://code.qt.io/qt/qtbase.git", mirror: "https://github.com/qt/qtbase", project: qt}
+deb:tcl8.6: {repo: "https://core.tcl-lang.org/tcl", mirror: "https://github.com/tcltk/tcl", project: tcl-tk}  # Fossil
+deb:tk8.6: {repo: "https://core.tcl-lang.org/tk", mirror: "https://github.com/tcltk/tk", project: tcl-tk}  # Fossil
+
+# Go's golang.org/x repositories: developed by the Go team on the same Gerrit.
+pkg:proxy.golang.org:golang.org/x/arch: {repo: "https://go.googlesource.com/arch", mirror: "https://github.com/golang/arch", project: go}
+pkg:proxy.golang.org:golang.org/x/crypto: {repo: "https://go.googlesource.com/crypto", mirror: "https://github.com/golang/crypto", project: go}
+pkg:proxy.golang.org:golang.org/x/exp: {repo: "https://go.googlesource.com/exp", mirror: "https://github.com/golang/exp", project: go}
+pkg:proxy.golang.org:golang.org/x/mod: {repo: "https://go.googlesource.com/mod", mirror: "https://github.com/golang/mod", project: go}
+pkg:proxy.golang.org:golang.org/x/net: {repo: "https://go.googlesource.com/net", mirror: "https://github.com/golang/net", project: go}
+pkg:proxy.golang.org:golang.org/x/oauth2: {repo: "https://go.googlesource.com/oauth2", mirror: "https://github.com/golang/oauth2", project: go}
+pkg:proxy.golang.org:golang.org/x/sync: {repo: "https://go.googlesource.com/sync", mirror: "https://github.com/golang/sync", project: go}
+pkg:proxy.golang.org:golang.org/x/sys: {repo: "https://go.googlesource.com/sys", mirror: "https://github.com/golang/sys", project: go}
+pkg:proxy.golang.org:golang.org/x/term: {repo: "https://go.googlesource.com/term", mirror: "https://github.com/golang/term", project: go}
+pkg:proxy.golang.org:golang.org/x/text: {repo: "https://go.googlesource.com/text", mirror: "https://github.com/golang/text", project: go}
+pkg:proxy.golang.org:golang.org/x/time: {repo: "https://go.googlesource.com/time", mirror: "https://github.com/golang/time", project: go}
+pkg:proxy.golang.org:golang.org/x/tools: {repo: "https://go.googlesource.com/tools", mirror: "https://github.com/golang/tools", project: go}
+pkg:proxy.golang.org:golang.org/x/xerrors: {repo: "https://go.googlesource.com/xerrors", mirror: "https://github.com/golang/xerrors", project: go}
+
+# ---------------------------------------------------------------- packages without a repository URL
+pkg:npmjs.org:@types/cacheable-request: {repo: "https://github.com/DefinitelyTyped/DefinitelyTyped"}
+pkg:npmjs.org:@types/json5: {repo: "https://github.com/DefinitelyTyped/DefinitelyTyped"}
+pkg:npmjs.org:@types/keyv: {repo: "https://github.com/DefinitelyTyped/DefinitelyTyped"}
+pkg:npmjs.org:@types/long: {repo: "https://github.com/DefinitelyTyped/DefinitelyTyped"}
+pkg:npmjs.org:@types/prettier: {repo: "https://github.com/DefinitelyTyped/DefinitelyTyped"}
+pkg:npmjs.org:@types/testing-library__jest-dom: {repo: "https://github.com/DefinitelyTyped/DefinitelyTyped"}
+pkg:npmjs.org:@nicolo-ribaudo/eslint-scope-5-internals: {repo: "https://github.com/babel/babel", check: true}
+pkg:npmjs.org:promise-all-reject-late: {repo: "https://github.com/isaacs/promise-all-reject-late"}
+pkg:npmjs.org:client-only: {repo: "https://github.com/vercel/next.js", check: true}
+pkg:npmjs.org:atob: {exclude: "no public repository found", check: true}
+pkg:npmjs.org:mamacro: {exclude: "no public repository found", check: true}
+pkg:pypi.org:antlr4-python3-runtime: {repo: "https://github.com/antlr/antlr4"}
+pkg:repo1.maven.org:antlr:antlr: {repo: "https://github.com/antlr/antlr4", check: true}  # ANTLR 2, same project lineage
+pkg:pypi.org:lockfile: {repo: "https://github.com/openstack/pylockfile"}
+pkg:pypi.org:numba: {repo: "https://github.com/numba/numba"}
+pkg:pypi.org:ply: {repo: "https://github.com/dabeaz/ply"}
+pkg:pypi.org:widgetsnbextension: {repo: "https://github.com/jupyter-widgets/ipywidgets"}
+pkg:repo1.maven.org:com.google.code.findbugs:jsr305: {repo: "https://github.com/findbugsproject/findbugs", check: true}
+pkg:repo1.maven.org:com.googlecode.json-simple:json-simple: {repo: "https://github.com/fangyidong/json-simple"}
+pkg:repo1.maven.org:com.jcraft:jsch: {exclude: "no public repository for the original JSch (development continued in a fork)", check: true}
+pkg:repo1.maven.org:com.sun.jersey:jersey-client: {repo: "https://github.com/javaee/jersey-1.x"}
+pkg:repo1.maven.org:com.sun.jersey:jersey-core: {repo: "https://github.com/javaee/jersey-1.x"}
+pkg:repo1.maven.org:com.sun.jersey:jersey-server: {repo: "https://github.com/javaee/jersey-1.x"}
+pkg:repo1.maven.org:commons-collections:commons-collections: {repo: "https://github.com/apache/commons-collections"}
+pkg:repo1.maven.org:commons-configuration:commons-configuration: {repo: "https://github.com/apache/commons-configuration"}
+pkg:repo1.maven.org:commons-dbcp:commons-dbcp: {repo: "https://github.com/apache/commons-dbcp"}
+pkg:repo1.maven.org:commons-digester:commons-digester: {repo: "https://github.com/apache/commons-digester"}
+pkg:repo1.maven.org:commons-lang:commons-lang: {repo: "https://github.com/apache/commons-lang"}
+pkg:repo1.maven.org:commons-pool:commons-pool: {repo: "https://github.com/apache/commons-pool"}
+pkg:repo1.maven.org:dom4j:dom4j: {repo: "https://github.com/dom4j/dom4j"}
+pkg:repo1.maven.org:javax.ws.rs:jsr311-api: {repo: "https://github.com/javaee/jsr311"}
+pkg:repo1.maven.org:log4j:log4j: {repo: "https://github.com/apache/logging-log4j2"}  # Log4j 1, same Apache Logging project
+pkg:repo1.maven.org:net.sf.opencsv:opencsv: {repo: "https://git.code.sf.net/p/opencsv/source", check: true}
+pkg:repo1.maven.org:org.apache.hadoop:hadoop-client: {repo: "https://github.com/apache/hadoop"}
+pkg:repo1.maven.org:org.apache.hadoop:hadoop-common: {repo: "https://github.com/apache/hadoop"}
+pkg:repo1.maven.org:org.apache.hadoop:hadoop-mapreduce-client-core: {repo: "https://github.com/apache/hadoop"}
+pkg:repo1.maven.org:org.apache.httpcomponents:httpasyncclient: {repo: "https://github.com/apache/httpcomponents-client"}
+pkg:repo1.maven.org:org.apache.poi:poi: {repo: "https://github.com/apache/poi"}
+pkg:repo1.maven.org:org.apache.poi:poi-ooxml: {repo: "https://github.com/apache/poi"}
+pkg:repo1.maven.org:org.apache.poi:poi-ooxml-schemas: {repo: "https://github.com/apache/poi"}
+pkg:repo1.maven.org:org.apache.tomcat.embed:tomcat-embed-core: {project: tomcat}
+pkg:repo1.maven.org:org.apache.velocity:velocity: {repo: "https://github.com/apache/velocity-engine"}
+pkg:repo1.maven.org:org.apache.xmlbeans:xmlbeans: {repo: "https://github.com/apache/xmlbeans"}
+pkg:repo1.maven.org:org.eclipse.jgit:org.eclipse.jgit: {repo: "https://git.eclipse.org/r/jgit/jgit", mirror: "https://github.com/eclipse-jgit/jgit"}

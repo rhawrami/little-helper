@@ -1,0 +1,2616 @@
+{
+  "source": "debian_upstream",
+  "run_id": "20261119T014621Z",
+  "entries": [
+    {
+      "url": "https://sources.debian.org/data/main/a/accountsservice/26.27.3-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/accountsservice.yaml",
+      "retrieved_at": "2026-11-19T01:46:21+00:00",
+      "bytes": 328,
+      "sha256": "ceead8a22353bcd13a8342bb3cfd7ae363421db07aa537c1ae16b4fe17c3969a",
+      "key": "accountsservice",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/acl/2.4.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/acl.yaml",
+      "retrieved_at": "2026-11-19T01:46:22+00:00",
+      "bytes": 247,
+      "sha256": "13f8411bc581a7be716e52a6e5d6fef09505d153ea6a2ad81de892642dd21bf0",
+      "key": "acl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/alsa-lib/1.2.16.1-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/alsa-lib.yaml",
+      "retrieved_at": "2026-11-19T01:46:23+00:00",
+      "bytes": 246,
+      "sha256": "3140b11e5e491939906795a08dbfe17260af4e0e158d03d87169d3f5c26966aa",
+      "key": "alsa-lib",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/ant/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/ant.none",
+      "retrieved_at": "2026-11-19T01:46:23+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "ant",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/aom/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/aom.none",
+      "retrieved_at": "2026-11-19T01:46:23+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "aom",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/apparmor/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/apparmor.none",
+      "retrieved_at": "2026-11-19T01:46:24+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "apparmor",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/appstream/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/appstream.none",
+      "retrieved_at": "2026-11-19T01:46:24+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "appstream",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/apr-util/1.6.6-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/apr-util.yaml",
+      "retrieved_at": "2026-11-19T01:46:25+00:00",
+      "bytes": 120,
+      "sha256": "51bdfeaa2b2846fddd251f23856ba5888111bf74d9f4afeeca5118b4b7c565fb",
+      "key": "apr-util",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/aspell/0.60.8.3-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/aspell.yaml",
+      "retrieved_at": "2026-11-19T01:46:25+00:00",
+      "bytes": 170,
+      "sha256": "fe6dcfa90505a18a4eb4d600b6950a6970a691265c3f0abd8b7b783ef4cfb7ed",
+      "key": "aspell",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/aspell-en/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/aspell-en.none",
+      "retrieved_at": "2026-11-19T01:46:26+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "aspell-en",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/at-spi2-core/2.62.1-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/at-spi2-core.yaml",
+      "retrieved_at": "2026-11-19T01:46:27+00:00",
+      "bytes": 263,
+      "sha256": "720f0f84a755a9da0e8ce06b5f81925fa1ca9a7a4e4d8fc9d78cd0166e204452",
+      "key": "at-spi2-core",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/attr/1%3A2.6.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/attr.yaml",
+      "retrieved_at": "2026-11-19T01:46:27+00:00",
+      "bytes": 251,
+      "sha256": "279bb0e5747cba77042cab7a7f4c4808f01b0415bf9f07715285dafe92b993b5",
+      "key": "attr",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/audit/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/audit.none",
+      "retrieved_at": "2026-11-19T01:46:28+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "audit",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/autoconf/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/autoconf.none",
+      "retrieved_at": "2026-11-19T01:46:28+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "autoconf",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/autoconf2.69/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/autoconf2.69.none",
+      "retrieved_at": "2026-11-19T01:46:29+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "autoconf2.69",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/automake/1%3A1.20-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/automake.yaml",
+      "retrieved_at": "2026-11-19T01:46:29+00:00",
+      "bytes": 162,
+      "sha256": "deb2873b90ef8b491a650c677ffecbf579b19e7256b07b739484e844115fa885",
+      "key": "automake",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/a/avahi/0.8-18/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/avahi.yaml",
+      "retrieved_at": "2026-11-19T01:46:30+00:00",
+      "bytes": 280,
+      "sha256": "4f4e73e408440f3ac577748ebd3bee94e2c2d7b6e60fe442b20d4f1dfbda9c19",
+      "key": "avahi",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/bc/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/bc.none",
+      "retrieved_at": "2026-11-19T01:46:30+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "bc",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/b/beautifulsoup4/4.15.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/beautifulsoup4.yaml",
+      "retrieved_at": "2026-11-19T01:46:31+00:00",
+      "bytes": 481,
+      "sha256": "e06bb5a7c306eb8d71f469ad0ba0b34ba0ab55e02fdc0a9a19ad27c370cdde93",
+      "key": "beautifulsoup4",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/bind9/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/bind9.none",
+      "retrieved_at": "2026-11-19T01:46:31+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "bind9",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/bison/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/bison.none",
+      "retrieved_at": "2026-11-19T01:46:32+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "bison",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/b/bluez/5.88-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/bluez.yaml",
+      "retrieved_at": "2026-11-19T01:46:32+00:00",
+      "bytes": 182,
+      "sha256": "0f0d997918f6e3e883c3d153aa86a1bcad5f795fc19ce808de179cde216ec2c7",
+      "key": "bluez",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/bzip2/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/bzip2.none",
+      "retrieved_at": "2026-11-19T01:46:33+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "bzip2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/c/cairo/1.18.6-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/cairo.yaml",
+      "retrieved_at": "2026-11-19T01:46:33+00:00",
+      "bytes": 338,
+      "sha256": "e79f4e42ffd6f38ba043db3b003de815054d8267f0b87d54a1677887e837c61a",
+      "key": "cairo",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/c/colord/1.4.8-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/colord.yaml",
+      "retrieved_at": "2026-11-19T01:46:34+00:00",
+      "bytes": 219,
+      "sha256": "487525b431a58f086f1443c57dcff06f6d52dfbf12480f3545bdb4bc0b6fe728",
+      "key": "colord",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/cpio/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/cpio.none",
+      "retrieved_at": "2026-11-19T01:46:34+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "cpio",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/c/cppcheck/2.22.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/cppcheck.yaml",
+      "retrieved_at": "2026-11-19T01:46:35+00:00",
+      "bytes": 172,
+      "sha256": "671eee9d5cef669bee586f3b270c25383ead44376026d682e415d7fdfdf76d99",
+      "key": "cppcheck",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/c/cups-filters/1.28.17-7/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/cups-filters.yaml",
+      "retrieved_at": "2026-11-19T01:46:36+00:00",
+      "bytes": 259,
+      "sha256": "05199b6557058579c66d433041f6ae04914e5d382599d8663ba17a4ddfae125f",
+      "key": "cups-filters",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/c/cyrus-sasl2/2.1.28%2Bdfsg1-12/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/cyrus-sasl2.yaml",
+      "retrieved_at": "2026-11-19T01:46:36+00:00",
+      "bytes": 239,
+      "sha256": "0717907ba8a481c095505ec8d369e92a869020db77bc34ff7c4505e9746c4824",
+      "key": "cyrus-sasl2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/c/cython/3.3.1%2Bdfsg-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/cython.yaml",
+      "retrieved_at": "2026-11-19T01:46:37+00:00",
+      "bytes": 518,
+      "sha256": "e72f715205447350ffc1a2ae5cd13d3024827126a564086a77a250d28e8158ad",
+      "key": "cython",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/dash/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/dash.none",
+      "retrieved_at": "2026-11-19T01:46:37+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "dash",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/d/dav1d/1.5.4-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/dav1d.yaml",
+      "retrieved_at": "2026-11-19T01:46:38+00:00",
+      "bytes": 335,
+      "sha256": "392cd7deb8cb8b2ac4c78409707decd9b2549aff12c5910e78232493acfb905d",
+      "key": "dav1d",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/db5.3/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/db5.3.none",
+      "retrieved_at": "2026-11-19T01:46:38+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "db5.3",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/d/dbus/1.16.4-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/dbus.yaml",
+      "retrieved_at": "2026-11-19T01:46:39+00:00",
+      "bytes": 308,
+      "sha256": "268bd304cc21f019b5912608796ff0110e3cea8b5a09607467c20ffeb2dbf263",
+      "key": "dbus",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/d/dconf/51.0-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/dconf.yaml",
+      "retrieved_at": "2026-11-19T01:46:39+00:00",
+      "bytes": 336,
+      "sha256": "5c4369762da42f8e4f5826d4cd768b65a3fcb4bb5dee48d8ca2f9fbca2e848be",
+      "key": "dconf",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/dejagnu/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/dejagnu.none",
+      "retrieved_at": "2026-11-19T01:46:40+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "dejagnu",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/d/desktop-file-utils/0.28-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/desktop-file-utils.yaml",
+      "retrieved_at": "2026-11-19T01:46:40+00:00",
+      "bytes": 299,
+      "sha256": "30f04f2ffa47913de5b99b65daac1eb869e8da1b3dde6eb8c3a4d73f1cfeac02",
+      "key": "desktop-file-utils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/d/diffutils/1%3A3.12-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/diffutils.yaml",
+      "retrieved_at": "2026-11-19T01:46:41+00:00",
+      "bytes": 125,
+      "sha256": "831646eeae4de400f75721896aa9f2b7f06943ea6444d504a33bb95ff4bf4522",
+      "key": "diffutils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/d/doxygen/1.17.0%2Bds-1.1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/doxygen.yaml",
+      "retrieved_at": "2026-11-19T01:46:41+00:00",
+      "bytes": 223,
+      "sha256": "b9acd9e1f594bd4cb27e9ea2f32b7edd512d3bcae7be6fc2afeefce969e9804a",
+      "key": "doxygen",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/e2fsprogs/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/e2fsprogs.none",
+      "retrieved_at": "2026-11-19T01:46:42+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "e2fsprogs",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/elfutils/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/elfutils.none",
+      "retrieved_at": "2026-11-19T01:46:42+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "elfutils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/emacs/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/emacs.none",
+      "retrieved_at": "2026-11-19T01:46:43+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "emacs",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/emacsen-common/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/emacsen-common.none",
+      "retrieved_at": "2026-11-19T01:46:43+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "emacsen-common",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/fakeroot/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/fakeroot.none",
+      "retrieved_at": "2026-11-19T01:46:44+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "fakeroot",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/f/fftw3/3.3.11-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/fftw3.yaml",
+      "retrieved_at": "2026-11-19T01:46:44+00:00",
+      "bytes": 764,
+      "sha256": "ecea1d54d0bffb8085e4adbb5095eb6095854d651d2a222d4b95991556f31192",
+      "key": "fftw3",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/f/file/1%3A5.47-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/file.yaml",
+      "retrieved_at": "2026-11-19T01:46:45+00:00",
+      "bytes": 203,
+      "sha256": "e623bad48adda6d7cd0d7de4e633ba1631b48958f806c016bf84db30df9249d7",
+      "key": "file",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/findutils/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/findutils.none",
+      "retrieved_at": "2026-11-19T01:46:45+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "findutils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/f/fontconfig/2.17.1-5/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/fontconfig.yaml",
+      "retrieved_at": "2026-11-19T01:46:46+00:00",
+      "bytes": 312,
+      "sha256": "6bb1519e5495d8c1f06d0a9c1eeea27a0d80e841eb5275fb386f9428dd339336",
+      "key": "fontconfig",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/fonts-dejavu/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/fonts-dejavu.none",
+      "retrieved_at": "2026-11-19T01:46:46+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "fonts-dejavu",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/fonts-liberation/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/fonts-liberation.none",
+      "retrieved_at": "2026-11-19T01:46:47+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "fonts-liberation",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/fonts-noto/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/fonts-noto.none",
+      "retrieved_at": "2026-11-19T01:46:47+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "fonts-noto",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/f/fribidi/1.0.16-5/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/fribidi.yaml",
+      "retrieved_at": "2026-11-19T01:46:48+00:00",
+      "bytes": 244,
+      "sha256": "c21d29d1bf992ac6512ba225d03dca58e51f36204734f8bd0083751498df3ee3",
+      "key": "fribidi",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gawk/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gawk.none",
+      "retrieved_at": "2026-11-19T01:46:48+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gawk",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gcr/3.41.2-6/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gcr.yaml",
+      "retrieved_at": "2026-11-19T01:46:49+00:00",
+      "bytes": 227,
+      "sha256": "9363801850d3da09795f8c639948236742ce635a22e0d65ae36ec5ed3ec5c318",
+      "key": "gcr",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gcr4/4.4.1-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gcr4.yaml",
+      "retrieved_at": "2026-11-19T01:46:49+00:00",
+      "bytes": 300,
+      "sha256": "b74574b27159b369be1c1f9e9752580e0da446c180371286f957cc92b32ef45e",
+      "key": "gcr4",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gdb/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gdb.none",
+      "retrieved_at": "2026-11-19T01:46:50+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gdb",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gdbm/1.26-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gdbm.yaml",
+      "retrieved_at": "2026-11-19T01:46:51+00:00",
+      "bytes": 145,
+      "sha256": "fbc5f305c4669e84a61555e9070361b4ba28727db10761c765a698c068e1bf8c",
+      "key": "gdbm",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gdk-pixbuf/2.44.8%2Bdfsg-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gdk-pixbuf.yaml",
+      "retrieved_at": "2026-11-19T01:46:51+00:00",
+      "bytes": 343,
+      "sha256": "3f4c118594029dc084042d92002b07312145f71ee5a5feb01b0ef9aa0d412556",
+      "key": "gdk-pixbuf",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gettext/1.0-5/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gettext.yaml",
+      "retrieved_at": "2026-11-19T01:46:52+00:00",
+      "bytes": 115,
+      "sha256": "a9e5124bd03e482918f03f122188843546590cdd059f51bed91b036b05767ae0",
+      "key": "gettext",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/ghostscript/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/ghostscript.none",
+      "retrieved_at": "2026-11-19T01:46:52+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "ghostscript",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/giflib/6.1.3-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/giflib.yaml",
+      "retrieved_at": "2026-11-19T01:46:53+00:00",
+      "bytes": 201,
+      "sha256": "41f98c9abeb922184b8983ad2c5156a6f5fb1c2736781636ddc1b07c5ef810da",
+      "key": "giflib",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/glib-networking/2.90.0-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/glib-networking.yaml",
+      "retrieved_at": "2026-11-19T01:46:53+00:00",
+      "bytes": 348,
+      "sha256": "c8c56e16af0cfa01776b8e0c4c66068643a067bb0749c40bc3c30c2868cbaca9",
+      "key": "glib-networking",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gmp/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gmp.none",
+      "retrieved_at": "2026-11-19T01:46:54+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gmp",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gnome-desktop/51.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gnome-desktop.yaml",
+      "retrieved_at": "2026-11-19T01:46:54+00:00",
+      "bytes": 355,
+      "sha256": "eadeaf3386fe8b6f79143f106264811cb7135c80bcc1a64559d86d5113a08537",
+      "key": "gnome-desktop",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gnupg2/2.4.9-8/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gnupg2.yaml",
+      "retrieved_at": "2026-11-19T01:46:55+00:00",
+      "bytes": 219,
+      "sha256": "3c035f65c5371e298835e011652953b8510a7169c2c5ade9abdae6797bd86cca",
+      "key": "gnupg2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gnutls28/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gnutls28.none",
+      "retrieved_at": "2026-11-19T01:46:55+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gnutls28",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gobject-introspection/1.86.0-8/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gobject-introspection.yaml",
+      "retrieved_at": "2026-11-19T01:46:56+00:00",
+      "bytes": 372,
+      "sha256": "15434af867a0a3b659fb79a0fd78c5779f4ffe9d9a0953022a3baff2300474e4",
+      "key": "gobject-introspection",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gperf/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gperf.none",
+      "retrieved_at": "2026-11-19T01:46:56+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gperf",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gpm/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gpm.none",
+      "retrieved_at": "2026-11-19T01:46:57+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gpm",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/graphene/1.10.8-5/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/graphene.yaml",
+      "retrieved_at": "2026-11-19T01:46:57+00:00",
+      "bytes": 223,
+      "sha256": "2f09db58de7561fbff65087672cd46c615e2007f234bc315576a78d2666deb71",
+      "key": "graphene",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/graphviz/16.1.1-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/graphviz.yaml",
+      "retrieved_at": "2026-11-19T01:46:58+00:00",
+      "bytes": 329,
+      "sha256": "4e84c0c96f0218b437431dca41b526faabd567a888340ec596a78a722ae47169",
+      "key": "graphviz",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/grep/3.12-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/grep.yaml",
+      "retrieved_at": "2026-11-19T01:46:58+00:00",
+      "bytes": 133,
+      "sha256": "74c8e0335f7e7148b13d36100739c31d82ca2e381fb88ea84b764c1ae8912b7c",
+      "key": "grep",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/groff/1.25.0-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/groff.yaml",
+      "retrieved_at": "2026-11-19T01:46:59+00:00",
+      "bytes": 182,
+      "sha256": "19e4002663e3420e80413cb89b80955d0388af0164c4d5f76a7932993e78133c",
+      "key": "groff",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/grub2/2.16-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/grub2.yaml",
+      "retrieved_at": "2026-11-19T01:46:59+00:00",
+      "bytes": 149,
+      "sha256": "2bd4f506ef2abc5b98a25ba385c529a58d46bb67ce13efc9de41f5d6617d69f5",
+      "key": "grub2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gsl/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gsl.none",
+      "retrieved_at": "2026-11-19T01:47:00+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gsl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gst-plugins-bad1.0/1.29.2-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gst-plugins-bad1.0.yaml",
+      "retrieved_at": "2026-11-19T01:47:00+00:00",
+      "bytes": 316,
+      "sha256": "dc8619c1467fc4efcbeaa4b01f47cbe5469879c0ea1f08986626841af3aba2e3",
+      "key": "gst-plugins-bad1.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gst-plugins-base1.0/1.29.2-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gst-plugins-base1.0.yaml",
+      "retrieved_at": "2026-11-19T01:47:01+00:00",
+      "bytes": 287,
+      "sha256": "b762113e82b5d877bfae9e75e8ab68f342ab8408c7b97b2a160def37fbf0ed55",
+      "key": "gst-plugins-base1.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gtk%2B2.0/2.24.33-10/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gtk+2.0.yaml",
+      "retrieved_at": "2026-11-19T01:47:02+00:00",
+      "bytes": 377,
+      "sha256": "c412d556662e454ff4446fda93864b652f65746f226e2cb6b72309255c3932d5",
+      "key": "gtk+2.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gtk%2B3.0/3.24.52-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gtk+3.0.yaml",
+      "retrieved_at": "2026-11-19T01:47:02+00:00",
+      "bytes": 456,
+      "sha256": "c531ee1bc0046c73d3b4c5a06095457a4388fdcf08f1523a221b7dc5353268a5",
+      "key": "gtk+3.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/g/gtk4/4.24.1%2Bds-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/gtk4.yaml",
+      "retrieved_at": "2026-11-19T01:47:03+00:00",
+      "bytes": 470,
+      "sha256": "b68027eedb54ef267aa4f033657ec24130d7e46478bc3191184459be782fe725",
+      "key": "gtk4",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/guile-3.0/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/guile-3.0.none",
+      "retrieved_at": "2026-11-19T01:47:03+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "guile-3.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/gzip/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/gzip.none",
+      "retrieved_at": "2026-11-19T01:47:04+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "gzip",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/haskell-pandoc/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/haskell-pandoc.none",
+      "retrieved_at": "2026-11-19T01:47:04+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "haskell-pandoc",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/help2man/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/help2man.none",
+      "retrieved_at": "2026-11-19T01:47:05+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "help2man",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/h/hicolor-icon-theme/0.18-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/hicolor-icon-theme.yaml",
+      "retrieved_at": "2026-11-19T01:47:05+00:00",
+      "bytes": 303,
+      "sha256": "121cef7aab8a392db0d850a9b01164898da3203ca8cf4453bf575504f79eec41",
+      "key": "hicolor-icon-theme",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/hostname/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/hostname.none",
+      "retrieved_at": "2026-11-19T01:47:06+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "hostname",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/h/hunspell/1.7.6-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/hunspell.yaml",
+      "retrieved_at": "2026-11-19T01:47:06+00:00",
+      "bytes": 227,
+      "sha256": "a547e12544455fd84016a5979a7acdeb608e4ad905f95a294418411cd4cf6258",
+      "key": "hunspell",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/i/iproute2/7.3.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/iproute2.yaml",
+      "retrieved_at": "2026-11-19T01:47:07+00:00",
+      "bytes": 153,
+      "sha256": "380754be7b1375f8ecab5098593ed91b062463575b49abf42e7b8afd78f1f552",
+      "key": "iproute2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/i/iptables/1.8.13-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/iptables.yaml",
+      "retrieved_at": "2026-11-19T01:47:07+00:00",
+      "bytes": 91,
+      "sha256": "e4237c341ec59392dcd0aabaeab5879085c8e5408ddb05c85ef699c70a59d6f6",
+      "key": "iptables",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/isl/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/isl.none",
+      "retrieved_at": "2026-11-19T01:47:08+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "isl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/j/jack-audio-connection-kit/1%3A0.126.0-7/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/jack-audio-connection-kit.yaml",
+      "retrieved_at": "2026-11-19T01:47:08+00:00",
+      "bytes": 235,
+      "sha256": "3d6388e7f85c907284b2fec6e8d1c511263b82a7595fac4bd8a5b72f903b9ca9",
+      "key": "jack-audio-connection-kit",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/j/jackd2/1.9.22~dfsg-6/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/jackd2.yaml",
+      "retrieved_at": "2026-11-19T01:47:09+00:00",
+      "bytes": 235,
+      "sha256": "58f94b4cd5c22fa1659ea94d5581172d6e32df710fa9ebafb8b24c9806cea70f",
+      "key": "jackd2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/j/jansson/2.15.1-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/jansson.yaml",
+      "retrieved_at": "2026-11-19T01:47:09+00:00",
+      "bytes": 298,
+      "sha256": "cff3bd5f0f92c2ce6c401cf49d459d001ee60a4ef6b088ec0c131ee9eaa0efd0",
+      "key": "jansson",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/java-common/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/java-common.none",
+      "retrieved_at": "2026-11-19T01:47:10+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "java-common",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/jbigkit/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/jbigkit.none",
+      "retrieved_at": "2026-11-19T01:47:11+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "jbigkit",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/j/jinja2/3.1.6-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/jinja2.yaml",
+      "retrieved_at": "2026-11-19T01:47:11+00:00",
+      "bytes": 221,
+      "sha256": "2289a4e403bd22be9b766607c4dc3e19bc9e47484b8c53ad5501227457924398",
+      "key": "jinja2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/j/jq/1.8.2-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/jq.yaml",
+      "retrieved_at": "2026-11-19T01:47:12+00:00",
+      "bytes": 192,
+      "sha256": "6abe17d7c96b22e53c22c8b53adf42fede26b714f5fec12985bceb7b5ebde266",
+      "key": "jq",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/j/json-glib/1.10.8%2Bds-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/json-glib.yaml",
+      "retrieved_at": "2026-11-19T01:47:12+00:00",
+      "bytes": 252,
+      "sha256": "a31dee474a77ae8fcc07799905e831d825489620b898018969cb979114667b65",
+      "key": "json-glib",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/keyutils/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/keyutils.none",
+      "retrieved_at": "2026-11-19T01:47:13+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "keyutils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/k/kmod/34.3-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/kmod.yaml",
+      "retrieved_at": "2026-11-19T01:47:13+00:00",
+      "bytes": 265,
+      "sha256": "dab32d92131d98c6f133b91fd424c33cd73916fafa689a098b3d60616f4413f0",
+      "key": "kmod",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/l/lame/4.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/lame.yaml",
+      "retrieved_at": "2026-11-19T01:47:14+00:00",
+      "bytes": 69,
+      "sha256": "3e65a6f5b6e2d3ace96046e23b03984a061e021e56f15f26e5671591a7f6ef9d",
+      "key": "lame",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/lcms2/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/lcms2.none",
+      "retrieved_at": "2026-11-19T01:47:14+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "lcms2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/less/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/less.none",
+      "retrieved_at": "2026-11-19T01:47:15+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "less",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libb/libbpf/1.8.0-1~exp1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libbpf.yaml",
+      "retrieved_at": "2026-11-19T01:47:15+00:00",
+      "bytes": 215,
+      "sha256": "b88639a33b139bc2e4192669eedcceba42bbe66ed3f22bee645a845e60dfb1d3",
+      "key": "libbpf",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libb/libbsd/0.12.2-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libbsd.yaml",
+      "retrieved_at": "2026-11-19T01:47:16+00:00",
+      "bytes": 263,
+      "sha256": "a896d6352d43cb6f687ea71790bce75a5cc703639b4cb6391be6e8350e2907f6",
+      "key": "libbsd",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libc/libcanberra/0.30-20/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libcanberra.yaml",
+      "retrieved_at": "2026-11-19T01:47:17+00:00",
+      "bytes": 18,
+      "sha256": "66aabd2747ec485089208fdfe9f55546e677e85b384aaf905538b4ab50df52f8",
+      "key": "libcanberra",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libc/libcap-ng/0.9.6-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libcap-ng.yaml",
+      "retrieved_at": "2026-11-19T01:47:17+00:00",
+      "bytes": 239,
+      "sha256": "01cebfd1cb790d5d09f0e3b2e12550606ab6b125bcb1dd7b035044c104113a53",
+      "key": "libcap-ng",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libcap2/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libcap2.none",
+      "retrieved_at": "2026-11-19T01:47:18+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libcap2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libc/libclone-perl/0.51-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libclone-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:19+00:00",
+      "bytes": 287,
+      "sha256": "5e592944850975f0dac2e0be690cb78988fe050a0bbb967ec2823a5a2b358bb0",
+      "key": "libclone-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libconfig/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libconfig.none",
+      "retrieved_at": "2026-11-19T01:47:19+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libconfig",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libd/libdatrie/0.2.14-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libdatrie.yaml",
+      "retrieved_at": "2026-11-19T01:47:20+00:00",
+      "bytes": 215,
+      "sha256": "c31374bf87d719690f39cc7e7c2913103fb5e015da134ad95cf0c48a1ab5468f",
+      "key": "libdatrie",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libedit/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libedit.none",
+      "retrieved_at": "2026-11-19T01:47:20+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libedit",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libe/liberror-perl/0.17031-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/liberror-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:20+00:00",
+      "bytes": 261,
+      "sha256": "751d0773fef8e2ed0a9f1581c3e95b1069342c95599b08d23729034ce8ae3c57",
+      "key": "liberror-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libgd2/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libgd2.none",
+      "retrieved_at": "2026-11-19T01:47:21+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libgd2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libglu/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libglu.none",
+      "retrieved_at": "2026-11-19T01:47:21+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libglu",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libg/libgpg-error/1.61-5/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libgpg-error.yaml",
+      "retrieved_at": "2026-11-19T01:47:22+00:00",
+      "bytes": 233,
+      "sha256": "6d0f727a9bbc8c1f3c0a33e33f952decb57a7b4c0dbe9b64266e03b5379d11d1",
+      "key": "libgpg-error",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libh/libheif/1.23.7-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libheif.yaml",
+      "retrieved_at": "2026-11-19T01:47:22+00:00",
+      "bytes": 235,
+      "sha256": "fce36ba23abea659829028ae64f449115e318d6945173509aae544276c69388e",
+      "key": "libheif",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libh/libhtml-parser-perl/3.86-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libhtml-parser-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:23+00:00",
+      "bytes": 269,
+      "sha256": "f2ed37c0bb74fc0dfcd6862dbdd61c0821cf4a21e63e9808f53847591de73bf0",
+      "key": "libhtml-parser-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libh/libhtml-tagset-perl/3.24-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libhtml-tagset-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:24+00:00",
+      "bytes": 269,
+      "sha256": "6f7c674b52e9c6739b0c5117ae5098be0d14b2909ed59374e60255a8da261f1c",
+      "key": "libhtml-tagset-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libh/libhttp-date-perl/6.08-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libhttp-date-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:24+00:00",
+      "bytes": 261,
+      "sha256": "4e0b5f2af1f6286a8da323908bb686b3357b3dd8f57f4be6d01f1f0401832d67",
+      "key": "libhttp-date-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libh/libhttp-message-perl/7.04-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libhttp-message-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:25+00:00",
+      "bytes": 273,
+      "sha256": "7dadfa2ac60960d0bce38802548e34c323383162e5a221304b0d4f125db06b63",
+      "key": "libhttp-message-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libice/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libice.none",
+      "retrieved_at": "2026-11-19T01:47:25+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libice",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libi/libidn2/2.3.8-5/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libidn2.yaml",
+      "retrieved_at": "2026-11-19T01:47:26+00:00",
+      "bytes": 260,
+      "sha256": "bafb1273dd6f327733d3d44142b22d4d80b9edba69d065b560e40ef575269e4a",
+      "key": "libidn2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libi/libio-socket-ssl-perl/2.099-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libio-socket-ssl-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:26+00:00",
+      "bytes": 265,
+      "sha256": "a564ade8805afc5272fdbf10abc78abf3180f0f4e22cad04e174b7b64b43aa14",
+      "key": "libio-socket-ssl-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libj/libjson-perl/4.10000-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libjson-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:27+00:00",
+      "bytes": 225,
+      "sha256": "b9b6f98ba3fbc04cfb11f84eb22fe6df050b83ad67b28aa6efa353d0360c37a7",
+      "key": "libjson-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libm/libmbim/1.34.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libmbim.yaml",
+      "retrieved_at": "2026-11-19T01:47:28+00:00",
+      "bytes": 308,
+      "sha256": "3f01ce4bd0f1ec773eb1e5891bcb8d8ee91f599a6edce3deb63a211c582a940f",
+      "key": "libmbim",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libm/libmd/1.3.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libmd.yaml",
+      "retrieved_at": "2026-11-19T01:47:28+00:00",
+      "bytes": 259,
+      "sha256": "e34fa55f70fd82f69051eb8bd0288f7d055b84fa62b521ceb0d05b90b54e7ea3",
+      "key": "libmd",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libmnl/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libmnl.none",
+      "retrieved_at": "2026-11-19T01:47:29+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libmnl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libm/libmodule-build-perl/0.423400-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libmodule-build-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:29+00:00",
+      "bytes": 305,
+      "sha256": "5d46fb0e36001454fe00ec78156c36879a9268038a4537430d215dd7737ca641",
+      "key": "libmodule-build-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libm/libmtp/1.1.23-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libmtp.yaml",
+      "retrieved_at": "2026-11-19T01:47:30+00:00",
+      "bytes": 166,
+      "sha256": "3bf07e432260c341b9f86c1476450fa857f56781729eef631ba2b5ce6228537e",
+      "key": "libmtp",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libn/libnotify/0.8.9-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libnotify.yaml",
+      "retrieved_at": "2026-11-19T01:47:31+00:00",
+      "bytes": 324,
+      "sha256": "f775afb0df7030e9ce88097a543c381a86d1e005616c15deb128f48727ba21e1",
+      "key": "libnotify",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libogg/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libogg.none",
+      "retrieved_at": "2026-11-19T01:47:31+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libogg",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libp/libpcap/1.11.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libpcap.yaml",
+      "retrieved_at": "2026-11-19T01:47:32+00:00",
+      "bytes": 425,
+      "sha256": "959263f62f1b74b8b5435adedbbc636f30b362d6f94784a257360c08871e8ad1",
+      "key": "libpcap",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libpciaccess/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libpciaccess.none",
+      "retrieved_at": "2026-11-19T01:47:32+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libpciaccess",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libp/libpipeline/1.5.8-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libpipeline.yaml",
+      "retrieved_at": "2026-11-19T01:47:33+00:00",
+      "bytes": 382,
+      "sha256": "03dee8a28f8417c8d38450a4226a1afc6195ca6f05955e282e9cc20de3b2d96b",
+      "key": "libpipeline",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libq/libqmi/1.38.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libqmi.yaml",
+      "retrieved_at": "2026-11-19T01:47:33+00:00",
+      "bytes": 304,
+      "sha256": "58f5df8213ca1a46450a43a7eb00cde5739596191de6755c9a189ce43c363c0d",
+      "key": "libqmi",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libr/librsvg/2.63.4%2Bdfsg-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/librsvg.yaml",
+      "retrieved_at": "2026-11-19T01:47:34+00:00",
+      "bytes": 344,
+      "sha256": "5abdaf4be5eb274823caed4faa23812a01fadc4de679d70434086848020cf1a9",
+      "key": "librsvg",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libsamplerate/0.2.2-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libsamplerate.yaml",
+      "retrieved_at": "2026-11-19T01:47:34+00:00",
+      "bytes": 250,
+      "sha256": "0f8170cafc53019d1289bd19421064f96bb1aa8e3a92fab4c444cfd42b2025dd",
+      "key": "libsamplerate",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libsecret/0.21.8.2-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libsecret.yaml",
+      "retrieved_at": "2026-11-19T01:47:35+00:00",
+      "bytes": 251,
+      "sha256": "73fa7311aae53308c3913666c7e5f95bf025cb984a6b2849e5e8bd8848b7a645",
+      "key": "libsecret",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libselinux/3.11-2.1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libselinux.yaml",
+      "retrieved_at": "2026-11-19T01:47:36+00:00",
+      "bytes": 247,
+      "sha256": "7b1d3d496c03b40041cab3978b00c840fd8de20d142691734eb05588bea502f3",
+      "key": "libselinux",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libsemanage/3.11-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libsemanage.yaml",
+      "retrieved_at": "2026-11-19T01:47:36+00:00",
+      "bytes": 247,
+      "sha256": "7b1d3d496c03b40041cab3978b00c840fd8de20d142691734eb05588bea502f3",
+      "key": "libsemanage",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libsepol/3.11-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libsepol.yaml",
+      "retrieved_at": "2026-11-19T01:47:37+00:00",
+      "bytes": 247,
+      "sha256": "7b1d3d496c03b40041cab3978b00c840fd8de20d142691734eb05588bea502f3",
+      "key": "libsepol",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libsigsegv/2.15-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libsigsegv.yaml",
+      "retrieved_at": "2026-11-19T01:47:37+00:00",
+      "bytes": 268,
+      "sha256": "ff711c5e39ca6ec23017d7969818449d12ff33085e5faa7bb3a8cc3affa954d3",
+      "key": "libsigsegv",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libsm/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libsm.none",
+      "retrieved_at": "2026-11-19T01:47:38+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libsm",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libsndfile/1.2.2-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libsndfile.yaml",
+      "retrieved_at": "2026-11-19T01:47:38+00:00",
+      "bytes": 223,
+      "sha256": "f323155745c828644451598dc7fee9760cf85cca9ce66ac0e8ad90afb9d50eaf",
+      "key": "libsndfile",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libsoup/3.8.1-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libsoup.yaml",
+      "retrieved_at": "2026-11-19T01:47:39+00:00",
+      "bytes": 316,
+      "sha256": "0721bc11df9515b78f8982df355f040f95585b1f3445e4f21dfb343f65727246",
+      "key": "libsoup",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libs/libssh2/1.11.1-6/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libssh2.yaml",
+      "retrieved_at": "2026-11-19T01:47:39+00:00",
+      "bytes": 219,
+      "sha256": "baadaa6db76d0a8666ba4806fdc35bb16d9c0d1c381d04b4c5de974c85edd739",
+      "key": "libssh2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libt/libtasn1-6/4.21.0-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libtasn1-6.yaml",
+      "retrieved_at": "2026-11-19T01:47:40+00:00",
+      "bytes": 258,
+      "sha256": "4d1f4d6f08ece5edfbaa79bad0eab48b315e64f4e8fecd4176427e496df56962",
+      "key": "libtasn1-6",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libt/libterm-readkey-perl/2.38-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libterm-readkey-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:40+00:00",
+      "bytes": 277,
+      "sha256": "de1fa151ccca5e5f21ee33e633f99b73c430dc021cfa7472dfe9cbf1cef83423",
+      "key": "libterm-readkey-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libt/libthai/0.1.30-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libthai.yaml",
+      "retrieved_at": "2026-11-19T01:47:41+00:00",
+      "bytes": 207,
+      "sha256": "2fe6bbc5938bb00fb93aa34caf8dc667b63d8ed482264f8af368dcc832d38487",
+      "key": "libthai",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libt/libtheora/1.2.0%2Bdfsg-6/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libtheora.yaml",
+      "retrieved_at": "2026-11-19T01:47:41+00:00",
+      "bytes": 227,
+      "sha256": "8d82956518db68f5a80563194901320d89b9bdae90c58162b82d788d5f0aa0a8",
+      "key": "libtheora",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libt/libtimedate-perl/2.3500-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libtimedate-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:42+00:00",
+      "bytes": 261,
+      "sha256": "b81fc435c00c9d38c4be2b5a6cd1d717f3fc3c56f0cb6da649f87aad6711b008",
+      "key": "libtimedate-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libt/libtirpc/1.3.7%2Bds-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libtirpc.yaml",
+      "retrieved_at": "2026-11-19T01:47:42+00:00",
+      "bytes": 108,
+      "sha256": "102afa0447a0ae682871e47b692b3c780ce6c0232d3ee18372cbb0939c95f71e",
+      "key": "libtirpc",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libtool/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libtool.none",
+      "retrieved_at": "2026-11-19T01:47:43+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libtool",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libt/libtry-tiny-perl/0.32-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libtry-tiny-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:43+00:00",
+      "bytes": 235,
+      "sha256": "0eae36c8df3ff4f817f2ace3174c48cb331f6e801f7d7102393e4c1dd8866037",
+      "key": "libtry-tiny-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libunistring/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libunistring.none",
+      "retrieved_at": "2026-11-19T01:47:44+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libunistring",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libu/liburi-perl/5.40-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/liburi-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:44+00:00",
+      "bytes": 237,
+      "sha256": "b5564be4739559cba71fffddda1597120bbb5980fca33c9090f3a521dad4ac3d",
+      "key": "liburi-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libusb-1.0/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libusb-1.0.none",
+      "retrieved_at": "2026-11-19T01:47:45+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libusb-1.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libv/libvdpau/1.5-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libvdpau.yaml",
+      "retrieved_at": "2026-11-19T01:47:45+00:00",
+      "bytes": 267,
+      "sha256": "6bd28915d8fdc7aac1a628ce56c8ff7c351f714bc9bc9c3cc99c0b844cacf77d",
+      "key": "libvdpau",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libv/libvorbis/1.3.7-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libvorbis.yaml",
+      "retrieved_at": "2026-11-19T01:47:46+00:00",
+      "bytes": 340,
+      "sha256": "134868f583c347b38a1b05c57eb9c5c38841649cf100ad6013f4c4f7dd384d6c",
+      "key": "libvorbis",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libv/libvpx/1.17.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libvpx.yaml",
+      "retrieved_at": "2026-11-19T01:47:47+00:00",
+      "bytes": 115,
+      "sha256": "d4937c6c7977501b48eaa4b74bb5e54eba40d951e31ad7ec9f0d1d481c7c19cb",
+      "key": "libvpx",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libw/libwww-perl/6.83-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libwww-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:47+00:00",
+      "bytes": 269,
+      "sha256": "36bed00ece84db5722dd1d5362ad8f67bd69792249286bd142abcda747367143",
+      "key": "libwww-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libx11/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libx11.none",
+      "retrieved_at": "2026-11-19T01:47:48+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libx11",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxau/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxau.none",
+      "retrieved_at": "2026-11-19T01:47:48+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxau",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxaw/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxaw.none",
+      "retrieved_at": "2026-11-19T01:47:49+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxaw",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxcb/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxcb.none",
+      "retrieved_at": "2026-11-19T01:47:49+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxcb",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxcomposite/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxcomposite.none",
+      "retrieved_at": "2026-11-19T01:47:50+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxcomposite",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libx/libxcrypt/1%3A4.5.2%2B20251210-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libxcrypt.yaml",
+      "retrieved_at": "2026-11-19T01:47:51+00:00",
+      "bytes": 235,
+      "sha256": "2dad4f8cf4381b21e1f979955c86ee9a11659dad5103b9528f6bd445bbe4a305",
+      "key": "libxcrypt",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxcursor/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxcursor.none",
+      "retrieved_at": "2026-11-19T01:47:51+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxcursor",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libx/libxdamage/1%3A1.1.7-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libxdamage.yaml",
+      "retrieved_at": "2026-11-19T01:47:52+00:00",
+      "bytes": 154,
+      "sha256": "a8085f29ab2704134682d775b17c694caefce166b1e1cf2d5881fd81b098bef5",
+      "key": "libxdamage",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxdmcp/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxdmcp.none",
+      "retrieved_at": "2026-11-19T01:47:52+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxdmcp",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libx/libxext/2%3A1.3.4-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libxext.yaml",
+      "retrieved_at": "2026-11-19T01:47:53+00:00",
+      "bytes": 275,
+      "sha256": "68920d840987fd669fc929749a215b6f8c3e3294261521f21449e16ed7f46b16",
+      "key": "libxext",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxfixes/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxfixes.none",
+      "retrieved_at": "2026-11-19T01:47:53+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxfixes",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libx/libxi/2%3A1.8.4-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libxi.yaml",
+      "retrieved_at": "2026-11-19T01:47:54+00:00",
+      "bytes": 267,
+      "sha256": "55a31811885b9a3f15bf66da7a0ea1d9a6f3d09ed7649a13511420538db629b0",
+      "key": "libxi",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxinerama/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxinerama.none",
+      "retrieved_at": "2026-11-19T01:47:54+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxinerama",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxkbcommon/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxkbcommon.none",
+      "retrieved_at": "2026-11-19T01:47:55+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxkbcommon",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libx/libxml-parser-perl/2.59-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libxml-parser-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:55+00:00",
+      "bytes": 352,
+      "sha256": "2e0430d4f36426fef92b5b25bcf86b39bfe6fc99d2b9412254162bbee2d75b8a",
+      "key": "libxml-parser-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxmu/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxmu.none",
+      "retrieved_at": "2026-11-19T01:47:56+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxmu",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxpm/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxpm.none",
+      "retrieved_at": "2026-11-19T01:47:56+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxpm",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/libx/libxrandr/2%3A1.5.4-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libxrandr.yaml",
+      "retrieved_at": "2026-11-19T01:47:57+00:00",
+      "bytes": 283,
+      "sha256": "0d11c967c5ffdf71c58e942b7602ed91edffa538f312740b795f45bc12da7a67",
+      "key": "libxrandr",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxrender/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxrender.none",
+      "retrieved_at": "2026-11-19T01:47:57+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxrender",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxt/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxt.none",
+      "retrieved_at": "2026-11-19T01:47:58+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxt",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxtst/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxtst.none",
+      "retrieved_at": "2026-11-19T01:47:58+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxtst",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/libxxf86vm/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/libxxf86vm.none",
+      "retrieved_at": "2026-11-19T01:47:58+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "libxxf86vm",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/liby/libyaml-tiny-perl/1.76-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/libyaml-tiny-perl.yaml",
+      "retrieved_at": "2026-11-19T01:47:59+00:00",
+      "bytes": 263,
+      "sha256": "b40394ef95972368093168b924079e7aaa0405cdb8ca76d339dd3f07cd2404c3",
+      "key": "libyaml-tiny-perl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/linux-base/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/linux-base.none",
+      "retrieved_at": "2026-11-19T01:47:59+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "linux-base",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/lmdb/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/lmdb.none",
+      "retrieved_at": "2026-11-19T01:48:00+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "lmdb",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/l/lsb-release-minimal/12.1-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/lsb-release-minimal.yaml",
+      "retrieved_at": "2026-11-19T01:48:00+00:00",
+      "bytes": 182,
+      "sha256": "ecf2b3a32d27c2cd1983fba3321d0a8d0a35b2daa42024cd49b8fab714e81a97",
+      "key": "lsb-release-minimal",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/lua5.1/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/lua5.1.none",
+      "retrieved_at": "2026-11-19T01:48:01+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "lua5.1",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/lua5.4/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/lua5.4.none",
+      "retrieved_at": "2026-11-19T01:48:01+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "lua5.4",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/lvm2/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/lvm2.none",
+      "retrieved_at": "2026-11-19T01:48:02+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "lvm2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/l/lynx/2.9.3-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/lynx.yaml",
+      "retrieved_at": "2026-11-19T01:48:02+00:00",
+      "bytes": 278,
+      "sha256": "86988951edcdfd4de22c47002069965767cdff6211b33cef9349e38af3d07db1",
+      "key": "lynx",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/lzo2/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/lzo2.none",
+      "retrieved_at": "2026-11-19T01:48:03+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "lzo2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/m/m4/1.4.21-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/m4.yaml",
+      "retrieved_at": "2026-11-19T01:48:03+00:00",
+      "bytes": 104,
+      "sha256": "ced7d5d2da1ef9ad299bf83fc528b6a173aba1bb6b84f448bc6bc3ad02cd5de8",
+      "key": "m4",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/m/man-db/2.13.3-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/man-db.yaml",
+      "retrieved_at": "2026-11-19T01:48:04+00:00",
+      "bytes": 332,
+      "sha256": "5a2aeddfd6afaf2cd4e7c26e489e0611a5446ec436576ac559ac544574c02821",
+      "key": "man-db",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/m/markupsafe/3.0.3-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/markupsafe.yaml",
+      "retrieved_at": "2026-11-19T01:48:04+00:00",
+      "bytes": 252,
+      "sha256": "106df8a3b527cddf9d30982f850980657e63ec0f5deb099740dc74eaa1986fd3",
+      "key": "markupsafe",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/m/mawk/1.3.4.20260302-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/mawk.yaml",
+      "retrieved_at": "2026-11-19T01:48:05+00:00",
+      "bytes": 336,
+      "sha256": "5e3058410b0279bd3125e8a9e4fd70af25a60de65e561926f57ffce9539e5eb6",
+      "key": "mawk",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/mercurial/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/mercurial.none",
+      "retrieved_at": "2026-11-19T01:48:05+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "mercurial",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/m/mesa/26.2.6-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/mesa.yaml",
+      "retrieved_at": "2026-11-19T01:48:06+00:00",
+      "bytes": 247,
+      "sha256": "cb841ce32c40f6de4ecf566e9bc720c14ef82bf27d730d3adc9803b3fd41e286",
+      "key": "mesa",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/mpclib3/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/mpclib3.none",
+      "retrieved_at": "2026-11-19T01:48:06+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "mpclib3",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/mpfr4/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/mpfr4.none",
+      "retrieved_at": "2026-11-19T01:48:07+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "mpfr4",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/nasm/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/nasm.none",
+      "retrieved_at": "2026-11-19T01:48:07+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "nasm",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/net-snmp/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/net-snmp.none",
+      "retrieved_at": "2026-11-19T01:48:08+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "net-snmp",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/netpbm-free/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/netpbm-free.none",
+      "retrieved_at": "2026-11-19T01:48:08+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "netpbm-free",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/nettle/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/nettle.none",
+      "retrieved_at": "2026-11-19T01:48:09+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "nettle",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/network-manager/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/network-manager.none",
+      "retrieved_at": "2026-11-19T01:48:09+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "network-manager",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/newt/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/newt.none",
+      "retrieved_at": "2026-11-19T01:48:10+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "newt",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/nftables/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/nftables.none",
+      "retrieved_at": "2026-11-19T01:48:10+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "nftables",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/n/node-jquery/3.7.1%2Bdfsg%2B~3.5.33-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/node-jquery.yaml",
+      "retrieved_at": "2026-11-19T01:48:11+00:00",
+      "bytes": 231,
+      "sha256": "c41e392827fa5fbf0ee929ebecd7213a2f116ccf11649b1859b2e7fe41fcfa4c",
+      "key": "node-jquery",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/n/nss/2%3A3.132-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/nss.yaml",
+      "retrieved_at": "2026-11-19T01:48:11+00:00",
+      "bytes": 241,
+      "sha256": "5c0ffbcce54f1b2f1a3de0542158252751a1fc0aec6c7522d4c46ab2e5da0966",
+      "key": "nss",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/ocaml/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/ocaml.none",
+      "retrieved_at": "2026-11-19T01:48:12+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "ocaml",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/o/openjpeg2/2.5.4-1.1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/openjpeg2.yaml",
+      "retrieved_at": "2026-11-19T01:48:12+00:00",
+      "bytes": 235,
+      "sha256": "e80ab2fcac658b812378ba8a24f04f665544f0112a5886e79aa74a5784c4f63e",
+      "key": "openjpeg2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/openldap/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/openldap.none",
+      "retrieved_at": "2026-11-19T01:48:13+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "openldap",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/opus/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/opus.none",
+      "retrieved_at": "2026-11-19T01:48:13+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "opus",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/p11-kit/0.26.6-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/p11-kit.yaml",
+      "retrieved_at": "2026-11-19T01:48:14+00:00",
+      "bytes": 223,
+      "sha256": "d1472eae01af6de9d30e86a5e2930862f14ae7cc6d07d7c494b41309934bf6e3",
+      "key": "p11-kit",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/pam/1.7.0-8/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/pam.yaml",
+      "retrieved_at": "2026-11-19T01:48:15+00:00",
+      "bytes": 239,
+      "sha256": "7b2d9345bc62556ddc49fa6ae19ce6dbab484506614f5033017155d954646639",
+      "key": "pam",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/pandoc/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/pandoc.none",
+      "retrieved_at": "2026-11-19T01:48:15+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "pandoc",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/pango1.0/1.58.2-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/pango1.0.yaml",
+      "retrieved_at": "2026-11-19T01:48:16+00:00",
+      "bytes": 308,
+      "sha256": "c3011c646faaee02fb19b83bd419c057d5584576e0cfec08815308f552cc32ff",
+      "key": "pango1.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/patch/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/patch.none",
+      "retrieved_at": "2026-11-19T01:48:16+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "patch",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/pciutils/1%3A3.15.0-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/pciutils.yaml",
+      "retrieved_at": "2026-11-19T01:48:17+00:00",
+      "bytes": 227,
+      "sha256": "9daaf9169a3aa057a6df77bbf8fde5b586304b22ef5c789286b2a99d04c76f74",
+      "key": "pciutils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/pcsc-lite/2.5.4-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/pcsc-lite.yaml",
+      "retrieved_at": "2026-11-19T01:48:17+00:00",
+      "bytes": 251,
+      "sha256": "5646a06a2320ff2c1240d0a988a685ddee40008c20d32418bebdc682c5545de9",
+      "key": "pcsc-lite",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/pinentry/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/pinentry.none",
+      "retrieved_at": "2026-11-19T01:48:18+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "pinentry",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/pipewire/1.6.9-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/pipewire.yaml",
+      "retrieved_at": "2026-11-19T01:48:18+00:00",
+      "bytes": 275,
+      "sha256": "31383a9b77dc3703456f0d4670a60ea0935ced2fe774ad4f3d29713bbb7c94a5",
+      "key": "pipewire",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/pixman/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/pixman.none",
+      "retrieved_at": "2026-11-19T01:48:19+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "pixman",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/poppler/26.07.0-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/poppler.yaml",
+      "retrieved_at": "2026-11-19T01:48:19+00:00",
+      "bytes": 275,
+      "sha256": "42d051a86364df6a3c78c025f33aefcdf0a8ec05ce24925444483539c99d61da",
+      "key": "poppler",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/psmisc/23.7-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/psmisc.yaml",
+      "retrieved_at": "2026-11-19T01:48:20+00:00",
+      "bytes": 215,
+      "sha256": "f6efea353f90e19d5d84aac129f1932f4b4fb258c08e3c0b25a03cd925affd86",
+      "key": "psmisc",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/pulseaudio/17.0%2Bdfsg1-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/pulseaudio.yaml",
+      "retrieved_at": "2026-11-19T01:48:20+00:00",
+      "bytes": 308,
+      "sha256": "c558eac5f919ef6596453836b7a21cc0b78cce82fa94d528cb88541c3aff2531",
+      "key": "pulseaudio",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/p/pygobject/3.58.1-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/pygobject.yaml",
+      "retrieved_at": "2026-11-19T01:48:21+00:00",
+      "bytes": 324,
+      "sha256": "695bc43d84457d336ab3cc33557e1c1e7de98a5811d237780a8cfbb7b6a70034",
+      "key": "pygobject",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/python-docutils/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/python-docutils.none",
+      "retrieved_at": "2026-11-19T01:48:21+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "python-docutils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/python-pbr/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/python-pbr.none",
+      "retrieved_at": "2026-11-19T01:48:22+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "python-pbr",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-base/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-base.none",
+      "retrieved_at": "2026-11-19T01:48:22+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-base",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-charts/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-charts.none",
+      "retrieved_at": "2026-11-19T01:48:23+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-charts",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-declarative/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-declarative.none",
+      "retrieved_at": "2026-11-19T01:48:23+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-declarative",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-positioning/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-positioning.none",
+      "retrieved_at": "2026-11-19T01:48:24+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-positioning",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-svg/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-svg.none",
+      "retrieved_at": "2026-11-19T01:48:24+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-svg",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-tools/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-tools.none",
+      "retrieved_at": "2026-11-19T01:48:25+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-tools",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-wayland/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-wayland.none",
+      "retrieved_at": "2026-11-19T01:48:25+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-wayland",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qt6-webengine/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qt6-webengine.none",
+      "retrieved_at": "2026-11-19T01:48:25+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qt6-webengine",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qtbase-opensource-src/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qtbase-opensource-src.none",
+      "retrieved_at": "2026-11-19T01:48:26+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qtbase-opensource-src",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qtbase-opensource-src-gles/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qtbase-opensource-src-gles.none",
+      "retrieved_at": "2026-11-19T01:48:26+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qtbase-opensource-src-gles",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qtdeclarative-opensource-src/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qtdeclarative-opensource-src.none",
+      "retrieved_at": "2026-11-19T01:48:27+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qtdeclarative-opensource-src",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qtdeclarative-opensource-src-gles/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qtdeclarative-opensource-src-gles.none",
+      "retrieved_at": "2026-11-19T01:48:27+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qtdeclarative-opensource-src-gles",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qtquickcontrols2-opensource-src/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qtquickcontrols2-opensource-src.none",
+      "retrieved_at": "2026-11-19T01:48:28+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qtquickcontrols2-opensource-src",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qttools-opensource-src/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qttools-opensource-src.none",
+      "retrieved_at": "2026-11-19T01:48:28+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qttools-opensource-src",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/qtwayland-opensource-src/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/qtwayland-opensource-src.none",
+      "retrieved_at": "2026-11-19T01:48:29+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "qtwayland-opensource-src",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/r-base/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/r-base.none",
+      "retrieved_at": "2026-11-19T01:48:29+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "r-base",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/readline/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/readline.none",
+      "retrieved_at": "2026-11-19T01:48:30+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "readline",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/r/rsync/3.5.2%2Bds1-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/rsync.yaml",
+      "retrieved_at": "2026-11-19T01:48:30+00:00",
+      "bytes": 340,
+      "sha256": "2db81cee3f761fa134e4e770c64fa80eab68c06511975bd5834637ade6831304",
+      "key": "rsync",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/r/rust-sequoia-sqv/1.5.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/rust-sequoia-sqv.yaml",
+      "retrieved_at": "2026-11-19T01:48:31+00:00",
+      "bytes": 202,
+      "sha256": "8718bacde916e7d9140e5c5b5695c6e812390d98f2f44ea9d6c8e7ae476e3e1a",
+      "key": "rust-sequoia-sqv",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/s/samba/2%3A4.25.1%2Bdfsg-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/samba.yaml",
+      "retrieved_at": "2026-11-19T01:48:31+00:00",
+      "bytes": 90,
+      "sha256": "70e99ab4f1e23640a3e85457f6297ed3762a57a955ac93ddbea3644af0f3afa9",
+      "key": "samba",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/s/sane-backends/1.4.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/sane-backends.yaml",
+      "retrieved_at": "2026-11-19T01:48:32+00:00",
+      "bytes": 382,
+      "sha256": "981110aff52e470299dfb5af0bf51d709a89fcb99c9eac29d3d650dde39142f8",
+      "key": "sane-backends",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/scowl/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/scowl.none",
+      "retrieved_at": "2026-11-19T01:48:32+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "scowl",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/s/sed/4.9-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/sed.yaml",
+      "retrieved_at": "2026-11-19T01:48:33+00:00",
+      "bytes": 222,
+      "sha256": "c9493e47c1c89f0d1ead6b9a39f807ce24105f6255c96c8956421c93de6e576b",
+      "key": "sed",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/sgml-base/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/sgml-base.none",
+      "retrieved_at": "2026-11-19T01:48:33+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "sgml-base",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/slang2/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/slang2.none",
+      "retrieved_at": "2026-11-19T01:48:34+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "slang2",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/s/sphinx/9.2.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/sphinx.yaml",
+      "retrieved_at": "2026-11-19T01:48:34+00:00",
+      "bytes": 280,
+      "sha256": "dea512c98a73f8d6e0ee79dd1daf7d6e029838bdd289b1d9d9182ff847154457",
+      "key": "sphinx",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/s/suitesparse/1%3A7.14.1%2Bdfsg-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/suitesparse.yaml",
+      "retrieved_at": "2026-11-19T01:48:35+00:00",
+      "bytes": 354,
+      "sha256": "46aff045daf6de8b70afcf8de4943b45c808724254ff4fdd37ae31a0e24900dd",
+      "key": "suitesparse",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/s/swig/4.5.1-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/swig.yaml",
+      "retrieved_at": "2026-11-19T01:48:35+00:00",
+      "bytes": 306,
+      "sha256": "202894ab1a3c2b97aa72f2814f5b0dfcda4355b0ba9e2446229818d3aca65230",
+      "key": "swig",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/t/tar/1.35%2Bdfsg-7/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/tar.yaml",
+      "retrieved_at": "2026-11-19T01:48:36+00:00",
+      "bytes": 644,
+      "sha256": "59b1a502dadd623454ffe81b6b19ddd88d690881e5e88044a672e03ca7d5b9f8",
+      "key": "tar",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/tcl8.6/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/tcl8.6.none",
+      "retrieved_at": "2026-11-19T01:48:36+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "tcl8.6",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/tcl9.0/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/tcl9.0.none",
+      "retrieved_at": "2026-11-19T01:48:37+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "tcl9.0",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/tcl9.1/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/tcl9.1.none",
+      "retrieved_at": "2026-11-19T01:48:37+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "tcl9.1",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/tcp-wrappers/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/tcp-wrappers.none",
+      "retrieved_at": "2026-11-19T01:48:38+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "tcp-wrappers",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/t/texinfo/7.3-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/texinfo.yaml",
+      "retrieved_at": "2026-11-19T01:48:38+00:00",
+      "bytes": 108,
+      "sha256": "f41b9bb662548b38ab9d5ff994fdba7467f39581b34a0c4ec2257aae29145ad6",
+      "key": "texinfo",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/texlive-base/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/texlive-base.none",
+      "retrieved_at": "2026-11-19T01:48:39+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "texlive-base",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/texlive-bin/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/texlive-bin.none",
+      "retrieved_at": "2026-11-19T01:48:39+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "texlive-bin",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/texlive-extra/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/texlive-extra.none",
+      "retrieved_at": "2026-11-19T01:48:40+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "texlive-extra",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/tiff/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/tiff.none",
+      "retrieved_at": "2026-11-19T01:48:40+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "tiff",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/t/time/1.10-0.1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/time.yaml",
+      "retrieved_at": "2026-11-19T01:48:41+00:00",
+      "bytes": 281,
+      "sha256": "59b103bce8ce585d7f8a60691cac9008c90c1dbb1b5891b971feb9b1a529ccec",
+      "key": "time",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/tk8.6/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/tk8.6.none",
+      "retrieved_at": "2026-11-19T01:48:41+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "tk8.6",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/u/uchardet/0.0.8-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/uchardet.yaml",
+      "retrieved_at": "2026-11-19T01:48:42+00:00",
+      "bytes": 279,
+      "sha256": "73485bc8ad20cd76b1da7751751059a7752e06dae5cbac428c00467d1f4c309b",
+      "key": "uchardet",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/u/unixodbc/2.3.14-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/unixodbc.yaml",
+      "retrieved_at": "2026-11-19T01:48:42+00:00",
+      "bytes": 397,
+      "sha256": "3626bbcec78ec6020ebc45895be49cce058146d653e587bd2403ee914f09daf7",
+      "key": "unixodbc",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/unzip/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/unzip.none",
+      "retrieved_at": "2026-11-19T01:48:43+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "unzip",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/u/upower/1.91.5-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/upower.yaml",
+      "retrieved_at": "2026-11-19T01:48:43+00:00",
+      "bytes": 263,
+      "sha256": "aa1b8f86485c9629884bf161e43a3b9c2e14f7f3d3fbef71466bd76e969427a4",
+      "key": "upower",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/usb.ids/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/usb.ids.none",
+      "retrieved_at": "2026-11-19T01:48:44+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "usb.ids",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/v/vim/2%3A9.2.0858-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/vim.yaml",
+      "retrieved_at": "2026-11-19T01:48:44+00:00",
+      "bytes": 357,
+      "sha256": "08cc80b515aaaf5e3478cc4672db08a48e0c327359619627a1335139ce855910",
+      "key": "vim",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/v/vlc/3.0.24-4/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/vlc.yaml",
+      "retrieved_at": "2026-11-19T01:48:45+00:00",
+      "bytes": 341,
+      "sha256": "a904a7d42683018e8e10b6e4f85ddd672fa30c955a86b89019d0bad3da07ed23",
+      "key": "vlc",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/w/w3m/0.5.3%2Bgit20230121-2.3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/w3m.yaml",
+      "retrieved_at": "2026-11-19T01:48:45+00:00",
+      "bytes": 296,
+      "sha256": "cd03140395df375ed04ddeb9427f1e427c6faaf64648288fc5cdc5a62bb222f0",
+      "key": "w3m",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/w/wayland/1.26.0-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/wayland.yaml",
+      "retrieved_at": "2026-11-19T01:48:46+00:00",
+      "bytes": 271,
+      "sha256": "7bc9b646533f8a6cd162d1661d5384ffd88a2f09ef5b5501b240dda95b75d284",
+      "key": "wayland",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/w/webkit2gtk/2.54.3-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/webkit2gtk.yaml",
+      "retrieved_at": "2026-11-19T01:48:46+00:00",
+      "bytes": 286,
+      "sha256": "fa0e952f56b4eeccfd02f36b8899078fc82cd4b3097f15feef3df3be9e8185a2",
+      "key": "webkit2gtk",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/wget/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/wget.none",
+      "retrieved_at": "2026-11-19T01:48:47+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "wget",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/xauth/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/xauth.none",
+      "retrieved_at": "2026-11-19T01:48:47+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "xauth",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/x/xdg-utils/1.2.1-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/xdg-utils.yaml",
+      "retrieved_at": "2026-11-19T01:48:48+00:00",
+      "bytes": 259,
+      "sha256": "3c8ffd15b8fa960505c67fde28e87e6ef50e9c119f004f3a4222746782cfb9f6",
+      "key": "xdg-utils",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/xml-core/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/xml-core.none",
+      "retrieved_at": "2026-11-19T01:48:48+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "xml-core",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/x/xmlto/0.0.29-3/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/xmlto.yaml",
+      "retrieved_at": "2026-11-19T01:48:49+00:00",
+      "bytes": 233,
+      "sha256": "a3b523c3ef65fd89d9c46772683a12164f780848b2ca4e595c50184172831df3",
+      "key": "xmlto",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/xorg/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/xorg.none",
+      "retrieved_at": "2026-11-19T01:48:49+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "xorg",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/x/xorg-server/2%3A21.1.26-1/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/xorg-server.yaml",
+      "retrieved_at": "2026-11-19T01:48:50+00:00",
+      "bytes": 259,
+      "sha256": "e325ff71af0ed31535ebbfa9f013120ce7a23df4767f3aa839a13d634a288f60",
+      "key": "xorg-server",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/xorgproto/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/xorgproto.none",
+      "retrieved_at": "2026-11-19T01:48:50+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "xorgproto",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/api/src/xtrans/latest/debian/upstream/metadata/",
+      "file": "raw/debian_upstream/20261119T014621Z/xtrans.none",
+      "retrieved_at": "2026-11-19T01:48:51+00:00",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "key": "xtrans",
+      "status": 200
+    },
+    {
+      "url": "https://sources.debian.org/data/main/x/xxhash/0.8.3-2/debian/upstream/metadata",
+      "file": "raw/debian_upstream/20261119T014621Z/xxhash.yaml",
+      "retrieved_at": "2026-11-19T01:48:51+00:00",
+      "bytes": 219,
+      "sha256": "0a7bc175f4f00af12f44b0913e578e6d664cb1cf2bab001ca1f102d102b650e3",
+      "key": "xxhash",
+      "status": 200
+    }
+  ]
+}

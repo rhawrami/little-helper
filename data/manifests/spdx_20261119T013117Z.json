@@ -1,0 +1,14 @@
+{
+  "source": "spdx",
+  "run_id": "20261119T013117Z",
+  "entries": [
+    {
+      "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json",
+      "file": "raw/spdx/20261119T013117Z/licenses.json.gz",
+      "retrieved_at": "2026-11-19T01:31:17+00:00",
+      "bytes": 340922,
+      "sha256": "f8987d3db502e6e218749618cff130dfe8ea427b902f59512db3116a7394867b",
+      "license_list_version": "ddf7382"
+    }
+  ]
+}

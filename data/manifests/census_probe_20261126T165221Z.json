@@ -1,0 +1,33 @@
+{
+  "source": "census_probe",
+  "run_id": "20261126T165221Z",
+  "entries": [
+    {
+      "url": "https://api.github.com/graphql",
+      "file": "raw/census_probe/20261126T165221Z/batch_00000.json.gz",
+      "retrieved_at": "2026-11-26T16:52:27+00:00",
+      "bytes": 13134,
+      "sha256": "98f431a12cf243d518507c3e15ef3ef675507c573fea825f61636bd28f67db79",
+      "repos": [
+        "apache/arrow-java",
+        "d3/d3-scale",
+        "duckdb/duckdb-python",
+        "gpg/gnupg",
+        "jackaudio/jack2",
+        "kubernetes/client-go",
+        "kubernetes/kubernetes",
+        "laravel/framework",
+        "opencv/opencv-python",
+        "ousret/charset_normalizer",
+        "plotly/plotly.py",
+        "ronnypfannschmidt/iniconfig",
+        "scikit-build/cmake-python-distributions",
+        "scikit-build/ninja-python-distributions",
+        "sdispater/tomlkit",
+        "symfony/http-foundation",
+        "symfony/symfony",
+        "tcltk/tcl"
+      ]
+    }
+  ]
+}
