@@ -92,19 +92,39 @@ def test_normalize_git_tables(lh_env, project):
     assert pol["committer_time"].null_count() == 0
 
 
+def test_policy_file_batches_keep_truncation_and_normalize(lh_env, project, monkeypatch):
+    monkeypatch.setattr(gitc, "BATCH_POLICY_VERSIONS", 1)
+    settings = gitc.settings()
+    monkeypatch.setattr(gitc, "settings", lambda: {**settings, "policy_files": {**settings["policy_files"],
+                                                                             "max_bytes": 8}})
+    rows = gitc.run([project], jobs=1, log=lambda m: None)
+    assert rows[0]["status"] == "ok"
+    run, = gitc.successful_runs(project.repos[0].key)
+    raw = pl.read_parquet(run / "policy_files.parquet")
+    assert raw.height == 3
+    assert raw["truncated"].all()
+    assert raw["content"].str.len_bytes().to_list() == [8, 8, 8]
+    assert gitn.normalize_project(project)["policy_files"] == raw.height
+    canonical = read_table("policy_files", project.id)
+    assert canonical.select(raw.columns).equals(raw)
+    assert canonical["committer_time"].null_count() == 0
+
+
 def test_normalize_writes_each_table_before_reading_the_next_big_one(lh_env, project, monkeypatch):
     # A big repo's tables do not fit in memory together (WebKit), so each must be written and
     # dropped before the next one is read.
     gitc.run([project], log=lambda m: None)
     events = []
-    read, write = gitn._read, gitn.write_partition
+    read, write, list_files = gitn._read, gitn.write_partition, gitn.objects.list_files
     monkeypatch.setattr(gitn, "_read", lambda run, pattern: (events.append(("read", pattern)), read(run, pattern))[1])
+    monkeypatch.setattr(gitn.objects, "list_files",
+                        lambda run, pattern: (events.append(("list", pattern)), list_files(run, pattern))[1])
     monkeypatch.setattr(gitn, "write_partition",
-                        lambda name, pid, df: (events.append(("write", name)), write(name, pid, df))[1])
+                        lambda name, pid, df, **opts: (events.append(("write", name)), write(name, pid, df, **opts))[1])
     res = gitn.normalize_project(project)
     assert events.index(("write", "commits")) < events.index(("read", "files-*.parquet"))
     assert events.index(("write", "commit_files")) < events.index(("read", "trees.parquet"))
-    assert events.index(("write", "trees")) < events.index(("read", "policy_files.parquet"))
+    assert events.index(("write", "trees")) < events.index(("list", "policy_files.parquet"))
     assert res["commits"] == 6 and res["commit_files"] > 0 and res["trees"] > 0 and res["policy_files"] == 3
 
 

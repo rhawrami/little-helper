@@ -35,16 +35,33 @@ def partition_path(table: str, project: str) -> Path:
     return paths.canonical_dir(table, f"project={project}", "part-0.parquet")
 
 
-def write_partition(table: str, project: str, df: pl.DataFrame | None) -> int:
+def write_partition(table: str, project: str, df: pl.DataFrame | pl.LazyFrame | None,
+                    *, row_group_size: int | None = None) -> int:
     """Write (or remove) one partition; with object storage it is uploaded, then dropped locally."""
     path = partition_path(table, project)
-    if df is None or df.height == 0:
+    if isinstance(df, pl.LazyFrame):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        try:
+            df.drop("project", strict=False).sink_parquet(
+                tmp, compression="zstd", compression_level=10, row_group_size=row_group_size, engine="streaming",
+            )
+            count = pl.scan_parquet(tmp).select(pl.len()).collect().item()
+            if count:
+                store.commit_file(tmp, path)
+        finally:
+            tmp.unlink(missing_ok=True)
+    elif df is not None and df.height:
+        store.write_parquet_atomic(df.drop("project", strict=False), path)
+        count = df.height
+    else:
+        count = 0
+    if count:
+        objects.settle(path)
+    else:
         path.unlink(missing_ok=True)
         objects.delete(path)
-        return 0
-    store.write_parquet_atomic(df.drop("project", strict=False), path)
-    objects.settle(path)
-    return df.height
+    return count
 
 
 def read_table(table: str, project: str | None = None) -> pl.DataFrame:

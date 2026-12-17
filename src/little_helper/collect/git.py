@@ -39,13 +39,14 @@ from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from itertools import islice
 from pathlib import Path
 
 import polars as pl
 
 from .. import config, paths, store
 
-EXTRACTOR_VERSION = 1
+EXTRACTOR_VERSION = 2
 SOURCE = "git"
 _RS, _FS = b"\x1e", "\x1f"
 # A record starts at \x1e only when a commit hash (SHA-1 or SHA-256) and \x1f follow: commit
@@ -72,6 +73,7 @@ BATCH_COMMITS = 50_000
 # ...and file rows: generated-code commits touch thousands of files each, so 50,000 commits of
 # google-cloud-java held more file rows than the cap allows (killed 3 times on 2026-11-29).
 BATCH_FILE_ROWS = 500_000
+BATCH_POLICY_VERSIONS = 64
 
 COMMIT_COLS = ["sha", "parents", "author_name", "author_email", "author_date",
                "committer_name", "committer_email", "committer_date", "message"]
@@ -254,11 +256,9 @@ def extract(gitdir: Path, out: Path, policy_rx: re.Pattern, log=print) -> dict:
     trees = _trees(gitdir, head, min_fp_date) if head else pl.DataFrame()
     if trees.height:
         trees.write_parquet(out / "trees.parquet", compression="zstd", compression_level=10)
-    policies = _policy_contents(gitdir, policy_hits)
-    if policies.height:
-        policies.write_parquet(out / "policy_files.parquet", compression="zstd", compression_level=10)
+    policy_versions = _write_policy_files(gitdir, policy_hits, out / "policy_files.parquet")
     return {"head": head, "default_branch": default_branch, "commits": n_commits, "file_rows": n_files,
-            "parts": part, "refs": refs.height, "tree_rows": trees.height, "policy_versions": policies.height,
+            "parts": part, "refs": refs.height, "tree_rows": trees.height, "policy_versions": policy_versions,
             "first_parent_commits": len(first_parent), "default_branch_commits": len(on_default),
             "seconds_log": round(t_log, 1)}
 
@@ -316,30 +316,69 @@ def _trees(gitdir: Path, head: str, first_date: str | None) -> pl.DataFrame:
     return pl.concat(frames) if frames else pl.DataFrame()
 
 
-def _policy_contents(gitdir: Path, hits: list[tuple[str, str]]) -> pl.DataFrame:
-    schema = {"sha": pl.Utf8, "path": pl.Utf8, "blob": pl.Utf8, "size": pl.Int64, "truncated": pl.Boolean,
-              "content": pl.Utf8}
-    if not hits:
-        return pl.DataFrame(schema=schema)
+def _policy_rows(gitdir: Path, hits: list[tuple[str, str]]) -> Iterator[dict]:
     cap = int(settings().get("policy_files", {}).get("max_bytes", 524288))
-    stdin = b"".join(f"{sha}:{p}\n".encode() for sha, p in hits)
-    data = git("cat-file", "--batch", cwd=gitdir, input=stdin).stdout
-    rows, pos = [], 0
-    for sha, p in hits:
-        nl = data.index(b"\n", pos)
-        line = data[pos:nl].decode(errors="replace")
-        pos = nl + 1
-        if line.endswith((" missing", " ambiguous")):
-            continue  # the request echoes back "<sha>:<path> missing"; paths may contain spaces
-        oid, typ, size_s = line.split()
-        size = int(size_s)
-        body = data[pos:pos + size]
-        pos += size + 1
-        if typ != "blob":
-            continue
-        rows.append({"sha": sha, "path": p, "blob": oid, "size": size, "truncated": size > cap,
-                     "content": body[:cap].decode("utf-8", "replace")})
-    return pl.DataFrame(rows, schema=schema)
+    cmd = ["git", f"--git-dir={gitdir}", "cat-file", "--batch"]
+    with tempfile.TemporaryFile() as requests, tempfile.TemporaryFile() as errors:
+        for sha, path in hits:
+            requests.write(f"{sha}:{path}\n".encode())
+        requests.seek(0)
+        with subprocess.Popen(cmd, stdin=requests, stdout=subprocess.PIPE, stderr=errors, env=_git_env()) as proc:
+            stream = proc.stdout
+            assert stream is not None
+            try:
+                for sha, path in hits:
+                    header = stream.readline().rstrip(b"\n")
+                    if header.endswith((b" missing", b" ambiguous")):
+                        continue
+                    fields = header.split()
+                    if len(fields) != 3 or not fields[2].isdigit():
+                        raise GitError("invalid policy-file header from git cat-file")
+                    oid, kind, size_text = fields
+                    size = int(size_text)
+                    keep = min(size, cap) if kind == b"blob" else 0
+                    body = stream.read(keep)
+                    remaining = size - keep
+                    while remaining:
+                        block = stream.read(min(remaining, 1 << 20))
+                        if not block:
+                            break
+                        remaining -= len(block)
+                    if len(body) != keep or remaining or stream.read(1) != b"\n":
+                        raise GitError("incomplete policy-file body from git cat-file")
+                    if kind == b"blob":
+                        yield {"sha": sha, "path": path, "blob": oid.decode(), "size": size,
+                               "truncated": size > cap, "content": body.decode("utf-8", "replace")}
+                if proc.wait() != 0:
+                    errors.seek(0)
+                    raise GitError(f"git cat-file failed: {errors.read().decode(errors='replace')[-500:]}")
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+
+
+def _write_policy_files(gitdir: Path, hits: list[tuple[str, str]], output: Path) -> int:
+    if not hits:
+        return 0
+    schema = {"sha": pl.String, "path": pl.String, "blob": pl.String, "size": pl.Int64, "truncated": pl.Boolean,
+              "content": pl.String}
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        rows = _policy_rows(gitdir, hits)
+        count, parts = 0, []
+        try:
+            while batch := list(islice(rows, BATCH_POLICY_VERSIONS)):
+                part = Path(directory) / f"{len(parts):05d}.parquet"
+                pl.DataFrame(batch, schema=schema).write_parquet(part)
+                parts.append(part)
+                count += len(batch)
+        finally:
+            rows.close()
+        if parts:
+            pl.scan_parquet(parts, low_memory=True).sink_parquet(
+                output, compression="zstd", compression_level=10, row_group_size=BATCH_POLICY_VERSIONS,
+                engine="streaming",
+            )
+    return count
 
 
 # ------------------------------------------------------------------ one repository

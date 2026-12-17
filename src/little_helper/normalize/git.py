@@ -7,13 +7,14 @@ classify.paths with the project's overrides; they are first-pass rules.
 from __future__ import annotations
 
 import json
+from contextlib import ExitStack
 
 import polars as pl
 
 from .. import config, objects
 from ..classify import ai_markers, bots, trailers
 from ..classify import paths as path_rules
-from ..collect.git import successful_runs
+from ..collect.git import BATCH_POLICY_VERSIONS, successful_runs
 from . import ts, tz_minutes, write_partition
 
 _MARKER_PREFILTER = "|".join(f"(?:{rx})" for mid, _t, fld, rx in ai_markers.RULES if fld == "message")
@@ -114,12 +115,19 @@ def normalize_project(project: config.Project) -> dict:
             trees.append(path_rules.add_flags(tr, overrides=project.paths).with_columns(*lit))
     counts["trees"] = _write(project, "trees", trees)
 
-    policies = []
-    for key, (run, lit) in runs.items():
-        pf = _read(run, "policy_files.parquet")
-        if pf.height and key in slim:
-            policies.append(pf.join(slim[key], on="sha", how="left").with_columns(*lit))
-    counts["policy_files"] = _write(project, "policy_files", policies)
+    with ExitStack() as copies:
+        policies = []
+        for key, (run, lit) in runs.items():
+            policy_paths = objects.list_files(run, "policy_files.parquet")
+            if policy_paths and key in slim:
+                local = copies.enter_context(objects.local_copies(policy_paths))
+                policies.append(pl.scan_parquet(local, low_memory=True)
+                                .join(slim[key].lazy(), on="sha", how="left", maintain_order="left")
+                                .with_columns(*lit))
+        counts["policy_files"] = write_partition(
+            "policy_files", project.id, pl.concat(policies, how="diagonal_relaxed") if policies else None,
+            row_group_size=BATCH_POLICY_VERSIONS,
+        )
     return {"project": project.id, "repos": used, **counts}
 
 
