@@ -16,6 +16,7 @@ from botocore.config import Config
 import polars as pl
 import yaml
 
+from git_measurements import assisted_trailers, submodule_only_ids
 from little_helper import config, freeze, objects, paths
 from little_helper.classify import ai_markers, bots
 from little_helper.normalize import partition_path
@@ -74,13 +75,13 @@ METRICS = (
     "files_source", "files_test", "files_docs", "files_build_ci", "files_excluded", "lines_changed",
     "prs_opened", "prs_merged", "prs_mature_7d", "prs_mature_30d", "prs_response_7d",
     "prs_merged_30d", "prs_closed_30d", "prs_marked", "prs_marked_mature_30d", "prs_marked_merged_30d",
-    "issues_opened", "release_tags",
+    "issues_opened", "release_tags", "submodule_updates",
 )
 PR_FIELDS = {key for key in METRICS if key.startswith("prs_")}
-GIT_FIELDS = set(METRICS) - PR_FIELDS - {"release_tags", "issues_opened"}
+GIT_FIELDS = set(METRICS) - PR_FIELDS - {"release_tags", "issues_opened", "submodule_updates"}
 TABLES = (
     "commits", "commit_files", "trailers", "ai_markers", "change_proposals", "cp_reviews",
-    "cp_comments", "gh_ai_markers", "issues", "refs",
+    "cp_comments", "gh_ai_markers", "issues", "refs", "trees",
 )
 
 
@@ -173,7 +174,7 @@ def type_and_ecosystem(project: config.Project, candidate: dict, curated: dict):
     return genre, source, ecosystem
 
 
-def commit_metrics(read, at: datetime):
+def commit_metrics(read, at: datetime, pid: str):
     c = read("commits", ["sha", "committer_time", "author_time", "author_email", "author_is_bot",
                          "on_default", "first_parent", "is_merge"])
     if c.is_empty():
@@ -183,6 +184,11 @@ def commit_metrics(read, at: datetime):
          .sort("clock").unique("sha", keep="first")
          .with_columns(month("clock").alias("month"),
                        pl.col("author_email").str.strip_chars().str.to_lowercase().alias("identity")))
+    if pid == "boost":
+        updates = submodule_only_ids(read, pid)
+        pointers = (c.join(updates, on="sha", how="semi").filter(~pl.col("is_merge"))
+                    .group_by("month").len(name="submodule_updates"))
+        c = c.join(updates, on="sha", how="anti")
     human = c.filter(~pl.col("is_merge"), ~pl.col("author_is_bot"))
     dated = c.filter(~pl.col("is_merge")).select("sha", "month")
     recent = dated.filter(pl.col("month") >= START)
@@ -219,11 +225,13 @@ def commit_metrics(read, at: datetime):
         visible = (recent.join(markers.select(pl.col("id").alias("sha")).unique(), on="sha", how="semi")
                    .group_by("month").len(name="visible_ai"))
         base = base.join(visible, on="month", how="left")
+    if pid == "boost":
+        base = base.join(pointers, on="month", how="full", coalesce=True).fill_null(0)
     return base, recent, first
 
 
-def assisted_and_files(read, commits):
-    trailers = read("trailers", ["sha", "value"], pl.col("key") == "assisted-by")
+def assistance_metrics(read, commits, at):
+    trailers = assisted_trailers(read, PR_START, at)
     assisted = pl.DataFrame()
     tools = pl.DataFrame()
     if not trailers.is_empty():
@@ -236,6 +244,10 @@ def assisted_and_files(read, commits):
         )
         tools = (named.filter(pl.col("tool").is_not_null()).group_by("month", "tool")
                  .agg(pl.col("sha").n_unique().alias("commits")))
+    return assisted, tools
+
+
+def file_metrics(read, commits):
     files = read("commit_files", [
         "sha", "path", "repo", "added", "deleted", "is_test", "is_docs", "is_ci", "is_build",
         "is_vendored", "is_generated",
@@ -256,7 +268,7 @@ def assisted_and_files(read, commits):
             (pl.col("added").fill_null(0) + pl.col("deleted").fill_null(0))
             .filter(~excluded).sum().alias("lines_changed"),
         )
-    return assisted, tools, file_metrics
+    return file_metrics
 
 
 def assistance_tool(value: str) -> str | None:
@@ -326,8 +338,9 @@ def calculate(census, project, at):
         def read(table, columns, predicate=None):
             return census.read(pid, table, columns, directory, predicate)
 
-        base, commits, first = commit_metrics(read, at)
-        assisted, tools, files = assisted_and_files(read, commits)
+        base, commits, first = commit_metrics(read, at, pid)
+        assisted, tools = assistance_metrics(read, commits, at)
+        files = file_metrics(read, commits)
         metrics = [base, assisted, files]
         if project.wants("github_prs"):
             metrics += pr_metrics(read, at)
@@ -419,6 +432,8 @@ def assemble(output, selected, results, at):
                 observed = observed | {"issues_opened"}
             if pid in RELEASE_NAMES:
                 observed = observed | {"release_tags"}
+            if pid == "boost":
+                observed = observed | {"submodule_updates"}
             panel.append({"project": pid, "month": when, **{key: row.get(key, 0) if key in observed else None
                                                             for key in METRICS}})
         tools.extend({"project": pid, **row, "month": date.fromisoformat(row["month"])} for row in data["tools"])

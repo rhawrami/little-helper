@@ -1,9 +1,12 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import polars as pl
 
 from followup_git import aliases
+from git_measurements import submodule_only_ids
+from issue_activity import summarize_issues
 from issue_links import prior_issue_flags, references
+from policies import agent_instruction
 from policy_landing import land_history
 
 
@@ -18,6 +21,59 @@ def test_reference_detection_requires_known_older_issue():
                     ("a/b", 20): False, ("other/repo", 21): False}
     assert prior_issue_flags(refs, {("a/b", 17): (200_000, "sam")}, 200_000, "sam") == (False,)*4
     assert prior_issue_flags(refs, {("a/b", 17): (1, "alex")}, 900_000, "sam") == (True,)*4
+
+
+def test_issue_outcomes_use_event_months_and_the_freeze():
+    def utc(month, day):
+        return datetime(2026, month, day, tzinfo=timezone.utc)
+
+    cutoff = utc(12, 1)
+    issues = pl.DataFrame({
+        "created_at": [utc(9, 30), utc(9, 30), utc(11, 20), cutoff],
+        "closed_at": [utc(10, 1), cutoff, utc(11, 25), None],
+        "state_reason": ["COMPLETED", "NOT_PLANNED", "NOT_PLANNED", None],
+    })
+    rows = {row.pop("month"): row for row in summarize_issues(issues, cutoff).to_dicts()}
+    assert rows[date(2026, 9, 1)]["issues_mature_30d"] == 2
+    assert rows[date(2026, 9, 1)]["issues_closed_30d"] == 1
+    assert rows[date(2026, 10, 1)]["issues_opened"] == 0
+    assert rows[date(2026, 10, 1)]["issues_completed"] == 1
+    assert rows[date(2026, 11, 1)]["issues_closed_30d"] == 0
+    assert rows[date(2026, 11, 1)]["issues_not_planned"] == 1
+    assert date(2026, 12, 1) not in rows
+
+
+def test_issues_with_no_archived_closures_still_count_toward_followup():
+    issues = pl.DataFrame({"created_at": [datetime(2026, 9, 1, tzinfo=timezone.utc)],
+                           "closed_at": [None], "state_reason": [None]})
+    row = summarize_issues(issues, datetime(2026, 12, 1, tzinfo=timezone.utc)).row(0, named=True)
+    assert row["issues_opened"] == row["issues_mature_30d"] == 1
+    assert row["issues_closed"] == row["issues_closed_30d"] == 0
+
+
+def test_boost_pointer_only_classification_preserves_mixed_changes():
+    tables = {
+        "trees": pl.DataFrame({"path": ["libs/a", "libs/b", "README.md"], "type": ["commit", "commit", "blob"]}),
+        "commit_files": pl.DataFrame({"sha": ["pointer", "mixed", "mixed", "source"],
+                                      "path": ["libs/a", "libs/b", "README.md", "libs/a/main.cpp"]}),
+    }
+
+    def read(table, columns, predicate=None):
+        frame = tables[table]
+        return (frame if predicate is None else frame.filter(predicate)).select(columns)
+
+    assert submodule_only_ids(read, "boost")["sha"].to_list() == ["pointer"]
+    assert submodule_only_ids(read, "another-project").is_empty()
+
+
+def test_agent_instructions_exclude_dependency_files_and_api_docs():
+    paths = ["AGENTS.md", "module/AGENTS.md", "deps/upstream/AGENTS.md",
+             "docs/Agent.md", ".github/instructions/project.instructions.md", "src/Agent.md",
+             "Source/ThirdParty/upstream/GEMINI.md"]
+    frame = pl.DataFrame({"path": paths})
+    assert frame.filter(agent_instruction(pl.col("path")))["path"].to_list() == [
+        "AGENTS.md", "module/AGENTS.md", ".github/instructions/project.instructions.md",
+    ]
 
 
 def test_aliases_join_names_and_emails_but_skip_single_token_names():

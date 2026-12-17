@@ -94,6 +94,8 @@ def main(fetch_sizes: bool = True):
                 "ai_policy": {"status": s.get("ai_policy"), "date": s.get("ai_policy_date")},
                 "verification": f"config/selection/verification/{ver_file[pid]}" if pid in ver_file else None,
             }
+            if v.get("scoped_ai_policies"):
+                doc["scoped_ai_policies"] = v["scoped_ai_policies"]
             path = out_dir / f"{pid}.yaml"
             old = yaml.safe_load(path.read_text()) if path.exists() else {}
             if not fetch_sizes:  # keep the sizes recorded by the last export that fetched them

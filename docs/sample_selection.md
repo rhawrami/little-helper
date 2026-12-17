@@ -135,7 +135,7 @@ Generated from `data/selection/pilot_sample.csv` by `lh selection render`. Verif
 | Servers & infrastructure | Kubernetes ◦ | gate | **pkg, mgd** / ctr | A | GitHub PR / GitHub | 0.73 | disclosure (2025-11-08) |
 | Servers & infrastructure | containerd ◦ | gate | **pkg** / ctr | A | GitHub PR / GitHub | 0.81 | conditions (2026-03-23) |
 | Servers & infrastructure | QEMU ◦ | gate | **dinst** / dgraph, dpack | D | mailing list / GitLab | — | ban (2025-06-24) |
-| Media & graphics | FFmpeg | gate | **dinst, dpack** / dgraph | C | Forgejo PR / Forgejo | — | ban (2026-09-13) |
+| Media & graphics | FFmpeg | gate | **dinst, dpack** / dgraph | C | Forgejo PR / Forgejo | — | none found |
 | Media & graphics | Mesa 3D | gate | **dinst, dpack** / dgraph | C | GitLab MR / GitLab | — | disclosure (2026-04-06) |
 | Media & graphics | FreeType | gate | **dgraph, dinst, dpack** | C | GitLab MR / GitLab | 0.00 † | none found |
 | Scientific computing | NumPy | gate | **pkg, dgraph** / ctr, dpack | A | GitHub PR / GitHub | 0.82 | disclosure (2026-03-08) |

@@ -55,6 +55,22 @@ def test_path_rules():
     assert custom.filter(pl.col("path") == "lib/Foo.java")["is_test"].item()
 
 
+def test_svn_metadata_does_not_mask_trailer_blocks():
+    footer = "git-svn-id: https://svn.example.org/trunk@42 12345678-abcd-1234-abcd-123456789abc"
+    assert trailers.parse(f"Change a test\n\nAssisted-by: Claude Code\n\n{footer}\n") == [
+        ("assisted-by", "Claude Code"),
+    ]
+    assert trailers.parse(f"Change a test\r\n\r\nAssisted-by: Claude Code\r\n\r\n"
+                          f"Submitted by: A reviewer\r\n\r\nGitHub: closes #10\r\n\r\n{footer}\r\n") == [
+        ("assisted-by", "Claude Code"),
+    ]
+    assert trailers.parse(f"Change a test\n\nAssisted-by: Claude Code\n\nNarrative body.\n\n{footer}") == []
+    assert trailers.parse(f"Subject: still a subject\n\n{footer}") == []
+    assert trailers.parse("Change a test\n\nAssisted-by: Claude Code\n\nGitHub: closes #10") == [
+        ("github", "closes #10"),
+    ]
+
+
 def test_ai_markers_and_bots():
     assert ai_markers.find("message", "Fix\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)")[0]["tool"] == "claude"
     hit = ai_markers.find("message", "x\n\nCo-authored-by: GitHub Copilot <copilot@github.com>")

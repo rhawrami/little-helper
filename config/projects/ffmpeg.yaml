@@ -20,8 +20,13 @@ venues:
   issues: Forgejo issues (primary per doc/issue_tracker.txt, 2026-05) with Trac as legacy
 history_start: '2000-12-20'
 ai_policy:
+  status: none_found
+  date: null
+scoped_ai_policies:
+- scope: security_report_patches
   status: ban
   date: '2026-09-13'
+  url: https://ffmpeg.org/security.html
 verification: config/selection/verification/group_a.yaml
 paths: {}
 policy_paths: []

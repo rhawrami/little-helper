@@ -1,7 +1,7 @@
 # Group A dev-infrastructure verification. Compiled 2026-11-12.
 # Commit dates and SHAs come from the GitHub/GitLab/Forgejo/patchwork APIs queried on 2026-11-12/13.
 # "unverified" means the claim was not confirmed against a source in this session.
-# Comments starting with "# scope:" qualify an ai_policy entry whose rule covers only part of the project.
+# ai_policy describes general contributions. Record narrower rules under scoped_ai_policies.
 
 - id: linux
   canonical_repo: {url: "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git", vcs: git}
@@ -192,8 +192,9 @@
     access: "Forgejo API; Trac sits behind Anubis (CSV/query export unverified)"
   license: {spdx: "LGPL-2.1-or-later", changes: []}   # GPL-2.0-or-later/GPL-3.0-or-later when GPL or version3 parts are enabled; early-2000s licensing history unverified
   governance: "Volunteer community. A General Assembly elects the Technical Committee and Community Committee (structure since about 2020; not re-verified). Funds go through SPI. Michael Niedermayer is the long-time de facto lead. CI is sponsored by GitHub and Blacksmith (2026-11)."
-  ai_policy: {status: ban, date: 2026-09-13, url: "https://ffmpeg.org/security.html"}
-  # scope: SECURITY-REPORT FIXES ONLY. "LLM-generated patches are not accepted" (security.html, 2026-09-13/21), and "Automated submissions are not accepted" for vulnerability reports (2026-04-08).
+  ai_policy: {status: none_found, date: null, url: null}
+  scoped_ai_policies:
+    - {scope: security_report_patches, status: ban, date: 2026-09-13, url: "https://ffmpeg.org/security.html"}
   # There is no general contribution policy: the 2025-07 RFC "Introducing policies regarding AI contributions" was never resolved, and developer.texi offers an LLM review bot ("Forgejo Fairy").
   notes: "The Libav fork era (2011-2018) produced thousands of 'Merge commit ...' merges from qatar/libav carrying Libav authors, so exclude or flag them. Since 2025 the project has two venues. master rejects merge commits, so Forgejo merges stay linear, but venue attribution requires matching commits to PRs. Forgejo PR/issue numbers start at 20001. AI-found CVEs surged in 2025-2026 (Big Sleep, Glasswing)."
   confidence: medium

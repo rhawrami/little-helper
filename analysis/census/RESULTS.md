@@ -1,6 +1,6 @@
 # Foundational open source through November 2026
 
-[Open the census overview](public/census.html) · [Open the contributor, issue, and policy study](public/followup.html) · [Open PR size and type](public/pr-shape.html) · [Data schema](SCHEMA.md)
+[Census overview](public/census.html) · [PR and issue census](public/review.html) · [Commit case studies](public/cases.html) · [Contributor and policy study](public/followup.html) · [PR size and type](public/pr-shape.html) · [Data schema](SCHEMA.md)
 
 The HTML reports work offline when opened from a checkout. Their Parquet links point to the adjacent files. All results use the common cutoff of December 1, 2026 at 00:00 UTC.
 
@@ -12,7 +12,7 @@ The first-pass cohort contains 1,104 of the 1,179 projects, each with at least 1
 - The email-only count of first-time Git author records rose from **23,061 to 36,989**. With within-project name and email matching, it went from **20,674 to 34,177**. The increase remains visible under both identity definitions.
 - First-time GitHub PR openers rose from **27,652 to 57,975** account–project records. First recorded GitHub merges grew from **14,051 to 22,843** account–project records by merge date. First-time issue filers fell from **45,891 to 35,874**. For December–October opening cohorts with full follow-up, first PRs merged within 30 days at **27.7%**, down from **34.9%**. Later PRs went from **68.3% to 64.0%**.
 - Overall PR intake increased about **50%**. The share of eligible PRs receiving a human response within seven days fell from **64.2% to 58.3%** across comparable December–October opening cohorts.
-- AI-related `Assisted-by` trailers appeared on **17,309** commits in the latest year, up from **4** in the prior year. Linux accounted for **6,201** of the latest year's recorded commits. This is a disclosure series whose sensitivity changes with contributor practice and policy.
+- AI-related `Assisted-by` trailers appeared on **17,348** commits in the latest year, up from **4** in the prior year. Linux accounted for **6,201** of the latest year's recorded commits. Rechecking the archived SVN imports recovered **38** in Apache HTTP Server and **one** in APR-util. These commits were already visible in the broader message-marker series.
 
 The overview also shows changed-file composition and annotated stable release tags for Linux, curl, NumPy, and zlib. These projects recorded 26 tags in the latest year and 28 in the prior one under the project-specific tag rules. Tag dates proxy release cadence in this small sample.
 
@@ -32,7 +32,7 @@ The PR measure parses the earliest archived title and description, verifies that
 
 ## What changed around policy events?
 
-The study records **12 manually reviewed policy edits** and **242 first observed agent instruction files**. The interactive study treats installation of an instruction file as a distinct event. For each reviewed policy edit, the event date is the first first-parent integration of that revision into the observed default branch. The public event table links the revision and preserves the integrated commit hash.
+The study records **12 manually reviewed policy edits** and **236 first observed agent instruction files**. The instruction-file scan uses recognized filenames and excludes vendored and dependency directories. Node.js first enters that series in August 2026 with its own `AGENTS.md`. For each reviewed policy edit, the event date is the first first-parent integration of that revision into the observed default branch. The public event table links the revision and preserves the integrated commit hash.
 
 Comparators are drawn from projects with the same review regime and similar six-month pre-event Git and PR activity. Counts are expressed as percentage changes from the pre-event mean. Response, merge, and linked-issue rates use percentage-point moves. The chart shows the treated change minus matched comparator change, with event month omitted from the matched estimates. The post window stops at the next reviewed policy event or the freeze.
 
@@ -58,6 +58,16 @@ Among **405** established projects with at least 30 qualifying PRs in each windo
 In the latest year, PRs classified as features had a median diff of **226** changed lines, versus **50** for bug fixes and **12** for documentation. About **57%** of known non-bot PRs in the established cohort stayed unclassified. Counts and medians within the inferred classes describe the observed labels, titles, and path evidence. Among PRs with visible AI markers, median description and diff sizes were **1,123 characters** and **82 changed lines**, versus **690** and **57** for those with no detected marker. Differences in project and work mix can affect that comparison.
 
 Description lengths include Markdown and templates. GitHub’s change counts describe the archived patch. Source-file estimates include comments and whitespace in recognized language files, excluding tests, docs, builds, generated code, and vendored paths. About **99.9%** of the latest-year PRs in this cohort had archived files and line totals that reconciled to GitHub’s PR totals. The plots group PRs by opening date. Size and type fields come from the archived snapshot, so edits after submission can affect the measured shape.
+
+## Commit case studies
+
+- **Apache HTTP Server.** Commits rose from **174 to 1,426**. The spring jump began before the October 26 move from SVN and a read-only GitHub mirror to GitHub merging. The corrected trailer series identifies **38** AI-naming `Assisted-by` commits of **266** commits with broader AI markers. The PR dashboard marks the workflow change. [Apache developer notes](https://httpd.apache.org/dev/devnotes.html)
+- **LAPACK.** Commits rose from **99 to 659** and first-parent events from **40 to 235**. The **142** visible AI markers came through coauthor trailers. [LAPACK commit history](https://github.com/Reference-LAPACK/lapack/commits)
+- **FFmpeg.** Commits rose from **3,983 to 7,455**. October and November accounted for **2,374** commits and **300 of the 341** latest-year AI markers. The restriction on AI-generated patches applies to patches sent with vulnerability reports. The general developer guide offers optional AI review. [FFmpeg security reporting](https://ffmpeg.org/security.html) · [Developer guide](https://ffmpeg.org/developer.html)
+- **Node.js.** Commits rose from **2,327 to 3,806**. Visible AI attribution appeared on **631** commits, including **617** with an AI-naming `Assisted-by` trailer. The project published its contribution guidance in August 2026. [Node.js AI guidelines](https://github.com/nodejs/node/blob/main/doc/contributing/ai-guidelines.md)
+- **Boost superproject.** Non-bot commits other than pointer-only updates rose from **14 to 34**. In the last four twelve-month windows, pointer-only counts were **539, 659, 631, and 682**. These counts follow changes in the pinned versions of libraries. Individual library histories fall outside this census row. [Boost update workflow](https://github.com/boostorg/boost/blob/master/.github/workflows/commit-bot.yml)
+
+The PR and issue census covers **1,020 GitHub PR projects** and **972 GitHub issue projects**. The issue outcome panel reports archived last-closure dates, closure reasons, and closure within 30 days of opening. Some issues re-opened after an earlier closure, so archived last-closure dates can omit earlier events.
 
 ## Publication and reproduction
 

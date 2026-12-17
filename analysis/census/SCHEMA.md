@@ -44,7 +44,7 @@ erDiagram
 | Feature family | Fields |
 |---|---|
 | Project metadata | `project`, `name`, `regime`, `genre`, `genre_source`, `stack`, `ecosystem`, `first_commit_month`, `age_at_baseline`, `baseline_active_months`, `baseline_commits`, `fixed_cohort`, `github_prs`, `github_issues`, `release_sample` |
-| Commit volume and integration | `commits`, `bot_commits`, `first_parent_events` |
+| Commit volume and integration | `commits`, `bot_commits`, `first_parent_events`, `submodule_updates` (Boost superproject pointer-only commits) |
 | Contributor tenure | `new_contributors`, `established_contributors`, `new_contributor_commits`, `established_contributor_commits`, `unidentified_commits` |
 | Six-month return | `retention_eligible`, `retained_by_6mo` |
 | Recorded commit assistance | `assisted_any`, `assisted_ai`, `visible_ai`. The separate tool table breaks down AI-related `Assisted-by` counts by tool, project, and month. |
@@ -104,11 +104,12 @@ See the [report and rebuild guide](README.md), [freeze rules](../../src/little_h
 |---|---|---|
 | `git_contributor_month` | Project and month | Email-only and alias-matched newcomer counts, established people, newcomer commits, and 30-/60-day return counts and eligible denominators |
 | `github_account_month` | Project and month | First PR opening, first recorded merge, and first issue by account; first/later PRs and their 30-day observed merge outcomes |
+| `issue_outcome_month` | GitHub issue project and month | Recorded closures by closure month and reason, plus mature openings and closures within 30 days by opening month |
 | `pr_issue_month` | Project, PR opening month, and account cohort | Covered PRs, archived descriptions, early captures, validated prior issue references, explicit closing intent, same-versus-different reporter evidence, and observed issue closures |
 | `commit_issue_month` | Project and commit month | Eligible default-branch Git commits, validated references to prior GitHub issues, closing intent, and issue closes attributed to a commit |
 | `patch_tenure_month`, `patch_directory_month` | Case-study project, month, and tenure, plus top directory in the latter | First-commit and established-commit path counts, size and composition. Directory touch counts can sum to more than the number of commits |
 | `epoch_linux_comparison` | Calendar month | Epoch's snapshot alongside our Git email-only and alias-adjusted Linux series |
-| `agent_file_adoption` | Project | First observed dated default-branch version of a supported agent instruction file |
+| `agent_file_adoption` | Project | First observed dated default-branch version of a supported agent instruction file outside vendored or dependency paths |
 | `policy_events` | Reviewed policy event | Project, document, change description, edit SHA, integration SHA and date, and public source citation |
 | `matched_policy_events`, `policy_event_controls` | Event, and event × matched project | Event classification, post-window size, and comparator memberships |
 | `policy_case_month` | Reviewed event, outcome, and relative month | Direct observations for each case, including those with limited comparator coverage |
@@ -119,5 +120,7 @@ See the [report and rebuild guide](README.md), [freeze rules](../../src/little_h
 | `pr_shape_project_year` | Established-cohort project and annual window | Exact project medians used for paired project comparisons |
 
 Use `project` to join project metadata and `(project, month)` for the undifferentiated monthly series. Filter or aggregate `cohort`, `tenure`, and directory before joining their respective detailed tables to the base panel. The follow-up Git panes use name/email sensitivity estimates. The original panel retains its original email-based counts.
+
+`issue_outcome_month` includes issues opened from January 2016 through the freeze. The close date and reason come from the archived issue record, which can omit earlier closures of reopened issues. `issues_closed_30d` uses `issues_mature_30d` as its denominator. An absent project-month indicates unavailable coverage.
 
 PR size columns include `body_chars`, `title_chars`, `files_changed`, `diff_added`, `diff_deleted`, `diff_churn`, `diff_net`, `source_added`, `source_deleted`, `source_churn`, and `source_net`, stored as percentiles and selected totals. `reconciled_source_diffs` supplies the source-file denominator. The `All types` rows are already pooled. Avoid summing them together with the individual type rows.

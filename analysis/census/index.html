@@ -99,7 +99,7 @@ noscript, .error { display: block; padding: 12px; color: #8b3426; background: #f
 <header class="mast">
   <div class="wrap">
     <nav aria-label="Report navigation"><span class="brand">Little Helper <span> / </span> Census</span>
-      <span><a href="followup.html">Contributor and policy study</a> &nbsp;·&nbsp; <a href="pr-shape.html">PR size and type</a> &nbsp;·&nbsp; <a href="#methods">Methods</a> &nbsp;·&nbsp; <a href="#downloads">Data</a></span></nav>
+      <span><a href="review.html">PRs and issues</a> &nbsp;·&nbsp; <a href="cases.html">Case studies</a> &nbsp;·&nbsp; <a href="followup.html">Contributor and policy study</a> &nbsp;·&nbsp; <a href="pr-shape.html">PR size and type</a> &nbsp;·&nbsp; <a href="#methods">Methods</a> &nbsp;·&nbsp; <a href="#downloads">Data</a></span></nav>
     <p class="period" id="period">Data through November 2026</p>
     <h1>How foundational open source is changing</h1>
     <p class="lede" id="lede">Explore commit activity, contributor turnover, review capacity, and documented AI assistance in the frozen census.</p>
@@ -208,9 +208,10 @@ noscript, .error { display: block; padding: 12px; color: #8b3426; background: #f
     <ul>
       <li>The full census has 1,179 projects. The default cohort requires at least 12 active months between January 2019 and November 2022. Those projects stay in view afterward, including months without activity. Dates use UTC and the common December 1, 2026 cutoff.</li>
       <li>Commit-month uses committer time with author time as fallback. The activity counts exclude merge commits and use distinct SHAs reachable from each repository’s collected default branch. First-parent counts include integration merges. Bot detection uses repository rules and can miss automation working under a user account.</li>
+      <li>Boost covers the superproject. Commits that only update pointers to library repositories have their own series and are excluded from its commit counts, contributor cohorts, and file-change measures.</li>
       <li>Contributor identities use normalized Git emails within each project, with missing emails omitted. Aliases can split an identity and shared addresses can combine people. Counts summed across projects represent contributor–project pairs. Return rates count any subsequent active month within the six calendar months after entry.</li>
       <li>Genre and stack level use the repo’s curated categories first, then a conservative match on the project description. Ambiguities are left unclassified. Registry ecosystem reflects nomination evidence rather than programming language. Age uses the earliest observed eligible Git history.</li>
-      <li>Assisted-by counts come from parsed commit trailers. A separate field in the Parquet records other visible AI signals in commit messages. GitHub PR marker flags reflect recorded language or account signals and can include edited PR text. These indicators measure recorded traces.</li>
+      <li>Assisted-by counts come from parsed commit trailers. For SVN imports, the parser removes migration and review metadata that can follow the original trailer block. The Parquet records additional visible AI signals in commit messages. GitHub PR marker flags reflect recorded language or account signals and can include edited PR text.</li>
       <li>PR throughput covers 1,020 projects. Issue counts cover 972. Zero within a covered cohort means no observed event. Missing venues remain null in the Parquet. Reviews cover GitHub timestamps and include only eligible user-account responses, excluding recognized bots and self-responses. Recent PRs without enough follow-up are excluded from rate denominators.</li>
       <li>File changes cover default-branch non-merge commits, including bot commits. Docs take precedence over tests, then build or CI. Generated and vendored paths are omitted from the chart and retained as a separate count in Parquet. “Other included” is a path classification.</li>
       <li>Release tags cover a small hand-specified sample of Linux, curl, NumPy, and zlib. They are dated annotated tags matching project-specific stable version rules. Linux covers mainline versions. Tag dates can differ from release publication dates.</li>
@@ -436,8 +437,13 @@ function render() {
   $("review-finding").textContent = currentResponse!=null&&priorResponse!=null ?
     `Across comparable ${monthFormat.format(parse(recent)).split(" ")[0]}–${monthFormat.format(offset(latest,-1)).split(" ")[0]} opening cohorts, ${fmtPct(currentResponse)} received a human response within a week, versus ${fmtPct(priorResponse)} a year earlier.` : "";
   const metricRows = chosen.length ? amounts : [];
+  const activity = ids.has("boost") && metrics.includes("submodule_updates")
+    ? [...charts.activity,{key:"pointers",label:"Boost pointer-only updates",color:palette.fourth}]
+    : charts.activity;
+  addLegend("activity-legend",activity);
   seriesChart("activity-chart",metricRows.map((row,i)=>({date:row.date,
-    human:trailing(amounts,i,"commits",12),bot:trailing(amounts,i,"bot_commits",12)})),charts.activity);
+    human:trailing(amounts,i,"commits",12),bot:trailing(amounts,i,"bot_commits",12),
+    pointers:trailing(amounts,i,"submodule_updates",12)})),activity);
   seriesChart("growth-chart",chosen.length ? breadth(chosen) : [],[{key:"value",label:"Projects growing",color:palette.green}],
     {percent:true,domain:[0,1],context:r=>`${fmtCount(r.eligible)} comparable projects`});
   const grouped = d3.groups(chosen, p=>p[$("group-by").value]).flatMap(([name, group]) => {

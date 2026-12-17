@@ -2,6 +2,10 @@
 
 Open [the public census overview](public/census.html) in a browser from a checkout. The HTML embeds Observable Plot, D3, and the aggregate data and works offline. Its Parquet links assume the datasets are in the same directory. The report accepts date, cohort, age, genre, stack, ecosystem, and project filters and can export the selected project-month rows as CSV.
 
+Open [the PR and issue census](public/review.html) for the same project filters applied to GitHub intake, PR response and merge rates, issue closures, first-time accounts, and references to prior issues. Use its GitHub coverage filter to compare projects that have both venues. The report also works offline and exports the selected project-month rows.
+
+The [commit case studies](public/cases.html) compare Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject. Use the pointer-update series to follow Boost integration activity across changes in its automation accounts.
+
 ## Data products
 
 The [schema guide](SCHEMA.md) maps the analysis Parquets to the canonical Git and GitHub tables and lists the available features.
@@ -13,8 +17,11 @@ The [schema guide](SCHEMA.md) maps the analysis Parquets to the canonical Git an
 | `group_period.parquet` | Totals for the full and fixed cohorts by time period, classification dimension, and group. The periods vary in length. Use `project_months` for exposure and the metric-specific eligible PR counts for review rates. |
 | `group_growth.parquet` | Matched, year-over-year commit growth by group. Compares December 2025–November 2026 against December 2024–November 2025. Projects with zero prior-year commits are excluded from growth rates. |
 | `assisted_by_tool_month.parquet` | One row per project, month, and parsed tool label. Counts unique commits within each label. A commit can appear in multiple tool rows and generic AI/LLM references have their own labels. |
+| `issue_outcome_month.parquet` | One row per covered GitHub issue project and month. Records closure timing and reasons and the 30-day closure numerator and denominator. |
 
 The default cohort requires at least 12 active months between January 2019 and November 2022. Main activity uses non-bot-classified, non-merge commits reachable from a collected default branch, deduplicated by SHA within project. Commit time determines the calendar month, with author time as fallback. First-parent counts cover integration events including merges. Bot classification is heuristic.
+
+Boost's scope is the superproject. The pipeline uses gitlink paths from its tree snapshots to count pointer-only commits separately and excludes them from project changes and contributor cohorts. Archived SVN-era messages are reparsed where the normalized trailer index recorded the migration footer. The parser recognizes the original trailer block before the footer and separate review metadata.
 
 Contributors use normalized Git email within a project. Missing emails are omitted from contributor counts, while their commits remain in activity counts. “New” means the first observed qualifying commit month, including history before 2016. Return counts require a later commit within six calendar months and a full observation window. The sum across projects represents contributor–project pairs. The outputs omit identities, GitHub logins, message text, raw labels, and credentials.
 
@@ -62,6 +69,11 @@ uv run --frozen python analysis/census/publish.py data/analysis data/analysis/fo
 uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis
 uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --followup
 uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --pr-shape
+uv run --frozen python analysis/census/issue_activity.py analysis/census/public
+uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --review
+uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --cases
 ```
 
 The live Epoch CSV can change. The public comparison Parquet preserves the December 2026 observations used here. The Git, GitHub, and PR-size follow-ups reuse checkpoints in their scratch directories. Use a fresh scratch directory after changing metric or identity definitions.
+
+The agent instruction study accepts recognized instruction filenames and excludes vendored and dependency paths. Use `policies.py --adoption-only` to rerun the adoption scan without producing private policy excerpts.

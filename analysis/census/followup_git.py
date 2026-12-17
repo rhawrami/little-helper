@@ -12,7 +12,8 @@ import tempfile
 
 import polars as pl
 
-from aggregate import Census, assistance_tool, month, write_atomic
+from aggregate import Census, PR_START, assistance_tool, month, write_atomic
+from git_measurements import assisted_trailers, submodule_only_ids
 from little_helper import config, freeze
 
 DETAIL = {"linux", "llvm", "mesa", "gcc", "ffmpeg", "glibc", "postgresql", "numpy"}
@@ -89,7 +90,7 @@ def cohort_frame(commits, until, mailmap):
     return monthly,rows
 
 
-def path_profile(census,pid,rows,tmp):
+def path_profile(census,pid,rows,tmp,at):
     first = (rows.sort("clock","sha").unique("person",keep="first",maintain_order=True)
              .filter(pl.col("month")>=ROLLUP_START).select("sha","month").with_columns(pl.lit("First commit").alias("tenure")))
     later = (rows.filter(pl.col("month")>=ROLLUP_START,pl.col("entry").dt.truncate("1mo")<pl.col("month"))
@@ -97,7 +98,10 @@ def path_profile(census,pid,rows,tmp):
     population = pl.concat([first,later])
     files = census.read(pid,"commit_files",["sha","path","added","deleted","is_docs","is_test","is_ci","is_build",
                                            "is_vendored","is_generated"],tmp)
-    trailers = census.read(pid,"trailers",["sha","value"],tmp,pl.col("key")=="assisted-by")
+    def read(table, columns, predicate=None):
+        return census.read(pid,table,columns,tmp,predicate)
+
+    trailers = assisted_trailers(read,PR_START,at)
     ai = (trailers.filter(pl.col("value").map_elements(lambda x: bool(assistance_tool(x)),return_dtype=pl.Boolean))
           ["sha"].unique().to_list()) if trailers.height else []
     marked = population.with_columns(pl.col("sha").is_in(ai).alias("ai_naming_assisted_by"))
@@ -127,6 +131,10 @@ def path_profile(census,pid,rows,tmp):
 def analyze(census,pid,at,mailmap):
     with tempfile.TemporaryDirectory(prefix="lh-git-cohort-") as d:
         tmp=Path(d)
+
+        def read(table, columns, predicate=None):
+            return census.read(pid,table,columns,tmp,predicate)
+
         commits=census.read(pid,"commits",["sha","author_name","author_email","author_time","committer_time",
                     "on_default","is_merge","author_is_bot"],tmp)
         if commits.is_empty():
@@ -137,9 +145,11 @@ def analyze(census,pid,at,mailmap):
                          pl.col("clock").dt.year()>=1980,pl.col("email").str.len_bytes()>0)
                  .select("sha","author_name","email","clock").sort("clock").unique("sha",keep="first")
                  .with_columns(month("clock").alias("month")))
+        if pid=="boost":
+            commits=commits.join(submodule_only_ids(read,pid),on="sha",how="anti")
         monthly,dated=cohort_frame(commits,at.date(),mailmap if pid=="linux" else None)
         if pid in DETAIL:
-            first,paths=path_profile(census,pid,dated,tmp)
+            first,paths=path_profile(census,pid,dated,tmp,at)
             first=first.to_dicts()
         else:
             first,paths=[],[]
@@ -175,7 +185,7 @@ def main():
     if not todo:
         publish(scratch,ids)
         return
-    census=Census(args.workers,("commits","commit_files","trailers"))
+    census=Census(args.workers,("commits","commit_files","trailers","trees"))
 
     def process(pid):
         result=analyze(census,pid,at,args.linux_mailmap)

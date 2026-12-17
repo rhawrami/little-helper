@@ -15,10 +15,15 @@ import polars as pl
 
 from aggregate import Census, write_atomic
 from little_helper import config, freeze
+from little_helper.classify.paths import rules
 
 AI = r"(?:\bAI\b|\bLLMs?\b|ChatGPT|Claude|Copilot|language models?|generative AI)"
 SUBMISSION = r"(?:pull requests?|patch(?:es)?|contribu\w+|submi\w+|generated code)"
-AGENT_FILE = r"(?i)(?:^|/)(?:AGENTS?\.md|CLAUDE\.md|GEMINI\.md|copilot-instructions\.md|\.cursorrules|\.windsurfrules|\.clinerules)$|(?:^|/)(?:\.cursor/rules|\.github/instructions)/"
+AGENT_FILE = (
+    r"(?:^|/)(?:AGENTS\.md|CLAUDE\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.clinerules)$"
+    r"|(?:^|/)\.github/(?:copilot-instructions\.md|instructions/.+\.instructions\.md)$"
+    r"|(?:^|/)\.cursor/rules/.+\.(?:mdc|md)$"
+)
 DOC = r"(?i)(?:^|/)(?:CONTRIBUTING[^/]*|AI[-_]POLICY[^/]*|LLM[-_]POLICY[^/]*|coding-assistants\.rst|generated-content\.rst|[^/]*(?:ai[-_]contribution|ai[-_]policy|generative[-_]ai)[^/]*)$"
 RULES = {
     "prohibit": r"prohibit|forbid|not allow|do not (?:accept|submit|use)|must not|may not|will not (?:accept|merge)|no longer accept|should not (?:submit|use)|reject",
@@ -43,20 +48,30 @@ def signals(content: str) -> dict[str, str]:
     return result
 
 
-def screen(census, pid, at):
+def agent_instruction(path, path_rules=None):
+    return path.str.contains(AGENT_FILE) & ~path.str.contains(r"(?i)" + rules(path_rules)["vendored"])
+
+
+def screen(census, pid, at, path_rules=None, adoption_only=False):
+    path = pl.col("path")
+    instructions = agent_instruction(path, path_rules)
+    matched = instructions if adoption_only else path.str.contains(DOC) | instructions
+    columns = ["sha", "path", "committer_time", "author_time"]
+    if not adoption_only:
+        columns += ["repo", "blob", "truncated", "content"]
     with tempfile.TemporaryDirectory(prefix="lh-policy-") as d:
-        predicate = (pl.col("on_default") & (pl.coalesce("committer_time", "author_time") < at) &
-                     pl.col("path").str.contains(f"(?:{DOC})|(?:{AGENT_FILE})"))
-        data = census.read(pid, "policy_files", ["repo", "sha", "path", "blob", "committer_time",
-                                                  "author_time", "truncated", "content"], Path(d), predicate)
+        predicate = pl.col("on_default") & (pl.coalesce("committer_time", "author_time") < at) & matched
+        data = census.read(pid, "policy_files", columns, Path(d), predicate)
     if data.is_empty():
         return [], []
     data = data.with_columns(pl.coalesce("committer_time", "author_time").alias("when")).sort("when", "sha")
-    adoption = data.filter(pl.col("path").str.contains(AGENT_FILE))
+    adoption = data if adoption_only else data.filter(instructions)
     starts = []
     if adoption.height:
         first = adoption.row(0, named=True)
         starts.append({"project": pid, "date": first["when"].date(), "path": first["path"]})
+    if adoption_only:
+        return starts, []
     candidates = []
     for subset in data.filter(pl.col("path").str.contains(DOC), ~pl.col("truncated")).partition_by("repo", "path"):
         previous = None
@@ -82,14 +97,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scratch", type=Path)
     parser.add_argument("--workers", type=int, default=12)
+    parser.add_argument("--adoption-only", action="store_true")
     args = parser.parse_args()
     args.scratch.mkdir(exist_ok=True, parents=True)
     census = Census(args.workers, ("policy_files",))
     at = freeze.study_freeze().at
+    projects = config.load_projects()
     ids = [pid for pid in config.set_members("census") if pid in census.inventory["policy_files"]]
     starts, candidates = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for i, (agents, policies) in enumerate(pool.map(lambda pid: screen(census, pid, at), ids), 1):
+        def project_screen(pid):
+            return screen(census, pid, at, projects[pid].paths, args.adoption_only)
+
+        for i, (agents, policies) in enumerate(pool.map(project_screen, ids), 1):
             starts.extend(agents)
             candidates.extend(policies)
             if i % 100 == 0:

@@ -15,6 +15,7 @@ import polars as pl
 import zstandard
 
 from aggregate import Census, START, write_atomic
+from git_measurements import submodule_only_ids
 from issue_links import prior_issue_flags, references
 from little_helper import config, freeze, objects
 from little_helper.classify import bots
@@ -221,6 +222,11 @@ def commit_issue_links(census, project, tmp, cutoff, issues, closures, issue_row
                .filter(pl.col("on_default"),~pl.col("is_merge"),~pl.col("author_is_bot"),
                        pl.col("clock").dt.date()>=START,pl.col("clock").dt.epoch("s") < cutoff)
                .select("sha","repo","message",pl.col("clock").dt.epoch("s").alias("clock")))
+    if project.id == "boost":
+        def read(table, columns, predicate=None):
+            return census.read(project.id,table,columns,tmp,predicate)
+
+        commits = commits.join(submodule_only_ids(read,project.id),on="sha",how="anti")
     metrics = defaultdict(Counter)
     seen = set()
     for sha, local_repo, message, seconds in commits.iter_rows():
@@ -269,7 +275,7 @@ def main():
     if not todos:
         publish(args.scratch,ids)
         return
-    census = Census(args.workers, ("commits", "issues", "issue_events", "change_proposals"))
+    census = Census(args.workers, ("commits", "issues", "issue_events", "change_proposals", "commit_files", "trees"))
     issue_projects = [pid for pid in config.set_members("census") if config_by_id[pid].wants("github_issues")]
     if args.projects:
         issue_projects = [pid for pid in issue_projects if pid in ids]
