@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Helper · Contributors, policies, and issue links</title>
+<style>
+:root{color-scheme:light;--paper:#f3f1e8;--card:#fffef8;--ink:#182622;--muted:#52615a;--line:#d5dbd1;--green:#126759;--blue:#365a91;--red:#a14232;--gold:#916617}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}a{color:var(--green);text-underline-offset:.18em}
+.wrap{width:min(1260px,calc(100% - 48px));margin:0 auto}header{background:#132c26;color:#fbf9ea;padding:22px 0 48px;border-bottom:5px solid #bbcbae}
+header a{color:#d4e5d4}header nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-bottom:19px;border-bottom:1px solid #54695e}
+.brand{font-weight:750;letter-spacing:.13em;font-size:13px;text-transform:uppercase}
+.eyebrow{margin:24px 0 5px;color:#cadbce;font-size:13px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.09;letter-spacing:-.035em}h1{margin:0;max-width:900px;font-size:clamp(42px,6vw,74px);text-wrap:balance}.lede{color:#dce8d9;max-width:820px;font-size:18px;margin:16px 0 0}
+h2{margin:0 0 7px;font-size:clamp(30px,4vw,44px)}h3{margin:0 0 5px;font-size:16px}p{margin:0 0 8px}
+.intro,.note{color:var(--muted);max-width:880px}.note,small{font-size:13px;color:var(--muted)}section{margin:36px 0 45px;scroll-margin-top:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:13px}.card,.controls{min-width:0;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:7px}
+.controls{position:relative;margin-top:-23px;box-shadow:0 5px 16px #19352612}.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+label{display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:650}select,input{font:inherit;color:var(--ink);width:100%;min-height:40px;min-width:0;padding:7px 9px;border:1px solid #aebcb0;border-radius:4px;background:white}
+select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.action{display:flex;flex-wrap:wrap;align-items:end;gap:10px 16px;margin-top:12px}.action label{min-width:155px}.action small{margin-left:auto}
+.chart{min-height:210px;overflow:hidden}.chart svg{max-width:100%;display:block}.legend{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin:5px 0;font-size:12px}
+.legend span i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.list{padding-left:20px}.list li{margin:6px 0}.empty{padding:36px 6px;color:var(--muted)}
+.insight{font-size:14px;margin:12px 0 0}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:7px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted)}footer a{display:inline-block;margin:4px 10px 0 0}
+.err{background:#fbede7;border:1px solid #d5ac9b;padding:12px;color:#6d3026}.sub-nav{display:flex;flex-wrap:wrap;gap:10px 15px;margin-top:16px}summary{cursor:pointer;font-weight:700}
+@media(max-width:840px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.wrap{width:calc(100% - 26px)}.grid{grid-template-columns:minmax(0,1fr)}.action small{margin-left:0}.card{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav><span class="brand">Little Helper / Census</span><span><a href="census.html">Census overview</a> · <a href="pr-shape.html">PR size and type</a> · <a href="#downloads">Data</a></span></nav>
+  <p class="eyebrow">November 2026 freeze</p>
+  <h1>New contributors, prior issues, and policy changes</h1>
+  <p class="lede">Follow who enters a project, which pull requests are tied to existing issues, and what changes around written AI policies.</p>
+  <div class="sub-nav"><a href="#linux">Linux & Epoch</a><a href="#entry">Contributor entry</a><a href="#prior">Prior issues</a><a href="#policy">Policy changes</a></div>
+ </div>
+</header>
+<main class="wrap">
+ <noscript><p class="err">Enable JavaScript to browse the charts and filters. The results and Parquets are linked below.</p></noscript>
+ <p class="err" id="error" role="alert" hidden></p>
+ <form class="controls" id="filters">
+  <div class="filters">
+   <label>Cohort<select id="cohort"><option value="fixed">Active before Dec 2022</option><option value="all">Full census</option></select></label>
+   <label>Genre<select id="genre"></select></label>
+   <label>Stack level<select id="stack"></select></label>
+   <label>Age in Dec 2022<select id="age_at_baseline"></select></label>
+   <label>Project<input type="search" id="project" placeholder="Type a project name" list="projects" autocomplete="off"><datalist id="projects"></datalist></label>
+  </div>
+  <div class="action">
+   <label>Show from<select id="year"><option>2019</option><option>2015</option><option>2022</option><option>2024</option><option>2025</option></select></label>
+   <small id="selection" role="status"></small>
+  </div>
+ </form>
+ <section id="linux">
+  <h2>Linux replicated with identity matching</h2>
+  <p class="intro">Epoch counts people using name, email, and upstream aliases. The three lines show Epoch’s published series, our email-only count, and our alias-matched count using the kernel’s captured mailmap.</p>
+  <div class="card"><h3>First-time mainline contributors</h3><p class="note">Monthly · source <a href="https://epoch.ai/data/linux-kernel-new-contributors?view=graph">Epoch AI’s AI Impacts Observatory</a> · Epoch’s downloaded series ends in September 2026.</p><div class="legend" id="epoch-legend"></div><div class="chart" id="epoch-chart"></div></div>
+  <p class="insight" id="epoch-finding"></p>
+ </section>
+ <section id="entry">
+  <h2>From first contribution to returning</h2>
+  <p class="intro">A Git author enters when their first qualifying change reaches the observed default-branch history. A GitHub account enters separately for opening a PR, getting a PR merged, or filing an issue.</p>
+  <div class="grid">
+   <div class="card"><h3>First-time Git authors</h3><p class="note">Three-month running average · alias-matching sensitivity</p><div class="legend" id="git-legend"></div><div class="chart" id="git-chart"></div></div>
+   <div class="card"><h3>GitHub account entry</h3><p class="note">Three-month running average · first event of each kind within a project</p><div class="legend" id="github-legend"></div><div class="chart" id="github-chart"></div></div>
+   <div class="card"><h3>Git newcomers who return</h3><p class="note">A later qualifying commit on a later day · complete 30- or 60-day windows · three-month pooled</p><div class="legend" id="return-legend"></div><div class="chart" id="return-chart"></div></div>
+   <div class="card"><h3>Recorded merges within 30 days</h3><p class="note">First PR versus later PRs from a known account · three-month pooled</p><div class="legend" id="merge-legend"></div><div class="chart" id="merge-chart"></div></div>
+  </div>
+  <div class="action"><label>Patch case study<select id="patch-project"></select></label><small>Independent of the filters above.</small></div>
+  <div class="grid">
+   <div class="card"><h3>First and established patch size</h3><p class="note">Monthly median changed paths, excluding generated and vendored files</p><div class="legend" id="patch-legend"></div><div class="chart" id="patch-chart"></div></div>
+   <div class="card"><h3>Where first patches landed</h3><p class="note">Most touched top-level directories in the latest year</p><div class="chart" id="directory-chart"></div></div>
+  </div>
+ </section>
+ <section id="prior">
+  <h2>Did fewer PRs address a prior issue?</h2>
+  <p class="intro">We validate references in the earliest archived title or description against the issue’s repository, number, and creation time. A missing match means no link was observed in those fields. Threads, private trackers, and unarchived earlier edits can contain more context.</p>
+  <div class="action"><label>Link definition<select id="link-definition"><option value="prior_issue_mention">Any validated mention</option><option value="prior_issue_close_intent">Explicit closing keyword</option><option value="issue_at_least_7d_older">Issue at least seven days older</option><option value="issue_reporter_differs">Different known issue reporter</option></select></label></div>
+  <div class="grid">
+   <div class="card"><h3>PRs referencing an earlier issue</h3><p class="note">Known accounts only in the all-submitters line · three-month pooled</p><div class="legend" id="link-legend"></div><div class="chart" id="link-chart"></div></div>
+   <div class="card"><h3>Commits referencing an earlier issue</h3><p class="note">Git default-branch non-merge, non-bot commits in repositories with collected GitHub issues</p><div class="legend" id="commit-legend"></div><div class="chart" id="commit-chart"></div></div>
+  </div>
+  <p class="insight" id="link-finding"></p>
+ </section>
+ <section id="policy">
+  <h2>What changed around AI policies?</h2>
+  <p class="intro">Policy wording and agent instruction files are distinct events. For reviewed edits, month zero is when the edit first reached the observed default branch. Comparator projects share the review regime and have similar pre-event Git and PR volume. This is a descriptive comparison.</p>
+  <div class="action">
+   <label>Policy or instruction-file group<select id="event-group"></select></label>
+   <label>Outcome<select id="outcome"><option value="prs_opened">PR openings</option><option value="commits">Non-bot commits</option><option value="new_contributors">New Git contributors</option><option value="first_pr_accounts">First PR accounts</option><option value="assisted_ai_per_1000">Assisted-by per 1,000 commits</option><option value="response_share_7d">7-day human response</option><option value="merge_share_30d">30-day observed merge</option><option value="prior_issue_share">PR prior-issue share</option></select></label>
+  </div>
+  <div class="card" style="margin-top:13px"><h3 id="policy-title">Change around an event</h3><p class="note" id="policy-note"></p><div class="chart" id="policy-chart"></div></div>
+  <p class="note" style="margin-top:8px">Month zero is omitted. Full post months stop at the freeze or the next reviewed policy change. Short windows, pre-existing trends, and policy changes responding to contributor activity limit causal interpretation.</p>
+  <details class="card" style="margin-top:14px" open><summary>Reviewed policy changes</summary><div class="table-scroll"><table><thead><tr><th>Landed</th><th>Project</th><th>Change</th><th>Wording summary</th><th>Full post months</th></tr></thead><tbody id="events"></tbody></table></div></details>
+ </section>
+ <section>
+  <details class="card"><summary>Definitions and coverage</summary><ul class="list">
+   <li>Git identities group exact normalized emails and eligible names within each project, with the upstream mailmap added for Linux. Common names can combine people and undocumented aliases can split them.</li>
+   <li>GitHub identities use stored account logins. A first PR, first recorded merge, and first filed issue are distinct events. Projects that migrated to GitHub can have earlier contributors outside the observed history.</li>
+   <li>Issue references require a known issue that predated the PR or commit. The archive is taken at collection time. The early-observation count records the share of inputs actually archived within seven days of opening.</li>
+   <li>Agent-file events record earliest observed dated instruction file versions on captured default branches. They measure documented instructions.</li>
+   <li>The <a href="../RESULTS.md">results and methods</a> describe the identified cohort, matching rules, and limits.</li>
+  </ul></details>
+ </section>
+</main>
+<footer id="downloads"><div class="wrap"><strong>Follow-up Parquets</strong><br>
+ <a href="git_contributor_month.parquet">Git identities & retention</a><a href="github_account_month.parquet">GitHub account entry</a><a href="pr_issue_month.parquet">PR issue links</a><a href="commit_issue_month.parquet">Commit issue links</a><a href="patch_tenure_month.parquet">Patch size</a><a href="patch_directory_month.parquet">Directories</a><a href="epoch_linux_comparison.parquet">Epoch comparison</a><a href="policy_events.parquet">Reviewed policies</a><a href="agent_file_adoption.parquet">Agent files</a><a href="policy_event_summary.parquet">Event estimates</a><a href="policy_event_month.parquet">Event-month estimates</a><a href="policy_event_controls.parquet">Comparators</a>
+</div></footer>
+<!--LIBRARIES-->
+<script id="payload" type="application/json"><!--REPORT DATA--></script>
+<script>
+"use strict";
+(async()=>{
+const $=id=>document.getElementById(id);
+const bytes=Uint8Array.from(atob($("payload").textContent.trim()),c=>c.charCodeAt(0));
+const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+const toRows=t=>data[t].rows.map(r=>Object.fromEntries(data[t].columns.map((key,i)=>[key,r[i]])));
+const colors=["#126759","#365a91","#a14232","#916617"];
+const projects=toRows("projects"),registry=toRows("matched_policy_events"),policy=toRows("policy_events");
+const byId=new Map(projects.map(r=>[r.project,r]));
+const list=["git_contributor_month","github_account_month","pr_issue_month","commit_issue_month","patch_tenure_month","patch_directory_month"];
+const grouped=Object.fromEntries(list.map(key=>[key,d3.group(toRows(key),r=>r.project)]));
+const epoch=toRows("epoch_linux_comparison");
+const intervals=toRows("policy_event_month");
+const summary=toRows("policy_event_summary");
+const cases=toRows("policy_case_month");
+const parse=d=>new Date(d+"T00:00:00Z"),fmtDay=d3.utcFormat("%b %Y");
+const pct=d3.format(".1%"),count=new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
+const number=n=>n==null?"—":count.format(n);
+const rate=(n,d)=>d>0?n/d:null;
+const format=(n,percent)=>n==null?"—":percent?pct(n):number(n);
+const category=["genre","stack","age_at_baseline"];
+for(const key of category){
+ $(key).add(new Option("All",""));
+ for(const name of [...new Set(projects.map(r=>r[key]))].sort()) $(key).add(new Option(name,name));
+}
+$("projects").replaceChildren(...projects.map(p=>new Option(p.name,p.project)));
+for(const pid of grouped.patch_tenure_month.keys()) $("patch-project").add(new Option(byId.get(pid)?.name||pid,pid));
+$("patch-project").value="linux";
+for(const kind of [...new Set(registry.map(r=>r.kind))].sort()) $("event-group").add(new Option(kind,"kind:"+kind));
+for(const e of policy) $("event-group").add(new Option(e.project+" · "+e.kind+" · "+e.date,"event:"+e.event));
+$("event-group").value="kind:Disclosure introduced";
+const finalDate=parse(data.freeze);
+const months=d3.utcMonths(parse("2015-01-01"),finalDate);
+const monthKey=d3.utcFormat("%Y-%m-%d");
+const fields=keys=>keys.map(([key,label],i)=>({key,label,color:colors[i%colors.length]}));
+const selected=()=>{
+ const q=$("project").value.toLowerCase().trim();
+ return projects.filter(p=>($("cohort").value==="all"||p.fixed_cohort)&&category.every(k=>!$(k).value||p[k]===$(k).value)&&
+   (!q||p.project.includes(q)||p.name.toLowerCase().includes(q)));
+};
+const choose=(key,set)=>set.flatMap(p=>grouped[key].get(p.project)||[]);
+const year=()=>parse($("year").value+"-01-01");
+function empty(id,label="No covered observations for this selection."){
+ const p=document.createElement("p");p.className="empty";p.textContent=label;$(id).replaceChildren(p);
+}
+function legend(id,series){
+ const target=$(id.replace("-chart","-legend"));if(!target)return;
+ target.replaceChildren(...series.map(s=>{
+  const e=document.createElement("span"),i=document.createElement("i");i.style.background=s.color;e.append(i,s.label);return e;
+ }));
+}
+function line(id,rows,series,percent=false){
+ legend(id,series);
+ rows=rows.filter(r=>r.date>=year());
+ if(!rows.some(r=>series.some(s=>Number.isFinite(r[s.key])))){empty(id);return;}
+ const width=Math.max(290,$(id).clientWidth);
+ const points=rows.flatMap(r=>series.map(s=>({date:r.date,value:r[s.key],series:s})));
+ const marks=[Plot.ruleY([0],{stroke:"#d5dbd1"}),
+   ...series.map(s=>Plot.lineY(rows,{x:"date",y:s.key,stroke:s.color,strokeWidth:2})),
+   Plot.tip(points.filter(p=>Number.isFinite(p.value)),Plot.pointerX({x:"date",y:"value",
+        title:p=>fmtDay(p.date)+"\n"+p.series.label+": "+format(p.value,percent)}))];
+ $(id).replaceChildren(Plot.plot({width,height:240,marginLeft:55,marginRight:20,
+  x:{type:"utc",domain:[year(),months.at(-1)],ticks:width>550?8:4,tickFormat:d3.utcFormat("%Y"),label:null},
+  y:{grid:true,label:null,tickFormat:percent?d3.format(".0%"):d3.format("~s"),zero:true,domain:percent?[0,1]:undefined},
+  style:{background:"transparent",fontSize:11},ariaLabel:id.replace("-chart",""),marks}));
+}
+const sums=(rows,keys)=>{
+ const keyed=d3.group(rows,r=>r.month);
+ return months.map(date=>{
+  const selected=keyed.get(monthKey(date))||[];
+  return Object.fromEntries([["date",date],...keys.map(k=>[k,d3.sum(selected,r=>r[k]||0)])]);
+ });
+};
+const running=(rows,keys,span=3)=>rows.map((r,i)=>Object.fromEntries([["date",r.date],
+ ...keys.map(k=>[k,d3.sum(rows.slice(Math.max(0,i-span+1),i+1),v=>v[k]||0)/(i+1<span?i+1:span)])]));
+const pooled=(rows,results)=>rows.map((r,i)=>{
+ const pool=rows.slice(Math.max(0,i-2),i+1);
+ return Object.fromEntries([["date",r.date],...results.map(([key,n,d])=>[
+    key,rate(d3.sum(pool,v=>v[n]||0),d3.sum(pool,v=>v[d]||0))])]);
+});
+function patch(){
+ const pid=$("patch-project").value;
+ const collection=grouped.patch_tenure_month.get(pid)||[];
+ const pairs=d3.group(collection,r=>r.month);
+ const rows=[...pairs].map(([k,v])=>({date:parse(k),first:v.find(x=>x.tenure==="First commit")?.median_files,
+  established:v.find(x=>x.tenure==="Established")?.median_files})).sort((a,b)=>a.date-b.date);
+ line("patch-chart",rows,fields([["first","First commits"],["established","Established commits"]]));
+ const current=months.slice(-12).map(monthKey)[0];
+ const dirs=d3.rollups((grouped.patch_directory_month.get(pid)||[]).filter(r=>r.month>=current&&r.tenure==="First commit"),
+   v=>d3.sum(v,r=>r.commits_touching_directory),r=>r.top_directory).map(([path,value])=>({path,value}))
+   .sort((a,b)=>b.value-a.value).slice(0,9);
+ if(!dirs.length){empty("directory-chart");return;}
+ $("directory-chart").replaceChildren(Plot.plot({width:Math.max(290,$("directory-chart").clientWidth),height:240,marginLeft:105,
+  x:{grid:true,label:null},y:{domain:dirs.map(d=>d.path),label:null},style:{background:"transparent",fontSize:11},
+  marks:[Plot.ruleX([0]),Plot.barX(dirs,{x:"value",y:"path",fill:colors[0],title:d=>`${d.path}: ${number(d.value)} first commits`})]}));
+}
+function eventView(){
+ const value=$("event-group").value, metric=$("outcome").value;
+ const [type,...rest]=value.split(":"), name=rest.join(":");
+ const individual=type==="event";
+ const group=individual?intervals.filter(r=>r.event===name&&r.metric===metric):summary.filter(r=>r.kind===name&&r.metric===metric);
+ $("policy-title").textContent=individual?byId.get(policy.find(p=>p.event===name)?.project)?.name||name:name;
+ $("policy-note").textContent=individual?"Treated and matched-control changes from the pre-event mean.":
+   "Median treated-minus-comparator change. Shaded area shows the middle half of events.";
+ if(!group.length){
+    const observations=individual?cases.filter(r=>r.event===name&&r.metric===metric):[];
+    if(!observations.length){empty("policy-chart","No comparable event window for this outcome.");return;}
+    $("policy-note").textContent="Observed project values. This case has no matched comparison for the selected outcome.";
+    $("policy-chart").replaceChildren(Plot.plot({width:Math.max(290,$("policy-chart").clientWidth),height:300,marginLeft:75,
+      x:{domain:[-6,5],label:"Months from event",ticks:12},y:{grid:true,label:"Observed value",zero:true},
+      style:{background:"transparent",fontSize:11},marks:[Plot.ruleX([0],{strokeDasharray:"5 4"}),
+        Plot.lineY(observations,{x:"relative_month",y:"value",stroke:colors[0],strokeWidth:2}),
+        Plot.dot(observations,{x:"relative_month",y:"value",r:3,fill:colors[0],title:d=>number(d.value)})]}));
+    return;
+ }
+ const y=individual?"treated_change":"median_difference",marks=[Plot.ruleX([0],{strokeDasharray:"5 4"}),Plot.ruleY([0],{stroke:"#91a095"})];
+ if(!individual)marks.push(Plot.areaY(group,{x:"relative_month",y1:"p25_difference",y2:"p75_difference",fill:colors[0],fillOpacity:.14}));
+ marks.push(Plot.lineY(group,{x:"relative_month",y,stroke:colors[0],strokeWidth:2}),Plot.dot(group,{x:"relative_month",y,fill:colors[0],r:3,
+  title:d=>`Month ${d.relative_month}: ${number(d[y])}${d.events?" · "+d.events+" events":""}`}));
+ if(individual)marks.push(Plot.lineY(group,{x:"relative_month",y:"matched_change",stroke:colors[1],strokeDasharray:"5 4",strokeWidth:2}));
+ $("policy-chart").replaceChildren(Plot.plot({width:Math.max(290,$("policy-chart").clientWidth),height:300,marginLeft:75,
+  x:{domain:[-6,5],label:"Months from event",ticks:12},y:{grid:true,label:["commits","prs_opened","new_contributors","first_pr_accounts"].includes(metric)?
+    "Change from baseline (%)":metric==="assisted_ai_per_1000"?"Change per 1,000 commits":"Change (percentage points)"},
+  style:{background:"transparent",fontSize:11},marks}));
+}
+function render(){
+ const ps=selected();$("selection").textContent=`${number(ps.length)} projects · ${number(ps.filter(p=>p.github_issues).length)} with GitHub issue coverage`;
+ line("epoch-chart",epoch.map(r=>({...r,date:parse(r.month)})),fields([["epoch","Epoch AI"],["new_alias","Our alias-matched"],["new_email","Our email-only"]]));
+ const recent=epoch.filter(r=>r.month>="2026-07-01"&&r.month<"2026-10-01");
+ $("epoch-finding").textContent=`July–September 2026: ${number(d3.mean(recent,r=>r.epoch))} per month in Epoch and ${number(d3.mean(recent,r=>r.new_alias))} with our alias-matched method.`;
+ const git=choose("git_contributor_month",ps),gh=choose("github_account_month",ps),link=choose("pr_issue_month",ps),ci=choose("commit_issue_month",ps);
+ const g=sums(git,["new_email","new_alias","eligible_30d","eligible_60d","return_30d","return_60d"]);
+ const h=sums(gh,["first_pr_accounts","first_merged_pr_accounts","first_issue_accounts",
+                 "first_pr_30d_eligible","first_pr_merged_30d","returning_pr_30d_eligible","returning_pr_merged_30d"]);
+ line("git-chart",git.length?running(g,["new_email","new_alias"]):[],fields([["new_email","Email only"],["new_alias","Alias-matched"]]));
+ line("github-chart",gh.length?running(h,["first_pr_accounts","first_merged_pr_accounts","first_issue_accounts"]):[],
+    fields([["first_pr_accounts","First PR opened"],["first_merged_pr_accounts","First PR merge"],["first_issue_accounts","First issue filed"]]));
+ line("return-chart",pooled(g,[["r30","return_30d","eligible_30d"],["r60","return_60d","eligible_60d"]]),
+    fields([["r30","Returned in 30 days"],["r60","Returned in 60 days"]]),true);
+ line("merge-chart",pooled(h,[["first","first_pr_merged_30d","first_pr_30d_eligible"],["return","returning_pr_merged_30d","returning_pr_30d_eligible"]]),
+    fields([["first","First PR"],["return","Later PRs"]]),true);
+ const field=$("link-definition").value, known=link.filter(r=>r.cohort==="first"||r.cohort==="returning");
+ const linkSeries=["all","first","returning"].map(k=>pooled(sums(k==="all"?known:known.filter(r=>r.cohort===k),[field,"archived_text"]),[[k,field,"archived_text"]]));
+ const rowMix=months.map((date,i)=>Object.assign({date},...linkSeries.map((v)=>v[i])));
+ line("link-chart",rowMix,fields([["all","Known accounts"],["first","First PR"],["returning","Later PRs"]]),true);
+ const cm=sums(ci,["prior_issue_mention","prior_issue_close_intent","eligible_commits"]);
+ line("commit-chart",pooled(cm,[["mention","prior_issue_mention","eligible_commits"],["intent","prior_issue_close_intent","eligible_commits"]]),
+    fields([["mention","Any verified mention"],["intent","Explicit closing keyword"]]),true);
+ const latest=months.slice(-12).map(monthKey)[0],prior=months.slice(-24).map(monthKey)[0];
+ const share=(start,end)=>{const rows=known.filter(r=>r.month>=start&&r.month<end);
+   return rate(d3.sum(rows,r=>r[field]),d3.sum(rows,r=>r.archived_text));};
+ const old=share(prior,latest),now=share(latest,"9999-01-01");
+ $("link-finding").textContent=old!==null&&now!==null?`Selected PR link rate: ${pct(now)} in the latest twelve months and ${pct(old)} in the prior twelve months.`:"";
+ patch();
+ eventView();
+}
+for(const e of policy){
+ const row=document.createElement("tr");
+ const reg=registry.find(r=>r.event===e.event);
+ for(const [i,value] of [e.date,e.project,e.kind,e.description,reg?.post_months??"—"].entries()){
+    const cell=document.createElement("td");
+    if(i===0){const a=document.createElement("a");a.href=e.source;a.textContent=value;cell.append(a);}
+    else cell.textContent=value;
+    row.append(cell);
+ }
+ $("events").append(row);
+}
+let timer;
+const queue=()=>{clearTimeout(timer);timer=setTimeout(render,80);};
+$("filters").addEventListener("submit",e=>e.preventDefault());
+$("filters").addEventListener("input",queue);
+for(const id of ["link-definition","patch-project","outcome","event-group"]) $(id).addEventListener("change",queue);
+window.addEventListener("resize",queue);
+render();
+})().catch(error=>{
+ const e=document.getElementById("error");e.hidden=false;e.textContent="Charts could not load: "+error.message;throw error;
+});
+</script>
+</body>
+</html>

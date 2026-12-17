@@ -1,0 +1,67 @@
+# November 2026 census analysis
+
+Open [the public census overview](public/census.html) in a browser from a checkout. The HTML embeds Observable Plot, D3, and the aggregate data and works offline. Its Parquet links assume the datasets are in the same directory. The report accepts date, cohort, age, genre, stack, ecosystem, and project filters and can export the selected project-month rows as CSV.
+
+## Data products
+
+The [schema guide](SCHEMA.md) maps the analysis Parquets to the canonical Git and GitHub tables and lists the available features.
+
+| File | Grain and purpose |
+|---|---|
+| `projects.parquet` | One row per census project. Includes fixed-cohort membership, review coverage, age at December 2022, genre, classification provenance, stack, and registry evidence. |
+| `project_month.parquet` | One row per observed project and calendar month, with zero-filled months after the first observed history. Join to `projects.parquet` on `project`. Includes commits, contributor tenure, retention cohorts, attribution, file classifications, PR outcomes and denominators, issues, and release tags. |
+| `group_period.parquet` | Totals for the full and fixed cohorts by time period, classification dimension, and group. The periods vary in length. Use `project_months` for exposure and the metric-specific eligible PR counts for review rates. |
+| `group_growth.parquet` | Matched, year-over-year commit growth by group. Compares December 2025–November 2026 against December 2024–November 2025. Projects with zero prior-year commits are excluded from growth rates. |
+| `assisted_by_tool_month.parquet` | One row per project, month, and parsed tool label. Counts unique commits within each label. A commit can appear in multiple tool rows and generic AI/LLM references have their own labels. |
+
+The default cohort requires at least 12 active months between January 2019 and November 2022. Main activity uses non-bot-classified, non-merge commits reachable from a collected default branch, deduplicated by SHA within project. Commit time determines the calendar month, with author time as fallback. First-parent counts cover integration events including merges. Bot classification is heuristic.
+
+Contributors use normalized Git email within a project. Missing emails are omitted from contributor counts, while their commits remain in activity counts. “New” means the first observed qualifying commit month, including history before 2016. Return counts require a later commit within six calendar months and a full observation window. The sum across projects represents contributor–project pairs. The outputs omit identities, GitHub logins, message text, raw labels, and credentials.
+
+PR counts refer to the observed GitHub venue. A human response is a qualifying review or comment from a user account other than the PR author, excluding recognized bots. Merge and response rate denominators use PR opening cohorts with the full stated follow-up. A null denotes an unsupported metric, for example PRs on a mailing-list project. `release_tags` counts annotated stable tags in four projects with checked naming conventions. These are evidence of tag activity. Use separately verified release publication dates to measure shipping at scale.
+
+Project genre comes from the curated candidate map and project config first. A project with no curated layer can be matched by one conservative description rule. Stack groupings are derived from genre. Unknown and ambiguous cases remain unclassified. Registry evidence comes from selection metadata, and project age reflects earliest observed eligible Git history.
+
+## Rebuild locally
+
+From the repo root, follow the normal Spaces setup, then run:
+
+```bash
+POLARS_MAX_THREADS=4 uv run --frozen python analysis/census/aggregate.py data/analysis --workers 10
+```
+
+This reads from Spaces and saves only aggregate output and aggregate per-project checkpoints. A retry reuses completed checkpoints for the configured freeze. Use a new output directory if changing metric definitions. For a small trial, pass `--projects` with project IDs and a separate output directory. Rebuild the Parquets from finished checkpoints with `--assemble-only`.
+
+Download the pinned browser libraries once, then render:
+
+```bash
+curl -fL https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js -o data/analysis/d3-7.9.0.min.js
+curl -fL https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/dist/plot.umd.min.js -o data/analysis/plot-0.6.19.min.js
+uv run --frozen python analysis/census/render.py data/analysis
+```
+
+The November analysis outputs are local and under the repo’s existing `data/*` ignore rule.
+
+## Public follow-up analysis
+
+The repo includes standalone reports under `public/` covering the census overview, the [contributor, prior-issue, and policy follow-up](public/followup.html), and [PR size and type](public/pr-shape.html). See [RESULTS.md](RESULTS.md) for findings and [SCHEMA.md](SCHEMA.md) for dataset grains. Published data products are aggregate Parquets. The scratch directory is intentionally ignored because policy screening writes text excerpts for manual review.
+
+After building the base panel and downloading the pinned browser libraries as above:
+
+```bash
+mkdir -p data/analysis/followup
+curl -fL https://raw.githubusercontent.com/torvalds/linux/db76e4b3b62c3466ba829ce49da26324be6ae1f2/.mailmap -o data/analysis/followup/linux.mailmap
+curl -fL https://epoch.ai/data/ai-impacts/series/linux-kernel-first-time-contributors-monthly.csv -o data/analysis/followup/epoch-linux.csv
+POLARS_MAX_THREADS=3 uv run --frozen python analysis/census/followup_git.py data/analysis/followup --linux-mailmap data/analysis/followup/linux.mailmap
+POLARS_MAX_THREADS=3 uv run --frozen python analysis/census/followup_github.py data/analysis/followup
+uv run --frozen python analysis/census/policies.py data/analysis/followup
+uv run --frozen python analysis/census/policy_landing.py data/analysis/followup
+uv run --frozen python analysis/census/event_study.py data/analysis data/analysis/followup
+POLARS_MAX_THREADS=4 uv run --frozen python analysis/census/pr_shape.py data/analysis/pr-shape --workers 12
+uv run --frozen python analysis/census/publish.py data/analysis data/analysis/followup data/analysis/followup/epoch-linux.csv analysis/census/public --pr-shape data/analysis/pr-shape
+uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis
+uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --followup
+uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --pr-shape
+```
+
+The live Epoch CSV can change. The public comparison Parquet preserves the December 2026 observations used here. The Git, GitHub, and PR-size follow-ups reuse checkpoints in their scratch directories. Use a fresh scratch directory after changing metric or identity definitions.

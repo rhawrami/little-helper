@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Helper · Foundational Open Source</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f3f1e8;
+  --card: #fffef8;
+  --ink: #182622;
+  --muted: #52615a;
+  --line: #d5dbd1;
+  --green: #126759;
+  --pale: #e4eddf;
+  --red: #a14232;
+  --blue: #365a91;
+  --gold: #9a711e;
+  --radius: 7px;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 system-ui, sans-serif }
+a { color: var(--green); text-underline-offset: .2em }
+a:hover { color: var(--ink) }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--blue); outline-offset: 3px;
+}
+.wrap { margin: 0 auto; width: min(1280px, calc(100% - 56px)) }
+.mast { background: #132c26; color: #f6f6e9; padding: 25px 0 57px; border-bottom: 6px solid #b7cbad }
+.mast nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 25px; border-bottom: 1px solid #4c645a }
+.brand { font-weight: 750; letter-spacing: .13em; font-size: 13px; text-transform: uppercase }
+.mast nav a, .mast nav span span { color: #c2d3c4 }
+.mast .period { color: #cadbca; margin: 27px 0 6px; font-size: 13px; font-variant-numeric: tabular-nums }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.07; letter-spacing: -.035em }
+h1 { margin: 0; max-width: 930px; font-size: clamp(42px, 6vw, 79px); text-wrap: balance }
+.lede { margin: 17px 0 0; max-width: 860px; color: #e0e9dc; font-size: clamp(16px, 2vw, 20px) }
+.filters { padding: 20px; margin-top: -24px; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 5px 16px #19352610 }
+.filter-row { display: grid; grid-template-columns: repeat(6, minmax(125px, 1fr)); gap: 12px; align-items: end }
+label { display: grid; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 650 }
+select, input, button { font: inherit; color: var(--ink) }
+select, input { width: 100%; min-width: 0; padding: 8px 9px; min-height: 41px; border: 1px solid #aebcb0; border-radius: 4px; background: #fff }
+select { text-overflow: ellipsis }
+button { background: #e7eee3; border: 1px solid #aebcb0; border-radius: 4px; padding: 7px 13px; cursor: pointer }
+button:hover { background: #d8e8d3 }
+.action-row, .legends { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px }
+.action-row { margin-top: 12px }
+.action-row small { margin-left: auto; color: var(--muted) }
+.summary-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 18px 0 42px }
+.kpi { min-width: 0; background: var(--pale); border: 1px solid #cbd9c8; padding: 15px 17px; border-radius: var(--radius) }
+.kpi strong { font-family: Georgia,serif; font-size: clamp(25px,3.2vw,40px); font-weight: 500; display: block; line-height: 1.15; font-variant-numeric: tabular-nums }
+.kpi span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px }
+section { margin: 0 0 44px; scroll-margin-top: 12px }
+h2 { margin: 0 0 7px; font-size: clamp(28px, 4vw, 43px) }
+h3 { margin: 0 0 5px; font-size: 16px; line-height: 1.25 }
+p { margin: 0 0 8px }
+.intro { margin: 0 0 13px; color: var(--muted); max-width: 900px }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px }
+.card { padding: 16px 17px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); min-width: 0 }
+.card-wide { margin-bottom: 15px }
+.card-note, .caption { color: var(--muted); font-size: 13px }
+.caption { margin: 12px 0 0 }
+.finding { color: var(--ink); padding: 9px 0 0; font-size: 14px }
+.chart { min-height: 215px; overflow: hidden }
+.chart svg { max-width: 100%; display: block }
+.empty { color: var(--muted); padding: 35px 6px 0 }
+.legends { font-size: 12px; padding: 6px 0 0 }
+.legend-mark { display: inline-block; border-radius: 3px; width: 11px; height: 9px; margin-right: 5px }
+.chart-tools { display: flex; gap: 12px; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 11px }
+.chart-tools label { min-width: 170px }
+.table-scroll { overflow: auto }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line) }
+th:first-child, td:first-child, .left { text-align: left }
+th { color: var(--muted); font-weight: 650 }
+tbody tr:last-child td { border-bottom: 0 }
+td button { padding: 0; text-align: left; background: transparent; border: 0; color: var(--green); text-decoration: underline; text-underline-offset: 3px }
+td button:hover { background: transparent; color: var(--ink) }
+.next ul, .methods ul { padding-left: 20px }
+.next li, .methods li { margin-bottom: 6px }
+.methods { margin-bottom: 26px }
+summary { cursor: pointer; font-weight: 700; font-size: 16px }
+footer { padding: 23px 0 44px; border-top: 1px solid #c4cec1; color: var(--muted); font-size: 13px }
+footer .action-row { margin: 0 }
+noscript, .error { display: block; padding: 12px; color: #8b3426; background: #fff5ef; border: 1px solid #ddc4b8 }
+[hidden] { display: none !important }
+@media (max-width: 1050px) { .filter-row { grid-template-columns: repeat(3,minmax(0,1fr)) } }
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 28px) }
+  .filter-row, .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .grid { grid-template-columns: minmax(0,1fr) }
+  .filters { padding: 13px }
+  .card { padding: 11px }
+  .action-row small { margin-left: 0 }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <nav aria-label="Report navigation"><span class="brand">Little Helper <span> / </span> Census</span>
+      <span><a href="followup.html">Contributor and policy study</a> &nbsp;·&nbsp; <a href="pr-shape.html">PR size and type</a> &nbsp;·&nbsp; <a href="#methods">Methods</a> &nbsp;·&nbsp; <a href="#downloads">Data</a></span></nav>
+    <p class="period" id="period">Data through November 2026</p>
+    <h1>How foundational open source is changing</h1>
+    <p class="lede" id="lede">Explore commit activity, contributor turnover, review capacity, and documented AI assistance in the frozen census.</p>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to filter the census, render the charts, and export the selected data.</noscript>
+  <p id="problem" class="error" hidden role="alert"></p>
+  <form class="filters" id="filters">
+    <div class="filter-row">
+      <label>Cohort<select id="cohort"><option value="fixed">Active before Dec 2022</option><option value="all">Full census</option></select></label>
+      <label>Project genre<select id="genre"></select></label>
+      <label>Stack level<select id="stack"></select></label>
+      <label>Age in Dec 2022<select id="age_at_baseline"></select></label>
+      <label>Ecosystem evidence<select id="ecosystem"></select></label>
+      <label>Project<input id="search" type="search" placeholder="Type a project name" list="project-names" autocomplete="off"><datalist id="project-names"></datalist></label>
+    </div>
+    <div class="action-row">
+      <label>Show from<select id="from"><option>2019</option><option>2016</option><option>2022</option><option>2024</option><option>2025</option></select></label>
+      <button type="button" id="reset-filters">Reset filters</button>
+      <button type="button" id="export">Export filtered CSV</button>
+      <small id="filter-status" aria-live="polite"></small>
+    </div>
+  </form>
+  <div class="summary-grid" aria-label="Latest twelve-month summary">
+    <div class="kpi"><strong id="k-projects">—</strong><span>Projects selected</span></div>
+    <div class="kpi"><strong id="k-commits">—</strong><span>Human-classified commits · latest 12 months</span></div>
+    <div class="kpi"><strong id="k-growing">—</strong><span>Projects with more commits · year over year</span></div>
+    <div class="kpi"><strong id="k-assisted">—</strong><span>Commits with an AI-naming Assisted-by trailer · latest 12 months</span></div>
+  </div>
+  <section id="activity">
+    <h2>How broadly did activity change?</h2>
+    <p class="intro">Compare aggregate volume with the share of projects growing. Aggregate growth can come from a few large projects.</p>
+    <div class="grid">
+      <div class="card"><h3>Commit volume</h3><p class="card-note">Trailing 12 months · default-branch history · people and classified bots</p><div class="legends" id="activity-legend"></div><div id="activity-chart" class="chart"></div></div>
+      <div class="card"><h3>Projects with more commits</h3><p class="card-note">Trailing year versus the previous year · projects with activity in the comparison year</p><div id="growth-chart" class="chart"></div></div>
+    </div>
+    <div class="card" style="margin-top:15px">
+      <div class="chart-tools">
+        <div><h3>Growth by project type</h3><p class="card-note" id="group-period"></p></div>
+        <label>Compare groups<select id="group-by"><option value="genre">Project genre</option><option value="stack">Stack level</option><option value="age_at_baseline">Age in Dec 2022</option><option value="ecosystem">Ecosystem evidence</option><option value="regime">Data regime</option></select></label>
+        <label>Genre evidence<select id="type-source"><option value="all">All classifications</option><option value="Curated">Curated only</option></select></label>
+      </div>
+      <div id="groups-chart" class="chart"></div>
+      <p class="caption">Median of project-level percentage changes. Groups with fewer than five comparable projects are omitted. Stack labels inherit the genre evidence.</p>
+      <p class="finding" id="type-coverage"></p>
+    </div>
+  </section>
+  <section id="contributors">
+    <h2>Who’s contributing?</h2>
+    <p class="intro">New means the first observed qualifying commit in that project’s history. Established contributors have an earlier observed commit in the same project.</p>
+    <div class="grid">
+      <div class="card"><h3>New and established contributors</h3><p class="card-note">Monthly contributors summed across projects · three-month average</p><div class="legends" id="contributors-legend"></div><div id="contributors-chart" class="chart"></div></div>
+      <div class="card"><h3>Newcomers who returned within six months</h3><p class="card-note">Share with another commit in a later month · complete follow-up only</p><div id="retention-chart" class="chart"></div></div>
+    </div>
+    <p class="finding" id="contributor-finding"></p>
+  </section>
+  <section id="assistance">
+    <h2>What was documented as Assisted-by?</h2>
+    <p class="intro">The exact Git trailer can name a person or an AI tool. The charts count commits, and distinguish tool names our rules recognize from other or unclear values.</p>
+    <div class="grid">
+      <div class="card"><h3>Commits with an Assisted-by trailer</h3><p class="card-note">Monthly counts · each commit counted once per series</p><div class="legends" id="assisted-legend"></div><div id="assisted-chart" class="chart"></div></div>
+      <div class="card"><h3>AI names in Assisted-by</h3><p class="card-note">Latest 12 months · a commit may name several tools in separate trailers</p><div id="tools-chart" class="chart"></div></div>
+    </div>
+    <p class="finding" id="assisted-finding"></p>
+  </section>
+  <section id="review">
+    <h2>Did review keep up?</h2>
+    <p class="intro">GitHub review projects only. Response means a non-author, non-bot review or comment. Merge means a recorded GitHub merge.</p>
+    <div class="grid">
+      <div class="card"><h3>Pull requests opened and merged</h3><p class="card-note">Separate streams by event month · three-month average</p><div class="legends" id="review-volume-legend"></div><div id="review-volume-chart" class="chart"></div></div>
+      <div class="card"><h3>Outcomes by the month a PR opened</h3><p class="card-note">Only PRs with a complete 7- or 30-day observation window</p><div class="legends" id="review-speed-legend"></div><div id="review-speed-chart" class="chart"></div></div>
+    </div>
+    <p class="finding" id="review-finding"></p>
+    <p class="caption">A PR can be applied outside GitHub. Use single-project views before comparing merge rates across different review workflows.</p>
+  </section>
+  <section id="shipping">
+    <h2>Changes and releases</h2>
+    <div class="grid">
+      <div class="card"><h3>What kinds of files changed?</h3><p class="card-note">Share of included file-change rows · three-month average of counts</p><div class="legends" id="files-legend"></div><div id="files-chart" class="chart"></div></div>
+      <div class="card"><h3>Stable release tags</h3><p class="card-note" id="release-info"></p><div class="legends" id="release-legend"></div><div id="release-chart" class="chart"></div></div>
+    </div>
+  </section>
+  <section id="projects">
+    <h2>Projects in view</h2>
+    <p class="intro">Select a project to inspect its history. The table shows up to 30 projects for the latest twelve months.</p>
+    <div class="card">
+      <div class="chart-tools"><span id="project-count" class="card-note"></span><label>Sort by<select id="sort"><option value="commits">Commit volume</option><option value="growth">Year-over-year growth</option><option value="assisted_ai">AI-naming Assisted-by</option><option value="new_contributors">New contributors</option><option value="name">Project name</option></select></label></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Project</th><th class="left">Genre</th><th>Commits</th><th>Year over year</th><th>New contributors</th><th>AI-naming Assisted-by</th></tr></thead>
+        <tbody id="project-rows"></tbody>
+      </table></div>
+    </div>
+  </section>
+  <section class="next">
+    <h2>What to examine next</h2>
+    <ul>
+      <li>Compare work that reaches the default branch with first-parent integration events. The Parquet includes both so changes in squash and merge practice can be checked.</li>
+      <li>Track whether extra throughput comes from more contributors, more commits per established contributor, or a few people doing more review. Follow cohorts by project tenure and compare their six-month return rates.</li>
+      <li>Audit policy-change dates and compare trailer trends to PR-side signals. Some projects explicitly change their disclosure rules, which can move the reported rate without a change in underlying usage.</li>
+      <li>Extend the verified release sample with publication timestamps and validate off-platform merges against commit evidence before comparing acceptance.</li>
+    </ul>
+  </section>
+  <details class="card methods" id="methods">
+    <summary>Methods and coverage</summary>
+    <ul>
+      <li>The full census has 1,179 projects. The default cohort requires at least 12 active months between January 2019 and November 2022. Those projects stay in view afterward, including months without activity. Dates use UTC and the common December 1, 2026 cutoff.</li>
+      <li>Commit-month uses committer time with author time as fallback. The activity counts exclude merge commits and use distinct SHAs reachable from each repository’s collected default branch. First-parent counts include integration merges. Bot detection uses repository rules and can miss automation working under a user account.</li>
+      <li>Contributor identities use normalized Git emails within each project, with missing emails omitted. Aliases can split an identity and shared addresses can combine people. Counts summed across projects represent contributor–project pairs. Return rates count any subsequent active month within the six calendar months after entry.</li>
+      <li>Genre and stack level use the repo’s curated categories first, then a conservative match on the project description. Ambiguities are left unclassified. Registry ecosystem reflects nomination evidence rather than programming language. Age uses the earliest observed eligible Git history.</li>
+      <li>Assisted-by counts come from parsed commit trailers. A separate field in the Parquet records other visible AI signals in commit messages. GitHub PR marker flags reflect recorded language or account signals and can include edited PR text. These indicators measure recorded traces.</li>
+      <li>PR throughput covers 1,020 projects. Issue counts cover 972. Zero within a covered cohort means no observed event. Missing venues remain null in the Parquet. Reviews cover GitHub timestamps and include only eligible user-account responses, excluding recognized bots and self-responses. Recent PRs without enough follow-up are excluded from rate denominators.</li>
+      <li>File changes cover default-branch non-merge commits, including bot commits. Docs take precedence over tests, then build or CI. Generated and vendored paths are omitted from the chart and retained as a separate count in Parquet. “Other included” is a path classification.</li>
+      <li>Release tags cover a small hand-specified sample of Linux, curl, NumPy, and zlib. They are dated annotated tags matching project-specific stable version rules. Linux covers mainline versions. Tag dates can differ from release publication dates.</li>
+      <li>The census describes observed repository activity and recorded attribution. It has no direct measures of developer hours, downstream usage, or the causal effect of AI.</li>
+    </ul>
+  </details>
+</main>
+<footer id="downloads"><div class="wrap">
+  <div class="action-row"><strong>Parquet datasets</strong><a href="projects.parquet">Projects</a><a href="project_month.parquet">Project-month panel</a><a href="group_period.parquet">Group totals</a><a href="group_growth.parquet">Group growth</a><a href="assisted_by_tool_month.parquet">Assisted-by tools</a><a href="https://observablehq.com/plot/">Observable Plot</a></div>
+</div></footer>
+<!--LIBRARIES-->
+<script id="payload" type="application/json"><!--REPORT DATA--></script>
+<script>
+"use strict";
+(async () => {
+const palette = {green: "#126759", blue: "#365a91", red: "#a14232", gold: "#9a711e", muted: "#52615a",
+                 fourth: "#73528b", fifth: "#69763c"};
+const $ = (id) => document.getElementById(id);
+const nice = new Intl.NumberFormat("en-US");
+const pctFormat = new Intl.NumberFormat("en-US", {style: "percent", maximumFractionDigits: 1});
+const monthFormat = new Intl.DateTimeFormat("en-US", {month: "short", year: "numeric", timeZone: "UTC"});
+const fmtCount = (n) => n == null ? "—" : nice.format(Math.round(n));
+const fmtPct = (n) => n == null ? "—" : pctFormat.format(n);
+const signed = (n) => n == null ? "—" : `${n > 0 ? "+" : ""}${fmtPct(n)}`;
+const ratio = (a, b) => b > 0 ? a / b : null;
+const divide = (a, b) => b > 0 ? (a - b) / b : null;
+const objectRows = (table) => table.rows.map(row => Object.fromEntries(table.columns.map((c, i) => [c, row[i]])));
+const bytes = Uint8Array.from(atob($("payload").textContent.trim()), c => c.charCodeAt(0));
+const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+const data = await new Response(stream).json();
+const projects = objectRows(data.projects);
+const panel = objectRows(data.project_month);
+const tools = objectRows(data.assisted_by_tool_month);
+const metrics = data.project_month.columns.slice(2);
+const parse = (value) => new Date(`${value}T00:00:00Z`);
+const strDate = (date) => date.toISOString().slice(0, 10);
+const offset = (date, months) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + months, 1));
+const until = parse(data.freeze);
+const latest = offset(until, -1);
+const recent = strDate(offset(until, -12));
+const previous = strDate(offset(until, -24));
+const comparisonEnd = strDate(latest);
+const previousComparisonEnd = strDate(offset(latest, -12));
+const dates = Array.from({length: (until.getUTCFullYear()-2016)*12+until.getUTCMonth()}, (_, i) =>
+  new Date(Date.UTC(2016, i, 1)));
+const dateStrings = dates.map(strDate);
+const dateIndex = new Map(dateStrings.map((d,i) => [d, i]));
+const baseRow = Object.fromEntries(metrics.map(key => [key, 0]));
+const groupsByProject = new Map(projects.map(p => [p.project, p]));
+const history = d3.group(panel, d => d.project);
+const totalsFor = new Map(projects.map(p => {
+  const records = history.get(p.project) || [];
+  const last = records.filter(row => row.month >= recent);
+  const sum = (records, col) => d3.sum(records, item => item[col] || 0);
+  const current = sum(last, "commits");
+  const prior = sum(records.filter(row => row.month >= previous && row.month < recent), "commits");
+  return [p.project, {
+    commits: current, prior, growth: divide(current, prior), assisted_ai: sum(last, "assisted_ai"),
+    new_contributors: sum(last, "new_contributors"), priorEligible: prior > 0,
+  }];
+}));
+const selectorKeys = ["genre", "stack", "age_at_baseline", "ecosystem"];
+const getSelection = () => projects.filter(p =>
+  ($("cohort").value !== "fixed" || p.fixed_cohort) &&
+  selectorKeys.every(key => !$(key).value || p[key] === $(key).value) &&
+  ($("type-source").value === "all" || p.genre_source === $("type-source").value) &&
+  (!activeQuery() || p.project === activeQuery() || p.name.toLowerCase().includes(activeQuery()) ||
+   p.project.toLowerCase().includes(activeQuery())));
+const activeQuery = () => $("search").value.trim().toLowerCase();
+const visibleFrom = () => parse(`${$("from").value}-01-01`);
+function fillSelectors() {
+  for (const key of selectorKeys) {
+    $(key).append(new Option("All", ""));
+    for (const name of [...new Set(projects.map(p => p[key]))].sort()) $(key).append(new Option(name, name));
+  }
+  $("project-names").replaceChildren(...projects.map(p => new Option(p.name, p.project)));
+}
+function addLegend(id, series) {
+  $(id).replaceChildren(...series.map(s => {
+    const caption = document.createElement("span");
+    const marker = document.createElement("span");
+    marker.className = "legend-mark";
+    marker.style.backgroundColor = s.color;
+    caption.append(marker, s.label);
+    return caption;
+  }));
+}
+function displayEmpty(id, text) {
+  const element = document.createElement("p");
+  element.className = "empty";
+  element.textContent = text;
+  $(id).replaceChildren(element);
+}
+function seriesChart(id, rows, series, options = {}) {
+  const chosen = rows.filter(row => row.date >= visibleFrom());
+  if (!chosen.length || !chosen.some(row => series.some(s => Number.isFinite(row[s.key])))) {
+    displayEmpty(id, options.empty || "No observations for this selection.");
+    return;
+  }
+  const graphRows = chosen.flatMap(row => series.map((s, i) =>
+    ({date:row.date, label:s.label, value:row[s.key], color:s.color, series:i, context:options.context?.(row)})));
+  const marks = [Plot.ruleY([0], {stroke:"#d5dbd1"})];
+  for (const [index, s] of series.entries()) {
+    const values = graphRows.filter(row => row.series === index);
+    marks.push(Plot.lineY(values, {x:"date", y:"value", stroke:s.color, strokeWidth:2}));
+    if (values.filter(d=>Number.isFinite(d.value)).length === 1) {
+      marks.push(Plot.dot(values, {x:"date", y:"value", fill:s.color, r:3}));
+    }
+  }
+  if (options.guide !== false && visibleFrom().getUTCFullYear() <= 2022) {
+    marks.push(Plot.ruleX([parse("2022-12-01")], {stroke:"#829287", strokeDasharray:"4,4", opacity:.8}));
+  }
+  marks.push(Plot.tip(graphRows.filter(d=>Number.isFinite(d.value)), Plot.pointerX({
+    x:"date", y:"value", title:d => `${monthFormat.format(d.date)}\n${d.label}: ${options.percent ? fmtPct(d.value) : fmtCount(d.value)}${d.context ? "\n"+d.context : ""}`,
+  })));
+  $(id).replaceChildren(Plot.plot({
+    width: Math.max(290, $(id).clientWidth), height: options.height || 251, marginLeft:66, marginRight:22,
+    x:{type:"utc", label:null, tickFormat: d3.utcFormat("%Y"), ticks: Math.max(3, Math.floor($(id).clientWidth/90)),
+       domain:[visibleFrom(),latest]},
+    y:{grid:true, label:null, tickFormat:options.percent ? d3.format(".0%") : d3.format("~s"),
+       domain:options.domain || undefined, zero:true},
+    style:{background:"transparent",color:palette.muted,fontSize:11}, ariaLabel:options.label || id, marks,
+  }));
+}
+function emptyMonths(rows) {
+  const acc = dates.map(date => ({date, ...baseRow}));
+  for (const row of rows) {
+    const i = dateIndex.get(row.month);
+    if (i === undefined) continue;
+    for (const metric of metrics) acc[i][metric] += row[metric] || 0;
+  }
+  return acc;
+}
+function trailing(rows, index, key, count) {
+  if (index + 1 < count) return null;
+  return d3.sum(rows.slice(index + 1 - count, index + 1), d=>d[key]);
+}
+function breadth(selected) {
+  const eligible = new Uint32Array(dates.length);
+  const growing = new Uint32Array(dates.length);
+  for (const p of selected) {
+    const counts = new Float64Array(dates.length);
+    for (const row of history.get(p.project) || []) counts[dateIndex.get(row.month)] = row.commits;
+    const cum = new Float64Array(counts.length + 1);
+    for (let i=0;i<counts.length;i++) cum[i+1] = cum[i]+counts[i];
+    for (let i=23;i<dates.length;i++) {
+      const prev = cum[i-11] - cum[i-23];
+      if (prev > 0) {
+        eligible[i]++;
+        if (cum[i+1]-cum[i-11] > prev) growing[i]++;
+      }
+    }
+  }
+  return dates.map((date,i)=>({date, eligible:eligible[i], value:ratio(growing[i], eligible[i])}));
+}
+function barChart(id, rows, options) {
+  if (!rows.length) { displayEmpty(id, options.empty); return; }
+  const percent = options.percent;
+  const labels = rows.map(d=>d.name);
+  const shown = (n) => percent ? signed(n) : fmtCount(n);
+  $(id).replaceChildren(Plot.plot({
+    width: Math.max(290, $(id).clientWidth), height: Math.max(200, rows.length*28+65),
+    marginLeft: $(id).clientWidth >= 475 ? (percent ? 165 : 115) : (percent ? 125 : 95),
+    marginRight: 35, marginBottom:32,
+    x: {grid:true, label:null, tickFormat:percent ? d3.format(".0%") : d3.format("~s"), nice:true},
+    y: {label:null, domain:labels}, style:{background:"transparent",color:palette.muted,fontSize:11},
+    ariaLabel:options.label,
+    marks:[
+      Plot.ruleX([0], {stroke:"#99a69a"}),
+      Plot.barX(rows, {x:"value", y:"name", fill:d=>d.value<0 ? palette.red : palette.green,
+        title:d=>`${d.name}: ${shown(d.value)}${d.n ? `\n${d.n} comparable projects` : ""}`}),
+    ],
+  }));
+}
+const charts = {
+  activity: [{key:"human",label:"Human-classified",color:palette.green},{key:"bot",label:"Bot-classified",color:palette.gold}],
+  contributors: [{key:"new",label:"New",color:palette.green},{key:"established",label:"Established",color:palette.blue}],
+  assisted: [{key:"assisted_ai",label:"AI-naming trailer",color:palette.green},{key:"other",label:"Other or unclear trailer",color:palette.gold}],
+  reviewVolume: [{key:"opened",label:"Opened",color:palette.red},{key:"merged",label:"Recorded merges",color:palette.green}],
+  reviewSpeed: [{key:"response",label:"7-day human response",color:palette.blue},{key:"merged",label:"30-day recorded merge",color:palette.green}],
+  files: [{key:"source",label:"Other included",color:palette.green},{key:"test",label:"Tests",color:palette.blue},
+          {key:"docs",label:"Docs",color:palette.red},{key:"build",label:"Build & CI",color:palette.gold}],
+};
+for (const [id,key] of [["activity","activity"],["contributors","contributors"],["assisted","assisted"],
+  ["review-volume","reviewVolume"],["review-speed","reviewSpeed"],["files","files"]]) addLegend(`${id}-legend`,charts[key]);
+
+function render() {
+  const chosen = getSelection();
+  const ids = new Set(chosen.map(p=>p.project));
+  const rows = chosen.flatMap(p=>history.get(p.project) || []);
+  const amounts = emptyMonths(rows);
+  const latestTotals = chosen.map(p=>totalsFor.get(p.project));
+  const comparable = latestTotals.filter(r=>r.priorEligible);
+  const current = d3.sum(latestTotals,d=>d.commits);
+  const past = d3.sum(latestTotals,d=>d.prior);
+  const growing = comparable.filter(r=>r.growth>0).length;
+  $("k-projects").textContent = fmtCount(chosen.length);
+  $("k-commits").textContent = fmtCount(current);
+  $("k-growing").textContent = fmtPct(ratio(growing,comparable.length));
+  $("k-assisted").textContent = fmtCount(d3.sum(latestTotals,d=>d.assisted_ai));
+  $("filter-status").textContent = `${fmtCount(chosen.length)} projects · ${fmtCount(chosen.filter(p=>p.github_prs).length)} with GitHub PRs`;
+  $("lede").textContent = chosen.length && past
+    ? `Human-classified commit volume changed ${signed(divide(current,past))} over the latest year. ${fmtCount(growing)} of ${fmtCount(comparable.length)} projects with commits in the previous year grew.`
+    : "Explore commit activity, contributor turnover, review capacity, and documented AI assistance in the frozen census.";
+  $("export").disabled = !chosen.length;
+  const curated = chosen.filter(p=>p.genre_source==="Curated").length;
+  const inferred = chosen.filter(p=>p.genre_source==="Description match").length;
+  $("type-coverage").textContent = chosen.length ?
+    `${fmtCount(curated)} curated · ${fmtCount(inferred)} description matches · ${fmtCount(chosen.length-curated-inferred)} unclassified in this selection.` : "";
+  const now = rows.filter(row=>row.month>=recent);
+  const then = rows.filter(row=>row.month>=previous&&row.month<recent);
+  const sum = (items,key)=>d3.sum(items,d=>d[key] || 0);
+  const newcomers = sum(now,"new_contributors");
+  const previousNewcomers = sum(then,"new_contributors");
+  $("contributor-finding").textContent = previousNewcomers ?
+    `${fmtCount(newcomers)} first-time contributor–project records in the latest year versus ${fmtCount(previousNewcomers)} in the prior year. New contributors authored ${fmtPct(ratio(sum(now,"new_contributor_commits"),current))} of the latest year's human-classified commits.` : "";
+  $("assisted-finding").textContent = chosen.length ?
+    `${fmtCount(sum(now,"assisted_any"))} commits recorded an Assisted-by trailer in the latest year, including ${fmtCount(sum(now,"assisted_ai"))} recognized as naming an AI tool or AI/LLM. ${fmtCount(sum(then,"assisted_ai"))} fell into that category in the prior year.` : "";
+  const reviewedNow = now.filter(r=>r.month<comparisonEnd);
+  const reviewedThen = then.filter(r=>r.month<previousComparisonEnd);
+  const currentResponse = ratio(sum(reviewedNow,"prs_response_7d"),sum(reviewedNow,"prs_mature_7d"));
+  const priorResponse = ratio(sum(reviewedThen,"prs_response_7d"),sum(reviewedThen,"prs_mature_7d"));
+  $("review-finding").textContent = currentResponse!=null&&priorResponse!=null ?
+    `Across comparable ${monthFormat.format(parse(recent)).split(" ")[0]}–${monthFormat.format(offset(latest,-1)).split(" ")[0]} opening cohorts, ${fmtPct(currentResponse)} received a human response within a week, versus ${fmtPct(priorResponse)} a year earlier.` : "";
+  const metricRows = chosen.length ? amounts : [];
+  seriesChart("activity-chart",metricRows.map((row,i)=>({date:row.date,
+    human:trailing(amounts,i,"commits",12),bot:trailing(amounts,i,"bot_commits",12)})),charts.activity);
+  seriesChart("growth-chart",chosen.length ? breadth(chosen) : [],[{key:"value",label:"Projects growing",color:palette.green}],
+    {percent:true,domain:[0,1],context:r=>`${fmtCount(r.eligible)} comparable projects`});
+  const grouped = d3.groups(chosen, p=>p[$("group-by").value]).flatMap(([name, group]) => {
+    const changes = group.map(p=>totalsFor.get(p.project).growth).filter(Number.isFinite);
+    return changes.length<5 ? [] : [{name,value:d3.median(changes),n:changes.length}];
+  }).sort((a,b)=>b.value-a.value);
+  barChart("groups-chart",grouped,{percent:true,label:"Median growth by project group",
+    empty:"No group has five projects with a valid year-over-year comparison in this selection."});
+  seriesChart("contributors-chart",metricRows.map((row,i)=>({date:row.date,
+    new:(trailing(amounts,i,"new_contributors",3) ?? 0)/3,
+    established:(trailing(amounts,i,"established_contributors",3) ?? 0)/3})),charts.contributors);
+  seriesChart("retention-chart",metricRows.map((row,i)=>({date:row.date, n:trailing(amounts,i,"retention_eligible",3),
+    value:offset(row.date,7)<=until ? ratio(trailing(amounts,i,"retained_by_6mo",3),trailing(amounts,i,"retention_eligible",3)) : null})),
+    [{key:"value",label:"Returned",color:palette.green}],{percent:true,domain:[0,1],context:r=>`${fmtCount(r.n)} eligible newcomer records`});
+  seriesChart("assisted-chart",metricRows.map(row=>({date:row.date,assisted_ai:row.assisted_ai,
+    other:row.assisted_any-row.assisted_ai})),charts.assisted);
+  const toolCount = d3.rollups(tools.filter(d=>ids.has(d.project)&&d.month>=recent), v=>d3.sum(v,d=>d.commits),d=>d.tool)
+    .map(([name,value])=>({name: ["ai","llm"].includes(name) ? `${name.toUpperCase()} (generic)` : name,value}))
+    .sort((a,b)=>b.value-a.value).slice(0,12);
+  barChart("tools-chart",toolCount,{label:"Tools named in Assisted-by trailers",
+    empty:"No AI-naming trailers in the latest 12 months for this selection."});
+  const withPR = chosen.some(p=>p.github_prs);
+  seriesChart("review-volume-chart",withPR ? amounts.map((r,i)=>({date:r.date,
+    opened:(trailing(amounts,i,"prs_opened",3) ?? 0)/3,merged:(trailing(amounts,i,"prs_merged",3) ?? 0)/3})) : [],charts.reviewVolume);
+  seriesChart("review-speed-chart",withPR ? amounts.map(r=>({date:r.date,response:ratio(r.prs_response_7d,r.prs_mature_7d),
+    merged:ratio(r.prs_merged_30d,r.prs_mature_30d),count7:r.prs_mature_7d,count30:r.prs_mature_30d})) : [],charts.reviewSpeed,
+    {percent:true,domain:[0,1],context:r=>`${fmtCount(r.count7)} eligible at 7 days\n${fmtCount(r.count30)} eligible at 30 days`});
+  seriesChart("files-chart",metricRows.map((r,i)=>{
+    const values = ["files_source","files_test","files_docs","files_build_ci"].map(k=>trailing(amounts,i,k,3));
+    const total = d3.sum(values);
+    return {date:r.date,source:ratio(values[0],total),test:ratio(values[1],total),docs:ratio(values[2],total),build:ratio(values[3],total)};
+  }),charts.files,{percent:true,domain:[0,1]});
+  renderReleases(chosen);
+  renderProjects(chosen);
+}
+function renderReleases(chosen) {
+  const selected = chosen.filter(p=>p.release_sample);
+  $("release-info").textContent = selected.length ? `Trailing 12 months · ${selected.map(p=>p.name).join(", ")}` :
+    "No projects from the release-tag sample are selected.";
+  const result = dates.map(date=>({date}));
+  const colors = [palette.green,palette.red,palette.blue,palette.gold];
+  const series = selected.map((p,i)=>{
+    const aggregate = emptyMonths(history.get(p.project) || []);
+    result.forEach((row,j)=>{row[p.project]=trailing(aggregate,j,"release_tags",12)});
+    return {key:p.project,label:p.name,color:colors[i]};
+  });
+  addLegend("release-legend",series);
+  seriesChart("release-chart",series.length ? result : [],series);
+}
+function renderProjects(chosen) {
+  const key = $("sort").value;
+  const sorted = chosen.map(p=>({...p,...totalsFor.get(p.project)})).sort((a,b)=>{
+    if (key === "name") return a.name.localeCompare(b.name);
+    return (b[key] ?? -Infinity) - (a[key] ?? -Infinity) || a.name.localeCompare(b.name);
+  });
+  $("project-count").textContent = `${fmtCount(chosen.length)} projects matched`;
+  $("project-rows").replaceChildren(...sorted.slice(0,30).map(p=>{
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    const link = document.createElement("button");
+    link.type="button";
+    link.textContent=p.name;
+    link.addEventListener("click",()=>{ $("search").value=p.project; render(); $("filters").scrollIntoView(); });
+    name.append(link);
+    tr.append(name);
+    [p.genre,fmtCount(p.commits),signed(p.growth),fmtCount(p.new_contributors),fmtCount(p.assisted_ai)].forEach((value,i)=>{
+      const td=document.createElement("td");
+      td.textContent=value;
+      if (i===0) td.className="left";
+      tr.append(td);
+    });
+    return tr;
+  }));
+}
+function exportCSV() {
+  const selected = getSelection();
+  const from = strDate(visibleFrom());
+  const rows = selected.flatMap(p=>history.get(p.project) || []).filter(row=>row.month>=from);
+  const fields = ["project","month","genre","stack","age_at_baseline","ecosystem",...metrics];
+  const csv = d3.csvFormat(rows.map(row=>({...groupsByProject.get(row.project),...row})),fields);
+  const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href=url;
+  link.download="little-helper-project-month-selection.csv";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function scheduleRender() {
+  clearTimeout(scheduleRender.job);
+  scheduleRender.job=setTimeout(()=>{
+    try { render(); }
+    catch (error) { $("problem").hidden=false; $("problem").textContent=`Report could not render: ${error.message}`; throw error; }
+  },70);
+}
+fillSelectors();
+$("period").textContent = `2016–${latest.getUTCFullYear()} · data through ${monthFormat.format(latest)}`;
+$("group-period").textContent = `${monthFormat.format(parse(recent))}–${monthFormat.format(latest)} versus the previous twelve months`;
+$("filters").addEventListener("submit",event=>event.preventDefault());
+$("filters").addEventListener("input",scheduleRender);
+$("group-by").addEventListener("change",scheduleRender);
+$("type-source").addEventListener("change",scheduleRender);
+$("sort").addEventListener("change",()=>renderProjects(getSelection()));
+$("reset-filters").addEventListener("click",()=>{ $("filters").reset(); $("type-source").value="all"; scheduleRender(); });
+$("export").addEventListener("click",exportCSV);
+window.addEventListener("resize",scheduleRender);
+scheduleRender();
+})().catch(error=>{
+  const message = document.getElementById("problem");
+  message.hidden = false;
+  message.textContent = `The report could not load: ${error.message}`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Helper · PR size and type</title>
+<style>
+:root{background:#f3f1e8;color:#182622;--muted:#52615a;--green:#126759;--blue:#365a91;--line:#d5dbd1;--card:#fffef8;font:15px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:var(--green);text-underline-offset:.18em}a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1250px,calc(100% - 48px));margin:auto}header{background:#132c26;color:#fbf9ea;border-bottom:5px solid #bbcbae;padding:22px 0 48px}
+header a{color:#d4e5d4}nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #54695e;padding-bottom:18px}
+.brand{font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}.eyebrow{margin:24px 0 5px;color:#cadbce;font-size:13px}
+h1,h2{font:500 clamp(30px,4vw,43px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0 0 7px}h1{font-size:clamp(40px,6vw,73px)}
+.lede{max-width:850px;color:#dce8d9;font-size:18px;margin:16px 0 0}h3{font-size:16px;margin:0 0 5px}p{margin:0 0 8px}.note,.intro{color:var(--muted);max-width:880px}.note{font-size:13px}
+.filters,.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:15px 16px;min-width:0}
+.filters{margin-top:-23px;position:relative;box-shadow:0 5px 16px #19352612}.controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.control-status{margin:10px 0 0}
+label{display:grid;gap:5px;font-weight:650;color:var(--muted);font-size:13px}select,input{font:inherit;color:inherit;width:100%;min-width:0;min-height:39px;background:white;border:1px solid #aebcb0;padding:6px 8px;border-radius:4px}
+section{margin:38px 0 42px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.kpis .card{background:#e4eddf}.kpis strong{display:block;font:500 clamp(25px,4vw,40px)/1.04 Georgia,serif;font-variant-numeric:tabular-nums;margin:3px 0 8px}
+.chart{min-height:220px;overflow:hidden}.chart svg{max-width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:12px;margin:7px 0}.legend i{display:inline-block;width:11px;height:9px;border-radius:2px;margin-right:5px}
+.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}
+.empty{padding:32px 4px;color:var(--muted)}.alert{border:1px solid #d5ac9b;background:#fbede7;color:#6d3026;padding:12px}
+footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inline-block;margin:5px 9px 0 0}details li{margin:6px 0}summary{cursor:pointer;font-weight:700}
+@media(max-width:1050px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.wrap{width:calc(100% - 26px)}.controls,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.card{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><span class="brand">Little Helper / Census</span><span><a href="census.html">Census overview</a> · <a href="followup.html">Contributor and policy study</a> · <a href="#data">Data</a></span></nav>
+<p class="eyebrow">November 2026 freeze</p><h1>How PRs changed in size and purpose</h1>
+<p class="lede">Compare description length, the size of the patch, and the work it appears to do. GitHub records the diff size, and titles, labels, and paths provide evidence about purpose.</p>
+</div></header>
+<main class="wrap">
+ <p id="error" class="alert" role="alert" hidden></p>
+ <noscript><p class="alert">Enable JavaScript to use the filters and visualizations.</p></noscript>
+ <form id="filters" class="filters"><div class="controls">
+   <label>Cohort<select id="cohort"><option>Established before Dec 2022</option><option>Census</option></select></label>
+   <label>Author segment<select id="segment"><option>Known non-bot</option><option>First PR</option><option>Returning</option><option>Bot</option></select></label>
+   <label>PR type<select id="type"></select></label>
+   <label>Size measure<select id="metric"></select></label>
+   <label>Show from<select id="start"><option>2019</option><option>2016</option><option>2022</option><option>2024</option><option>2025</option></select></label>
+   <label>Project<input id="project" type="search" placeholder="Enter a project name" list="projects" autocomplete="off"><datalist id="projects"></datalist></label>
+ </div><p class="note control-status" id="coverage" aria-live="polite"></p></form>
+ <div class="kpis">
+   <div class="card"><strong id="n">—</strong><span>PRs in summary period</span></div>
+   <div class="card"><strong id="body">—</strong><span>Median description characters</span></div>
+   <div class="card"><strong id="diff">—</strong><span>Median lines added + deleted</span></div>
+   <div class="card"><strong id="source">—</strong><span>Median source-file changed lines</span></div>
+ </div>
+ <section id="sizes">
+ <h2>PR and diff size over time</h2>
+ <p class="intro">The median describes the middle PR, and the 90th percentile shows the upper tail. Change the size measure above to inspect description length, total diff, or reconciled source-file changes.</p>
+ <div class="grid">
+    <div class="card"><h3 id="metric-label"></h3><p class="note">Quarterly · the last quarter ends in November</p><div id="size-legend" class="legend"></div><div id="size" class="chart"></div></div>
+    <div class="card"><h3>Purpose of incoming PRs</h3><p class="note">Quarterly share · ambiguous or sparse evidence stays visible</p><div id="mix-legend" class="legend"></div><div id="mix" class="chart"></div></div>
+ </div>
+ </section>
+ <section id="comparison">
+ <h2>Size by type and recorded AI signal</h2>
+ <p class="intro">Compare like with like by choosing a PR type and author segment. The recorded marker series depends on the evidence the PR left behind.</p>
+ <div class="grid">
+   <div class="card"><h3>Size by PR type</h3><p class="note" id="type-period"></p><div class="chart" id="by-type"></div></div>
+   <div class="card"><h3>Size by visible AI attribution</h3><p class="note">Latest twelve months · cohort-level comparison</p><div class="chart" id="by-marker"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Numbers behind the type breakdown</h3><p class="note" id="table-period"></p><div class="table-scroll"><table>
+ <thead><tr><th>Primary type</th><th>PRs</th><th>Share</th><th>Median description chars</th><th>Median changed lines</th><th>90th pct. changed lines</th><th>Median source changed lines</th></tr></thead>
+ <tbody id="types-rows"></tbody></table></div></div>
+ </section>
+ <details class="card" id="methods" style="margin-bottom:30px">
+ <summary>Definitions and caveats</summary>
+ <ul>
+ <li>Description length is Unicode characters in the archived PR body, with templates and Markdown included. Title length uses the stored title.</li>
+ <li>Total changed lines sum GitHub’s additions and deletions. Net lines are additions minus deletions. Both include generated and vendored files when GitHub counts them.</li>
+ <li>Source-file changes use recognized language extensions and omit tests, docs, build/CI paths, generated files and vendor files. A PR enters the source distribution only if its archived file count and both line totals reconcile to the PR. Source-path line counts include comments and whitespace.</li>
+ <li>Type uses explicit labels or conventional title prefixes first. Conflicting explicit signals go into the mixed group. Otherwise a complete single-purpose file list or a conservative title pattern can supply the type. Unclassified PRs remain in the denominator.</li>
+ <li>Shapes reflect the latest captured revision of each PR opened before the cutoff. Later edits can affect descriptions, labels and patches. Percentiles require at least five observed values per metric. The project view shows known non-bot accounts only.</li>
+ </ul>
+ </details>
+</main>
+<footer id="data"><div class="wrap"><strong>Reusable data</strong><br>
+<a href="pr_shape_census_quarter.parquet">Census quarterly sizes</a><a href="pr_shape_project_quarter.parquet">Project quarterly sizes</a><a href="pr_shape_project_year.parquet">Matched project-year sizes</a><a href="pr_shape_comparison.parquet">Annual and AI-marker comparisons</a><a href="../RESULTS.md">Written results</a>
+</div></footer>
+<!--LIBRARIES-->
+<script id="payload" type="application/json"><!--REPORT DATA--></script>
+<script>
+"use strict";
+(async()=>{
+const $=id=>document.getElementById(id);
+const data=await new Response(new Blob([Uint8Array.from(atob($("payload").textContent.trim()),c=>c.charCodeAt(0))]).stream()
+ .pipeThrough(new DecompressionStream("gzip"))).json();
+const rows=key=>data[key].rows.map(r=>Object.fromEntries(data[key].columns.map((k,i)=>[k,r[i]])));
+const census=rows("pr_shape_census_quarter"),projects=rows("projects"),annual=rows("pr_shape_comparison");
+const detail=d3.group(rows("pr_shape_project_quarter"),r=>r.project);
+const names=new Map(projects.filter(p=>detail.has(p.project)).map(p=>[p.project,p.name]));
+const pretty=new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
+const fmt=n=>n==null?"—":pretty.format(n);
+const pct=(n,d)=>d?new Intl.NumberFormat("en-US",{style:"percent",maximumFractionDigits:1}).format(n/d):"—";
+const metrics=new Map([
+ ["diff_churn","Total changed lines"],["body_chars","Description characters"],["title_chars","Title characters"],
+ ["files_changed","Files changed"],["diff_added","Added lines"],["diff_deleted","Deleted lines"],["diff_net","Net lines"],
+ ["source_churn","Source-file changed lines"],["source_added","Source-file added lines"],["source_deleted","Source-file deleted lines"],["source_net","Source-file net lines"],
+]);
+const types=["Feature","Bug fix","Documentation","Tests","Dependencies","Refactor","Build and CI","Performance","Other maintenance","Mixed signals","Unclassified"];
+const color=["#126759","#365a91","#a14232","#916617","#795492","#48827b","#aa5b35","#637d35","#7894a8","#d49c71","#c5cdc0"];
+const palette=new Map(types.map((t,i)=>[t,color[i]]));
+for(const key of ["All types",...types]) $("type").add(new Option(key,key));
+for(const [key,name] of metrics)$("metric").add(new Option(name,key));
+$("projects").replaceChildren(...[...names].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,name])=>new Option(name,id)));
+const date=d=>new Date(d+"T00:00:00Z");
+function empty(id,text){const p=document.createElement("p");p.className="empty";p.textContent=text;$(id).replaceChildren(p);}
+function legend(id,items){
+ $(id).replaceChildren(...items.map(([name,color])=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=color;s.append(i,name);return s;}));
+}
+function width(id){return Math.max(280,$(id).clientWidth);}
+function line(rows,metric){
+ if(!rows.some(r=>r[metric+"_p50"]!=null)){empty("size","No group has five observed PRs for this measure.");return;}
+ const points=rows.flatMap(r=>["p50","p90"].map(q=>({date:date(r.quarter),value:r[metric+"_"+q],label:q==="p50"?"Median":"90th percentile"})));
+ const plots=[Plot.ruleY([0],{stroke:"#aebcb0"}),
+  Plot.lineY(points.filter(r=>r.label==="Median"),{x:"date",y:"value",stroke:"#126759",strokeWidth:2.4}),
+  Plot.lineY(points.filter(r=>r.label==="90th percentile"),{x:"date",y:"value",stroke:"#365a91",strokeWidth:2,strokeDasharray:"5 4"}),
+  Plot.dot(points.filter(r=>Number.isFinite(r.value)),{x:"date",y:"value",fill:r=>r.label==="Median"?"#126759":"#365a91",r:1.7}),
+  Plot.tip(points.filter(r=>Number.isFinite(r.value)),Plot.pointerX({x:"date",y:"value",title:r=>d3.utcFormat("%b %Y")(r.date)+"\n"+r.label+": "+fmt(r.value)}))];
+ $("size").replaceChildren(Plot.plot({width:width("size"),height:250,marginLeft:64,x:{type:"utc",label:null,ticks:5},y:{label:null,grid:true,tickFormat:d3.format("~s")},style:{background:"transparent",fontSize:11},marks:plots}));
+}
+function mix(rows){
+ const total=new Map(rows.filter(r=>r.type==="All types").map(r=>[r.quarter,r.prs]));
+ const points=rows.filter(r=>r.type!=="All types"&&total.has(r.quarter)).map(r=>({date:date(r.quarter),type:r.type,n:r.prs,share:r.prs/total.get(r.quarter)}));
+ if(!points.length){empty("mix","No typed PRs in this selection.");return;}
+ const seen=new Set(points.map(r=>r.type));
+ legend("mix-legend",types.filter(key=>seen.has(key)).map(key=>[key,palette.get(key)]));
+ $("mix").replaceChildren(Plot.plot({width:width("mix"),height:250,marginLeft:52,x:{type:"utc",label:null,ticks:5},y:{label:null,domain:[0,1],tickFormat:d3.format(".0%"),grid:true},
+   color:{domain:types,range:color},style:{background:"transparent",fontSize:11},
+   marks:[Plot.areaY(points,Plot.stackY({x:"date",y:"share",fill:"type",order:types,title:r=>r.type+"\n"+fmt(r.n)+" PRs"}))]}));
+}
+function bars(id,items){
+ const shown=items.filter(r=>Number.isFinite(r.value));
+ if(!shown.length){empty(id,"No section has enough observed PRs for this comparison.");return;}
+ $(id).replaceChildren(Plot.plot({width:width(id),height:Math.max(175,shown.length*25+45),marginLeft:132,marginRight:28,
+ x:{label:null,grid:true,tickFormat:d3.format("~s")},y:{label:null,domain:shown.map(r=>r.label)},style:{background:"transparent",fontSize:11},
+ marks:[Plot.ruleX([0]),Plot.barX(shown,{x:"value",y:"label",fill:r=>palette.get(r.label)||"#126759",
+    title:r=>r.label+"\nMedian "+fmt(r.value)+"\n"+fmt(r.n)+" PRs"})]}));
+}
+function selectedProject(){
+ const text=$("project").value.toLowerCase().trim();
+ if(!text)return null;
+ if(names.has(text))return text;
+ const matches=[...names].filter(([,name])=>name.toLowerCase()===text);
+ return matches.length===1?matches[0][0]:"invalid";
+}
+function table(rows,main){
+ const fresh=rows.filter(r=>r.type!=="All types").sort((a,b)=>b.prs-a.prs);
+ $("types-rows").replaceChildren(...fresh.map(r=>{
+    const tr=document.createElement("tr");
+    for(const value of [r.type,fmt(r.prs),pct(r.prs,main?.prs),fmt(r.body_chars_p50),fmt(r.diff_churn_p50),fmt(r.diff_churn_p90),fmt(r.source_churn_p50)]){
+      const td=document.createElement("td");td.textContent=value;tr.append(td);
+    }
+    return tr;
+ }));
+}
+function render(){
+ const pid=selectedProject(),c=$("cohort").value,s=$("segment").value,metric=$("metric").value,type=$("type").value;
+ $("cohort").disabled=$("segment").disabled=!!pid;
+ const slice=pid?(detail.get(pid)||[]):census.filter(r=>r.cohort===c&&r.segment===s);
+ const qs=slice.filter(r=>r.quarter>=`${$("start").value}-01-01`);
+ const series=qs.filter(r=>r.type===type);
+ const recent=annual.filter(r=>r.window==="Latest twelve months"&&r.cohort===c&&r.segment===s);
+ const q=d3.max(slice,r=>r.quarter);
+ const pool=pid?slice.filter(r=>r.quarter===q):recent.filter(r=>r.marker==="All");
+ const period=pid?(q?"Latest available quarter · "+d3.utcFormat("%b %Y")(date(q)):"No matching project"):"December 2025–November 2026";
+ const main=pool.find(r=>r.type==="All types"),summary=pool.find(r=>r.type===type);
+ $("n").textContent=fmt(summary?.prs);
+ $("body").textContent=fmt(summary?.body_chars_p50);
+ $("diff").textContent=fmt(summary?.diff_churn_p50);
+ $("source").textContent=fmt(summary?.source_churn_p50);
+ $("coverage").textContent=summary?
+    `${period} · ${pct(summary.reconciled_source_diffs,summary.prs)} with reconciled source diffs · ${pct(summary.descriptions_observed,summary.prs)} with description-length observations`:
+    "No matching summary. Enter an exact project name or choose it from the suggestions.";
+ $("metric-label").textContent=metrics.get(metric);
+ $("type-period").textContent=`${period} · median ${metrics.get(metric).toLowerCase()}`;
+ $("table-period").textContent=period;
+ legend("size-legend",[["Median","#126759"],["90th percentile","#365a91"]]);
+ line(series,metric);
+ mix(qs);
+ bars("by-type",pool.filter(r=>r.type!=="All types").sort((a,b)=>b.prs-a.prs).map(r=>({label:r.type,value:r[metric+"_p50"],n:r.prs})));
+ if(pid)empty("by-marker","Clear the project field to compare AI markers across the selected census cohort.");
+ else bars("by-marker",recent.filter(r=>r.type===type&&r.marker!=="All").map(r=>({label:r.marker,value:r[metric+"_p50"],n:r.prs})));
+ table(pool,main);
+}
+let timer;const queue=()=>{clearTimeout(timer);timer=setTimeout(render,60);};
+$("filters").addEventListener("submit",e=>e.preventDefault());
+$("filters").addEventListener("input",queue);
+window.addEventListener("resize",queue);
+render();
+})().catch(error=>{const status=document.getElementById("error");status.hidden=false;status.textContent="The report could not load: "+error.message;throw error;});
+</script>
+</body>
+</html>
