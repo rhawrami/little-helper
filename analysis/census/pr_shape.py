@@ -51,6 +51,9 @@ TITLE_HINTS = (
     ("Other maintenance", re.compile(r"^\s*(?:revert\b|clean up\b)", re.I)),
 )
 COMPARE_STARTS = (date(2024,12,1), date(2025,12,1))
+AUTHOR_COHORTS = {"First PR": "first_pr", "Returning": "returning"}
+YEARLY_SIZE_METRICS = ("body_chars", "diff_churn", "source_churn", "files_changed")
+MIN_COHORT_OBSERVATIONS = 20
 MEASURES = ("body_chars", "title_chars", "files_changed", "diff_added", "diff_deleted", "diff_churn",
             "diff_net", "source_added", "source_deleted", "source_churn", "source_net")
 
@@ -201,10 +204,36 @@ def summaries(view, keys):
     return pl.concat((all_types,by_type),how="diagonal").sort(*keys,"type")
 
 
+def annual_pr_size_by_author_cohort(view):
+    keys = ("project", "window_start", "author_cohort")
+    return (
+        view.filter(pl.col("segment").is_in(list(AUTHOR_COHORTS)), pl.col("opened") >= COMPARE_STARTS[0])
+        .with_columns(
+            pl.when(pl.col("opened") >= COMPARE_STARTS[1])
+            .then(pl.lit(COMPARE_STARTS[1])).otherwise(pl.lit(COMPARE_STARTS[0])).alias("window_start"),
+            pl.col("segment").replace_strict(AUTHOR_COHORTS).alias("author_cohort"),
+        )
+        .filter(pl.col("opened") < pl.col("window_start").dt.offset_by("1y"))
+        .group_by(*keys).agg(
+            pl.len().alias("prs"),
+            pl.col("visible_ai").sum().alias("prs_with_recorded_ai_marker"),
+            pl.col("updated_after_cutoff").sum().alias("pr_snapshots_updated_after_freeze"),
+            *[pl.col(metric).count().alias(f"{metric}_observed") for metric in YEARLY_SIZE_METRICS],
+            *[pl.when(pl.col(metric).count() >= MIN_COHORT_OBSERVATIONS)
+              .then(pl.col(metric).quantile(quantile, interpolation="linear"))
+              .alias(f"{metric}_{label}")
+              for metric in YEARLY_SIZE_METRICS for label, quantile in (("p50", .5), ("p90", .9))],
+        )
+        .with_columns(pl.col("window_start").dt.offset_by("1y").alias("window_end_exclusive"))
+        .sort(keys)
+        .collect()
+    )
+
+
 def outputs(paths,base,out):
     project = (pl.read_parquet(base/"projects.parquet").select("project","fixed_cohort","age_at_baseline","stack","genre"))
     full = pl.scan_parquet(paths).join(project.lazy(),on="project")
-    known = full.filter(pl.col("segment").is_in(("First PR","Returning"))).with_columns(pl.lit("Known non-bot").alias("segment"))
+    known = full.filter(pl.col("segment").is_in(list(AUTHOR_COHORTS))).with_columns(pl.lit("Known non-bot").alias("segment"))
     first_return_bot = full.filter(pl.col("segment")!="Unknown")
     project_quarter = summaries(known,["project","quarter"]).collect()
     census = pl.concat([known,first_return_bot],how="vertical")
@@ -225,11 +254,13 @@ def outputs(paths,base,out):
         .group_by("project","window").agg(
             pl.len().alias("prs"),
             *[pl.when(pl.col(k).count()>=5).then(pl.col(k).median()).otherwise(None).alias(f"{k}_p50")
-              for k in ("body_chars","diff_churn","source_churn","files_changed")],
+              for k in YEARLY_SIZE_METRICS],
         ).sort("project","window").collect()
     )
+    project_year_by_cohort = annual_pr_size_by_author_cohort(full)
     for name, data in (("pr_shape_project_quarter",project_quarter),("pr_shape_census_quarter",census_quarter),
-                       ("pr_shape_comparison",comparison),("pr_shape_project_year",project_year)):
+                       ("pr_shape_comparison",comparison),("pr_shape_project_year",project_year),
+                       ("pr_size_project_year_by_cohort",project_year_by_cohort)):
         write_atomic(data,out/f"{name}.parquet")
         print(f"{name}: {data.height:,} rows",flush=True)
 

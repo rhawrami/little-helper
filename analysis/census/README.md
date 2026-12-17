@@ -13,11 +13,13 @@ The [schema guide](SCHEMA.md) maps the analysis Parquets to the canonical Git an
 | File | Grain and purpose |
 |---|---|
 | `projects.parquet` | One row per census project. Includes fixed-cohort membership, review coverage, age at December 2022, genre, classification provenance, stack, and registry evidence. |
+| [`project_selection.parquet`](public/project_selection.parquet) | One row per included project. Records the qualifying significance rule, evidence channels, pre-ChatGPT commit count, and pre-cutoff Debian dependency tier. Join to `projects.parquet` on `project`. |
 | `project_month.parquet` | One row per observed project and calendar month, with zero-filled months after the first observed history. Join to `projects.parquet` on `project`. Includes commits, contributor tenure, retention cohorts, attribution, file classifications, PR outcomes and denominators, issues, and release tags. |
 | `group_period.parquet` | Totals for the full and fixed cohorts by time period, classification dimension, and group. The periods vary in length. Use `project_months` for exposure and the metric-specific eligible PR counts for review rates. |
 | `group_growth.parquet` | Matched, year-over-year commit growth by group. Compares December 2025–November 2026 against December 2024–November 2025. Projects with zero prior-year commits are excluded from growth rates. |
 | `assisted_by_tool_month.parquet` | One row per project, month, and parsed tool label. Counts unique commits within each label. A commit can appear in multiple tool rows and generic AI/LLM references have their own labels. |
 | `issue_outcome_month.parquet` | One row per covered GitHub issue project and month. Records closure timing and reasons and the 30-day closure numerator and denominator. |
+| [`pr_size_project_year_by_cohort.parquet`](public/pr_size_project_year_by_cohort.parquet) | One row per project, December–November window, and PR author cohort. Compares size distributions for first-time and returning GitHub contributors. Includes observation counts and reports percentiles from at least 20 observations per measure. |
 
 The default cohort requires at least 12 active months between January 2019 and November 2022. Main activity uses non-bot-classified, non-merge commits reachable from a collected default branch, deduplicated by SHA within project. Commit time determines the calendar month, with author time as fallback. First-parent counts cover integration events including merges. Bot classification is heuristic.
 
@@ -28,6 +30,8 @@ Contributors use normalized Git email within a project. Missing emails are omitt
 PR counts refer to the observed GitHub venue. A human response is a qualifying review or comment from a user account other than the PR author, excluding recognized bots. Merge and response rate denominators use PR opening cohorts with the full stated follow-up. A null denotes an unsupported metric, for example PRs on a mailing-list project. `release_tags` counts annotated stable tags in four projects with checked naming conventions. These are evidence of tag activity. Use separately verified release publication dates to measure shipping at scale.
 
 Project genre comes from the curated candidate map and project config first. A project with no curated layer can be matched by one conservative description rule. Stack groupings are derived from genre. Unknown and ambiguous cases remain unclassified. Registry evidence comes from selection metadata, and project age reflects earliest observed eligible Git history.
+
+The selection table preserves the recorded evidence for the sample. Use `pre_cutoff_debian_dependency_signal` to identify projects that were already highly ranked in the pre-cutoff Debian snapshot. The main inclusion rule draws on multiple sources, some measured in 2026.
 
 ## Rebuild locally
 
@@ -75,5 +79,7 @@ uv run --frozen python analysis/census/render.py analysis/census/public --librar
 ```
 
 The live Epoch CSV can change. The public comparison Parquet preserves the December 2026 observations used here. The Git, GitHub, and PR-size follow-ups reuse checkpoints in their scratch directories. Use a fresh scratch directory after changing metric or identity definitions.
+
+`pr_shape.py` produces the annual author-cohort table from its PR-size checkpoints. `publish.py` copies the aggregate table and builds the selection table from the committed selection decisions and collection plan. See the [schema guide](SCHEMA.md#public-follow-up-parquets) for the window boundaries and denominators.
 
 The agent instruction study accepts recognized instruction filenames and excludes vendored and dependency paths. Use `policies.py --adoption-only` to rerun the adoption scan without producing private policy excerpts.

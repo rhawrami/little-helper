@@ -102,6 +102,7 @@ See the [report and rebuild guide](README.md), [freeze rules](../../src/little_h
 
 | Table | Grain | What it measures |
 |---|---|---|
+| `project_selection` | Included census project | Frozen selection repository and basis, qualifying evidence channels, commit-history cutoff and count, earlier Debian dependency tier, and planned repository count |
 | `git_contributor_month` | Project and month | Email-only and alias-matched newcomer counts, established people, newcomer commits, and 30-/60-day return counts and eligible denominators |
 | `github_account_month` | Project and month | First PR opening, first recorded merge, and first issue by account; first/later PRs and their 30-day observed merge outcomes |
 | `issue_outcome_month` | GitHub issue project and month | Recorded closures by closure month and reason, plus mature openings and closures within 30 days by opening month |
@@ -118,9 +119,20 @@ See the [report and rebuild guide](README.md), [freeze rules](../../src/little_h
 | `pr_shape_project_quarter` | Project, PR opening quarter, and type | The same summaries for project-level known non-bot accounts |
 | `pr_shape_comparison` | Census cohort, author segment, annual window, AI marker scope, and type | Equal-duration size and type comparisons through November 2026 |
 | `pr_shape_project_year` | Established-cohort project and annual window | Exact project medians used for paired project comparisons |
+| `pr_size_project_year_by_cohort` | Project, annual window start, and author cohort | PR counts and exact p50/p90 estimates for description size, changed files, total diff lines, and source-file diff lines |
 
 Use `project` to join project metadata and `(project, month)` for the undifferentiated monthly series. Filter or aggregate `cohort`, `tenure`, and directory before joining their respective detailed tables to the base panel. The follow-up Git panes use name/email sensitivity estimates. The original panel retains its original email-based counts.
 
 `issue_outcome_month` includes issues opened from January 2016 through the freeze. The close date and reason come from the archived issue record, which can omit earlier closures of reopened issues. `issues_closed_30d` uses `issues_mature_30d` as its denominator. An absent project-month indicates unavailable coverage.
 
 PR size columns include `body_chars`, `title_chars`, `files_changed`, `diff_added`, `diff_deleted`, `diff_churn`, `diff_net`, `source_added`, `source_deleted`, `source_churn`, and `source_net`, stored as percentiles and selected totals. `reconciled_source_diffs` supplies the source-file denominator. The `All types` rows are already pooled. Avoid summing them together with the individual type rows.
+
+### Project selection
+
+`project_selection` joins [frozen selection decisions](../../data/selection/census_candidates.csv) and the [collection plan](../../data/selection/census_order.csv). `selection_repo` is the public upstream repository identified during candidate selection. `repositories_in_collection_plan` counts repositories assigned for collection. `t1_channels` and `t2_channels` list the dominant and high evidence channels, respectively. For `basis = gate`, `main_gate_path` records whether the project qualified through dominance with corroboration or through breadth across channels. `default_branch_commits_before_cutoff` measures history before November 30, 2022 UTC. `pre_cutoff_debian_dependency_signal` records a dominant, high, or unrecorded qualifying dependency tier from the November 29, 2022 Debian snapshot. The earlier Debian tier supports sensitivity analyses. The broader selection rule also uses more recent evidence.
+
+### Annual PR size by author cohort
+
+`pr_size_project_year_by_cohort` contains PRs opened from December 2024 through November 2025 and December 2025 through November 2026. Use `window_start` and `window_end_exclusive` as UTC calendar boundaries. `first_pr` is a known non-bot GitHub account’s first observed PR in that project’s archived history. Later PRs from that account are in `returning`. Join to `projects.parquet` on `project` to select the established cohort.
+
+`prs` counts eligible PRs. `prs_with_recorded_ai_marker` and `pr_snapshots_updated_after_freeze` count two attributes of those archived records. Each measure has an `_observed` denominator. Its `_p50` and `_p90` are null below 20 observed values and otherwise use linear interpolation. The `source_churn` denominator includes only PRs whose archived file totals reconcile with the PR diff total. `diff_churn` and `source_churn` count additions plus deletions. Compare rows directly at the project and author-cohort level for within-project changes.

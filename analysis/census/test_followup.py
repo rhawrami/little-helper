@@ -102,6 +102,36 @@ def test_pr_type_conflicts_and_path_evidence():
     assert classify("Add support for more platforms", []) == ("Feature", "Title heuristic")
 
 
+def test_annual_pr_cohort_percentiles_use_per_metric_coverage():
+    from pr_shape import annual_pr_size_by_author_cohort
+
+    start = date(2025, 12, 1)
+    out_of_window = date(2026, 12, 1)
+    view = pl.LazyFrame({
+        "project": ["sample"] * 23,
+        "opened": [start] * 22 + [out_of_window],
+        "segment": ["First PR"] * 20 + ["Returning", "Bot", "First PR"],
+        "visible_ai": [True] + [False] * 22,
+        "updated_after_cutoff": [False] * 23,
+        "body_chars": list(range(23)),
+        "diff_churn": list(range(23)),
+        "source_churn": [None] + list(range(1, 23)),
+        "files_changed": [1] * 23,
+    })
+    first, returning = annual_pr_size_by_author_cohort(view).to_dicts()
+    assert first["author_cohort"] == "first_pr"
+    assert first["prs"] == first["diff_churn_observed"] == 20
+    assert first["diff_churn_p50"] == 9.5
+    assert first["diff_churn_p90"] == 17.1
+    assert first["prs_with_recorded_ai_marker"] == 1
+    assert first["source_churn_observed"] == 19
+    assert first["source_churn_p50"] is None
+    assert first["window_end_exclusive"] == out_of_window
+    assert returning["author_cohort"] == "returning"
+    assert returning["prs"] == 1
+    assert returning["diff_churn_p50"] is None
+
+
 def test_pr_file_summary_separates_source_from_test_doc_and_vendor():
     from pr_shape import file_summary
     names = ["pkg/core.py", "tests/test_core.py", "doc/README.md", "vendor/third.rs"]
