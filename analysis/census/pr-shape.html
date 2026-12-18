@@ -26,10 +26,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
 @media(max-width:1050px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.wrap{width:calc(100% - 26px)}.controls,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.card{padding:10px}}
 </style>
+<!--REPORT STYLE-->
 </head>
 <body>
+<!--REPORT NAV-->
 <header><div class="wrap">
-<nav><span class="brand">Little Helper / Census</span><span><a href="census.html">Census overview</a> · <a href="followup.html">Contributor and policy study</a> · <a href="#data">Data</a></span></nav>
+
 <p class="eyebrow">November 2026 freeze</p><h1>How PRs changed in size and purpose</h1>
 <p class="lede">Compare description length, the size of the patch, and the work it appears to do. GitHub records the diff size, and titles, labels, and paths provide evidence about purpose.</p>
 </div></header>
@@ -42,20 +44,28 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
    <label>PR type<select id="type"></select></label>
    <label>Size measure<select id="metric"></select></label>
    <label>Show from<select id="start"><option>2019</option><option>2016</option><option>2022</option><option>2024</option><option>2025</option></select></label>
-   <label>Project<input id="project" type="search" placeholder="Enter a project name" list="projects" autocomplete="off"><datalist id="projects"></datalist></label>
- </div><p class="note control-status" id="coverage" aria-live="polite"></p></form>
+   <label>Project<input id="project" type="search" spellcheck="false" placeholder="Enter a project name" list="projects" autocomplete="off"><datalist id="projects"></datalist></label>
+ </div>
+ <div class="control-status report-tools">
+   <label>Through quarter<select id="through"></select></label>
+   <label>Summary period<select id="comparison-period"><option>Latest twelve months</option><option>Previous twelve months</option></select></label>
+   <label>PR type chart<select id="mix-mode"><option value="share">Share of PRs</option><option value="count">PR count</option></select></label>
+   <button type="button" id="reset-filters">Reset filters</button><span id="view-actions"></span>
+ </div>
+ <p class="note control-status" id="coverage" aria-live="polite"></p></form>
  <div class="kpis">
    <div class="card"><strong id="n">—</strong><span>PRs in summary period</span></div>
    <div class="card"><strong id="body">—</strong><span>Median description characters</span></div>
    <div class="card"><strong id="diff">—</strong><span>Median lines added + deleted</span></div>
    <div class="card"><strong id="source">—</strong><span>Median source-file changed lines</span></div>
  </div>
- <section id="sizes">
+ <!--SECTION NAV-->
+<section id="sizes">
  <h2>PR and diff size over time</h2>
  <p class="intro">The median describes the middle PR, and the 90th percentile shows the upper tail. Change the size measure above to inspect description length, total diff, or reconciled source-file changes.</p>
  <div class="grid">
     <div class="card"><h3 id="metric-label"></h3><p class="note">Quarterly · the last quarter ends in November</p><div id="size-legend" class="legend"></div><div id="size" class="chart"></div></div>
-    <div class="card"><h3>Purpose of incoming PRs</h3><p class="note">Quarterly share · ambiguous or sparse evidence stays visible</p><div id="mix-legend" class="legend"></div><div id="mix" class="chart"></div></div>
+    <div class="card"><h3>Purpose of incoming PRs</h3><p class="note">Quarterly breakdown · ambiguous or sparse evidence stays visible</p><div id="mix-legend" class="legend"></div><div id="mix" class="chart"></div></div>
  </div>
  </section>
  <section id="comparison">
@@ -63,11 +73,19 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
  <p class="intro">Compare like with like by choosing a PR type and author segment. The recorded marker series depends on the evidence the PR left behind.</p>
  <div class="grid">
    <div class="card"><h3>Size by PR type</h3><p class="note" id="type-period"></p><div class="chart" id="by-type"></div></div>
-   <div class="card"><h3>Size by visible AI attribution</h3><p class="note">Latest twelve months · cohort-level comparison</p><div class="chart" id="by-marker"></div></div>
+   <div class="card"><h3>Size by visible AI attribution</h3><p class="note">Cohort-level comparison for the selected summary period</p><div class="chart" id="by-marker"></div></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Numbers behind the type breakdown</h3><p class="note" id="table-period"></p><div class="table-scroll"><table>
  <thead><tr><th>Primary type</th><th>PRs</th><th>Share</th><th>Median description chars</th><th>Median changed lines</th><th>90th pct. changed lines</th><th>Median source changed lines</th></tr></thead>
  <tbody id="types-rows"></tbody></table></div></div>
+ </section>
+ <section id="author-cohorts">
+  <h2>First-time and returning authors</h2>
+  <div class="card">
+   <label>Annual size measure<select id="author-size"><option value="diff_churn">Total changed lines</option><option value="source_churn">Source-file changed lines</option><option value="body_chars">Description characters</option><option value="files_changed">Files changed</option></select></label>
+   <p class="note">Project-level medians for the two December–November windows. A median is shown when at least 20 PRs in that group have an observed value. The chart includes all PR types.</p>
+   <div id="authors-legend" class="legend"></div><div id="authors" class="chart"></div>
+  </div>
  </section>
  <details class="card" id="methods" style="margin-bottom:30px">
  <summary>Definitions and caveats</summary>
@@ -81,7 +99,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
  </details>
 </main>
 <footer id="data"><div class="wrap"><strong>Reusable data</strong><br>
-<a href="pr_shape_census_quarter.parquet">Census quarterly sizes</a><a href="pr_shape_project_quarter.parquet">Project quarterly sizes</a><a href="pr_shape_project_year.parquet">Matched project-year sizes</a><a href="pr_shape_comparison.parquet">Annual and AI-marker comparisons</a><a href="../RESULTS.md">Written results</a>
+<a href="pr_shape_census_quarter.parquet">Census quarterly sizes</a><a href="pr_shape_project_quarter.parquet">Project quarterly sizes</a><a href="pr_shape_project_year.parquet">Matched project-year sizes</a><a href="pr_size_project_year_by_cohort.parquet">First-time and returning author sizes</a><a href="pr_shape_comparison.parquet">Annual and AI-marker comparisons</a><a href="../RESULTS.md">Written results</a>
 </div></footer>
 <!--LIBRARIES-->
 <script id="payload" type="application/json"><!--REPORT DATA--></script>
@@ -94,6 +112,7 @@ const data=await new Response(new Blob([Uint8Array.from(atob($("payload").textCo
 const rows=key=>data[key].rows.map(r=>Object.fromEntries(data[key].columns.map((k,i)=>[k,r[i]])));
 const census=rows("pr_shape_census_quarter"),projects=rows("projects"),annual=rows("pr_shape_comparison");
 const detail=d3.group(rows("pr_shape_project_quarter"),r=>r.project);
+const byAuthor=d3.group(rows("pr_size_project_year_by_cohort"),r=>r.project);
 const names=new Map(projects.filter(p=>detail.has(p.project)).map(p=>[p.project,p.name]));
 const pretty=new Intl.NumberFormat("en-US",{maximumFractionDigits:1});
 const fmt=n=>n==null?"—":pretty.format(n);
@@ -104,44 +123,77 @@ const metrics=new Map([
  ["source_churn","Source-file changed lines"],["source_added","Source-file added lines"],["source_deleted","Source-file deleted lines"],["source_net","Source-file net lines"],
 ]);
 const types=["Feature","Bug fix","Documentation","Tests","Dependencies","Refactor","Build and CI","Performance","Other maintenance","Mixed signals","Unclassified"];
-const color=["#126759","#365a91","#a14232","#916617","#795492","#48827b","#aa5b35","#637d35","#7894a8","#d49c71","#c5cdc0"];
+const color=ReportUI.fills;
 const palette=new Map(types.map((t,i)=>[t,color[i]]));
 for(const key of ["All types",...types]) $("type").add(new Option(key,key));
 for(const [key,name] of metrics)$("metric").add(new Option(name,key));
 $("projects").replaceChildren(...[...names].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,name])=>new Option(name,id)));
 const date=d=>new Date(d+"T00:00:00Z");
-function empty(id,text){const p=document.createElement("p");p.className="empty";p.textContent=text;$(id).replaceChildren(p);}
-function legend(id,items){
- $(id).replaceChildren(...items.map(([name,color])=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=color;s.append(i,name);return s;}));
-}
+const quarterLabel=value=>`Q${Math.floor(date(value).getUTCMonth()/3)+1} ${value.slice(0,4)}`;
+for(const value of [...new Set(census.map(r=>r.quarter))].sort().reverse())$("through").add(new Option(quarterLabel(value),value));
+function empty(id,text){const p=document.createElement("p");p.className="empty";p.textContent=text;$(id).replaceChildren(p);ReportUI.chartValues(id,[],[]);}
 function width(id){return Math.max(280,$(id).clientWidth);}
 function line(rows,metric){
+ const series=ReportUI.filterSeries("size",[{key:"p50",label:"Median",color:ReportUI.color.green},
+   {key:"p90",label:"90th percentile",color:ReportUI.color.blue}],render);
  if(!rows.some(r=>r[metric+"_p50"]!=null)){empty("size","No group has five observed PRs for this measure.");return;}
- const points=rows.flatMap(r=>["p50","p90"].map(q=>({date:date(r.quarter),value:r[metric+"_"+q],label:q==="p50"?"Median":"90th percentile"})));
- const plots=[Plot.ruleY([0],{stroke:"#aebcb0"}),
-  Plot.lineY(points.filter(r=>r.label==="Median"),{x:"date",y:"value",stroke:"#126759",strokeWidth:2.4}),
-  Plot.lineY(points.filter(r=>r.label==="90th percentile"),{x:"date",y:"value",stroke:"#365a91",strokeWidth:2,strokeDasharray:"5 4"}),
-  Plot.dot(points.filter(r=>Number.isFinite(r.value)),{x:"date",y:"value",fill:r=>r.label==="Median"?"#126759":"#365a91",r:1.7}),
-  Plot.tip(points.filter(r=>Number.isFinite(r.value)),Plot.pointerX({x:"date",y:"value",title:r=>d3.utcFormat("%b %Y")(r.date)+"\n"+r.label+": "+fmt(r.value)}))];
+ const points=rows.flatMap(r=>series.map(s=>({date:date(r.quarter),value:r[metric+"_"+s.key],...s,n:r.prs})));
+ const plotted=points.filter(r=>Number.isFinite(r.value));
+ const plots=[Plot.ruleY([0],{stroke:ReportUI.color.axis}),
+  ...series.map(s=>Plot.lineY(points.filter(r=>r.key===s.key),{x:"date",y:"value",stroke:s.color,strokeWidth:2.4,strokeDasharray:s.key==="p90"?"5 4":null})),
+  Plot.dot(plotted,{x:"date",y:"value",fill:"color",r:2}),
+  Plot.tip(plotted,Plot.pointerX({x:"date",y:"value",title:r=>quarterLabel(r.date.toISOString())+"\n"+r.label+" · "+fmt(r.value)+"\n"+fmt(r.n)+" PRs"}))];
  $("size").replaceChildren(Plot.plot({width:width("size"),height:250,marginLeft:64,x:{type:"utc",label:null,ticks:5},y:{label:null,grid:true,tickFormat:d3.format("~s")},style:{background:"transparent",fontSize:11},marks:plots}));
+ ReportUI.chartValues("size",rows,[{label:"Quarter",get:r=>r.quarter,format:quarterLabel},
+   {label:"PRs",get:r=>r.prs},...series.map(s=>({label:s.label,get:r=>r[metric+"_"+s.key]}))]);
 }
 function mix(rows){
  const total=new Map(rows.filter(r=>r.type==="All types").map(r=>[r.quarter,r.prs]));
- const points=rows.filter(r=>r.type!=="All types"&&total.has(r.quarter)).map(r=>({date:date(r.quarter),type:r.type,n:r.prs,share:r.prs/total.get(r.quarter)}));
+ const points=rows.filter(r=>r.type!=="All types"&&total.get(r.quarter)>0).map(r=>({date:date(r.quarter),type:r.type,n:r.prs,share:r.prs/total.get(r.quarter)}));
+ const seen=new Set(points.map(r=>r.type)), isShare=$("mix-mode").value==="share";
+ const series=ReportUI.filterSeries("mix",types.filter(key=>seen.has(key)).map(key=>({key,label:key,color:palette.get(key)})),render);
  if(!points.length){empty("mix","No typed PRs in this selection.");return;}
- const seen=new Set(points.map(r=>r.type));
- legend("mix-legend",types.filter(key=>seen.has(key)).map(key=>[key,palette.get(key)]));
- $("mix").replaceChildren(Plot.plot({width:width("mix"),height:250,marginLeft:52,x:{type:"utc",label:null,ticks:5},y:{label:null,domain:[0,1],tickFormat:d3.format(".0%"),grid:true},
+ const visible=new Set(series.map(s=>s.key));
+ const plotted=points.filter(r=>visible.has(r.type));
+ $("mix").replaceChildren(Plot.plot({width:width("mix"),height:250,marginLeft:52,x:{type:"utc",label:null,ticks:5},y:{label:null,...(isShare?{domain:[0,1]}:{}),tickFormat:d3.format(isShare?".0%":"~s"),grid:true},
    color:{domain:types,range:color},style:{background:"transparent",fontSize:11},
-   marks:[Plot.areaY(points,Plot.stackY({x:"date",y:"share",fill:"type",order:types,title:r=>r.type+"\n"+fmt(r.n)+" PRs"}))]}));
+   marks:[Plot.areaY(plotted,Plot.stackY({x:"date",y:isShare?"share":"n",fill:"type",order:types,title:r=>r.type+"\n"+fmt(r.n)+" PRs"}))]}));
+ ReportUI.chartValues("mix",plotted,[{label:"Quarter",get:r=>r.date,format:d=>quarterLabel(d.toISOString())},
+   {label:"PR type",get:r=>r.type},{label:"PRs",get:r=>r.n},{label:"Share of all PRs (%)",get:r=>r.share*100}]);
 }
 function bars(id,items){
  const shown=items.filter(r=>Number.isFinite(r.value));
  if(!shown.length){empty(id,"No section has enough observed PRs for this comparison.");return;}
  $(id).replaceChildren(Plot.plot({width:width(id),height:Math.max(175,shown.length*25+45),marginLeft:132,marginRight:28,
  x:{label:null,grid:true,tickFormat:d3.format("~s")},y:{label:null,domain:shown.map(r=>r.label)},style:{background:"transparent",fontSize:11},
- marks:[Plot.ruleX([0]),Plot.barX(shown,{x:"value",y:"label",fill:r=>palette.get(r.label)||"#126759",
+ marks:[Plot.ruleX([0]),Plot.barX(shown,{x:"value",y:"label",fill:r=>palette.get(r.label)||ReportUI.fills[0],
     title:r=>r.label+"\nMedian "+fmt(r.value)+"\n"+fmt(r.n)+" PRs"})]}));
+ ReportUI.chartValues(id,shown,[{label:"Group",get:r=>r.label},{label:"Median",get:r=>r.value},{label:"PRs",get:r=>r.n}]);
+}
+function authorComparison(pid){
+ const groups=[{key:"first_pr",label:"First-time authors",color:ReportUI.color.green},
+   {key:"returning",label:"Returning authors",color:ReportUI.color.blue}];
+ const show=new Set(ReportUI.filterSeries("authors",groups,render).map(s=>s.key));
+ if(!pid||pid==="invalid"){empty("authors","Choose a project above to compare its contributor cohorts.");return;}
+ const metric=$("author-size").value;
+ const names=new Map(groups.map(g=>[g.key,g]));
+ const sample=(byAuthor.get(pid)||[]).filter(r=>show.has(r.author_cohort)).map(r=>({
+   date:date(r.window_start),label:names.get(r.author_cohort).label,color:names.get(r.author_cohort).color,
+   n:r[metric+"_observed"],value:r[metric+"_p50"],p90:r[metric+"_p90"],
+ }));
+ if(!sample.length){empty("authors","No observations for the selected project and author cohort.");return;}
+ ReportUI.chartValues("authors",sample,[{label:"Window start",get:r=>r.date},{label:"Author cohort",get:r=>r.label},
+   {label:"Observed PRs",get:r=>r.n},{label:"Median",get:r=>r.value},{label:"90th percentile",get:r=>r.p90}]);
+ const points=sample.filter(r=>Number.isFinite(r.value));
+ if(!points.length){
+   const message=document.createElement("p");message.className="empty";
+   message.textContent="Fewer than 20 observed PRs in each selected group.";$("authors").replaceChildren(message);return;
+ }
+ $("authors").replaceChildren(Plot.plot({width:width("authors"),height:225,marginLeft:60,
+   x:{type:"utc",label:"Window start",ticks:2},y:{grid:true,zero:true,label:null,tickFormat:"~s"},
+   marks:[Plot.ruleY([0]),Plot.lineY(points,{x:"date",y:"value",z:"label",stroke:"color",strokeWidth:2.5}),
+     Plot.dot(points,{x:"date",y:"value",fill:"color",r:5}),
+     Plot.tip(points,Plot.pointerX({x:"date",y:"value",title:r=>r.label+"\nMedian · "+fmt(r.value)+"\n"+fmt(r.n)+" observed PRs"}))]}));
 }
 function selectedProject(){
  const text=$("project").value.toLowerCase().trim();
@@ -161,15 +213,20 @@ function table(rows,main){
  }));
 }
 function render(){
+ syncView();
  const pid=selectedProject(),c=$("cohort").value,s=$("segment").value,metric=$("metric").value,type=$("type").value;
- $("cohort").disabled=$("segment").disabled=!!pid;
+ $("cohort").disabled=$("segment").disabled=$("comparison-period").disabled=!!pid;
  const slice=pid?(detail.get(pid)||[]):census.filter(r=>r.cohort===c&&r.segment===s);
- const qs=slice.filter(r=>r.quarter>=`${$("start").value}-01-01`);
+ const start=`${$("start").value}-01-01`;
+ const through=$("through").value>=start?$("through").value:start;
+ const qs=slice.filter(r=>r.quarter>=start&&r.quarter<=through);
  const series=qs.filter(r=>r.type===type);
- const recent=annual.filter(r=>r.window==="Latest twelve months"&&r.cohort===c&&r.segment===s);
- const q=d3.max(slice,r=>r.quarter);
+ const periodChoice=$("comparison-period").value;
+ const recent=annual.filter(r=>r.window===periodChoice&&r.cohort===c&&r.segment===s);
+ const q=d3.max(qs,r=>r.quarter);
  const pool=pid?slice.filter(r=>r.quarter===q):recent.filter(r=>r.marker==="All");
- const period=pid?(q?"Latest available quarter · "+d3.utcFormat("%b %Y")(date(q)):"No matching project"):"December 2025–November 2026";
+ const period=pid?(q?"Latest available quarter in view · "+quarterLabel(q):"No observations in the selected quarters"):
+   (periodChoice==="Previous twelve months"?"December 2024–November 2025":"December 2025–November 2026");
  const main=pool.find(r=>r.type==="All types"),summary=pool.find(r=>r.type===type);
  $("n").textContent=fmt(summary?.prs);
  $("body").textContent=fmt(summary?.body_chars_p50);
@@ -181,17 +238,22 @@ function render(){
  $("metric-label").textContent=metrics.get(metric);
  $("type-period").textContent=`${period} · median ${metrics.get(metric).toLowerCase()}`;
  $("table-period").textContent=period;
- legend("size-legend",[["Median","#126759"],["90th percentile","#365a91"]]);
  line(series,metric);
  mix(qs);
  bars("by-type",pool.filter(r=>r.type!=="All types").sort((a,b)=>b.prs-a.prs).map(r=>({label:r.type,value:r[metric+"_p50"],n:r.prs})));
  if(pid)empty("by-marker","Clear the project field to compare AI markers across the selected census cohort.");
  else bars("by-marker",recent.filter(r=>r.type===type&&r.marker!=="All").map(r=>({label:r.marker,value:r[metric+"_p50"],n:r.prs})));
  table(pool,main);
+ authorComparison(pid);
 }
 let timer;const queue=()=>{clearTimeout(timer);timer=setTimeout(render,60);};
+ReportUI.search("project",()=>[...names].map(([project,name])=>({project,name})));
+const syncView=ReportUI.bindView({project:"project",cohort:"cohort",segment:"segment",type:"type",metric:"metric",
+  from:"start",through:"through",period:"comparison-period",mix:"mix-mode",authors:"author-size"},$("view-actions"));
 $("filters").addEventListener("submit",e=>e.preventDefault());
 $("filters").addEventListener("input",queue);
+$("author-size").addEventListener("change",queue);
+$("reset-filters").addEventListener("click",()=>{syncView.reset();queue();});
 window.addEventListener("resize",queue);
 render();
 })().catch(error=>{const status=document.getElementById("error");status.hidden=false;status.textContent="The report could not load: "+error.message;throw error;});

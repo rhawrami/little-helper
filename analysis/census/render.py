@@ -4,15 +4,16 @@ import argparse
 import base64
 from datetime import date, datetime
 import gzip
+from html import escape
 import json
 from pathlib import Path
 
 import polars as pl
 
 from little_helper import freeze
-from publish import PR_SHAPE, check_public
+from publish import PR_SHAPE, check_public, project_selection
 
-ORIGINAL = ("projects", "project_month", "assisted_by_tool_month")
+ORIGINAL = ("projects", "project_month", "assisted_by_tool_month", "project_selection")
 FOLLOWUP = (
     "projects", "git_contributor_month", "github_account_month", "pr_issue_month",
     "commit_issue_month", "patch_tenure_month", "patch_directory_month",
@@ -30,7 +31,22 @@ ACCOUNT_METRICS = ("opened_first_account", "opened_returning_account", "opened_b
 LINK_METRICS = ("eligible_prs", "archived_text", "prior_issue_mention", "prior_issue_close_intent")
 MONTHLY_KEY = ("project", "month")
 CASES = ("httpd", "lapack", "ffmpeg", "nodejs", "boost")
-CASE_FIELDS = ("commits", "bot_commits", "submodule_updates", "visible_ai", "assisted_ai", "prs_opened")
+CASE_FIELDS = ("commits", "bot_commits", "visible_ai", "assisted_ai", "prs_opened")
+REPORTS = {
+    "census.html": ("Commit census", (("filters", "Filters"), ("coverage", "Project coverage"), ("activity", "Activity"),
+        ("contributors", "Contributors"), ("assistance", "AI attribution"), ("review", "Review"),
+        ("shipping", "Files and releases"), ("projects", "Projects"), ("methods", "Methods"), ("downloads", "Data"))),
+    "review.html": ("PRs and issues", (("filters", "Filters"), ("activity", "Activity"), ("response", "Response"),
+        ("contributors", "Contributors"), ("issue-links", "Issue links"), ("growth", "Growth"),
+        ("projects", "Projects"), ("methods", "Methods"), ("downloads", "Data"))),
+    "pr-shape.html": ("PR size and type", (("filters", "Filters"), ("sizes", "Size trends"),
+        ("comparison", "Comparisons"), ("author-cohorts", "Contributor cohorts"), ("methods", "Methods"), ("data", "Data"))),
+    "followup.html": ("Contributors and policies", (("filters", "Filters"), ("linux", "Linux and Epoch"),
+        ("entry", "New contributors"), ("prior", "Prior issues"), ("policy", "Policy changes"),
+        ("methods", "Methods"), ("downloads", "Data"))),
+    "cases.html": ("Case studies", (("filters", "Filters"), ("activity", "Activity"), ("attribution", "Attribution"),
+        ("entry", "New authors"), ("annual", "Annual comparison"))),
+}
 
 
 def compact(frame):
@@ -80,6 +96,19 @@ def case_tables(data):
                           .filter(pl.col("project").is_in(CASES))) for name, columns in fields.items()}
 
 
+def report_navigation(filename):
+    attributes = {filename: ' aria-current="page"'}
+    links = "".join(
+        f'<a href="{name}"{attributes.get(name, "")}>{escape(label)}</a>'
+        for name, (label, _) in REPORTS.items()
+    )
+    sections = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in REPORTS[filename][1])
+    header = ('<a class="skip-link" href="#filters">Skip to report filters</a>'
+              '<div class="report-bar"><div class="report-shell"><a class="report-wordmark" href="census.html">Little Helper</a>'
+              f'<nav aria-label="Reports">{links}</nav></div></div>')
+    return header, f'<nav class="section-nav" aria-label="On this page">{sections}</nav>'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -99,22 +128,32 @@ def main():
     if "</script" in libraries.lower():
         raise ValueError("Unexpected script closing tag in downloaded libraries")
     payload = {"freeze": freeze.study_freeze().at.date().isoformat()}
-    tables = (() if args.review or args.cases else ("projects", *PR_SHAPE[:3]) if args.pr_shape
+    tables = (() if args.review or args.cases else ("projects", *PR_SHAPE[:3], "pr_size_project_year_by_cohort") if args.pr_shape
               else FOLLOWUP if args.followup else ORIGINAL)
     if args.review:
         payload.update(review_tables(args.data))
     if args.cases:
         payload.update(case_tables(args.data))
     for name in tables:
-        frame = pl.read_parquet(args.data / f"{name}.parquet")
+        source = args.data / f"{name}.parquet"
+        frame = (project_selection(args.data) if name == "project_selection" and not source.exists()
+                 else pl.read_parquet(source))
         if args.pr_shape and name.startswith("pr_shape_"):
             needed = {"project", "quarter", "cohort", "segment", "type", "window", "marker",
                       "prs", "descriptions_observed", "reconciled_source_diffs"}
             frame = frame.select([key for key in frame.columns if key in needed or key.endswith(("_p50","_p90"))])
         payload[name] = compact(frame)
     template_name = filename if filename != "census.html" else "index.html"
-    template = (Path(__file__).parent / template_name).read_text()
-    html = template.replace("<!--LIBRARIES-->", f"<script>{libraries}</script>", 1)
+    directory = Path(__file__).parent
+    template = (directory / template_name).read_text()
+    navigation, sections = report_navigation(filename)
+    script = (directory / "report.js").read_text()
+    if "</script" in script.lower():
+        raise ValueError("Unexpected script closing tag in report.js")
+    html = (template.replace("<!--REPORT STYLE-->", f"<style>{(directory / 'report.css').read_text()}</style>", 1)
+            .replace("<!--REPORT NAV-->", navigation, 1)
+            .replace("<!--SECTION NAV-->", sections, 1)
+            .replace("<!--LIBRARIES-->", f"<script>{libraries}</script>\n<script>{script}</script>", 1))
     payload_bytes = gzip.compress(encode(payload).encode(), mtime=0)
     html = html.replace("<!--REPORT DATA-->", base64.b64encode(payload_bytes).decode(), 1)
     output.write_text(html)

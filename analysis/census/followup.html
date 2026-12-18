@@ -26,15 +26,17 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
 .err{background:#fbede7;border:1px solid #d5ac9b;padding:12px;color:#6d3026}.sub-nav{display:flex;flex-wrap:wrap;gap:10px 15px;margin-top:16px}summary{cursor:pointer;font-weight:700}
 @media(max-width:840px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.wrap{width:calc(100% - 26px)}.grid{grid-template-columns:minmax(0,1fr)}.action small{margin-left:0}.card{padding:10px}}
 </style>
+<!--REPORT STYLE-->
 </head>
 <body>
+<!--REPORT NAV-->
 <header>
  <div class="wrap">
-  <nav><span class="brand">Little Helper / Census</span><span><a href="census.html">Census overview</a> · <a href="pr-shape.html">PR size and type</a> · <a href="#downloads">Data</a></span></nav>
+
   <p class="eyebrow">November 2026 freeze</p>
   <h1>New contributors, prior issues, and policy changes</h1>
   <p class="lede">Follow who enters a project, which pull requests are tied to existing issues, and what changes around written AI policies.</p>
-  <div class="sub-nav"><a href="#linux">Linux & Epoch</a><a href="#entry">Contributor entry</a><a href="#prior">Prior issues</a><a href="#policy">Policy changes</a></div>
+
  </div>
 </header>
 <main class="wrap">
@@ -46,14 +48,18 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
    <label>Genre<select id="genre"></select></label>
    <label>Stack level<select id="stack"></select></label>
    <label>Age in Dec 2022<select id="age_at_baseline"></select></label>
-   <label>Project<input type="search" id="project" placeholder="Type a project name" list="projects" autocomplete="off"><datalist id="projects"></datalist></label>
+   <label>Project<input type="search" id="project" spellcheck="false" placeholder="Type a project name" list="projects" autocomplete="off"><datalist id="projects"></datalist></label>
   </div>
   <div class="action">
    <label>Show from<select id="year"><option>2019</option><option>2015</option><option>2022</option><option>2024</option><option>2025</option></select></label>
+   <label>Through<input id="through" type="month"></label>
+   <label>Smoothing<select id="window"><option value="3">3 months</option><option value="1">None</option><option value="12">12 months</option></select></label>
+   <button type="button" id="reset-filters">Reset filters</button><span id="view-actions"></span>
    <small id="selection" role="status"></small>
   </div>
  </form>
- <section id="linux">
+ <!--SECTION NAV-->
+<section id="linux">
   <h2>Linux replicated with identity matching</h2>
   <p class="intro">Epoch counts people using name, email, and upstream aliases. The three lines show Epoch’s published series, our email-only count, and our alias-matched count using the kernel’s captured mailmap.</p>
   <div class="card"><h3>First-time mainline contributors</h3><p class="note">Monthly · source <a href="https://epoch.ai/data/linux-kernel-new-contributors?view=graph">Epoch AI’s AI Impacts Observatory</a> · Epoch’s downloaded series ends in September 2026.</p><div class="legend" id="epoch-legend"></div><div class="chart" id="epoch-chart"></div></div>
@@ -61,16 +67,18 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
  </section>
  <section id="entry">
   <h2>From first contribution to returning</h2>
-  <p class="intro">A Git author enters when their first qualifying change reaches the observed default-branch history. A GitHub account enters separately for opening a PR, getting a PR merged, or filing an issue.</p>
+  <p class="intro">A Git author enters when their first qualifying change reaches the observed default-branch history. A GitHub account enters separately for opening a PR, getting a PR merged, or filing an issue. <span id="smoothing-note"></span>.</p>
   <div class="grid">
-   <div class="card"><h3>First-time Git authors</h3><p class="note">Three-month running average · alias-matching sensitivity</p><div class="legend" id="git-legend"></div><div class="chart" id="git-chart"></div></div>
-   <div class="card"><h3>GitHub account entry</h3><p class="note">Three-month running average · first event of each kind within a project</p><div class="legend" id="github-legend"></div><div class="chart" id="github-chart"></div></div>
-   <div class="card"><h3>Git newcomers who return</h3><p class="note">A later qualifying commit on a later day · complete 30- or 60-day windows · three-month pooled</p><div class="legend" id="return-legend"></div><div class="chart" id="return-chart"></div></div>
-   <div class="card"><h3>Recorded merges within 30 days</h3><p class="note">First PR versus later PRs from a known account · three-month pooled</p><div class="legend" id="merge-legend"></div><div class="chart" id="merge-chart"></div></div>
+   <div class="card"><h3>First-time Git authors</h3><p class="note">Alias-matching sensitivity</p><div class="legend" id="git-legend"></div><div class="chart" id="git-chart"></div></div>
+   <div class="card"><h3>GitHub account entry</h3><p class="note">First event of each kind within a project</p><div class="legend" id="github-legend"></div><div class="chart" id="github-chart"></div></div>
+   <div class="card"><h3>Git newcomers who return</h3><p class="note">A later qualifying commit on a later day · complete 30- or 60-day windows</p><div class="legend" id="return-legend"></div><div class="chart" id="return-chart"></div></div>
+   <div class="card"><h3>Recorded merges within 30 days</h3><p class="note">First PR versus later PRs from a known account</p><div class="legend" id="merge-legend"></div><div class="chart" id="merge-chart"></div></div>
   </div>
-  <div class="action"><label>Patch case study<select id="patch-project"></select></label><small>Independent of the filters above.</small></div>
+  <div class="action"><label>Patch case study<select id="patch-project"></select></label>
+   <label>Patch size measure<select id="patch-measure"><option value="median_files">Median files</option><option value="median_lines_changed">Median changed lines</option></select></label>
+   <small>Project and size controls apply to the first-patch charts.</small></div>
   <div class="grid">
-   <div class="card"><h3>First and established patch size</h3><p class="note">Monthly median changed paths, excluding generated and vendored files</p><div class="legend" id="patch-legend"></div><div class="chart" id="patch-chart"></div></div>
+   <div class="card"><h3>First and established patch size</h3><p class="note"><span id="patch-measure-title"></span> · generated and vendored files excluded</p><div class="legend" id="patch-legend"></div><div class="chart" id="patch-chart"></div></div>
    <div class="card"><h3>Where first patches landed</h3><p class="note">Most touched top-level directories in the latest year</p><div class="chart" id="directory-chart"></div></div>
   </div>
  </section>
@@ -79,7 +87,7 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
   <p class="intro">We validate references in the earliest archived title or description against the issue’s repository, number, and creation time. A missing match means no link was observed in those fields. Threads, private trackers, and unarchived earlier edits can contain more context.</p>
   <div class="action"><label>Link definition<select id="link-definition"><option value="prior_issue_mention">Any validated mention</option><option value="prior_issue_close_intent">Explicit closing keyword</option><option value="issue_at_least_7d_older">Issue at least seven days older</option><option value="issue_reporter_differs">Different known issue reporter</option></select></label></div>
   <div class="grid">
-   <div class="card"><h3>PRs referencing an earlier issue</h3><p class="note">Known accounts only in the all-submitters line · three-month pooled</p><div class="legend" id="link-legend"></div><div class="chart" id="link-chart"></div></div>
+   <div class="card"><h3>PRs referencing an earlier issue</h3><p class="note">The all-submitters series covers known accounts</p><div class="legend" id="link-legend"></div><div class="chart" id="link-chart"></div></div>
    <div class="card"><h3>Commits referencing an earlier issue</h3><p class="note">Git default-branch non-merge, non-bot commits in repositories with collected GitHub issues</p><div class="legend" id="commit-legend"></div><div class="chart" id="commit-chart"></div></div>
   </div>
   <p class="insight" id="link-finding"></p>
@@ -96,7 +104,7 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
   <details class="card" style="margin-top:14px" open><summary>Reviewed policy changes</summary><div class="table-scroll"><table><thead><tr><th>Landed</th><th>Project</th><th>Change</th><th>Wording summary</th><th>Full post months</th></tr></thead><tbody id="events"></tbody></table></div></details>
  </section>
  <section>
-  <details class="card"><summary>Definitions and coverage</summary><ul class="list">
+  <details class="card" id="methods"><summary>Definitions and coverage</summary><ul class="list">
    <li>Git identities group exact normalized emails and eligible names within each project, with the upstream mailmap added for Linux. Common names can combine people and undocumented aliases can split them.</li>
    <li>GitHub identities use stored account logins. A first PR, first recorded merge, and first filed issue are distinct events. Projects that migrated to GitHub can have earlier contributors outside the observed history.</li>
    <li>Issue references require a known issue that predated the PR or commit. The archive is taken at collection time. The early-observation count records the share of inputs actually archived within seven days of opening.</li>
@@ -117,7 +125,7 @@ const $=id=>document.getElementById(id);
 const bytes=Uint8Array.from(atob($("payload").textContent.trim()),c=>c.charCodeAt(0));
 const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
 const toRows=t=>data[t].rows.map(r=>Object.fromEntries(data[t].columns.map((key,i)=>[key,r[i]])));
-const colors=["#126759","#365a91","#a14232","#916617"];
+const colors=[ReportUI.color.green,ReportUI.color.blue,ReportUI.color.red,ReportUI.color.gold];
 const projects=toRows("projects"),registry=toRows("matched_policy_events"),policy=toRows("policy_events");
 const byId=new Map(projects.map(r=>[r.project,r]));
 const list=["git_contributor_month","github_account_month","pr_issue_month","commit_issue_month","patch_tenure_month","patch_directory_month"];
@@ -139,32 +147,31 @@ for(const key of category){
 $("projects").replaceChildren(...projects.map(p=>new Option(p.name,p.project)));
 for(const pid of grouped.patch_tenure_month.keys()) $("patch-project").add(new Option(byId.get(pid)?.name||pid,pid));
 $("patch-project").value="linux";
-for(const kind of [...new Set(registry.map(r=>r.kind))].sort()) $("event-group").add(new Option(kind,"kind:"+kind));
-for(const e of policy) $("event-group").add(new Option(e.project+" · "+e.kind+" · "+e.date,"event:"+e.event));
+const groupOptions=document.createElement("optgroup"), eventOptions=document.createElement("optgroup");
+groupOptions.label="Event groups";
+eventOptions.label="Individual projects";
+for(const kind of [...new Set(registry.map(r=>r.kind))].sort()) groupOptions.append(new Option(kind,"kind:"+kind));
+for(const e of policy) eventOptions.append(new Option(e.project+" · "+e.kind+" · "+e.date,"event:"+e.event));
+$("event-group").append(groupOptions,eventOptions);
 $("event-group").value="kind:Disclosure introduced";
 const finalDate=parse(data.freeze);
 const months=d3.utcMonths(parse("2015-01-01"),finalDate);
 const monthKey=d3.utcFormat("%Y-%m-%d");
 const fields=keys=>keys.map(([key,label],i)=>({key,label,color:colors[i%colors.length]}));
-const selected=()=>{
- const q=$("project").value.toLowerCase().trim();
- return projects.filter(p=>($("cohort").value==="all"||p.fixed_cohort)&&category.every(k=>!$(k).value||p[k]===$(k).value)&&
-   (!q||p.project.includes(q)||p.name.toLowerCase().includes(q)));
-};
+const matchingFilters=()=>projects.filter(p=>($("cohort").value==="all"||p.fixed_cohort)&&category.every(k=>!$(k).value||p[k]===$(k).value));
+const selected=()=>ReportUI.projectMatches(matchingFilters(),$("project").value);
 const choose=(key,set)=>set.flatMap(p=>grouped[key].get(p.project)||[]);
 const year=()=>parse($("year").value+"-01-01");
+const through=ReportUI.dateEnd("through",year,months.at(-1));
+const span=()=>Number($("window").value);
 function empty(id,label="No covered observations for this selection."){
  const p=document.createElement("p");p.className="empty";p.textContent=label;$(id).replaceChildren(p);
-}
-function legend(id,series){
- const target=$(id.replace("-chart","-legend"));if(!target)return;
- target.replaceChildren(...series.map(s=>{
-  const e=document.createElement("span"),i=document.createElement("i");i.style.background=s.color;e.append(i,s.label);return e;
- }));
+ ReportUI.chartValues(id,[],[]);
 }
 function line(id,rows,series,percent=false){
- legend(id,series);
- rows=rows.filter(r=>r.date>=year());
+ series=ReportUI.filterSeries(id,series,render);
+ const end=through(), start=year();
+ rows=rows.filter(r=>r.date>=start&&r.date<=end);
  if(!rows.some(r=>series.some(s=>Number.isFinite(r[s.key])))){empty(id);return;}
  const width=Math.max(290,$(id).clientWidth);
  const points=rows.flatMap(r=>series.map(s=>({date:r.date,value:r[s.key],series:s})));
@@ -173,9 +180,10 @@ function line(id,rows,series,percent=false){
    Plot.tip(points.filter(p=>Number.isFinite(p.value)),Plot.pointerX({x:"date",y:"value",
         title:p=>fmtDay(p.date)+"\n"+p.series.label+": "+format(p.value,percent)}))];
  $(id).replaceChildren(Plot.plot({width,height:240,marginLeft:55,marginRight:20,
-  x:{type:"utc",domain:[year(),months.at(-1)],ticks:width>550?8:4,tickFormat:d3.utcFormat("%Y"),label:null},
+  x:{type:"utc",domain:[start,start<end?end:d3.utcMonth.offset(end)],ticks:width>550?8:4,tickFormat:d3.utcFormat(end-start<63072000000?"%b %y":"%Y"),label:null},
   y:{grid:true,label:null,tickFormat:percent?d3.format(".0%"):d3.format("~s"),zero:true,domain:percent?[0,1]:undefined},
   style:{background:"transparent",fontSize:11},ariaLabel:id.replace("-chart",""),marks}));
+ ReportUI.timeValues(id,rows,series,"date",percent);
 }
 const sums=(rows,keys)=>{
  const keyed=d3.group(rows,r=>r.month);
@@ -184,19 +192,23 @@ const sums=(rows,keys)=>{
   return Object.fromEntries([["date",date],...keys.map(k=>[k,d3.sum(selected,r=>r[k]||0)])]);
  });
 };
-const running=(rows,keys,span=3)=>rows.map((r,i)=>Object.fromEntries([["date",r.date],
- ...keys.map(k=>[k,d3.sum(rows.slice(Math.max(0,i-span+1),i+1),v=>v[k]||0)/(i+1<span?i+1:span)])]));
+const running=(rows,keys)=>rows.map((r,i)=>{
+ const pool=rows.slice(Math.max(0,i-span()+1),i+1);
+ return Object.fromEntries([["date",r.date],...keys.map(k=>[k,d3.mean(pool,v=>v[k]||0)])]);
+});
 const pooled=(rows,results)=>rows.map((r,i)=>{
- const pool=rows.slice(Math.max(0,i-2),i+1);
+ const pool=rows.slice(Math.max(0,i-span()+1),i+1);
  return Object.fromEntries([["date",r.date],...results.map(([key,n,d])=>[
     key,rate(d3.sum(pool,v=>v[n]||0),d3.sum(pool,v=>v[d]||0))])]);
 });
 function patch(){
  const pid=$("patch-project").value;
+ const measure=$("patch-measure").value;
+ $("patch-measure-title").textContent=measure==="median_files"?"Median files touched":"Median changed lines";
  const collection=grouped.patch_tenure_month.get(pid)||[];
  const pairs=d3.group(collection,r=>r.month);
- const rows=[...pairs].map(([k,v])=>({date:parse(k),first:v.find(x=>x.tenure==="First commit")?.median_files,
-  established:v.find(x=>x.tenure==="Established")?.median_files})).sort((a,b)=>a.date-b.date);
+ const rows=[...pairs].map(([k,v])=>({date:parse(k),first:v.find(x=>x.tenure==="First commit")?.[measure],
+  established:v.find(x=>x.tenure==="Established")?.[measure]})).sort((a,b)=>a.date-b.date);
  line("patch-chart",rows,fields([["first","First commits"],["established","Established commits"]]));
  const current=months.slice(-12).map(monthKey)[0];
  const dirs=d3.rollups((grouped.patch_directory_month.get(pid)||[]).filter(r=>r.month>=current&&r.tenure==="First commit"),
@@ -205,7 +217,8 @@ function patch(){
  if(!dirs.length){empty("directory-chart");return;}
  $("directory-chart").replaceChildren(Plot.plot({width:Math.max(290,$("directory-chart").clientWidth),height:240,marginLeft:105,
   x:{grid:true,label:null},y:{domain:dirs.map(d=>d.path),label:null},style:{background:"transparent",fontSize:11},
-  marks:[Plot.ruleX([0]),Plot.barX(dirs,{x:"value",y:"path",fill:colors[0],title:d=>`${d.path}: ${number(d.value)} first commits`})]}));
+  marks:[Plot.ruleX([0]),Plot.barX(dirs,{x:"value",y:"path",fill:ReportUI.fills[0],title:d=>`${d.path}: ${number(d.value)} first commits`})]}));
+ ReportUI.chartValues("directory-chart",dirs,[{label:"Directory",get:r=>r.path},{label:"First commits touching directory",get:r=>r.value}]);
 }
 function eventView(){
  const value=$("event-group").value, metric=$("outcome").value;
@@ -224,6 +237,8 @@ function eventView(){
       style:{background:"transparent",fontSize:11},marks:[Plot.ruleX([0],{strokeDasharray:"5 4"}),
         Plot.lineY(observations,{x:"relative_month",y:"value",stroke:colors[0],strokeWidth:2}),
         Plot.dot(observations,{x:"relative_month",y:"value",r:3,fill:colors[0],title:d=>number(d.value)})]}));
+    ReportUI.chartValues("policy-chart",observations,[{label:"Month relative to event",get:r=>r.relative_month},
+      {label:"Observed value",get:r=>r.value}]);
     return;
  }
  const y=individual?"treated_change":"median_difference",marks=[Plot.ruleX([0],{strokeDasharray:"5 4"}),Plot.ruleY([0],{stroke:"#91a095"})];
@@ -235,8 +250,14 @@ function eventView(){
   x:{domain:[-6,5],label:"Months from event",ticks:12},y:{grid:true,label:["commits","prs_opened","new_contributors","first_pr_accounts"].includes(metric)?
     "Change from baseline (%)":metric==="assisted_ai_per_1000"?"Change per 1,000 commits":"Change (percentage points)"},
   style:{background:"transparent",fontSize:11},marks}));
+ ReportUI.chartValues("policy-chart",group,[{label:"Month relative to event",get:r=>r.relative_month},
+   {label:individual?"Treated change":"Median difference",get:r=>r[y]},
+   ...(individual?[{label:"Matched-control change",get:r=>r.matched_change}]:
+     [{label:"25th percentile",get:r=>r.p25_difference},{label:"75th percentile",get:r=>r.p75_difference}])]);
 }
 function render(){
+ through();syncView();
+ $("smoothing-note").textContent=span()===1?"Monthly observations":span()+"-month rolling charts";
  const ps=selected();$("selection").textContent=`${number(ps.length)} projects · ${number(ps.filter(p=>p.github_issues).length)} with GitHub issue coverage`;
  line("epoch-chart",epoch.map(r=>({...r,date:parse(r.month)})),fields([["epoch","Epoch AI"],["new_alias","Our alias-matched"],["new_email","Our email-only"]]));
  const recent=epoch.filter(r=>r.month>="2026-07-01"&&r.month<"2026-10-01");
@@ -280,9 +301,14 @@ for(const e of policy){
 }
 let timer;
 const queue=()=>{clearTimeout(timer);timer=setTimeout(render,80);};
+ReportUI.search("project",matchingFilters);
+const syncView=ReportUI.bindView({project:"project",cohort:"cohort",genre:"genre",stack:"stack",age:"age_at_baseline",
+  from:"year",through:"through",window:"window",link:"link-definition",patch:"patch-project",
+  patchsize:"patch-measure",event:"event-group",outcome:"outcome"},$("view-actions"));
 $("filters").addEventListener("submit",e=>e.preventDefault());
 $("filters").addEventListener("input",queue);
-for(const id of ["link-definition","patch-project","outcome","event-group"]) $(id).addEventListener("change",queue);
+for(const id of ["link-definition","patch-project","patch-measure","outcome","event-group"]) $(id).addEventListener("change",queue);
+$("reset-filters").addEventListener("click",()=>{syncView.reset();queue();});
 window.addEventListener("resize",queue);
 render();
 })().catch(error=>{

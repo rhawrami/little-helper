@@ -1,0 +1,21 @@
+project,baseline_volume,rank_by
+linux,79802,prior-year commits
+llvm,40492,prior-year commits
+rust,20762,prior-year commits
+mesa,16936,prior-year commits
+webkit,16471,prior-year commits
+tensorflow,14462,prior-year commits
+pytorch,13233,prior-year commits
+elasticsearch,9755,prior-year commits
+gcc,9503,prior-year commits
+qemu,7929,prior-year commits
+llvm,29506,prior December–August PR openings
+tensorflow,16571,prior December–August PR openings
+pytorch,13497,prior December–August PR openings
+webkit,12845,prior December–August PR openings
+elasticsearch,12505,prior December–August PR openings
+rust,8417,prior December–August PR openings
+cpython,7538,prior December–August PR openings
+openjdk,4555,prior December–August PR openings
+transformers,3854,prior December–August PR openings
+protobuf,3525,prior December–August PR openings

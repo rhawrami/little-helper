@@ -59,6 +59,23 @@ In the latest year, PRs classified as features had a median diff of **226** chan
 
 Description lengths include Markdown and templates. GitHub’s change counts describe the archived patch. Source-file estimates include comments and whitespace in recognized language files, excluding tests, docs, builds, generated code, and vendored paths. About **99.9%** of the latest-year PRs in this cohort had archived files and line totals that reconciled to GitHub’s PR totals. The plots group PRs by opening date. Size and type fields come from the archived snapshot, so edits after submission can affect the measured shape.
 
+## Review outcomes and sample sensitivity
+
+For the matched December–August PR opening cohorts, the share still open at 90 days rose from **9.0% to 11.4%** and the share closed without merging rose from **22.2% to 25.5%**. The share merged within 90 days fell from **68.8% to 63.1%**. Among PRs merged within 90 days, median changed lines rose from **37 to 49**. The pooled source-file additions-to-deletions ratio rose from **1.25 to 1.78**, while it moved from **1.76 to 1.74** in the November 2022 Debian subset. These patch measures describe archived PR diffs.
+
+Accounts whose first observed PR was in December 2024 or later contributed **78%** of the increase in known non-bot PRs across the two full study years. Earlier accounts that submitted PRs in both years averaged **31** PRs per account–project record in the prior year and **38** in the latest year. Among Git authors whose first qualifying commit fell in June–August, the share with another qualifying commit within 90 days rose from **24.4% to 29.1%**. The share active specifically on days 61–90 rose from **7.6% to 8.7%**.
+
+Each cell shows the observed change and the central 95% of 2,000 paired project bootstrap draws. The Debian subset uses projects with a high or dominant dependency tier in the November 2022 snapshot. The largest-project check ranks by prior-period commits for the Git outcome and prior-period PR openings for the PR outcomes.
+
+| Outcome | Established cohort | 2022 Debian subset | Excluding the 10 largest |
+|---|---:|---:|---:|
+| First-time Git author growth | +65.3% [54.6%, 76.2%] | +73.4% [54.5%, 88.7%] | +60.1% [50.7%, 69.8%] |
+| PRs open at 90 days, pooled | +2.43 pp [1.66, 3.33] | +1.53 pp [0.30, 2.63] | +2.81 pp [1.89, 3.70] |
+| PRs open at 90 days, equal project weight | +2.91 pp [1.91, 3.95] | +3.04 pp [0.79, 5.41] | +2.94 pp [1.86, 4.03] |
+| Merged PR size, median paired project change | +10.5 lines [7.75, 13] | +4 lines [3, 7] | +11 lines [7, 13.5] |
+
+The equal-weight open rate and merged-size comparison use projects with at least 30 relevant PRs in each period. The bootstrap keeps both periods together for each project and measures sensitivity within the selected census. [Summary CSV](public/paired_project_bootstrap_summary.csv) · [Resampled estimates](public/paired_project_bootstrap_draws.parquet) · [Excluded projects](public/paired_project_bootstrap_exclusions.csv)
+
 ## Commit case studies
 
 - **Apache HTTP Server.** Commits rose from **174 to 1,426**. The spring jump began before the October 26 move from SVN and a read-only GitHub mirror to GitHub merging. The corrected trailer series identifies **38** AI-naming `Assisted-by` commits of **266** commits with broader AI markers. The PR dashboard marks the workflow change. [Apache developer notes](https://httpd.apache.org/dev/devnotes.html)

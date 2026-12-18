@@ -98,13 +98,13 @@ button:disabled { cursor: default; opacity: .55 }
 .chart svg { font-family: system-ui, sans-serif }
 .table-scroll table { min-width: 690px }
 </style>
+<!--REPORT STYLE-->
 </head>
 <body>
+<!--REPORT NAV-->
 <header class="mast">
   <div class="wrap">
-    <nav aria-label="Report navigation"><span class="brand">Little Helper <span> / </span> Census</span>
-      <span><a href="census.html">Commit census</a> &nbsp;·&nbsp; <a href="pr-shape.html">PR size and type</a> &nbsp;·&nbsp; <a href="#methods">Methods</a> &nbsp;·&nbsp; <a href="#downloads">Data</a></span>
-    </nav>
+
     <p class="period" id="period">Data through November 2026</p>
     <h1>Pull requests and issues</h1>
     <p class="lede">Explore how much work comes in through GitHub, how quickly projects respond, and how many pull requests address earlier issues.</p>
@@ -120,14 +120,17 @@ button:disabled { cursor: default; opacity: .55 }
       <label>Stack level<select id="stack"></select></label>
       <label>Age in Dec 2022<select id="age_at_baseline"></select></label>
       <label>Ecosystem evidence<select id="ecosystem"></select></label>
-      <label>Project<input id="search" type="search" placeholder="Type a project name" list="project-names" autocomplete="off"><datalist id="project-names"></datalist></label>
+      <label>Project<input id="search" type="search" spellcheck="false" placeholder="Type a project name" list="project-names" autocomplete="off"><datalist id="project-names"></datalist></label>
     </div>
     <div class="action-row">
       <label>GitHub coverage<select id="coverage"><option value="all">All projects</option><option value="both">PRs and issues</option><option value="pr">PRs available</option><option value="issue">Issues available</option></select></label>
       <label>Show from<select id="from"><option>2019</option><option>2016</option><option>2022</option><option>2024</option><option>2025</option><option>2026</option></select></label>
+      <label>Through<input id="through" type="month"></label>
       <label>Chart window<select id="window"><option value="12">Trailing 12 months</option><option value="3">Trailing 3 months</option><option value="1">Monthly</option></select></label>
+      <label>Rate chart scale<select id="rate-scale"><option value="fit">Fit to values</option><option value="full">0–100%</option></select></label>
       <button type="button" id="reset-filters">Reset filters</button>
       <button type="button" id="export">Export filtered CSV</button>
+      <span id="view-actions"></span>
       <small id="filter-status" role="status"></small>
     </div>
   </form>
@@ -137,7 +140,8 @@ button:disabled { cursor: default; opacity: .55 }
     <div class="kpi"><strong id="k-merged">—</strong><span>Recorded PR merges</span><span id="merge-delta"></span></div>
     <div class="kpi"><strong id="k-closed">—</strong><span>Recorded issue closures</span><span id="close-delta"></span></div>
   </div>
-  <section id="activity">
+  <!--SECTION NAV-->
+<section id="activity">
     <h2>How much work comes in?</h2>
     <p class="intro" id="period-note"></p>
     <p class="intro" id="venue-note" hidden></p>
@@ -191,6 +195,7 @@ button:disabled { cursor: default; opacity: .55 }
         <thead><tr><th scope="col">Project</th><th scope="col">PRs opened</th><th scope="col">PR growth</th><th scope="col">PRs merged</th><th scope="col">Issues opened</th><th scope="col">Issue growth</th><th scope="col">Issues closed</th></tr></thead>
         <tbody id="project-rows"></tbody>
       </table></div>
+      <div id="project-pages"></div>
     </div>
   </section>
   <details class="card methods" id="methods">
@@ -239,7 +244,9 @@ const history = d3.group(monthly,d=>d.project);
 const dates = d3.utcMonths(parse("2016-01-01"),cutoff);
 const dateIndex = new Map(dates.map((date,i) => [iso(date),i]));
 const dimensions = ["genre","stack","age_at_baseline","ecosystem"];
-const colors = {green:"#126759",blue:"#365a91",red:"#a14232",gold:"#9a711e",purple:"#73528b"};
+const colors = ReportUI.color;
+const visibleFrom = () => parse($("from").value+"-01-01");
+const visibleTo = ReportUI.dateEnd("through",visibleFrom,lastMonth);
 const rangeText = monthName.format(shift(cutoff,-12)) + " to " + monthName.format(lastMonth);
 const venue = {
   httpd:{date:"2026-10-26",text:"Apache HTTP Server moved from a read-only GitHub mirror to GitHub merging on October 26, 2026. Earlier PRs could land in SVN without a recorded GitHub merge. Issues are tracked in Bugzilla."},
@@ -267,32 +274,21 @@ function periods(rows) {
 }
 const projectTotals = new Map(projects.map(p=>[p.project,periods(history.get(p.project) || [])]));
 
-function selectProjects() {
-  const search = $("search").value.trim().toLowerCase();
-  const exact = search && projects.some(p=>p.project.toLowerCase()===search || p.name.toLowerCase()===search);
+function matchingFilters() {
   const coverage = $("coverage").value;
   return projects.filter(p=>
     ($("cohort").value==="all" || p.fixed_cohort) &&
     dimensions.every(key=>!$(key).value || p[key]===$(key).value) &&
     (coverage==="all" || coverage==="both" && p.github_prs && p.github_issues ||
-      coverage==="pr" && p.github_prs || coverage==="issue" && p.github_issues) &&
-    (!search || (exact ? p.project.toLowerCase()===search || p.name.toLowerCase()===search :
-      p.project.toLowerCase().includes(search) || p.name.toLowerCase().includes(search))));
+      coverage==="pr" && p.github_prs || coverage==="issue" && p.github_issues));
 }
+const selectProjects = () => ReportUI.projectMatches(matchingFilters(),$("search").value);
 function blank(id,message) {
   const el = document.createElement("p");
   el.className="empty";
   el.textContent=message;
   $(id).replaceChildren(el);
-}
-function legend(id,series) {
-  $(id).replaceChildren(...series.map(s=>{
-    const item=document.createElement("span"), mark=document.createElement("i");
-    mark.className="legend-mark";
-    mark.style.background=s.color;
-    item.append(mark,s.label);
-    return item;
-  }));
+  ReportUI.chartValues(id,[],[]);
 }
 const lines = {
   prs:[["prs_opened","Opened","green"],["prs_merged","Recorded merges","blue"]],
@@ -312,21 +308,22 @@ const lines = {
 };
 for (const [name,entries] of Object.entries(lines)) {
   lines[name]=entries.map(([key,label,color,denom])=>({key,label,color:colors[color],denom}));
-  legend(name+"-legend",lines[name]);
 }
 const charts = Object.keys(lines);
 
 function drawChart(name,rows,cutover) {
-  const series = lines[name], id=name+"-chart", rate=Boolean(series[0].denom);
+  const id=name+"-chart", series=ReportUI.filterSeries(id,lines[name],render), rate=Boolean(series[0].denom);
   const get = (row,s) => s.denom ? ratio(row[s.key],row[s.denom]) : row[s.key];
   const hasValues = rows.filter(row=>series.some(s=>get(row,s)!=null));
   if (!hasValues.length) {
     blank(id,"No observed data for this selection and window.");
     return;
   }
-  const maxRate = rate ? Math.min(1,d3.max(hasValues,row=>d3.max(series,s=>get(row,s))) * 1.12 + 0.01) : null;
+  const maxRate = rate && $("rate-scale").value==="fit"
+    ? Math.min(1,d3.max(hasValues,row=>d3.max(series,s=>get(row,s)))*1.12+0.01) : 1;
   const marks = [Plot.ruleY([0])];
-  if (cutover && (name==="prs" || name==="pr-rates") && rows[0].date<=cutover && cutover<=cutoff) {
+  if (cutover && (name==="prs" || name==="pr-rates") && rows[0].date<=cutover &&
+      cutover<shift(rows.at(-1).date,1)) {
     marks.push(Plot.ruleX([cutover],{stroke:colors.gold,strokeDasharray:"4 3"}));
   }
   for (const s of series) {
@@ -347,6 +344,10 @@ function drawChart(name,rows,cutover) {
     style:{fontSize:12},x:{type:"utc",label:null,ticks:$(id).clientWidth<450?4:6},
     y:{grid:true,label:null,tickFormat:rate?".0%":"~s",...(rate?{domain:[0,maxRate]}:{})},marks,
   }));
+  ReportUI.chartValues(id,hasValues,[{label:"Period",get:r=>r.date},...series.flatMap(s=>[
+    {label:s.label+(s.denom?" (%)":""),get:r=>get(r,s)==null?null:get(r,s)*(s.denom?100:1)},
+    ...(s.denom?[{label:s.label+" denominator",get:r=>r[s.denom]}]:[]),
+  ])]);
 }
 
 function drawGrowth(chosen) {
@@ -369,17 +370,23 @@ function drawGrowth(chosen) {
     style:{fontSize:11},x:{label:null,grid:true,tickFormat:"+.0%",ticks:5},
     y:{label:null,domain:result.map(d=>d.group)},
     marks:[Plot.ruleX([0]),Plot.barX(result,{x:"value",y:"group",
-      fill:d=>d.value<0?colors.red:colors.green,
+      fill:d=>d.value<0?ReportUI.fills[2]:ReportUI.fills[0],
       title:d=>d.group+"\n"+signed(d.value)+" median growth\n"+fmt(d.n)+" projects"})],
   }));
+  ReportUI.chartValues("growth-chart",result,[{label:"Group",get:r=>r.group},
+    {label:"Median growth (%)",get:r=>r.value*100},{label:"Comparable projects",get:r=>r.n}]);
 }
 
+let projectPage=0, tableSignature="";
 function renderProjects(chosen) {
   const sort=$("sort").value;
   const value=p=>projectTotals.get(p.project)[sort] ?? projectTotals.get(p.project).current[sort] ?? -Infinity;
   const ranked=[...chosen].sort((a,b)=>(sort==="name"?0:value(b)-value(a)) || a.name.localeCompare(b.name));
-  $("project-count").textContent="Showing "+fmt(Math.min(30,ranked.length))+" of "+fmt(ranked.length)+" projects";
-  $("project-rows").replaceChildren(...ranked.slice(0,30).map(p=>{
+  const signature=sort+":"+chosen.map(p=>p.project).join(",");
+  if(signature!==tableSignature){tableSignature=signature;projectPage=0;}
+  $("project-count").textContent=fmt(ranked.length)+" projects matched";
+  ReportUI.pager($("project-pages"),ranked.length,20,projectPage,page=>{projectPage=page;renderProjects(chosen);});
+  $("project-rows").replaceChildren(...ranked.slice(projectPage*20,projectPage*20+20).map(p=>{
     const {current,pr_growth,issue_growth}=projectTotals.get(p.project);
     const row=document.createElement("tr");
     const name=row.insertCell(), button=document.createElement("button");
@@ -401,6 +408,8 @@ function renderProjects(chosen) {
 }
 
 function render() {
+  const from=visibleFrom(), to=visibleTo();
+  syncView();
   const chosen=selectProjects();
   const context=chosen.length===1 ? venue[chosen[0].project] : undefined;
   $("venue-note").textContent=context?.text || "";
@@ -409,7 +418,7 @@ function render() {
   const {current,prior}=periods(records);
   const prN=chosen.filter(p=>p.github_prs).length, issueN=chosen.filter(p=>p.github_issues).length;
   $("filter-status").textContent=fmt(chosen.length)+" projects · "+fmt(prN)+" with PRs · "+fmt(issueN)+" with issues";
-  $("export").disabled=!records.some(row=>row.month>=$("from").value);
+  $("export").disabled=!records.some(row=>row.month>=iso(from)&&row.month<=iso(to));
   for (const [id,key] of [["pr","prs_opened"],["issue","issues_opened"],["merge","prs_merged"],["close","issues_closed"]]) {
     const kpi={pr:"prs",issue:"issues",merge:"merged",close:"closed"}[id];
     const delta=growth(current[key],prior[key]);
@@ -424,14 +433,13 @@ function render() {
   const span=Number($("window").value);
   const endWindowLabel=span===1?"Calendar months":"Trailing "+span+" months";
   $("period-note").textContent=endWindowLabel+" in the charts. Summary cards show "+rangeText+".";
-  const from=parse($("from").value+"-01-01");
   const rows=dates.map((date,i)=>{
     const row={date,...total()};
     if (i+1>=span && date>=from) {
       for (const source of totals.slice(i+1-span,i+1)) add(row,source);
     }
     return row;
-  }).filter(row=>row.date>=from);
+  }).filter(row=>row.date>=from&&row.date<=to);
   for (const name of charts) drawChart(name,rows,context?.date ? parse(context.date) : null);
   drawGrowth(chosen);
   renderProjects(chosen);
@@ -439,21 +447,10 @@ function render() {
 
 function exportCSV() {
   const columns=data.project_month.columns;
+  const from=iso(visibleFrom()), to=iso(visibleTo());
   const records=selectProjects().flatMap(p=>history.get(p.project) || [])
-    .filter(row=>row.month>=$("from").value);
-  const csv=[columns.join(","),...records.map(row=>columns.map(k=>{
-    const value=row[k];
-    if (value==null) return "";
-    if (typeof value==="number") return String(value);
-    const safe=/^[=+\-@\t\r\n]/.test(value)?"'"+value:value;
-    return '"'+safe.replaceAll('"','""')+'"';
-  }).join(","))].join("\r\n")+"\r\n";
-  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-  const link=document.createElement("a");
-  link.href=url;
-  link.download="little-helper-github-project-month-selection.csv";
-  link.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+    .filter(row=>row.month>=from&&row.month<=to);
+  ReportUI.download("little-helper-github-project-month-selection.csv",records,columns);
 }
 
 for (const key of dimensions) {
@@ -469,6 +466,10 @@ for (const p of [...projects].sort((a,b)=>a.name.localeCompare(b.name))) {
   $("project-names").append(item);
 }
 $("period").textContent="Data through "+monthName.format(lastMonth);
+ReportUI.search("search",matchingFilters);
+const syncView=ReportUI.bindView({project:"search",cohort:"cohort",genre:"genre",stack:"stack",age:"age_at_baseline",
+  ecosystem:"ecosystem",coverage:"coverage",from:"from",through:"through",window:"window",scale:"rate-scale",
+  sort:"sort",growth:"growth-metric",group:"group-by"},$("view-actions"));
 let timer;
 function scheduleRender() {
   clearTimeout(timer);
@@ -478,10 +479,7 @@ $("filters").addEventListener("submit",event=>event.preventDefault());
 $("filters").addEventListener("input",scheduleRender);
 for (const id of ["sort","group-by","growth-metric"]) $(id).addEventListener("change",scheduleRender);
 $("reset-filters").addEventListener("click",()=>{
-  $("filters").reset();
-  $("sort").selectedIndex=0;
-  $("growth-metric").selectedIndex=0;
-  $("group-by").selectedIndex=0;
+  syncView.reset();
   scheduleRender();
 });
 $("export").addEventListener("click",exportCSV);

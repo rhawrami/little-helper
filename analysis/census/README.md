@@ -1,10 +1,12 @@
 # November 2026 census analysis
 
-Open [the public census overview](public/census.html) in a browser from a checkout. The HTML embeds Observable Plot, D3, and the aggregate data and works offline. Its Parquet links assume the datasets are in the same directory. The report accepts date, cohort, age, genre, stack, ecosystem, and project filters and can export the selected project-month rows as CSV.
+Open [the public census overview](public/census.html) in a browser from a checkout. The HTML embeds Observable Plot, D3, and the aggregate data and works offline. Its Parquet links assume the datasets are in the same directory. The report accepts date, cohort, age, genre, stack, ecosystem, and project filters and can export the selected project-month rows as CSV. [Project coverage](public/census.html#coverage) counts selected projects with a panel row each month, including zero-commit months, and shows how many recorded a human-classified commit that month.
 
 Open [the PR and issue census](public/review.html) for the same project filters applied to GitHub intake, PR response and merge rates, issue closures, first-time accounts, and references to prior issues. Use its GitHub coverage filter to compare projects that have both venues. The report also works offline and exports the selected project-month rows.
 
-The [commit case studies](public/cases.html) compare Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject. Use the pointer-update series to follow Boost integration activity across changes in its automation accounts.
+The [commit case studies](public/cases.html) compare Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject.
+
+All five reports share navigation and open offline. In the project search, type a name or ID and use the arrow keys and Enter to choose a suggestion. Select a visible date range, toggle chart series in the legend, or open **Chart data** to inspect and export the plotted values. **Copy view link** keeps the current filter and comparison settings in the report URL. The case studies can overlay a second project, and the PR size report has a dedicated annual view for first-time and returning author cohorts.
 
 ## Data products
 
@@ -83,3 +85,11 @@ The live Epoch CSV can change. The public comparison Parquet preserves the Decem
 `pr_shape.py` produces the annual author-cohort table from its PR-size checkpoints. `publish.py` copies the aggregate table and builds the selection table from the committed selection decisions and collection plan. See the [schema guide](SCHEMA.md#public-follow-up-parquets) for the window boundaries and denominators.
 
 The agent instruction study accepts recognized instruction filenames and excludes vendored and dependency paths. Use `policies.py --adoption-only` to rerun the adoption scan without producing private policy excerpts.
+
+## Paired project bootstrap
+
+Run `uv run --frozen python analysis/census/pr_outcomes.py data/analysis/peer-followup` to prepare the local PR outcome and merged-patch project-period Parquets, then run `uv run --frozen python analysis/census/bootstrap.py data/analysis/peer-followup`. The bootstrap uses 2,000 draws per outcome and cohort and keeps both periods together when resampling a project. It saves a CSV summary, draw-level Parquet, and the list of excluded projects to the local analysis directory.
+
+Newcomer growth compares December–November windows. PR outcomes and merged patch sizes compare December–August opening cohorts with a full 90 days of follow-up. The equal-project PR rate and paired patch-size change require at least 30 relevant PRs in each period. The largest-project check ranks by prior-year human-classified commits for Git authors and by prior-period PR openings for both PR outcomes.
+
+The [results and downloads](RESULTS.md#review-outcomes-and-sample-sensitivity) include the aggregate bootstrap summary, resampled estimates, and public project exclusions.

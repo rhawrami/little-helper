@@ -56,7 +56,7 @@ def aliases(pairs, mailmap=None):
     return [root(i) for i in range(len(pairs))]
 
 
-def cohort_frame(commits, until, mailmap):
+def cohort_frame(commits, until, mailmap, windows=(30,60)):
     pairs = commits.select("author_name","email").unique(maintain_order=True)
     identity = pairs.with_columns(pl.Series("person",aliases(pairs.rows(),mailmap),dtype=pl.Int64))
     rows = (commits.join(identity,on=["author_name","email"],nulls_equal=True,how="left")
@@ -66,15 +66,22 @@ def cohort_frame(commits, until, mailmap):
     rows = rows.join(people,on="person").with_columns(
         pl.when(pl.col("day")==pl.col("entry")).then(pl.lit("entry day")).otherwise(pl.lit("later day")).alias("tenure"),
     )
+    lag = (pl.col("day")-pl.col("entry")).dt.total_days()
+    later_activity = [lag.is_between(61,90).any().alias("returned_days_61_90")] if 90 in windows else []
     returned = rows.filter(pl.col("day")>pl.col("entry")).group_by("person").agg(
-        (pl.col("day")-pl.col("entry")).min().dt.total_days().alias("lag"),
+        lag.min().alias("lag"), *later_activity,
     )
+    late_return = [
+        ((pl.col("entry")+pl.duration(days=90)<until)&pl.col("returned_days_61_90"))
+        .sum().alias("return_days_61_90")
+    ] if 90 in windows else []
     entry = (people.join(returned,on="person",how="left").with_columns(pl.col("entry").dt.truncate("1mo").alias("month"))
              .group_by("month").agg(
                  pl.len().alias("new_alias"),
-                 *[(pl.col("entry")+pl.duration(days=k)<until).sum().alias(f"eligible_{k}d") for k in (30,60)],
+                 *[(pl.col("entry")+pl.duration(days=k)<until).sum().alias(f"eligible_{k}d") for k in windows],
                  *[((pl.col("entry")+pl.duration(days=k)<until)&(pl.col("lag")<=k)).sum()
-                   .alias(f"return_{k}d") for k in (30,60)],
+                   .alias(f"return_{k}d") for k in windows],
+                 *late_return,
              ))
     email = (commits.group_by("email").agg(pl.col("clock").min().alias("first"))
              .with_columns(month("first").alias("month")).group_by("month").len(name="new_email"))
@@ -128,7 +135,7 @@ def path_profile(census,pid,rows,tmp,at):
     return summary,profile.to_dicts()
 
 
-def analyze(census,pid,at,mailmap):
+def analyze(census,pid,at,mailmap,windows=(30,60),include_paths=True):
     with tempfile.TemporaryDirectory(prefix="lh-git-cohort-") as d:
         tmp=Path(d)
 
@@ -147,8 +154,8 @@ def analyze(census,pid,at,mailmap):
                  .with_columns(month("clock").alias("month")))
         if pid=="boost":
             commits=commits.join(submodule_only_ids(read,pid),on="sha",how="anti")
-        monthly,dated=cohort_frame(commits,at.date(),mailmap if pid=="linux" else None)
-        if pid in DETAIL:
+        monthly,dated=cohort_frame(commits,at.date(),mailmap if pid=="linux" else None,windows)
+        if include_paths and pid in DETAIL:
             first,paths=path_profile(census,pid,dated,tmp,at)
             first=first.to_dicts()
         else:

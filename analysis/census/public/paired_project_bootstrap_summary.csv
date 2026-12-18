@@ -1,0 +1,13 @@
+metric,unit,cohort,projects,estimate,bootstrap_median,lower_95,upper_95,increase_draws,decrease_draws,zero_draws,undefined_draws,direction_flips,resamples,seed
+new_git_authors_growth,percent,Established cohort,1104,65.3139208667892,65.45612557023891,54.57788159275066,76.17747497770051,2000,0,0,0,0,2000,20261217
+new_git_authors_growth,percent,Already high or dominant in Debian in 2022,265,73.36026936026936,72.55337843640368,54.52175216396142,88.73583534099363,2000,0,0,0,0,2000,20261217
+new_git_authors_growth,percent,Excluding the 10 largest by baseline activity,1094,60.06013530443497,60.31093434359909,50.73236057402708,69.7734759788668,2000,0,0,0,0,2000,20261217
+open_90_days_pooled_change,percentage points,Established cohort,960,2.434138153091024,2.4300440628927733,1.6558763163055463,3.328278310406579,2000,0,0,0,0,2000,20261217
+open_90_days_pooled_change,percentage points,Already high or dominant in Debian in 2022,177,1.5336354477671592,1.5307940089345398,0.3024786080061804,2.6315627922373848,1979,21,0,0,21,2000,20261217
+open_90_days_pooled_change,percentage points,Excluding the 10 largest by baseline activity,950,2.811861415357812,2.8047473788259696,1.8900958972057285,3.6961740201173745,2000,0,0,0,0,2000,20261217
+open_90_days_equal_project_change,percentage points,Established cohort,434,2.9055425607046046,2.914810775954389,1.9102862704540904,3.9458863149506227,2000,0,0,0,0,2000,20261217
+open_90_days_equal_project_change,percentage points,Already high or dominant in Debian in 2022,94,3.0401949677505398,3.0551413275741286,0.7873330155775524,5.409303642212253,1989,11,0,0,11,2000,20261217
+open_90_days_equal_project_change,percentage points,Excluding the 10 largest by baseline activity,424,2.9415207524332607,2.932770696995991,1.8626566896964636,4.025561143852157,2000,0,0,0,0,2000,20261217
+merged_pr_size_median_project_change,lines,Established cohort,258,10.5,10.5,7.75,13.0,2000,0,0,0,0,2000,20261217
+merged_pr_size_median_project_change,lines,Already high or dominant in Debian in 2022,59,4.0,4.0,3.0,7.0,2000,0,0,0,0,2000,20261217
+merged_pr_size_median_project_change,lines,Excluding the 10 largest by baseline activity,249,11.0,11.0,7.0,13.5,2000,0,0,0,0,2000,20261217
