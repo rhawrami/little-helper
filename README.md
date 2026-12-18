@@ -14,6 +14,8 @@ The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API
 - [Literature review](docs/literature_review.md), with the research notes behind it in [docs/research_notes/](docs/research_notes/)
 - [Sample selection](docs/sample_selection.md): how projects qualify, the 50-project pilot and its data regimes
 - [Data collection plan](docs/data_collection_plan.md): sources, costs, storage, the rolling git mode, what is built
+- [Longitudinal performance research plan](docs/performance_research_plan.md): Phase 2 workload, API, hardware, measurement and analysis design
+- [Performance hardware and hosting](docs/performance_hardware.md): candidate physical and virtual machines, pricing and pilot recommendations
 - [Handoff](docs/handoff.md): where the collection stands, what is left (Linux) and the working rules
 
 ## Setup
