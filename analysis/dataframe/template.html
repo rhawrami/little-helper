@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Helper · Dataframe performance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif}a{color:var(--green);text-underline-offset:.2em}
+.wrap{width:min(1280px,calc(100% - 56px));margin:0 auto}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.07;letter-spacing:-.035em}
+h1{font-size:clamp(38px,5.5vw,72px);margin:0;max-width:950px}h2{font-size:clamp(28px,3.2vw,40px);margin:0 0 8px}h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}.lede{max-width:810px;font-size:19px;margin:13px 0 0}.period{font-size:13px;color:var(--muted);margin:0 0 8px}.intro,.caption{color:var(--muted);max-width:950px}.caption{font-size:13px;margin:10px 0 0}
+section{margin:0 0 32px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);padding:17px;min-width:0}.chart{height:295px;position:relative}.wide .chart{height:340px}.chart svg{display:block;width:100%;height:100%;touch-action:pan-y}.chart-note{line-height:1.45;min-height:38px}
+.filters{margin-top:-24px;position:relative;background:var(--card);border:1px solid var(--line);padding:16px;display:flex;align-items:end;flex-wrap:wrap;gap:12px}.filters label{flex:1 1 145px}.filters label.check{display:flex;align-items:center;gap:8px;flex:0 1 auto;padding:8px 0;white-space:nowrap}
+label{display:grid;gap:4px;font-size:13px;font-weight:600}select{width:100%;min-height:38px;padding:7px;background:#fff;border:1px solid var(--line);font:inherit;color:var(--ink)}input[type=range]{width:100%;accent-color:#70578b}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0 34px}.kpi{border:1px solid var(--line);padding:15px 17px;min-width:0}.kpi strong{display:block;font:500 clamp(24px,3vw,39px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:9px 17px;font-size:13px;margin:10px 0 4px}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:19px;height:0;border-top:3px solid;border-radius:1px}
+.scrubber{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.scrubber label{flex:1 1 250px}.scrubber output{font-weight:650;min-width:100px;font-variant-numeric:tabular-nums}
+.detail{margin:0 0 18px}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right}th{color:var(--muted)}th:first-child,td:first-child{text-align:left}td.best{background:#def2e9;font-weight:650}td small{display:block;color:var(--muted)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted);padding:20px 0 38px;overflow-wrap:anywhere}
+@media(max-width:750px){.wrap{width:calc(100% - 26px)}.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{height:270px}.wide .chart{height:300px}}
+/* SHARED_REPORT_CSS */
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to results</a>
+<div class="report-bar"><div class="report-shell"><a class="report-wordmark" href="#top">Little Helper</a><nav aria-label="Report navigation"><a aria-current="page" href="#workloads">Workloads</a><a href="#aggregate">Aggregate</a><a href="#convergence">Convergence</a><a href="#detail">Monthly detail</a><a href="#methods">Methods</a></nav></div></div>
+<header class="mast" id="top"><div class="wrap"><p class="period">November 2022 – December 2026 · Monthly midpoint releases</p><h1>Dataframe performance over time</h1><p class="lede">Pandas, Polars and DuckDB on fixed hardware. Explore how common workflows have changed and whether the performance gap is narrowing.</p></div></header>
+<main id="main" class="wrap">
+<div class="filters">
+<label>Workload measure<select id="metric"><option value="median_wall_ms">Wall latency (ms)</option><option value="speedup">Speed vs Nov 2022 (×)</option><option value="gap">Latency vs fastest library (×)</option><option value="rows_per_sec">Input rows / second</option><option value="median_cpu_ms">CPU time (ms)</option><option value="median_peak_lifetime_rss_mib">Lifetime peak RSS (MiB)</option></select></label>
+<label>First month<select id="start"></select></label><label>Last month<select id="end"></select></label>
+<label>Workload / gap scale<select id="scale"><option value="linear">Linear</option><option value="log">Logarithmic</option></select></label>
+<label class="check"><input type="checkbox" id="ci" checked> 95% intervals on speedups</label>
+<button type="button" id="reset">Reset</button>
+</div>
+<div class="kpis" aria-label="Selected-period summary">
+<div class="kpi"><strong id="k-observations">—</strong><span>Valid observations (full campaign)</span></div>
+<div class="kpi"><strong id="k-versions">—</strong><span>Distinct releases (full campaign)</span></div>
+<div class="kpi"><strong id="k-gap">—</strong><span>Slowest / fastest latency, selected period</span></div>
+<div class="kpi"><strong id="k-speed">—</strong><span>Aggregate paired speedup vs Nov 2022, end month</span></div>
+</div>
+<section id="workloads">
+<h2>Performance by workload</h2><p class="intro">Same logical output, same machine and CPU allocation. Select a measure above; hover, tap or use the month slider to inspect the corresponding versions and values in every plot.</p>
+<div class="legend" id="project-legend"></div>
+<div class="grid">
+<article class="card"><h3>CSV read · warm file</h3><p class="caption chart-note">Full parse and Arrow materialization of one million rows.</p><div class="chart" id="csv-chart"></div></article>
+<article class="card"><h3>High-cardinality group-by · resident data</h3><p class="caption chart-note">Filter paid records, calculate gross value and aggregate by customer.</p><div class="chart" id="group-chart"></div></article>
+<article class="card"><h3>Sales report · warm files</h3><p class="caption chart-note">Scan Parquet shards and CSV dimension, filter, join, group and sort.</p><div class="chart" id="report-chart"></div></article>
+<article class="card detail" id="detail"><h3>Selected month</h3><div class="scrubber"><label for="month">Month of release selection<input type="range" id="month" min="0" max="49" step="1" value="49"></label><output id="month-label" for="month"></output></div><div class="table-scroll"><table id="detail-table"></table></div><p class="caption">Green cells identify the lowest wall latency. The version shown is the one available at the midpoint, not necessarily released in that month.</p></article>
+</div></section>
+<section id="aggregate"><h2>Normalized performance</h2><p class="intro">Geometric mean of paired speedups on all three workloads, relative to each library's own November 2022 performance. The aggregate assigns equal weight to all nine project–workload pairs.</p>
+<article class="card wide"><div class="legend" id="aggregate-legend"></div><div class="chart" id="index-chart"></div><p class="caption">Values above 1 indicate improvement. Intervals reflect the six complete randomized blocks, not uncertainty in project selection or attribution.</p></article></section>
+<section id="convergence"><h2>Are the libraries converging?</h2><p class="intro">These measures compare absolute latencies across libraries in the same month, rather than improvements relative to each library's own baseline. A ratio of 1 means equal latency.</p>
+<div class="grid">
+<article class="card"><h3>Slowest / fastest latency</h3><p class="caption chart-note">Per-workload spread and its equal-weight geometric mean; lower is closer.</p><div class="legend" id="spread-legend"></div><div class="chart" id="spread-chart"></div></article>
+<article class="card"><h3>Distance from the monthly leader</h3><p class="caption chart-note">Each library's geometric mean latency ratio to the fastest library in each workload (the leader may differ across workloads).</p><div class="legend project-legend"></div><div class="chart" id="leader-chart"></div></article>
+<article class="card"><h3>Pairwise latency ratios</h3><p class="caption chart-note">Geometric mean of workload median-latency ratios; above 1 means the first named library is slower.</p><div class="legend" id="pairwise-legend"></div><div class="chart" id="pairwise-chart"></div></article>
+<article class="card"><h3>Spread at period endpoints</h3><p class="caption chart-note">Compare the two months currently selected in the filter.</p><div class="table-scroll"><table id="gap-table"></table></div><p class="caption">These are descriptive ratios of medians, not paired cross-library inference. Convergence does not establish a mechanism or AI causality.</p></article>
+</div></section>
+<section id="methods" class="card"><h2>Methods and data</h2><p>108 releases; 1,998 valid timed observations; six randomized blocks; one pinned logical CPU; fixed Ryzen 7 7700X workstation; 1M-row synthetic fixture. All outputs validated against the canonical Arrow contract. Monthly versions reused across dates are counted once in measurement. A/A controls excluded from trajectories. NumPy cohort changes at pandas 3.0; warm input cache does not guarantee warm runtime pages. RSS is lifetime through phase end.</p><p>Higher speedup and throughput are better; lower latency, RSS, leader distance and spread are better. Measures are specific to these workloads and configurations.</p><button id="download" type="button">Export monthly data (CSV)</button></section>
+</main><footer><div class="wrap">Raw campaign: monthly-run-01 · SHA-256 <code id="hash"></code><p>Release dates are selected by monthly midpoint; ChatGPT's release on November 30, 2022 falls after the first midpoint. This panel measures software releases, not when optimizations were developed.</p></div></footer>
+<noscript>JavaScript is required for the interactive plots and data export.</noscript>
+<script>
+"use strict";
+const DATA=/* EMBEDDED_DATA */;
+const panel=DATA.panel, projects=["pandas","polars","duckdb"], names={pandas:"Pandas",polars:"Polars",duckdb:"DuckDB",all:"Aggregate"},
+cases=["csv-read-warm","group-high","sales-report-warm"],caseNames=["CSV read","Group-by","Sales report"],
+colors={pandas:"#8a55a0",polars:"#248478",duckdb:"#b87532",all:"#354064"},pairKeys=["pandas/polars","pandas/duckdb","polars/duckdb"],
+pairNames=["Pandas / Polars","Pandas / DuckDB","Polars / DuckDB"],pairColors=["#8a55a0","#475f99","#b87532"],tags={pandas:"",polars:"7 3",duckdb:"2 3",all:""};
+const $=id=>document.getElementById(id),fmt=(x,d=2)=>Number(x).toFixed(d),pretty=m=>new Date(m+"-15T12:00:00Z").toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
+const controls=["metric","start","end","scale","ci"];let selected=49, charts=[], from=0, to=49;
+for(const k of ["start","end"]) panel.forEach((r,i)=>$(k).add(new Option(pretty(r.month),i)));
+$("end").value=49;$("hash").textContent=DATA.hash;$("k-observations").textContent=DATA.n.toLocaleString();$("k-versions").textContent=Object.values(DATA.versions).reduce((a,b)=>a+b,0);
+function legend(id,keys,label,color,dash=()=> ""){let el=typeof id==="string"?$(id):id;el.replaceChildren(...keys.map((k,i)=>{const s=document.createElement("span");s.innerHTML='<i class="swatch" aria-hidden="true"></i>';s.firstChild.style.borderColor=color(k,i);if(dash(k))s.firstChild.style.borderTopStyle="dashed";s.append(document.createTextNode(label(k,i)));return s;}));}
+legend("project-legend",projects,k=>names[k],k=>colors[k],k=>tags[k]);
+document.querySelectorAll(".project-legend").forEach(el=>legend(el,projects,k=>names[k],k=>colors[k],k=>tags[k]));
+legend("aggregate-legend",[...projects,"all"],k=>names[k],k=>colors[k],k=>tags[k]);
+legend("spread-legend",[...cases,"all"],(k,i)=>caseNames[i]||"Aggregate",(k,i)=>["#8a55a0","#248478","#b87532","#354064"][i]);
+legend("pairwise-legend",pairKeys,(k,i)=>pairNames[i],(k,i)=>pairColors[i]);
+const S="http://www.w3.org/2000/svg";
+function el(tag,attrs={},txt){const node=document.createElementNS(S,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(txt!=null)node.textContent=txt;return node;}
+function tickText(v,unit){if(unit==="rows / s")return v>=1e6?fmt(v/1e6,1)+"M":v>=1e3?fmt(v/1e3,0)+"k":fmt(v,0);return v>=100?fmt(v,0):v>=10?fmt(v,1):fmt(v,2);}
+const settings={
+ median_wall_ms:{label:"Median wall latency",unit:"ms"},median_cpu_ms:{label:"Median CPU time",unit:"ms"},median_peak_lifetime_rss_mib:{label:"Lifetime peak RSS",unit:"MiB"},
+ speedup:{label:"Paired speedup vs Nov 2022",unit:"×",ref:1},gap:{label:"Latency / fastest",unit:"×",ref:1},rows_per_sec:{label:"Input rows / second",unit:"rows / s"}
+};
+function lineChart(id,series,opts){
+ const container=$(id),W=Math.max(240,container.clientWidth),H=container.clientHeight,L=62,R=16,T=17,B=40,iw=W-L-R,ih=H-T-B;
+ const data=panel.slice(from,to+1);const log=opts.log, trans=v=>log?Math.log(v):v, inv=v=>log?Math.exp(v):v;
+ let vals=series.flatMap(s=>data.flatMap(d=>[s.get(d),...(opts.ci&&s.band?s.band(d):[])]));if(opts.ref)vals.push(opts.ref);if(!log&&!opts.ref)vals.push(0);
+ let lo=Math.min(...vals.map(trans)),hi=Math.max(...vals.map(trans)),pad=Math.max((hi-lo)*.08,.0001);hi+=pad;if(log||opts.ref)lo-=pad;else lo=0;
+ const x=i=>L+(to===from?.5:(i-from)/(to-from))*iw,y=v=>T+(hi-trans(v))/(hi-lo)*ih;
+ const svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":opts.label+". Selected month: "+pretty(panel[selected].month)});container.replaceChildren(svg);
+ svg.append(el("title",{},opts.label),el("desc",{},"Interactive monthly series; use the selected month slider for exact values."));
+ for(let j=0;j<=4;j++){let v=inv(lo+(hi-lo)*j/4),yy=y(v);svg.append(el("line",{x1:L,x2:W-R,y1:yy,y2:yy,stroke:"#e5e0ef"}),el("text",{x:L-8,y:yy+4,"text-anchor":"end",fill:"#5a536e","font-size":11},tickText(v,opts.unit)));}
+ svg.append(el("text",{x:5,y:11,fill:"#5a536e","font-size":11},opts.unit));
+ let ticks=new Set([from,to]);let n=Math.max(1,Math.floor(iw/85));for(let j=1;j<n;j++)ticks.add(Math.round(from+(to-from)*j/n));for(const i of [...ticks].sort((a,b)=>a-b)){svg.append(el("text",{x:x(i),y:H-13,"text-anchor":i===from?"start":i===to?"end":"middle",fill:"#5a536e","font-size":11},pretty(panel[i].month).replace("20","'")));}
+ if(opts.ref)svg.append(el("line",{x1:L,x2:W-R,y1:y(opts.ref),y2:y(opts.ref),stroke:"#9e93b2","stroke-dasharray":"5 4"}));
+ for(const s of series){if(opts.ci&&s.band){const points=[...data.map((d,i)=>[x(i+from),y(s.band(d)[0])]),...data.map((d,i)=>[x(i+from),y(s.band(d)[1])]).reverse()];svg.append(el("polygon",{points:points.map(p=>p.join(",")).join(" "),fill:s.color,opacity:.09}));}
+ const coordinates=data.map((d,i)=>[x(i+from),y(s.get(d))]);svg.append(el("polyline",{points:coordinates.map(p=>p.join(",")).join(" "),fill:"none",stroke:s.color,"stroke-width":s.name==="Aggregate"?3:2.1,"stroke-dasharray":s.dash||"","stroke-linejoin":"round","stroke-linecap":"round"}));if(data.length===1)svg.append(el("circle",{cx:coordinates[0][0],cy:coordinates[0][1],r:3,fill:s.color}));}
+ const cross=el("line",{stroke:"#8c809f","stroke-dasharray":"3 3",y1:T,y2:H-B});svg.append(cross);const dots=series.map(s=>{let dot=el("circle",{fill:s.color,r:4,stroke:"#fff","stroke-width":1.5});svg.append(dot);return dot;});
+ const tooltip=document.createElement("div");tooltip.style.cssText="position:absolute;pointer-events:none;z-index:3;background:#fff;border:1px solid #d8cfea;border-radius:8px;box-shadow:0 3px 12px #39264d20;padding:7px 10px;font-size:12px;line-height:1.45;max-width:95%;display:none;font-variant-numeric:tabular-nums";container.append(tooltip);
+ function update(idx){const xx=x(idx);cross.setAttribute("x1",xx);cross.setAttribute("x2",xx);series.forEach((s,i)=>{dots[i].setAttribute("cx",xx);dots[i].setAttribute("cy",y(s.get(panel[idx])));});}
+ function inspect(e){const rect=svg.getBoundingClientRect();const px=(e.clientX-rect.left)*W/rect.width;if(px<L-10||px>W-R+10)return;const i=Math.max(from,Math.min(to,Math.round(from+(px-L)/iw*(to-from))));selectMonth(i);tooltip.replaceChildren();const head=document.createElement("strong");head.textContent=pretty(panel[i].month);tooltip.append(head);series.forEach(s=>{const p=document.createElement("div");const v=s.get(panel[i]);p.textContent=s.name+": "+tickText(v,opts.unit)+" "+opts.unit+(s.version?" · "+s.version(panel[i]):"")+(opts.ci&&s.band?" ["+s.band(panel[i]).map(v=>fmt(v)).join(", ")+"]":"");p.style.color=s.color;tooltip.append(p);});tooltip.style.display="block";tooltip.style.left=Math.max(0,Math.min(W-tooltip.offsetWidth-4,px+12))+"px";tooltip.style.top="8px";}
+ svg.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")inspect(e);});svg.addEventListener("click",inspect);svg.addEventListener("pointerleave",()=>tooltip.style.display="none");charts.push(update);update(selected);
+}
+function projectSeries(get,band,version){return projects.map(p=>({name:names[p],color:colors[p],dash:tags[p],get:d=>get(d,p),band:band?d=>band(d,p):null,version:version?d=>version(d,p):null}));}
+function table(id,headers,rows){const target=$(id);target.replaceChildren();let head=target.createTHead(),tr=head.insertRow();headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.append(th);});let body=target.createTBody();rows.forEach(row=>{let r=body.insertRow();row.forEach(cell=>{let td=r.insertCell();if(typeof cell==="string")td.textContent=cell;else {td.textContent=cell.text;if(cell.best)td.className="best";if(cell.note){let small=document.createElement("small");small.textContent=cell.note;td.append(small);}}});});}
+function selectMonth(i){selected=Math.max(from,Math.min(to,i));$("month").value=selected;$("month-label").textContent=pretty(panel[selected].month);
+ const d=panel[selected],metric=$("metric").value,u=settings[metric].unit;table("detail-table",["Workload",...projects.map(p=>names[p]),"Spread"],cases.map((c,i)=>[caseNames[i],...projects.map(p=>{const r=d.cases[c].projects[p];return {text:tickText(r[metric],u)+" "+u,note:r.version+" · "+fmt(r.median_wall_ms,1)+" ms",best:r.gap===1};}),fmt(d.cases[c].spread)+"×"]));charts.forEach(update=>update(selected));}
+function redraw(){from=+$("start").value;to=+$("end").value;if(from>to){if(document.activeElement===$("start"))to=from;else from=to;$("start").value=from;$("end").value=to;}selected=Math.max(from,Math.min(to,selected));$("month").min=from;$("month").max=to;charts=[];
+ const metric=$("metric").value, opts={...settings[metric],log:$("scale").value==="log"&&metric!=="speedup",ci:$("ci").checked&&metric==="speedup"};
+ cases.forEach((c,i)=>lineChart(["csv-chart","group-chart","report-chart"][i],projectSeries((d,p)=>d.cases[c].projects[p][metric],(d,p)=>[d.cases[c].projects[p].ci95_low,d.cases[c].projects[p].ci95_high],(d,p)=>d.cases[c].projects[p].version),{...opts,label:caseNames[i]+" — "+opts.label}));
+ const idx=[...projects,"all"].map(p=>({name:names[p],color:colors[p],dash:tags[p],get:d=>d.index[p].speedup,band:d=>[d.index[p].ci95_low,d.index[p].ci95_high]}));lineChart("index-chart",idx,{label:"Aggregate normalized performance",unit:"×",ref:1,ci:$("ci").checked,log:false});
+ const gapOpts={unit:"×",ref:1,log:$("scale").value==="log"};
+ lineChart("spread-chart",[...cases,"all"].map((c,i)=>({name:caseNames[i]||"Aggregate",color:["#8a55a0","#248478","#b87532","#354064"][i],get:d=>c==="all"?d.spread:d.cases[c].spread})),{...gapOpts,label:"Slowest divided by fastest latency"});
+ lineChart("leader-chart",projectSeries((d,p)=>d.gap_index[p]),{...gapOpts,label:"Distance from fastest library"});
+ lineChart("pairwise-chart",pairKeys.map((k,i)=>({name:pairNames[i],color:pairColors[i],get:d=>d.pairwise[k]})),{...gapOpts,label:"Pairwise latency ratios"});
+ $("k-gap").textContent=fmt(panel[from].spread)+"× → "+fmt(panel[to].spread)+"×";$("k-speed").textContent=fmt(panel[to].index.all.speedup)+"×";
+ table("gap-table",["Workload",pretty(panel[from].month),pretty(panel[to].month),"Change"],[...cases,"all"].map((c,i)=>{let a=c==="all"?panel[from].spread:panel[from].cases[c].spread,b=c==="all"?panel[to].spread:panel[to].cases[c].spread;return [caseNames[i]||"Aggregate",fmt(a)+"×",fmt(b)+"×",fmt((b/a-1)*100,1)+"%"]; }));selectMonth(selected);}
+ controls.forEach(id=>$(id).addEventListener("change",redraw));$("month").addEventListener("input",e=>selectMonth(+e.target.value));$("reset").addEventListener("click",()=>{$("start").value=0;$("end").value=49;$("metric").value="median_wall_ms";$("scale").value="linear";$("ci").checked=true;selected=49;redraw();});
+ $("download").addEventListener("click",()=>{let rows=[["month","case","project","version","median_wall_ms","speedup","ci95_low","ci95_high","median_cpu_ms","median_peak_lifetime_rss_mib","latency_vs_fastest","spread"]];panel.forEach(d=>cases.forEach(c=>projects.forEach(p=>{const r=d.cases[c].projects[p];rows.push([d.month,c,p,r.version,r.median_wall_ms,r.speedup,r.ci95_low,r.ci95_high,r.median_cpu_ms,r.median_peak_lifetime_rss_mib,r.gap,d.cases[c].spread]);})));let blob=new Blob([rows.map(r=>r.join(",")).join("\n")+"\n"],{type:"text/csv"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dataframe-monthly-performance.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ let resize;window.addEventListener("resize",()=>{clearTimeout(resize);resize=setTimeout(redraw,100);});redraw();
+</script>
+</body></html>

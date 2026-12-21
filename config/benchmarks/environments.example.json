@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "environments": [
+    {
+      "id": "numpy-example-A",
+      "project": "numpy",
+      "version": "1.26.4",
+      "python": "/path/to/isolated/env/bin/python",
+      "provenance": "record exact artifact hashes and dependency lock here"
+    },
+    {
+      "id": "numpy-example-B",
+      "project": "numpy",
+      "version": "2.2.6",
+      "python": "/path/to/other/isolated/env/bin/python",
+      "provenance": "record exact artifact hashes and dependency lock here"
+    }
+  ]
+}

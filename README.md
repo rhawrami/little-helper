@@ -5,7 +5,7 @@ little-helper is a project for studying the impacts of large language models on 
 
 We identify those projects, clone their repositories, and track their progression from inception to now: commits, change proposals (accepted, rejected and pending), issues, diff size and breadth, review, contributor concentration, AI policies and visible AI markers. Projects are not limited to GitHub. A project hosted on a mailing list, GitLab, Gerrit or Forgejo is included when it passes the significance gate, and the data we can collect depends on where its review happens ([data regimes A–E](docs/sample_selection.md)).
 
-Later down the line, we'd like to also do things like measure the efficiency gains/benchmarks for these projects over time with each added commit, or more likely small sets of commits. This is harder to do, though, and the first part of the analysis will be more than enough work to start with.
+Phase 2 studies computational efficiency across released software versions on fixed hardware, separate from the collection/analysis of development activity. The local feasibility harness (`lh bench`) is now implemented; the pandas/Polars/DuckDB pilot infrastructure has been staged, pending isolated correctness validation and approval for timings.
 
 The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API (and other forges' APIs later), polars for data wrangling, and plotly for visualization. Everything is recreatable and timestamped: every downloaded file is listed in a manifest with its URL, retrieval time and sha256.
 
@@ -15,7 +15,19 @@ The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API
 - [Sample selection](docs/sample_selection.md): how projects qualify, the 50-project pilot and its data regimes
 - [Data collection plan](docs/data_collection_plan.md): sources, costs, storage, the rolling git mode, what is built
 - [Longitudinal performance research plan](docs/performance_research_plan.md): Phase 2 workload, API, hardware, measurement and analysis design
+- [Public longitudinal performance benchmarks](docs/performance_public_benchmarks.md): ClickBench archives, version sweeps and complementary public results across study projects
+- [Public benchmark archive audit (2026-12-21)](docs/performance_public_snapshot_2026-12-21.md): frozen acquisitions, coverage and candidate comparison strata
+- [External performance analysis follow-up](docs/performance_external_analysis_2026-12-21.md): ClickHouse fixed candidate basket, pandas commit-level indices and rerun calibration, H2O protocol-stratified convergence
 - [Performance hardware and hosting](docs/performance_hardware.md): candidate physical and virtual machines, pricing and pilot recommendations
+- [Local performance pilot](docs/performance_pilot.md): implemented harness, commands, preliminary feasibility results and next steps
+- [Dataframe pilot design](docs/dataframe_benchmark_design.md): pandas/Polars/DuckDB release census, release and wheel selection, workload and measurement protocol, static schedule
+- [Monthly sentinel campaign](docs/dataframe_monthly_campaign.md): exact acquired wheel locks, staged environments, full correctness gates and one-command run
+- [Interactive dataframe performance report](analysis/dataframe/performance.html): per-workload latency, normalized speed, and convergence across the 50-month panel
+- [Dataframe follow-up design](docs/dataframe_followup.md): runtime conditioning diagnostics and expanded 12-workload campaign, staged offline
+- [Monthly dataframe results](docs/dataframe_monthly_results.md): completed 108-release campaign, temporal speedups, controls, diagnostics and reproducible analysis
+- [Monthly dataframe release panel](docs/dataframe_monthly_release_panel.md): frozen 2022–2026 monthly grid, selected versions, compatibility and cost tradeoffs
+- [Dataframe qualification results](docs/dataframe_qualification_results.md): first repeatability campaign, measured latency/resource tradeoffs, limitations and next steps
+- [Dataframe pilot implementation](docs/dataframe_pilot_implementation.md): verified wheels, generated fixtures, offline image context, execution safeguards, readiness and remaining validation gates
 - [Handoff](docs/handoff.md): where the collection stands, what is left (Linux) and the working rules
 
 ## Setup

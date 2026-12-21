@@ -1,0 +1,1312 @@
+{
+  "schema_version": 1,
+  "kind": "dataframe_wheel_lock_candidates",
+  "status": "metadata_only",
+  "python": "3.11.16",
+  "platform": "Linux glibc x86-64",
+  "note": "Fixed modern dependency cohorts, not historically available environments. Exact wheel URLs/hashes from published metadata; no wheel contents or imports checked. Verify each exact wheel METADATA and RECORD after download; pin interpreter and OCI base image separately.",
+  "release_grid_sha256": "afcfbabe5e99de74251d83be33f0a3cf15baaa152a1219169b8bba1a37064c8f",
+  "packaging_version": "26.3",
+  "metadata_sources": {
+    "pandas-1.5.2.json": {
+      "url": "https://pypi.org/pypi/pandas/1.5.2/json",
+      "sha256": "0cde24021000d54457a1c9ec2571ac45851e20bee157e504757223c619b63472"
+    },
+    "numpy-1.26.4.json": {
+      "url": "https://pypi.org/pypi/numpy/1.26.4/json",
+      "sha256": "b4d628bc49016ac939477ffd7a90281c977e363ecc193254283b6122ada9d0d1"
+    },
+    "pyarrow-18.1.0.json": {
+      "url": "https://pypi.org/pypi/pyarrow/18.1.0/json",
+      "sha256": "188d0f9f04a6a92b85d84419cc4ac17fe9fe4fa5a753cd44041103623097c17b"
+    },
+    "python-dateutil-2.9.0.post0.json": {
+      "url": "https://pypi.org/pypi/python-dateutil/2.9.0.post0/json",
+      "sha256": "7938916002e8d70c9d32cbaf43c467d163af3aadd8c3b358bda5babd1f7836ee"
+    },
+    "six-1.17.0.json": {
+      "url": "https://pypi.org/pypi/six/1.17.0/json",
+      "sha256": "d8de39dd52b73048d81a8fd78022ee2bc72f8b568bcf0d88e5d5069c302b1208"
+    },
+    "pytz-2025.2.json": {
+      "url": "https://pypi.org/pypi/pytz/2025.2/json",
+      "sha256": "c94511d1e441176e3b0805ef4c7fa29c1be2c8a03eb9fdbfe70a887c0154ea72"
+    },
+    "tzdata-2025.2.json": {
+      "url": "https://pypi.org/pypi/tzdata/2025.2/json",
+      "sha256": "d0463f2e13d744f6096fa5f81cb7a89c1b9d2aea632390c9cb8c1d56107966c0"
+    },
+    "polars-0.15.9.json": {
+      "url": "https://pypi.org/pypi/polars/0.15.9/json",
+      "sha256": "6dff9aefe342291d5d414f0783fc94fe3d1bad03485646ce43fb8a16b5ccb140"
+    },
+    "duckdb-0.6.1.json": {
+      "url": "https://pypi.org/pypi/duckdb/0.6.1/json",
+      "sha256": "02726cea9fc58f892ac060174fb95a7a8160e09c408c80ae21b679830c6f5021"
+    },
+    "pandas-2.1.4.json": {
+      "url": "https://pypi.org/pypi/pandas/2.1.4/json",
+      "sha256": "d8969f69c25225089a19f9edf101ce943eb48d640deba0fd9e0d3a8800eabe07"
+    },
+    "polars-0.20.2.json": {
+      "url": "https://pypi.org/pypi/polars/0.20.2/json",
+      "sha256": "5e0f3ef0c6eb8655f87e9b3e1305ffecbd01aa33140afca56a32d92a5d7c93e5"
+    },
+    "duckdb-0.9.2.json": {
+      "url": "https://pypi.org/pypi/duckdb/0.9.2/json",
+      "sha256": "3def6bc9b9ae75a37ef882dd6f9a43a00fc50270c78ab55f1c902d21e3d03bfe"
+    },
+    "pandas-2.2.3.json": {
+      "url": "https://pypi.org/pypi/pandas/2.2.3/json",
+      "sha256": "cd4666ecf0b0ad318e3c30795d387f152d08dc574a4f92705efaab72a5c2357b"
+    },
+    "numpy-2.2.6.json": {
+      "url": "https://pypi.org/pypi/numpy/2.2.6/json",
+      "sha256": "ebe58ff4e757fab95a731d441ef6f731a29818ca4198b81030a74be0475e9338"
+    },
+    "polars-1.18.0.json": {
+      "url": "https://pypi.org/pypi/polars/1.18.0/json",
+      "sha256": "1007cf3e253674ebdd25991f9f8a0259cf1dbb7523db139d7912038d1551bf60"
+    },
+    "duckdb-1.1.3.json": {
+      "url": "https://pypi.org/pypi/duckdb/1.1.3/json",
+      "sha256": "be102b47955df3c36883d599b6db15fcb0657bc6dc65146976b0b8a7d6ad42e6"
+    },
+    "pandas-2.3.3.json": {
+      "url": "https://pypi.org/pypi/pandas/2.3.3/json",
+      "sha256": "d9e6bffbcaadf27f0c9b272f2bde620a867f6b2960cc397312570e0072a747b9"
+    },
+    "polars-1.36.1.json": {
+      "url": "https://pypi.org/pypi/polars/1.36.1/json",
+      "sha256": "05c4e8bdb6a37e31a9849fc0362f51d63e4e407c2bc378b34804fc34a9f58790"
+    },
+    "polars-runtime-32-1.36.1.json": {
+      "url": "https://pypi.org/pypi/polars-runtime-32/1.36.1/json",
+      "sha256": "dda413c0d5f9d1e54639da94c3f78e486c1de667a30dc94d064a2f4c4eb865e2"
+    },
+    "duckdb-1.4.3.json": {
+      "url": "https://pypi.org/pypi/duckdb/1.4.3/json",
+      "sha256": "9fcc682ceade115da3d81594ca138aadb138ffd88ff46a60141b7aca3fa95544"
+    },
+    "pandas-3.1.2.json": {
+      "url": "https://pypi.org/pypi/pandas/3.1.2/json",
+      "sha256": "709ea18dd3c2fb904892fed13689d8d43ca5b899e8c0eb59c93635fad70447b8"
+    },
+    "polars-2.2.0.json": {
+      "url": "https://pypi.org/pypi/polars/2.2.0/json",
+      "sha256": "7d6468ed3d9d0e698ca6c8160f6bd6c62d0425830ad33bf599460cc6e6f6bb33"
+    },
+    "polars-runtime-32-2.2.0.json": {
+      "url": "https://pypi.org/pypi/polars-runtime-32/2.2.0/json",
+      "sha256": "1640b78a489bbc522cc69cf1a0a34d9898d284566aae9de479de0492517b20e8"
+    },
+    "duckdb-2.0.1.json": {
+      "url": "https://pypi.org/pypi/duckdb/2.0.1/json",
+      "sha256": "5286dca51851c80be1cf49fca8be3a47126bfe4d9aa5651e96c4609807269283"
+    }
+  },
+  "environments": [
+    {
+      "id": "pandas-1.5.2",
+      "package": "pandas",
+      "version": "1.5.2",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2023-01-01",
+      "pins": {
+        "pandas": "1.5.2",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0",
+        "python-dateutil": "2.9.0.post0",
+        "six": "1.17.0",
+        "pytz": "2025.2",
+        "tzdata": "2025.2"
+      },
+      "artifacts": [
+        {
+          "package": "pandas",
+          "version": "1.5.2",
+          "filename": "pandas-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/b6/ba/a5ed09e4044c683fab1dec7a18fb139db0afde61def7a4d8fa2848a2d9c8/pandas-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "f6257b314fc14958f8122779e5a1557517b0f8e500cfb2bd53fa1f75a8ad0af2",
+          "size_bytes": 12013615,
+          "upload_utc": "2022-11-23T05:50:47.987286Z",
+          "requires_python": ">=3.8"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "python-dateutil",
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size_bytes": 229892,
+          "upload_utc": "2024-03-01T18:36:18.570437Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "six",
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size_bytes": 11050,
+          "upload_utc": "2024-12-04T17:35:26.475808Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "pytz",
+          "version": "2025.2",
+          "filename": "pytz-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/81/c4/34e93fe5f5429d7570ec1fa436f1986fb1f00c3e0f43a589fe2bbcd22c3f/pytz-2025.2-py2.py3-none-any.whl",
+          "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+          "size_bytes": 509225,
+          "upload_utc": "2025-03-25T02:24:58.468169Z",
+          "requires_python": null
+        },
+        {
+          "package": "tzdata",
+          "version": "2025.2",
+          "filename": "tzdata-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/5c/23/c7abc0ca0a1526a0774eca151daeb8de62ec457e77262b66b359c3c7679e/tzdata-2025.2-py2.py3-none-any.whl",
+          "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+          "size_bytes": 347839,
+          "upload_utc": "2025-03-23T13:54:41.845043Z",
+          "requires_python": ">=2"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "pandas",
+          "requirement": "python-dateutil (>=2.8.1)",
+          "pinned": "2.9.0.post0"
+        },
+        {
+          "package": "pandas",
+          "requirement": "pytz (>=2020.1)",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "pandas",
+          "requirement": "numpy (>=1.21.0) ; python_version >= \"3.10\"",
+          "pinned": "1.26.4"
+        },
+        {
+          "package": "pandas",
+          "requirement": "numpy (>=1.23.2) ; python_version >= \"3.11\"",
+          "pinned": "1.26.4"
+        },
+        {
+          "package": "python-dateutil",
+          "requirement": "six >=1.5",
+          "pinned": "1.17.0"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "polars-0.15.9",
+      "package": "polars",
+      "version": "0.15.9",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2023-01-01",
+      "pins": {
+        "polars": "0.15.9",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "polars",
+          "version": "0.15.9",
+          "filename": "polars-0.15.9-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3e/46/8e49f4003ff28e3c61a027392188f67ff7af38b142c8cee50ffdd97a4ac4/polars-0.15.9-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "59e941f15c45e10d1422b8efe6c41eeb6eb9da13b8e4bad35dd6c1b058deb0f8",
+          "size_bytes": 14631743,
+          "upload_utc": "2022-12-30T18:51:37.292393Z",
+          "requires_python": ">=3.7"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "duckdb-0.6.1",
+      "package": "duckdb",
+      "version": "0.6.1",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2023-01-01",
+      "pins": {
+        "duckdb": "0.6.1",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "duckdb",
+          "version": "0.6.1",
+          "filename": "duckdb-0.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/09/4d/5baca267898d4d290a9dabe3d6d023cba38fb1774234f7fa4cc069a02638/duckdb-0.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "fec2c2466654ce786843bda2bfba71e0e4719106b41d36b17ceb1901e130aa71",
+          "size_bytes": 14404952,
+          "upload_utc": "2022-12-06T20:01:27.393768Z",
+          "requires_python": null
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "duckdb",
+          "requirement": "numpy (>=1.14)",
+          "pinned": "1.26.4"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "pandas-2.1.4",
+      "package": "pandas",
+      "version": "2.1.4",
+      "pilot": false,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2024-01-01",
+      "pins": {
+        "pandas": "2.1.4",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0",
+        "python-dateutil": "2.9.0.post0",
+        "six": "1.17.0",
+        "pytz": "2025.2",
+        "tzdata": "2025.2"
+      },
+      "artifacts": [
+        {
+          "package": "pandas",
+          "version": "2.1.4",
+          "filename": "pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/f8/8c/9ad173c5cd2c7178c84075c02ec37b5d1d53fb1d015f51ea3e623ea9c31c/pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "d797591b6846b9db79e65dc2d0d48e61f7db8d10b2a9480b4e3faaddc421a171",
+          "size_bytes": 12234407,
+          "upload_utc": "2023-12-08T15:37:37.818697Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "python-dateutil",
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size_bytes": 229892,
+          "upload_utc": "2024-03-01T18:36:18.570437Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "six",
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size_bytes": 11050,
+          "upload_utc": "2024-12-04T17:35:26.475808Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "pytz",
+          "version": "2025.2",
+          "filename": "pytz-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/81/c4/34e93fe5f5429d7570ec1fa436f1986fb1f00c3e0f43a589fe2bbcd22c3f/pytz-2025.2-py2.py3-none-any.whl",
+          "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+          "size_bytes": 509225,
+          "upload_utc": "2025-03-25T02:24:58.468169Z",
+          "requires_python": null
+        },
+        {
+          "package": "tzdata",
+          "version": "2025.2",
+          "filename": "tzdata-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/5c/23/c7abc0ca0a1526a0774eca151daeb8de62ec457e77262b66b359c3c7679e/tzdata-2025.2-py2.py3-none-any.whl",
+          "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+          "size_bytes": 347839,
+          "upload_utc": "2025-03-23T13:54:41.845043Z",
+          "requires_python": ">=2"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "pandas",
+          "requirement": "numpy<2,>=1.23.2; python_version == \"3.11\"",
+          "pinned": "1.26.4"
+        },
+        {
+          "package": "pandas",
+          "requirement": "python-dateutil>=2.8.2",
+          "pinned": "2.9.0.post0"
+        },
+        {
+          "package": "pandas",
+          "requirement": "pytz>=2020.1",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "pandas",
+          "requirement": "tzdata>=2022.1",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "python-dateutil",
+          "requirement": "six >=1.5",
+          "pinned": "1.17.0"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "polars-0.20.2",
+      "package": "polars",
+      "version": "0.20.2",
+      "pilot": false,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2024-01-01",
+      "pins": {
+        "polars": "0.20.2",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "polars",
+          "version": "0.20.2",
+          "filename": "polars-0.20.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/fb/3e/6045fbc97cc907e6b6ea34c6cc340831a48f4ef86693610c1824feeedd25/polars-0.20.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "38d304d532d7bf7f5fb8b878924bf1580ea83aa2f81c7dcd65f8c722fc29e6f9",
+          "size_bytes": 28364381,
+          "upload_utc": "2023-12-20T19:16:40.946569Z",
+          "requires_python": ">=3.8"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "duckdb-0.9.2",
+      "package": "duckdb",
+      "version": "0.9.2",
+      "pilot": false,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2024-01-01",
+      "pins": {
+        "duckdb": "0.9.2",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "duckdb",
+          "version": "0.9.2",
+          "filename": "duckdb-0.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/f9/71/cc6be43546540a7b480734be2e1822f31d51d7d3112ead13ffe0f8cf364d/duckdb-0.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "796a995299878913e765b28cc2b14c8e44fae2f54ab41a9ee668c18449f5f833",
+          "size_bytes": 16537916,
+          "upload_utc": "2023-11-14T10:15:11.428597Z",
+          "requires_python": ">=3.7.0"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "pandas-2.2.3",
+      "package": "pandas",
+      "version": "2.2.3",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2025-01-01",
+      "pins": {
+        "pandas": "2.2.3",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0",
+        "python-dateutil": "2.9.0.post0",
+        "six": "1.17.0",
+        "pytz": "2025.2",
+        "tzdata": "2025.2"
+      },
+      "artifacts": [
+        {
+          "package": "pandas",
+          "version": "2.2.3",
+          "filename": "pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/cd/5f/4dba1d39bb9c38d574a9a22548c540177f78ea47b32f99c0ff2ec499fac5/pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "c124333816c3a9b03fbeef3a9f230ba9a737e9e5bb4060aa2107a86cc0a497fc",
+          "size_bytes": 13058505,
+          "upload_utc": "2024-09-20T13:09:01.501085Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "python-dateutil",
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size_bytes": 229892,
+          "upload_utc": "2024-03-01T18:36:18.570437Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "six",
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size_bytes": 11050,
+          "upload_utc": "2024-12-04T17:35:26.475808Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "pytz",
+          "version": "2025.2",
+          "filename": "pytz-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/81/c4/34e93fe5f5429d7570ec1fa436f1986fb1f00c3e0f43a589fe2bbcd22c3f/pytz-2025.2-py2.py3-none-any.whl",
+          "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+          "size_bytes": 509225,
+          "upload_utc": "2025-03-25T02:24:58.468169Z",
+          "requires_python": null
+        },
+        {
+          "package": "tzdata",
+          "version": "2025.2",
+          "filename": "tzdata-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/5c/23/c7abc0ca0a1526a0774eca151daeb8de62ec457e77262b66b359c3c7679e/tzdata-2025.2-py2.py3-none-any.whl",
+          "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+          "size_bytes": 347839,
+          "upload_utc": "2025-03-23T13:54:41.845043Z",
+          "requires_python": ">=2"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "pandas",
+          "requirement": "numpy>=1.23.2; python_version == \"3.11\"",
+          "pinned": "1.26.4"
+        },
+        {
+          "package": "pandas",
+          "requirement": "python-dateutil>=2.8.2",
+          "pinned": "2.9.0.post0"
+        },
+        {
+          "package": "pandas",
+          "requirement": "pytz>=2020.1",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "pandas",
+          "requirement": "tzdata>=2022.7",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "python-dateutil",
+          "requirement": "six >=1.5",
+          "pinned": "1.17.0"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "pandas-2.2.3-numpy2-bridge",
+      "package": "pandas",
+      "version": "2.2.3",
+      "pilot": false,
+      "bridge": true,
+      "cutoff_exclusive_utc": "2025-01-01",
+      "pins": {
+        "pandas": "2.2.3",
+        "numpy": "2.2.6",
+        "pyarrow": "18.1.0",
+        "python-dateutil": "2.9.0.post0",
+        "six": "1.17.0",
+        "pytz": "2025.2",
+        "tzdata": "2025.2"
+      },
+      "artifacts": [
+        {
+          "package": "pandas",
+          "version": "2.2.3",
+          "filename": "pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/cd/5f/4dba1d39bb9c38d574a9a22548c540177f78ea47b32f99c0ff2ec499fac5/pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "c124333816c3a9b03fbeef3a9f230ba9a737e9e5bb4060aa2107a86cc0a497fc",
+          "size_bytes": 13058505,
+          "upload_utc": "2024-09-20T13:09:01.501085Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "numpy",
+          "version": "2.2.6",
+          "filename": "numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/b3/dd/2238b898e51bd6d389b7389ffb20d7f4c10066d80351187ec8e303a5a475/numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "ba10f8411898fc418a521833e014a77d3ca01c15b0c6cdcce6a0d2897e6dbbdf",
+          "size_bytes": 16821570,
+          "upload_utc": "2025-05-17T21:32:47.991518Z",
+          "requires_python": ">=3.10"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "python-dateutil",
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size_bytes": 229892,
+          "upload_utc": "2024-03-01T18:36:18.570437Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "six",
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size_bytes": 11050,
+          "upload_utc": "2024-12-04T17:35:26.475808Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "pytz",
+          "version": "2025.2",
+          "filename": "pytz-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/81/c4/34e93fe5f5429d7570ec1fa436f1986fb1f00c3e0f43a589fe2bbcd22c3f/pytz-2025.2-py2.py3-none-any.whl",
+          "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+          "size_bytes": 509225,
+          "upload_utc": "2025-03-25T02:24:58.468169Z",
+          "requires_python": null
+        },
+        {
+          "package": "tzdata",
+          "version": "2025.2",
+          "filename": "tzdata-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/5c/23/c7abc0ca0a1526a0774eca151daeb8de62ec457e77262b66b359c3c7679e/tzdata-2025.2-py2.py3-none-any.whl",
+          "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+          "size_bytes": 347839,
+          "upload_utc": "2025-03-23T13:54:41.845043Z",
+          "requires_python": ">=2"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "pandas",
+          "requirement": "numpy>=1.23.2; python_version == \"3.11\"",
+          "pinned": "2.2.6"
+        },
+        {
+          "package": "pandas",
+          "requirement": "python-dateutil>=2.8.2",
+          "pinned": "2.9.0.post0"
+        },
+        {
+          "package": "pandas",
+          "requirement": "pytz>=2020.1",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "pandas",
+          "requirement": "tzdata>=2022.7",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "python-dateutil",
+          "requirement": "six >=1.5",
+          "pinned": "1.17.0"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "polars-1.18.0",
+      "package": "polars",
+      "version": "1.18.0",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2025-01-01",
+      "pins": {
+        "polars": "1.18.0",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "polars",
+          "version": "1.18.0",
+          "filename": "polars-1.18.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/f4/cd/cd49096ead3dd208495945021d3042dad01d0dd63702b6f4f4f7e3a3983b/polars-1.18.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "a333ff578373e29e0cacc79c35afe42c0620813c9b0c832009ab8b330e421093",
+          "size_bytes": 32287987,
+          "upload_utc": "2024-12-24T08:48:56.634548Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "duckdb-1.1.3",
+      "package": "duckdb",
+      "version": "1.1.3",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2025-01-01",
+      "pins": {
+        "duckdb": "1.1.3",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "duckdb",
+          "version": "1.1.3",
+          "filename": "duckdb-1.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/bf/56/f627b6fcd4aa34015a15449d852ccb78d7cc6eda654aa20c1d378e99fa76/duckdb-1.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "9d0767ada9f06faa5afcf63eb7ba1befaccfbcfdac5ff86f0168c673dd1f47aa",
+          "size_bytes": 20149376,
+          "upload_utc": "2024-11-04T14:01:39.917525Z",
+          "requires_python": ">=3.7.0"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "pandas-2.3.3",
+      "package": "pandas",
+      "version": "2.3.3",
+      "pilot": false,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2026-01-01",
+      "pins": {
+        "pandas": "2.3.3",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0",
+        "python-dateutil": "2.9.0.post0",
+        "six": "1.17.0",
+        "pytz": "2025.2",
+        "tzdata": "2025.2"
+      },
+      "artifacts": [
+        {
+          "package": "pandas",
+          "version": "2.3.3",
+          "filename": "pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/bf/c9/63f8d545568d9ab91476b1818b4741f521646cbdd151c6efebf40d6de6f7/pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "b98560e98cb334799c0b07ca7967ac361a47326e9b4e5a7dfb5ab2b1c9d35a1b",
+          "size_bytes": 12789281,
+          "upload_utc": "2025-09-29T23:18:56.834437Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "python-dateutil",
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size_bytes": 229892,
+          "upload_utc": "2024-03-01T18:36:18.570437Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "six",
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size_bytes": 11050,
+          "upload_utc": "2024-12-04T17:35:26.475808Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "pytz",
+          "version": "2025.2",
+          "filename": "pytz-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/81/c4/34e93fe5f5429d7570ec1fa436f1986fb1f00c3e0f43a589fe2bbcd22c3f/pytz-2025.2-py2.py3-none-any.whl",
+          "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+          "size_bytes": 509225,
+          "upload_utc": "2025-03-25T02:24:58.468169Z",
+          "requires_python": null
+        },
+        {
+          "package": "tzdata",
+          "version": "2025.2",
+          "filename": "tzdata-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/5c/23/c7abc0ca0a1526a0774eca151daeb8de62ec457e77262b66b359c3c7679e/tzdata-2025.2-py2.py3-none-any.whl",
+          "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+          "size_bytes": 347839,
+          "upload_utc": "2025-03-23T13:54:41.845043Z",
+          "requires_python": ">=2"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "pandas",
+          "requirement": "numpy>=1.23.2; python_version == \"3.11\"",
+          "pinned": "1.26.4"
+        },
+        {
+          "package": "pandas",
+          "requirement": "python-dateutil>=2.8.2",
+          "pinned": "2.9.0.post0"
+        },
+        {
+          "package": "pandas",
+          "requirement": "pytz>=2020.1",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "pandas",
+          "requirement": "tzdata>=2022.7",
+          "pinned": "2025.2"
+        },
+        {
+          "package": "python-dateutil",
+          "requirement": "six >=1.5",
+          "pinned": "1.17.0"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "polars-1.36.1",
+      "package": "polars",
+      "version": "1.36.1",
+      "pilot": false,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2026-01-01",
+      "pins": {
+        "polars": "1.36.1",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0",
+        "polars-runtime-32": "1.36.1"
+      },
+      "artifacts": [
+        {
+          "package": "polars",
+          "version": "1.36.1",
+          "filename": "polars-1.36.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/f6/c6/36a1b874036b49893ecae0ac44a2f63d1a76e6212631a5b2f50a86e0e8af/polars-1.36.1-py3-none-any.whl",
+          "sha256": "853c1bbb237add6a5f6d133c15094a9b727d66dd6a4eb91dbb07cdb056b2b8ef",
+          "size_bytes": 802429,
+          "upload_utc": "2025-12-10T01:13:53.838297Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "polars-runtime-32",
+          "version": "1.36.1",
+          "filename": "polars_runtime_32-1.36.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/54/1e/2707bee75a780a953a77a2c59829ee90ef55708f02fc4add761c579bf76e/polars_runtime_32-1.36.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "899b9ad2e47ceb31eb157f27a09dbc2047efbf4969a923a6b1ba7f0412c3e64c",
+          "size_bytes": 44511780,
+          "upload_utc": "2025-12-10T01:14:02.285274Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "polars",
+          "requirement": "polars-runtime-32==1.36.1",
+          "pinned": "1.36.1"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "duckdb-1.4.3",
+      "package": "duckdb",
+      "version": "1.4.3",
+      "pilot": false,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2026-01-01",
+      "pins": {
+        "duckdb": "1.4.3",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "duckdb",
+          "version": "1.4.3",
+          "filename": "duckdb-1.4.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/df/5f/a6c1862ed8a96d8d930feb6af5e55aadd983310aab75142468c2cb32a2a3/duckdb-1.4.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "a7c864df027da1ee95f0c32def67e15d02cd4a906c9c1cbae82c09c5112f526b",
+          "size_bytes": 20471399,
+          "upload_utc": "2025-12-09T10:58:09.714739Z",
+          "requires_python": ">=3.9.0"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "pandas-3.1.2",
+      "package": "pandas",
+      "version": "3.1.2",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2026-12-01",
+      "pins": {
+        "pandas": "3.1.2",
+        "numpy": "2.2.6",
+        "pyarrow": "18.1.0",
+        "python-dateutil": "2.9.0.post0",
+        "six": "1.17.0",
+        "pytz": "2025.2",
+        "tzdata": "2025.2"
+      },
+      "artifacts": [
+        {
+          "package": "pandas",
+          "version": "3.1.2",
+          "filename": "pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/de/69/7062050d295addc084c5fe1890b74ae24ff2d84a3ac4b94a86766d54b673/pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "430246ff24c68d22e83a00976928095bee4bf82885ce5123ef71baa0f303dbbd",
+          "size_bytes": 12364446,
+          "upload_utc": "2026-11-30T17:12:42.284171Z",
+          "requires_python": ">=3.11"
+        },
+        {
+          "package": "numpy",
+          "version": "2.2.6",
+          "filename": "numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/b3/dd/2238b898e51bd6d389b7389ffb20d7f4c10066d80351187ec8e303a5a475/numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "ba10f8411898fc418a521833e014a77d3ca01c15b0c6cdcce6a0d2897e6dbbdf",
+          "size_bytes": 16821570,
+          "upload_utc": "2025-05-17T21:32:47.991518Z",
+          "requires_python": ">=3.10"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "python-dateutil",
+          "version": "2.9.0.post0",
+          "filename": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+          "size_bytes": 229892,
+          "upload_utc": "2024-03-01T18:36:18.570437Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "six",
+          "version": "1.17.0",
+          "filename": "six-1.17.0-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+          "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+          "size_bytes": 11050,
+          "upload_utc": "2024-12-04T17:35:26.475808Z",
+          "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+        },
+        {
+          "package": "pytz",
+          "version": "2025.2",
+          "filename": "pytz-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/81/c4/34e93fe5f5429d7570ec1fa436f1986fb1f00c3e0f43a589fe2bbcd22c3f/pytz-2025.2-py2.py3-none-any.whl",
+          "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00",
+          "size_bytes": 509225,
+          "upload_utc": "2025-03-25T02:24:58.468169Z",
+          "requires_python": null
+        },
+        {
+          "package": "tzdata",
+          "version": "2025.2",
+          "filename": "tzdata-2025.2-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/5c/23/c7abc0ca0a1526a0774eca151daeb8de62ec457e77262b66b359c3c7679e/tzdata-2025.2-py2.py3-none-any.whl",
+          "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+          "size_bytes": 347839,
+          "upload_utc": "2025-03-23T13:54:41.845043Z",
+          "requires_python": ">=2"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "pandas",
+          "requirement": "numpy>=2.0.2; python_version < \"3.14\"",
+          "pinned": "2.2.6"
+        },
+        {
+          "package": "pandas",
+          "requirement": "python-dateutil>=2.9.0",
+          "pinned": "2.9.0.post0"
+        },
+        {
+          "package": "python-dateutil",
+          "requirement": "six >=1.5",
+          "pinned": "1.17.0"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "polars-2.2.0",
+      "package": "polars",
+      "version": "2.2.0",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2026-12-01",
+      "pins": {
+        "polars": "2.2.0",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0",
+        "polars-runtime-32": "2.2.0"
+      },
+      "artifacts": [
+        {
+          "package": "polars",
+          "version": "2.2.0",
+          "filename": "polars-2.2.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/03/bd/f7e92f928be51649fb5ab5b230a5a1ff86c43402836b8989d16c6491fe75/polars-2.2.0-py3-none-any.whl",
+          "sha256": "892770de126ceb0233e7dee9084c69bd49dd3c8939f90c4a53eb7b5dc735d60f",
+          "size_bytes": 1031193,
+          "upload_utc": "2026-11-24T18:15:56.740158Z",
+          "requires_python": ">=3.11"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "polars-runtime-32",
+          "version": "2.2.0",
+          "filename": "polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/ef/f8/45a4df9586584f0ed5e5f06b684e7b1e83fa1e38eb1b67efd73647c07f66/polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "4e5aea725db862ebbaf7f54511d0b2a89b40c8e8fcf6b4ba8cd61331579c9ba9",
+          "size_bytes": 52143061,
+          "upload_utc": "2026-11-24T18:16:08.850564Z",
+          "requires_python": ">=3.11"
+        }
+      ],
+      "metadata_requirement_checks": [
+        {
+          "package": "polars",
+          "requirement": "polars-runtime-32==2.2.0",
+          "pinned": "2.2.0"
+        }
+      ],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    },
+    {
+      "id": "duckdb-2.0.1",
+      "package": "duckdb",
+      "version": "2.0.1",
+      "pilot": true,
+      "bridge": false,
+      "cutoff_exclusive_utc": "2026-12-01",
+      "pins": {
+        "duckdb": "2.0.1",
+        "numpy": "1.26.4",
+        "pyarrow": "18.1.0"
+      },
+      "artifacts": [
+        {
+          "package": "duckdb",
+          "version": "2.0.1",
+          "filename": "duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/d2/9a/e8dd25bbd9bc0589efbe96ed50c83251bce2448b09a4e31905b311791733/duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "eb32b389d99d14cbbec4c110f58237c77eacefc65ef6f737619f413c97a91a77",
+          "size_bytes": 24925733,
+          "upload_utc": "2026-11-20T13:35:25.772903Z",
+          "requires_python": ">=3.11.0"
+        },
+        {
+          "package": "numpy",
+          "version": "1.26.4",
+          "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+          "size_bytes": 18252005,
+          "upload_utc": "2024-02-05T23:53:15.637779Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "pyarrow",
+          "version": "18.1.0",
+          "filename": "pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/8c/64/5099cdb325828722ef7ffeba9a4696f238eb0cdeae227f831c2d77fcf1bd/pyarrow-18.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e31e9417ba9c42627574bdbfeada7217ad8a4cbbe45b9d6bdd4b62abbca4c6f6",
+          "size_bytes": 40125195,
+          "upload_utc": "2024-11-26T01:59:21.267585Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "metadata_requirement_checks": [],
+      "status": "candidate_not_downloaded_installed_or_import_tested"
+    }
+  ]
+}

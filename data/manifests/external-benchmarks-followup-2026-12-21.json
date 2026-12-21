@@ -1,0 +1,72 @@
+[
+  {
+    "path": "pandas/711271889c258d31ada38e4d8051d6271463d4e9/legacy-source.tar.gz",
+    "url": "https://codeload.github.com/pandas-dev/asv-runner/tar.gz/711271889c258d31ada38e4d8051d6271463d4e9",
+    "source": "pandas-legacy",
+    "revision": "711271889c258d31ada38e4d8051d6271463d4e9",
+    "status": "ok",
+    "bytes": 349537509,
+    "sha256": "550398b65cd13ad53717e2c488668712b7310258a4ca9d58134ab3ecd60d8198",
+    "retrieved_at": "2026-12-21T19:49:01.146134+00:00"
+  },
+  {
+    "path": "h2o/script-history/groupby-duckdb.py.json",
+    "url": "https://api.github.com/repos/duckdblabs/db-benchmark/commits?sha=8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd&path=duckdb/groupby-duckdb.py&per_page=100",
+    "source": "h2o-script-history",
+    "revision": "8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd",
+    "status": "ok",
+    "bytes": 5652,
+    "sha256": "e0f820484d3e222c6a6e1767ea62baf20fe9cee7be299ddc9eff2b7963d73f50",
+    "retrieved_at": "2026-12-21T19:50:44.961661+00:00"
+  },
+  {
+    "path": "h2o/script-history/join-duckdb.py.json",
+    "url": "https://api.github.com/repos/duckdblabs/db-benchmark/commits?sha=8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd&path=duckdb/join-duckdb.py&per_page=100",
+    "source": "h2o-script-history",
+    "revision": "8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd",
+    "status": "ok",
+    "bytes": 3914,
+    "sha256": "45f7bc738efbbd795ccb6dc9fdd4e90a09790ed2ddc9761a1a0f94fd7dda6eec",
+    "retrieved_at": "2026-12-21T19:50:44.905735+00:00"
+  },
+  {
+    "path": "h2o/script-history/groupby-duckdb.R.json",
+    "url": "https://api.github.com/repos/duckdblabs/db-benchmark/commits?sha=8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd&path=duckdb/groupby-duckdb.R&per_page=100",
+    "source": "h2o-script-history",
+    "revision": "8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd",
+    "status": "ok",
+    "bytes": 188491,
+    "sha256": "b8097a4696955ea7a427bf26d3703cb30390bab9f2a40494e86815b8b82364b8",
+    "retrieved_at": "2026-12-21T19:51:10.001525+00:00"
+  },
+  {
+    "path": "h2o/script-history/join-duckdb.R.json",
+    "url": "https://api.github.com/repos/duckdblabs/db-benchmark/commits?sha=8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd&path=duckdb/join-duckdb.R&per_page=100",
+    "source": "h2o-script-history",
+    "revision": "8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd",
+    "status": "ok",
+    "bytes": 186197,
+    "sha256": "5e765430dbd2d98c9fd6cbd9d4d7ccec046d6f18cf9df94a1dd4b41a869113da",
+    "retrieved_at": "2026-12-21T19:51:09.901525+00:00"
+  },
+  {
+    "path": "h2o/script-history/groupby-polars.py.json",
+    "url": "https://api.github.com/repos/duckdblabs/db-benchmark/commits?sha=8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd&path=polars/groupby-polars.py&per_page=100",
+    "source": "h2o-script-history",
+    "revision": "8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd",
+    "status": "ok",
+    "bytes": 146560,
+    "sha256": "7bd1aa80fbe3947c709962c22099431625d991b14729e4936782517a78d8178b",
+    "retrieved_at": "2026-12-21T19:50:45.360450+00:00"
+  },
+  {
+    "path": "h2o/script-history/join-polars.py.json",
+    "url": "https://api.github.com/repos/duckdblabs/db-benchmark/commits?sha=8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd&path=polars/join-polars.py&per_page=100",
+    "source": "h2o-script-history",
+    "revision": "8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd",
+    "status": "ok",
+    "bytes": 111564,
+    "sha256": "bd27ed45b891101e56807bd1b44581813babeecbd70e86d398855e70e469a665",
+    "retrieved_at": "2026-12-21T19:50:45.124449+00:00"
+  }
+]

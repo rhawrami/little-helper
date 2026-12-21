@@ -345,6 +345,9 @@ def main(argv: list[str] | None = None):
 
     sub.add_parser("clean-work", help="delete LH_WORK_DIR (leftover clones)").set_defaults(fn=cmd_clean_work)
 
+    from .performance.runner import add_parser as add_bench_parser
+    add_bench_parser(sub)
+
     args = ap.parse_args(argv)
     try:
         args.fn(args)

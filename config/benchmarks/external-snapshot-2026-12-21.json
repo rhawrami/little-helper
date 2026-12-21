@@ -1,0 +1,975 @@
+[
+  {
+    "path": "clickbench/a4a6f09fcc3fe7bf2725f31039482a76ce40cdd4.tar.gz",
+    "url": "https://codeload.github.com/ClickHouse/ClickBench/tar.gz/a4a6f09fcc3fe7bf2725f31039482a76ce40cdd4",
+    "source": "clickbench",
+    "revision": "a4a6f09fcc3fe7bf2725f31039482a76ce40cdd4"
+  },
+  {
+    "path": "scikit-learn/2d213454e8168dfabae6256cb5c85fc50a3bdb31.tar.gz",
+    "url": "https://codeload.github.com/scikit-learn/scikit-learn-benchmarks/tar.gz/2d213454e8168dfabae6256cb5c85fc50a3bdb31",
+    "source": "scikit-learn",
+    "revision": "2d213454e8168dfabae6256cb5c85fc50a3bdb31"
+  },
+  {
+    "path": "pandas/47f3f7901eb9115a6716d4d7ba56d45e51bede97.tar.gz",
+    "url": "https://codeload.github.com/pandas-dev/asv-runner/tar.gz/47f3f7901eb9115a6716d4d7ba56d45e51bede97",
+    "source": "pandas",
+    "revision": "47f3f7901eb9115a6716d4d7ba56d45e51bede97"
+  },
+  {
+    "path": "duckdb-dashboard/898141675785bbf6fe7bae9a8c450260361e25a2.tar.gz",
+    "url": "https://codeload.github.com/duckdblabs/duckdb-dev-dashboard/tar.gz/898141675785bbf6fe7bae9a8c450260361e25a2",
+    "source": "duckdb-dashboard",
+    "revision": "898141675785bbf6fe7bae9a8c450260361e25a2"
+  },
+  {
+    "path": "h2o/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd.tar.gz",
+    "url": "https://codeload.github.com/duckdblabs/db-benchmark/tar.gz/8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd",
+    "source": "h2o",
+    "revision": "8bcbaa3bd952a14a236b2fe42dc3c3aea486c6fd"
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmark_defs.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmark_defs.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 199933
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W01/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W01/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 196632
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W02/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W02/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 378467
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W03/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W03/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 391994
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W04/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W04/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 482396
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W05/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W05/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 428148
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W06/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W06/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 329679
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W07/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W07/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 273777
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W08/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W08/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 404708
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W09/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W09/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 234615
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W10/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W10/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 373999
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W11/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W11/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 739249
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W12/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W12/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 515069
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W13/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W13/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 539444
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W14/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W14/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 674660
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W15/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W15/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 480619
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W16/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W16/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 382494
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W17/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W17/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 270038
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W18/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W18/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 301145
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W19/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W19/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 496205
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W20/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W20/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 508129
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W21/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W21/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 184201
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W22/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W22/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 248980
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W23/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W23/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 255486
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W24/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W24/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 203766
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W25/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W25/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 264626
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W26/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W26/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 676487
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W27/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W27/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 297060
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W28/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W28/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 610842
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W29/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W29/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 606286
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W30/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W30/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 398343
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W31/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W31/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 484625
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W32/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W32/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 478922
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W33/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W33/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 504434
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W34/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W34/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 501016
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W35/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W35/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 437073
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W36/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W36/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 716439
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W37/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W37/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 738330
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W38/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W38/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 534909
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W39/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W39/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 643476
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W40/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W40/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 898325
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W41/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W41/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 906401
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W42/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W42/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 1018354
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W43/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W43/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 532717
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W44/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W44/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 537905
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W45/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W45/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 616205
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W46/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W46/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 841994
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W47/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W47/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 448933
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W48/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W48/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 281854
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W49/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W49/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 636645
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W50/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W50/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 547789
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W51/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/benchmarks/week=2026-W51/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 472701
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/commit_info.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/commit_info.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 163532
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/env_files.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/env_files.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 122694
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/envs.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/envs.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 756753
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/runs.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/runs.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 417720
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W01/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W01/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 2852247
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W02/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W02/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7063738
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W03/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W03/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7362439
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W04/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W04/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 9554779
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W05/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W05/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 8308526
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W06/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W06/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 5950515
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W07/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W07/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 4706956
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W08/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W08/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7624797
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W09/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W09/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 3704513
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W10/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W10/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 6963583
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W11/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W11/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 15580951
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W12/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W12/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 10293552
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W13/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W13/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 10783252
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W14/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W14/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 13948667
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W15/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W15/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 9488920
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W16/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W16/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7230653
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W17/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W17/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 4653232
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W18/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W18/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 5331726
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W19/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W19/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 9961268
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W20/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W20/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 10138312
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W21/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W21/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 1641442
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W22/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W22/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 3986244
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W23/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W23/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 4130257
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W24/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W24/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 3022448
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W25/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W25/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 4526031
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W26/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W26/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 13989481
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W27/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W27/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 5117617
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W28/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W28/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 12346250
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W29/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W29/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 12153171
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W30/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W30/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7368304
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W31/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W31/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 9323942
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W32/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W32/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 9198479
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W33/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W33/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 9840580
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W34/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W34/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 8342323
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W35/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W35/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7111028
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W36/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W36/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 12416842
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W37/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W37/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 12985136
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W38/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W38/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 8896512
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W39/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W39/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 11012648
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W40/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W40/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 15992802
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W41/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W41/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 16135135
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W42/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W42/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 17455289
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W43/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W43/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 8857247
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W44/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W44/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 8969250
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W45/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W45/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 10479705
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W46/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W46/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 14572286
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W47/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W47/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7316438
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W48/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W48/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 4130304
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W49/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W49/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 10942350
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W50/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W50/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 9154074
+  },
+  {
+    "path": "pandas/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W51/data.parquet",
+    "url": "https://huggingface.co/datasets/pandas-dev/asv-runner/resolve/8eecfad42a00605d9bfe9c2886629b2bc84c31b0/data/values/week=2026-W51/data.parquet",
+    "source": "pandas",
+    "revision": "8eecfad42a00605d9bfe9c2886629b2bc84c31b0",
+    "expected_bytes": 7722203
+  },
+  {
+    "path": "pandas/711271889c258d31ada38e4d8051d6271463d4e9/docs/index.json",
+    "url": "https://raw.githubusercontent.com/pandas-dev/asv-runner/711271889c258d31ada38e4d8051d6271463d4e9/docs/index.json",
+    "source": "pandas-legacy",
+    "revision": "711271889c258d31ada38e4d8051d6271463d4e9"
+  },
+  {
+    "path": "pandas/711271889c258d31ada38e4d8051d6271463d4e9/data/shas.txt",
+    "url": "https://raw.githubusercontent.com/pandas-dev/asv-runner/711271889c258d31ada38e4d8051d6271463d4e9/data/shas.txt",
+    "source": "pandas-legacy",
+    "revision": "711271889c258d31ada38e4d8051d6271463d4e9"
+  },
+  {
+    "path": "pandas/711271889c258d31ada38e4d8051d6271463d4e9/data/results.parquet",
+    "url": "https://raw.githubusercontent.com/pandas-dev/asv-runner/711271889c258d31ada38e4d8051d6271463d4e9/data/results.parquet",
+    "source": "pandas-legacy",
+    "revision": "711271889c258d31ada38e4d8051d6271463d4e9"
+  },
+  {
+    "path": "pandas/711271889c258d31ada38e4d8051d6271463d4e9/data/results/benchmarks.json",
+    "url": "https://raw.githubusercontent.com/pandas-dev/asv-runner/711271889c258d31ada38e4d8051d6271463d4e9/data/results/benchmarks.json",
+    "source": "pandas-legacy",
+    "revision": "711271889c258d31ada38e4d8051d6271463d4e9"
+  },
+  {
+    "path": "pandas/711271889c258d31ada38e4d8051d6271463d4e9/data/results/asvrunner/machine.json",
+    "url": "https://raw.githubusercontent.com/pandas-dev/asv-runner/711271889c258d31ada38e4d8051d6271463d4e9/data/results/asvrunner/machine.json",
+    "source": "pandas-legacy",
+    "revision": "711271889c258d31ada38e4d8051d6271463d4e9"
+  },
+  {
+    "path": "pandas/711271889c258d31ada38e4d8051d6271463d4e9/data/results-lfs.parquet",
+    "url": "https://media.githubusercontent.com/media/pandas-dev/asv-runner/711271889c258d31ada38e4d8051d6271463d4e9/data/results.parquet",
+    "source": "pandas-legacy",
+    "revision": "711271889c258d31ada38e4d8051d6271463d4e9",
+    "expected_bytes": 196769501,
+    "expected_sha256": "cc8195a32a7032f0977d4bcbaac9ac12910c9a782adaca661044ef566b137a01"
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_csv_reader_area.json",
+    "url": "https://duckdb.org/data/perf_over_time_csv_reader_area.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_export_area.json",
+    "url": "https://duckdb.org/data/perf_over_time_export_area.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_export_arrow_pandas_parquet.json",
+    "url": "https://duckdb.org/data/perf_over_time_export_arrow_pandas_parquet.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_group_by_area.json",
+    "url": "https://duckdb.org/data/perf_over_time_group_by_area.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_join_area.json",
+    "url": "https://duckdb.org/data/perf_over_time_join_area.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_overall_results_by_time.json",
+    "url": "https://duckdb.org/data/perf_over_time_overall_results_by_time.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_overall_results_by_time_relative.json",
+    "url": "https://duckdb.org/data/perf_over_time_overall_results_by_time_relative.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_overall_results_by_version.json",
+    "url": "https://duckdb.org/data/perf_over_time_overall_results_by_version.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_overall_results_by_version_relative.json",
+    "url": "https://duckdb.org/data/perf_over_time_overall_results_by_version_relative.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_scale_by_time.json",
+    "url": "https://duckdb.org/data/perf_over_time_scale_by_time.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_scan_other_formats_area.json",
+    "url": "https://duckdb.org/data/perf_over_time_scan_other_formats_area.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_scan_other_formats_arrow_pandas_parquet.json",
+    "url": "https://duckdb.org/data/perf_over_time_scan_other_formats_arrow_pandas_parquet.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/perf_over_time_window_area.json",
+    "url": "https://duckdb.org/data/perf_over_time_window_area.json",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-retrospective/article.html",
+    "url": "https://duckdb.org/2024/06/26/benchmarks-over-time",
+    "source": "duckdb-retrospective",
+    "revision": null
+  },
+  {
+    "path": "duckdb-dashboard/dashboard.html",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/benchmarks/duckdb/",
+    "source": "duckdb-dashboard",
+    "revision": null
+  },
+  {
+    "path": "duckdb-dashboard/data-manifest.json",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/manifest.json",
+    "source": "duckdb-dashboard",
+    "revision": null
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/benchmark_list/fb869cd453df31b9f9fe36cc3d7fade9/benchmark_list.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/benchmark_list/fb869cd453df31b9f9fe36cc3d7fade9/benchmark_list.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "fb869cd453df31b9f9fe36cc3d7fade9"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/benchmark_series_list/36ff0cc768bf774314370749c4c6a393/benchmark_series_list.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/benchmark_series_list/36ff0cc768bf774314370749c4c6a393/benchmark_series_list.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "36ff0cc768bf774314370749c4c6a393"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/cpu_arch_list/84735d93aa08cb489b28b8e1065715f8/cpu_arch_list.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/cpu_arch_list/84735d93aa08cb489b28b8e1065715f8/cpu_arch_list.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "84735d93aa08cb489b28b8e1065715f8"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/geomean_runs/101dd253261d5507da4a658c54440300/geomean_runs.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/geomean_runs/101dd253261d5507da4a658c54440300/geomean_runs.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "101dd253261d5507da4a658c54440300"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/machine_list/3dec80b2547a6d843864258c718e651e/machine_list.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/machine_list/3dec80b2547a6d843864258c718e651e/machine_list.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "3dec80b2547a6d843864258c718e651e"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/platforms/8c98cf5e1e6a98d6c6b073bdb93bf92c/platforms.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/platforms/8c98cf5e1e6a98d6c6b073bdb93bf92c/platforms.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "8c98cf5e1e6a98d6c6b073bdb93bf92c"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/query_times/892c20df4c14e61acda9b0215f69bbe5/query_times.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/query_times/892c20df4c14e61acda9b0215f69bbe5/query_times.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "892c20df4c14e61acda9b0215f69bbe5"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/scale_factor_list/985d300135409c056a806bcf41de56c1/scale_factor_list.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/scale_factor_list/985d300135409c056a806bcf41de56c1/scale_factor_list.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "985d300135409c056a806bcf41de56c1"
+  },
+  {
+    "path": "duckdb-dashboard/static/data/benchmarks/storage_type_list/4cd48840171090ec30581ca66d5f2f79/storage_type_list.parquet",
+    "url": "https://duckdblabs.github.io/duckdb-dev-dashboard/data/benchmarks/storage_type_list/4cd48840171090ec30581ca66d5f2f79/storage_type_list.parquet",
+    "source": "duckdb-dashboard",
+    "revision": "4cd48840171090ec30581ca66d5f2f79"
+  },
+  {
+    "path": "scikit-learn-restarted/tree.json",
+    "url": "https://api.github.com/repos/probabl-ai/scikit-learn-benchmarks/git/trees/c0164d391fb3341fae53786de395f3aff66894a8?recursive=1",
+    "source": "scikit-learn-restarted",
+    "revision": "c0164d391fb3341fae53786de395f3aff66894a8"
+  }
+]

@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "kind": "dataframe_pilot_protocol",
+  "protocol_id": "dataframe-monthly-sentinel-v1",
+  "status": "design_only_execution_blocked",
+  "projects": [
+    "pandas",
+    "polars",
+    "duckdb"
+  ],
+  "release_grid": "release_grid.json",
+  "seed": 24301,
+  "data": {
+    "generator": "splitmix64-affine-v1; fixture manifest freezes exact generator, test vectors, input and reference digests",
+    "small_rows": 1000000,
+    "main_rows": 5000000,
+    "customer_dimension_rows": 250000,
+    "shards": 10,
+    "formats": [
+      "csv",
+      "parquet"
+    ],
+    "csv": {
+      "encoding": "UTF-8",
+      "delimiter": ",",
+      "header": true,
+      "newline": "LF",
+      "null_token": "",
+      "compression": "none"
+    },
+    "parquet": {
+      "compression": "snappy",
+      "row_group_rows": 100000,
+      "writer_fixed_independent_of_target": true
+    },
+    "fact_columns": {
+      "order_id": "int64 unique 0..N-1",
+      "customer_id": "int64 0..254999 (0..249999 match dimension)",
+      "product_id": "int64 0..9999",
+      "day": "int32 0..364",
+      "quantity": "int32 1..10",
+      "price_cents": "int64 100..100000",
+      "status": "string: paid, pending, returned, cancelled",
+      "channel": "string: web, store, partner, mobile",
+      "promo": "int32 0 or 1",
+      "sequence": "int64 deterministic fact input sequence"
+    },
+    "dimension_columns": {
+      "customer_id": "int64 unique 0..249999",
+      "region": "string: north, south, east, west, central",
+      "segment": "string: retail, business, public"
+    },
+    "distribution": "Generate rows in physical sequence 0..N-1. order_id=(104729*sequence+731) mod N (N is 1M or 5M, coprime multiplier); independent fixed SplitMix64 draws for remaining columns; integers uniform modulo declared range. Status: 75% paid, 10% pending, 10% returned, 5% cancelled. Channel: 50% web, 25% store, 15% mobile, 10% partner. Dimension region/segment uniform draws. Freeze exact field-draw order and generator test vectors, shard boundaries, realized selectivity and reference output before timing. No null keys/floats in core; null/skew/wide cases are extensions."
+  },
+  "common_result": {
+    "table": "Fully materialized single Arrow Table, fixed PyArrow version where verified compatible; exact field order and schema, no pandas index, canonical string/int widths. Required export and cast inside timed boundary. No row-tuple fetching; validation outside time.",
+    "native_diagnostic": "Separate track only; pandas/Polars materialized DataFrame, DuckDB fully populated native in-memory result table. Never pool with common Arrow timings.",
+    "ordering": "Exact order for explicit ORDER BY/top-N/load/filter. Other results are unordered multisets; compare canonical sorted rows and multiplicities outside the timed region. Do not add sorting inside a task unless specified.",
+    "warmup": "Fresh process and fresh connection per observation; no timed-task warmup on same dataset. Imports and in-memory setup outside timing; cold file cases must not touch target files before timer."
+  },
+  "cases": [
+    {
+      "id": "csv-read-warm",
+      "tier": "primitive",
+      "task": "read_csv",
+      "input": "fact_csv_single",
+      "cache": "warm-file",
+      "operation": "Read every row and column of one CSV with explicit schema; no inference, no projection, preserve stored sequence order.",
+      "output": "all 10 fact columns, input order",
+      "qualification": true,
+      "anchor": true
+    },
+    {
+      "id": "csv-read-cold",
+      "tier": "primitive",
+      "task": "read_csv",
+      "input": "fact_csv_single",
+      "cache": "cold-file",
+      "operation": "Same logical operation as csv-read-warm, target file pages verified cold immediately before timing.",
+      "output": "all 10 fact columns, input order",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "parquet-read-warm",
+      "tier": "primitive",
+      "task": "read_parquet",
+      "input": "fact_parquet_single",
+      "cache": "warm-file",
+      "operation": "Read all rows and columns of a frozen Parquet file; preserve stored row order.",
+      "output": "all 10 fact columns, input order",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "parquet-read-cold",
+      "tier": "primitive",
+      "task": "read_parquet",
+      "input": "fact_parquet_single",
+      "cache": "cold-file",
+      "operation": "Same logical operation as parquet-read-warm, target file pages verified cold immediately before timing.",
+      "output": "all 10 fact columns, input order",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "filter-project",
+      "tier": "operator",
+      "task": "filter_project",
+      "input": "resident_fact",
+      "cache": "resident-input",
+      "operation": "Keep day<37; project order_id, customer_id, price_cents; preserve input order.",
+      "output": "order_id:int64, customer_id:int64, price_cents:int64",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "filter-topn",
+      "tier": "operator",
+      "task": "filter_topn",
+      "input": "resident_fact",
+      "cache": "resident-input",
+      "operation": "Keep status=paid; compute gross_cents=quantity*price_cents in int64; order by gross_cents DESC, order_id ASC; take first 1000.",
+      "output": "order_id:int64, gross_cents:int64; ordered",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "group-low",
+      "tier": "operator",
+      "task": "group_aggregate",
+      "input": "resident_fact",
+      "cache": "resident-input",
+      "operation": "Filter status=paid; group by channel (4 groups); sum quantity*price_cents and count rows.",
+      "output": "channel:string, gross_cents:int64, n:int64; unordered",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "group-high",
+      "tier": "operator",
+      "task": "group_aggregate",
+      "input": "resident_fact",
+      "cache": "resident-input",
+      "operation": "Filter status=paid; group by customer_id (up to 255k groups); sum quantity*price_cents and count rows.",
+      "output": "customer_id:int64, gross_cents:int64, n:int64; unordered",
+      "qualification": true,
+      "anchor": true
+    },
+    {
+      "id": "join-dimension",
+      "tier": "operator",
+      "task": "join",
+      "input": "resident_fact_and_dimension",
+      "cache": "resident-input",
+      "operation": "Inner many-to-one join on customer_id (unique non-null dimension keys); project order_id, customer_id, region, price_cents. Drop unmatched fact rows, no null keys.",
+      "output": "order_id:int64, customer_id:int64, region:string, price_cents:int64; unordered",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "distinct-pairs",
+      "tier": "operator",
+      "task": "distinct",
+      "input": "resident_fact",
+      "cache": "resident-input",
+      "operation": "Distinct customer_id, product_id pairs; no first/last row or ordered semantics.",
+      "output": "customer_id:int64, product_id:int64; unordered",
+      "qualification": false,
+      "anchor": false
+    },
+    {
+      "id": "sales-report-warm",
+      "tier": "workflow",
+      "task": "sales_report",
+      "input": "fact_parquet_shards_and_dimension_csv",
+      "cache": "warm-file",
+      "operation": "Read 10 immutable Parquet fact shards and customer CSV; filter paid orders on day>=90 AND day<180; inner join customer dimension; compute gross_cents=quantity*price_cents; group day,region,channel with sum gross_cents, count rows, sum quantity; order day ASC, gross_cents DESC, region ASC, channel ASC. Use native idiomatic high-level execution, allow projection/predicate pushdown and fusion.",
+      "output": "day:int32, region:string, channel:string, gross_cents:int64, n:int64, units:int64; ordered",
+      "qualification": true,
+      "anchor": true
+    },
+    {
+      "id": "sales-report-cold",
+      "tier": "workflow",
+      "task": "sales_report",
+      "input": "fact_parquet_shards_and_dimension_csv",
+      "cache": "cold-file",
+      "operation": "Same logical operation as sales-report-warm, all target files verified cold.",
+      "output": "day:int32, region:string, channel:string, gross_cents:int64, n:int64, units:int64; ordered",
+      "qualification": false,
+      "anchor": false
+    }
+  ],
+  "extensions_not_in_first_pilot": [
+    {
+      "id": "reduce-scalar",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Sum a resident int64 column; scalar result, no Arrow conversion. 100K/5M/50M where feasible."
+    },
+    {
+      "id": "group-strings-nulls-skew",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Multi-key aggregation, skewed customer frequencies, missing values; explicitly define null group and count semantics."
+    },
+    {
+      "id": "left-join-missing",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Left join dimension, preserve missing values as null; separate many-to-many bounded fanout and null-key cases."
+    },
+    {
+      "id": "string-cleaning",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Trim ASCII whitespace, uppercase ASCII, literal substring filter, extract fixed prefix; avoid incompatible regex dialects."
+    },
+    {
+      "id": "window",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Within-customer cumulative sum and lag in unique time/id order; availability-gated."
+    },
+    {
+      "id": "wide-projected-parquet",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Read only 3 of 40 columns; filter on a clustered key enabling row-group pruning. Separate unsorted variant."
+    },
+    {
+      "id": "write-parquet",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Write equivalent Parquet with declared codec and row-group policy; separate buffered close and durable fsync contracts; decode output independently and track size."
+    },
+    {
+      "id": "nyc-taxi",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Fixed NYC TLC monthly yellow taxi Parquet and zone dimension; filter valid trips, route grouping, revenue and counts. No downloads in timed region."
+    },
+    {
+      "id": "map-reduce-partitions",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Explicit fixed shard-wise partial aggregates then merge; compare with optimized single-workflow version as different strategies."
+    },
+    {
+      "id": "pandas-index",
+      "projects": [
+        "pandas"
+      ],
+      "task": "Index creation/label selection and reindex alignment; no relational substitute in other packages."
+    },
+    {
+      "id": "pandas-reshape",
+      "projects": [
+        "pandas"
+      ],
+      "task": "MultiIndex stack/unstack and alignment; semantics and API cohorts separate."
+    },
+    {
+      "id": "polars-expressions",
+      "projects": [
+        "polars"
+      ],
+      "task": "List/struct explode and expression-based nested transforms; version eligibility required."
+    },
+    {
+      "id": "duckdb-persistent",
+      "projects": [
+        "duckdb"
+      ],
+      "task": "Build database on local SSD outside timer; new connection for read queries; write transaction/durability separate."
+    },
+    {
+      "id": "larger-than-memory",
+      "projects": [
+        "polars",
+        "duckdb"
+      ],
+      "task": "Read/filter/group/join above fixed memory cap, track spill and completion. Pandas standard eager failure reported separately; user-written chunking only as separate strategy."
+    },
+    {
+      "id": "remote-parquet",
+      "projects": [
+        "pandas",
+        "polars",
+        "duckdb"
+      ],
+      "task": "Separate controlled HTTP/object-storage transport cohort with version-gated native client, fixed server, latency, throughput, cache, requests and bytes."
+    }
+  ],
+  "execution": {
+    "backend": "implemented, not runtime-qualified: rootless OCI container per worker, network disabled, readonly dataset mounts and isolated scratch; timing explicitly blocked until matching validation reports and approval",
+    "cpu_binding": "process-affinity",
+    "threads_primary": 1,
+    "threads_secondary": 4,
+    "memory_cap_bytes_proposed": 12884901888,
+    "swap_cap_bytes_proposed": 0,
+    "per_worker_timeout_seconds": 120,
+    "warm_file_min_resident_fraction": 0.99,
+    "cold_file_max_resident_fraction": 0.01,
+    "cache_failure_status": "cache_state_unverified",
+    "wall_timer": "perf_counter_ns in worker, input prep excluded for resident tasks; full scan/query/output included for I/O/workflow tasks",
+    "readiness": "User-approved idle session, fixed physical-core affinity and governor, no concurrent benchmarks; monitor sibling load, thermal state, memory pressure and disk activity. No global page cache or service changes.",
+    "preconditioning": "Untimed tiny and full correctness checks on every selected release before timing; warm input verification per file observation."
+  },
+  "stages": [
+    {
+      "id": "monthly",
+      "purpose": "Balanced monthly sentinel panel; not causal attribution or the full 12-case basket.",
+      "release_selection": "pilot",
+      "case_selection": "qualification",
+      "rows": 1000000,
+      "threads": 1,
+      "blocks": 6,
+      "duplicate_latest_anchor": true
+    }
+  ],
+  "metrics": {
+    "required": [
+      "wall_ns",
+      "cpu_user_ns",
+      "cpu_system_ns",
+      "input_rows",
+      "output_rows",
+      "input_dataset_sha256",
+      "canonical_output_sha256",
+      "correctness_status",
+      "exit_status",
+      "worker_total_ns",
+      "cache_state_before",
+      "resource_scope",
+      "host_before",
+      "host_after"
+    ],
+    "collect_when_supported": [
+      "process_peak_rss_bytes_lifetime",
+      "rss_baseline_bytes",
+      "phase_rss_peak_sampled_bytes",
+      "cgroup_memory_peak_bytes",
+      "cgroup_anon_bytes",
+      "cgroup_file_bytes",
+      "cgroup_oom_events",
+      "cgroup_cpu_usec",
+      "cgroup_throttled_usec",
+      "cgroup_io_read_bytes",
+      "cgroup_io_write_bytes",
+      "minor_faults",
+      "major_faults",
+      "voluntary_context_switches",
+      "involuntary_context_switches",
+      "cycles",
+      "instructions",
+      "task_clock_ns",
+      "branch_misses",
+      "cache_misses",
+      "perf_time_enabled_ns",
+      "perf_time_running_ns",
+      "spill_bytes",
+      "output_file_bytes",
+      "temperature_c",
+      "cpu_frequency_khz",
+      "pressure_cpu",
+      "pressure_memory",
+      "pressure_io"
+    ],
+    "derived": [
+      "cpu_core_equivalents",
+      "cpu_utilization_fraction_of_assigned_cores",
+      "rows_per_second",
+      "logical_input_bytes_per_second",
+      "instructions_per_input_row",
+      "instructions_per_cycle",
+      "paired_log_speed_ratio"
+    ]
+  },
+  "analysis": {
+    "primary": "Within project, task, data size, thread count, cache state and output contract; ten independent blocks in initial pilot; pair log runtimes by block, report median and paired effect/interval with raw variation.",
+    "replication_followup": "Use qualification dispersion only to size a separate confirmation, minimum 10 blocks, max 30 before declaring precision-limited; target log(1.03) half-width at 95% for speed ratio. No min-of or significance stopping.",
+    "missing": [
+      "not_yet_supported",
+      "removed",
+      "environment_unavailable",
+      "build_failure",
+      "adapter_unverified",
+      "cache_state_unverified",
+      "timeout",
+      "oom",
+      "incorrect_output",
+      "infrastructure_failure",
+      "valid"
+    ]
+  },
+  "source_monthly_panel_sha256": "a62a347c6de64086ae14c16769d0ccffd38359572498a425b612518864a9d2e1",
+  "release_grid_sha256": "6948f202f499d4d45ce69f319b069a74da32f519b104826f5b71c73c545cfabb",
+  "wheel_lock_sha256": "3d89f63504551914b1f9855da863a888a0bc512a77417ff9a927cb6e96be69c4"
+}

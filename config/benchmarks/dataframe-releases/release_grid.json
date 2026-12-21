@@ -1,0 +1,1020 @@
+{
+  "schema_version": 1,
+  "kind": "dataframe_release_grid",
+  "python_target": "CPython 3.11, Linux glibc x86-64",
+  "rule": "Highest numeric final/post version with a surviving non-yanked file uploaded before exclusive UTC cutoff; exclude DuckDB 0.0.0 placeholder. No fallback on wheel/build failures. Yank status at retrieval, not historical status.",
+  "status": "metadata_only_not_installed_or_tested",
+  "cutoffs": [
+    "2023-01-01",
+    "2024-01-01",
+    "2025-01-01",
+    "2026-01-01",
+    "2026-12-01"
+  ],
+  "pilot_cutoffs": [
+    "2023-01-01",
+    "2025-01-01",
+    "2026-12-01"
+  ],
+  "releases": [
+    {
+      "package": "pandas",
+      "version": "1.5.2",
+      "cutoff_exclusive_utc": "2023-01-01",
+      "pilot": true,
+      "first_upload_utc": "2022-11-23T05:49:21.021142Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "python-dateutil (>=2.8.1)",
+        "pytz (>=2020.1)",
+        "numpy (>=1.20.3) ; python_version < \"3.10\"",
+        "numpy (>=1.21.0) ; python_version >= \"3.10\"",
+        "numpy (>=1.23.2) ; python_version >= \"3.11\"",
+        "hypothesis (>=5.5.3) ; extra == 'test'",
+        "pytest (>=6.0) ; extra == 'test'",
+        "pytest-xdist (>=1.31) ; extra == 'test'"
+      ],
+      "wheel_candidates": [
+        {
+          "package": "pandas",
+          "version": "1.5.2",
+          "filename": "pandas-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/b6/ba/a5ed09e4044c683fab1dec7a18fb139db0afde61def7a4d8fa2848a2d9c8/pandas-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "f6257b314fc14958f8122779e5a1557517b0f8e500cfb2bd53fa1f75a8ad0af2",
+          "size_bytes": 12013615,
+          "upload_utc": "2022-11-23T05:50:47.987286Z",
+          "requires_python": ">=3.8"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pandas-dev/pandas",
+          "tag": "v1.5.2",
+          "tag_object": "b41337aa0aa83538b9fe8638999e29d97a71794f",
+          "commit_candidate": "8dab54d6573f7186ff0c3b6364d5e4dd635ff3e7",
+          "peeled": true
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "polars",
+      "version": "0.15.9",
+      "cutoff_exclusive_utc": "2023-01-01",
+      "pilot": true,
+      "first_upload_utc": "2022-12-30T18:51:37.292393Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.7",
+      "requires_dist": [
+        "typing_extensions >= 4.0.0; python_version < '3.10'",
+        "polars[pyarrow,pandas,numpy,fsspec,connectorx,xlsx2csv,deltalake,timezone,matplotlib]; extra == 'all'",
+        "connectorx; extra == 'connectorx'",
+        "deltalake; extra == 'deltalake'",
+        "xlsx2csv >= 0.8.0; extra == 'xlsx2csv'",
+        "pyarrow>=4.0.0; extra == 'pandas'",
+        "pandas; extra == 'pandas'",
+        "pyarrow>=4.0.0; extra == 'pyarrow'",
+        "backports.zoneinfo; (python_version < '3.9') and extra == 'timezone'",
+        "tzdata; (platform_system == 'Windows') and extra == 'timezone'",
+        "fsspec; extra == 'fsspec'",
+        "matplotlib; extra == 'matplotlib'",
+        "numpy >= 1.16.0; extra == 'numpy'"
+      ],
+      "wheel_candidates": [
+        {
+          "package": "polars",
+          "version": "0.15.9",
+          "filename": "polars-0.15.9-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3e/46/8e49f4003ff28e3c61a027392188f67ff7af38b142c8cee50ffdd97a4ac4/polars-0.15.9-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "59e941f15c45e10d1422b8efe6c41eeb6eb9da13b8e4bad35dd6c1b058deb0f8",
+          "size_bytes": 14631743,
+          "upload_utc": "2022-12-30T18:51:37.292393Z",
+          "requires_python": ">=3.7"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pola-rs/polars",
+          "tag": "py-0.15.9",
+          "tag_object": "5895424bee7cfa184052d02c185622b187ba280d",
+          "commit_candidate": "5895424bee7cfa184052d02c185622b187ba280d",
+          "peeled": false
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "duckdb",
+      "version": "0.6.1",
+      "cutoff_exclusive_utc": "2023-01-01",
+      "pilot": true,
+      "first_upload_utc": "2022-12-06T13:10:02.101665Z",
+      "status": "metadata_candidate",
+      "requires_python": "",
+      "requires_dist": [
+        "numpy (>=1.14)"
+      ],
+      "wheel_candidates": [
+        {
+          "package": "duckdb",
+          "version": "0.6.1",
+          "filename": "duckdb-0.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/09/4d/5baca267898d4d290a9dabe3d6d023cba38fb1774234f7fa4cc069a02638/duckdb-0.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "fec2c2466654ce786843bda2bfba71e0e4719106b41d36b17ceb1901e130aa71",
+          "size_bytes": 14404952,
+          "upload_utc": "2022-12-06T20:01:27.393768Z",
+          "requires_python": null
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v0.6.1",
+          "tag_object": "919cad22e8090087ae33625661f26a5fc78d188b",
+          "commit_candidate": "919cad22e8090087ae33625661f26a5fc78d188b",
+          "peeled": false
+        }
+      ],
+      "engine_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v0.6.1",
+          "tag_object": "919cad22e8090087ae33625661f26a5fc78d188b",
+          "commit_candidate": "919cad22e8090087ae33625661f26a5fc78d188b",
+          "peeled": false
+        }
+      ]
+    },
+    {
+      "package": "pandas",
+      "version": "2.1.4",
+      "cutoff_exclusive_utc": "2024-01-01",
+      "pilot": false,
+      "first_upload_utc": "2023-12-08T15:37:00.781879Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "numpy<2,>=1.22.4; python_version < \"3.11\"",
+        "numpy<2,>=1.23.2; python_version == \"3.11\"",
+        "numpy<2,>=1.26.0; python_version >= \"3.12\"",
+        "python-dateutil>=2.8.2",
+        "pytz>=2020.1",
+        "tzdata>=2022.1",
+        "hypothesis>=6.46.1; extra == \"test\"",
+        "pytest>=7.3.2; extra == \"test\"",
+        "pytest-xdist>=2.2.0; extra == \"test\"",
+        "bottleneck>=1.3.4; extra == \"performance\"",
+        "numba>=0.55.2; extra == \"performance\"",
+        "numexpr>=2.8.0; extra == \"performance\"",
+        "scipy>=1.8.1; extra == \"computation\"",
+        "xarray>=2022.03.0; extra == \"computation\"",
+        "fsspec>=2022.05.0; extra == \"fss\"",
+        "s3fs>=2022.05.0; extra == \"aws\"",
+        "gcsfs>=2022.05.0; extra == \"gcp\"",
+        "pandas-gbq>=0.17.5; extra == \"gcp\"",
+        "odfpy>=1.4.1; extra == \"excel\"",
+        "openpyxl>=3.0.10; extra == \"excel\"",
+        "pyxlsb>=1.0.9; extra == \"excel\"",
+        "xlrd>=2.0.1; extra == \"excel\"",
+        "xlsxwriter>=3.0.3; extra == \"excel\"",
+        "pyarrow>=7.0.0; extra == \"parquet\"",
+        "pyarrow>=7.0.0; extra == \"feather\"",
+        "tables>=3.7.0; extra == \"hdf5\"",
+        "pyreadstat>=1.1.5; extra == \"spss\"",
+        "SQLAlchemy>=1.4.36; extra == \"postgresql\"",
+        "psycopg2>=2.9.3; extra == \"postgresql\"",
+        "SQLAlchemy>=1.4.36; extra == \"mysql\"",
+        "pymysql>=1.0.2; extra == \"mysql\"",
+        "SQLAlchemy>=1.4.36; extra == \"sql-other\"",
+        "beautifulsoup4>=4.11.1; extra == \"html\"",
+        "html5lib>=1.1; extra == \"html\"",
+        "lxml>=4.8.0; extra == \"html\"",
+        "lxml>=4.8.0; extra == \"xml\"",
+        "matplotlib>=3.6.1; extra == \"plot\"",
+        "jinja2>=3.1.2; extra == \"output-formatting\"",
+        "tabulate>=0.8.10; extra == \"output-formatting\"",
+        "PyQt5>=5.15.6; extra == \"clipboard\"",
+        "qtpy>=2.2.0; extra == \"clipboard\"",
+        "zstandard>=0.17.0; extra == \"compression\"",
+        "dataframe-api-compat>=0.1.7; extra == \"consortium-standard\"",
+        "beautifulsoup4>=4.11.1; extra == \"all\"",
+        "bottleneck>=1.3.4; extra == \"all\"",
+        "dataframe-api-compat>=0.1.7; extra == \"all\"",
+        "fastparquet>=0.8.1; extra == \"all\"",
+        "fsspec>=2022.05.0; extra == \"all\"",
+        "gcsfs>=2022.05.0; extra == \"all\"",
+        "html5lib>=1.1; extra == \"all\"",
+        "hypothesis>=6.46.1; extra == \"all\"",
+        "jinja2>=3.1.2; extra == \"all\"",
+        "lxml>=4.8.0; extra == \"all\"",
+        "matplotlib>=3.6.1; extra == \"all\"",
+        "numba>=0.55.2; extra == \"all\"",
+        "numexpr>=2.8.0; extra == \"all\"",
+        "odfpy>=1.4.1; extra == \"all\"",
+        "openpyxl>=3.0.10; extra == \"all\"",
+        "pandas-gbq>=0.17.5; extra == \"all\"",
+        "psycopg2>=2.9.3; extra == \"all\"",
+        "pyarrow>=7.0.0; extra == \"all\"",
+        "pymysql>=1.0.2; extra == \"all\"",
+        "PyQt5>=5.15.6; extra == \"all\"",
+        "pyreadstat>=1.1.5; extra == \"all\"",
+        "pytest>=7.3.2; extra == \"all\"",
+        "pytest-xdist>=2.2.0; extra == \"all\"",
+        "pyxlsb>=1.0.9; extra == \"all\"",
+        "qtpy>=2.2.0; extra == \"all\"",
+        "scipy>=1.8.1; extra == \"all\"",
+        "s3fs>=2022.05.0; extra == \"all\"",
+        "SQLAlchemy>=1.4.36; extra == \"all\"",
+        "tables>=3.7.0; extra == \"all\"",
+        "tabulate>=0.8.10; extra == \"all\"",
+        "xarray>=2022.03.0; extra == \"all\"",
+        "xlrd>=2.0.1; extra == \"all\"",
+        "xlsxwriter>=3.0.3; extra == \"all\"",
+        "zstandard>=0.17.0; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "pandas",
+          "version": "2.1.4",
+          "filename": "pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/f8/8c/9ad173c5cd2c7178c84075c02ec37b5d1d53fb1d015f51ea3e623ea9c31c/pandas-2.1.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "d797591b6846b9db79e65dc2d0d48e61f7db8d10b2a9480b4e3faaddc421a171",
+          "size_bytes": 12234407,
+          "upload_utc": "2023-12-08T15:37:37.818697Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pandas-dev/pandas",
+          "tag": "v2.1.4",
+          "tag_object": "323d9511f81c2dadf04c2fffa4fb6afe8386dd6b",
+          "commit_candidate": "a671b5a8bf5dd13fb19f0e88edc679bc9e15c673",
+          "peeled": true
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "polars",
+      "version": "0.20.2",
+      "cutoff_exclusive_utc": "2024-01-01",
+      "pilot": false,
+      "first_upload_utc": "2023-12-20T19:16:27.121943Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "adbc_driver_sqlite ; extra == 'adbc'",
+        "cloudpickle ; extra == 'cloudpickle'",
+        "connectorx >=0.3.2 ; extra == 'connectorx'",
+        "deltalake >=0.14.0 ; extra == 'deltalake'",
+        "fsspec ; extra == 'fsspec'",
+        "gevent ; extra == 'gevent'",
+        "matplotlib ; extra == 'matplotlib'",
+        "numpy >=1.16.0 ; extra == 'numpy'",
+        "openpyxl >=3.0.0 ; extra == 'openpyxl'",
+        "pyarrow >=7.0.0 ; extra == 'pandas'",
+        "pandas ; extra == 'pandas'",
+        "pyarrow >=7.0.0 ; extra == 'pyarrow'",
+        "pydantic ; extra == 'pydantic'",
+        "pyiceberg >=0.5.0 ; extra == 'pyiceberg'",
+        "pyxlsb >=1.0 ; extra == 'pyxlsb'",
+        "sqlalchemy ; extra == 'sqlalchemy'",
+        "pandas ; extra == 'sqlalchemy'",
+        "backports.zoneinfo ; python_version < '3.9' and extra == 'timezone'",
+        "tzdata ; platform_system == 'Windows' and extra == 'timezone'",
+        "xlsx2csv >=0.8.0 ; extra == 'xlsx2csv'",
+        "xlsxwriter ; extra == 'xlsxwriter'",
+        "polars[pyarrow,pandas,numpy,fsspec,connectorx,xlsx2csv,deltalake,timezone,matplotlib,pydantic,pyiceberg,sqlalchemy,xlsxwriter,adbc,cloudpickle,gevent] ; extra == 'all'"
+      ],
+      "wheel_candidates": [
+        {
+          "package": "polars",
+          "version": "0.20.2",
+          "filename": "polars-0.20.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/fb/3e/6045fbc97cc907e6b6ea34c6cc340831a48f4ef86693610c1824feeedd25/polars-0.20.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "38d304d532d7bf7f5fb8b878924bf1580ea83aa2f81c7dcd65f8c722fc29e6f9",
+          "size_bytes": 28364381,
+          "upload_utc": "2023-12-20T19:16:40.946569Z",
+          "requires_python": ">=3.8"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pola-rs/polars",
+          "tag": "py-0.20.2",
+          "tag_object": "40d3e0818408d836abf6c31146a3f69fd628f0fb",
+          "commit_candidate": "40d3e0818408d836abf6c31146a3f69fd628f0fb",
+          "peeled": false
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "duckdb",
+      "version": "0.9.2",
+      "cutoff_exclusive_utc": "2024-01-01",
+      "pilot": false,
+      "first_upload_utc": "2023-11-14T09:30:33.885184Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.7.0",
+      "requires_dist": [],
+      "wheel_candidates": [
+        {
+          "package": "duckdb",
+          "version": "0.9.2",
+          "filename": "duckdb-0.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/f9/71/cc6be43546540a7b480734be2e1822f31d51d7d3112ead13ffe0f8cf364d/duckdb-0.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "796a995299878913e765b28cc2b14c8e44fae2f54ab41a9ee668c18449f5f833",
+          "size_bytes": 16537916,
+          "upload_utc": "2023-11-14T10:15:11.428597Z",
+          "requires_python": ">=3.7.0"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v0.9.2",
+          "tag_object": "3c695d7ba94d95d9facee48d395f46ed0bd72b46",
+          "commit_candidate": "3c695d7ba94d95d9facee48d395f46ed0bd72b46",
+          "peeled": false
+        }
+      ],
+      "engine_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v0.9.2",
+          "tag_object": "3c695d7ba94d95d9facee48d395f46ed0bd72b46",
+          "commit_candidate": "3c695d7ba94d95d9facee48d395f46ed0bd72b46",
+          "peeled": false
+        }
+      ]
+    },
+    {
+      "package": "pandas",
+      "version": "2.2.3",
+      "cutoff_exclusive_utc": "2025-01-01",
+      "pilot": true,
+      "first_upload_utc": "2024-09-20T13:08:42.347501Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "numpy>=1.22.4; python_version < \"3.11\"",
+        "numpy>=1.23.2; python_version == \"3.11\"",
+        "numpy>=1.26.0; python_version >= \"3.12\"",
+        "python-dateutil>=2.8.2",
+        "pytz>=2020.1",
+        "tzdata>=2022.7",
+        "hypothesis>=6.46.1; extra == \"test\"",
+        "pytest>=7.3.2; extra == \"test\"",
+        "pytest-xdist>=2.2.0; extra == \"test\"",
+        "pyarrow>=10.0.1; extra == \"pyarrow\"",
+        "bottleneck>=1.3.6; extra == \"performance\"",
+        "numba>=0.56.4; extra == \"performance\"",
+        "numexpr>=2.8.4; extra == \"performance\"",
+        "scipy>=1.10.0; extra == \"computation\"",
+        "xarray>=2022.12.0; extra == \"computation\"",
+        "fsspec>=2022.11.0; extra == \"fss\"",
+        "s3fs>=2022.11.0; extra == \"aws\"",
+        "gcsfs>=2022.11.0; extra == \"gcp\"",
+        "pandas-gbq>=0.19.0; extra == \"gcp\"",
+        "odfpy>=1.4.1; extra == \"excel\"",
+        "openpyxl>=3.1.0; extra == \"excel\"",
+        "python-calamine>=0.1.7; extra == \"excel\"",
+        "pyxlsb>=1.0.10; extra == \"excel\"",
+        "xlrd>=2.0.1; extra == \"excel\"",
+        "xlsxwriter>=3.0.5; extra == \"excel\"",
+        "pyarrow>=10.0.1; extra == \"parquet\"",
+        "pyarrow>=10.0.1; extra == \"feather\"",
+        "tables>=3.8.0; extra == \"hdf5\"",
+        "pyreadstat>=1.2.0; extra == \"spss\"",
+        "SQLAlchemy>=2.0.0; extra == \"postgresql\"",
+        "psycopg2>=2.9.6; extra == \"postgresql\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"postgresql\"",
+        "SQLAlchemy>=2.0.0; extra == \"mysql\"",
+        "pymysql>=1.0.2; extra == \"mysql\"",
+        "SQLAlchemy>=2.0.0; extra == \"sql-other\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"sql-other\"",
+        "adbc-driver-sqlite>=0.8.0; extra == \"sql-other\"",
+        "beautifulsoup4>=4.11.2; extra == \"html\"",
+        "html5lib>=1.1; extra == \"html\"",
+        "lxml>=4.9.2; extra == \"html\"",
+        "lxml>=4.9.2; extra == \"xml\"",
+        "matplotlib>=3.6.3; extra == \"plot\"",
+        "jinja2>=3.1.2; extra == \"output-formatting\"",
+        "tabulate>=0.9.0; extra == \"output-formatting\"",
+        "PyQt5>=5.15.9; extra == \"clipboard\"",
+        "qtpy>=2.3.0; extra == \"clipboard\"",
+        "zstandard>=0.19.0; extra == \"compression\"",
+        "dataframe-api-compat>=0.1.7; extra == \"consortium-standard\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"all\"",
+        "adbc-driver-sqlite>=0.8.0; extra == \"all\"",
+        "beautifulsoup4>=4.11.2; extra == \"all\"",
+        "bottleneck>=1.3.6; extra == \"all\"",
+        "dataframe-api-compat>=0.1.7; extra == \"all\"",
+        "fastparquet>=2022.12.0; extra == \"all\"",
+        "fsspec>=2022.11.0; extra == \"all\"",
+        "gcsfs>=2022.11.0; extra == \"all\"",
+        "html5lib>=1.1; extra == \"all\"",
+        "hypothesis>=6.46.1; extra == \"all\"",
+        "jinja2>=3.1.2; extra == \"all\"",
+        "lxml>=4.9.2; extra == \"all\"",
+        "matplotlib>=3.6.3; extra == \"all\"",
+        "numba>=0.56.4; extra == \"all\"",
+        "numexpr>=2.8.4; extra == \"all\"",
+        "odfpy>=1.4.1; extra == \"all\"",
+        "openpyxl>=3.1.0; extra == \"all\"",
+        "pandas-gbq>=0.19.0; extra == \"all\"",
+        "psycopg2>=2.9.6; extra == \"all\"",
+        "pyarrow>=10.0.1; extra == \"all\"",
+        "pymysql>=1.0.2; extra == \"all\"",
+        "PyQt5>=5.15.9; extra == \"all\"",
+        "pyreadstat>=1.2.0; extra == \"all\"",
+        "pytest>=7.3.2; extra == \"all\"",
+        "pytest-xdist>=2.2.0; extra == \"all\"",
+        "python-calamine>=0.1.7; extra == \"all\"",
+        "pyxlsb>=1.0.10; extra == \"all\"",
+        "qtpy>=2.3.0; extra == \"all\"",
+        "scipy>=1.10.0; extra == \"all\"",
+        "s3fs>=2022.11.0; extra == \"all\"",
+        "SQLAlchemy>=2.0.0; extra == \"all\"",
+        "tables>=3.8.0; extra == \"all\"",
+        "tabulate>=0.9.0; extra == \"all\"",
+        "xarray>=2022.12.0; extra == \"all\"",
+        "xlrd>=2.0.1; extra == \"all\"",
+        "xlsxwriter>=3.0.5; extra == \"all\"",
+        "zstandard>=0.19.0; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "pandas",
+          "version": "2.2.3",
+          "filename": "pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/cd/5f/4dba1d39bb9c38d574a9a22548c540177f78ea47b32f99c0ff2ec499fac5/pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "c124333816c3a9b03fbeef3a9f230ba9a737e9e5bb4060aa2107a86cc0a497fc",
+          "size_bytes": 13058505,
+          "upload_utc": "2024-09-20T13:09:01.501085Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pandas-dev/pandas",
+          "tag": "v2.2.3",
+          "tag_object": "2b3650016ab05591195d8561331b8f7a29fba983",
+          "commit_candidate": "0691c5cf90477d3503834d983f69350f250a6ff7",
+          "peeled": true
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "polars",
+      "version": "1.18.0",
+      "cutoff_exclusive_utc": "2025-01-01",
+      "pilot": true,
+      "first_upload_utc": "2024-12-24T08:48:42.861064Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "numpy>=1.16.0; extra == \"numpy\"",
+        "pandas; extra == \"pandas\"",
+        "polars[pyarrow]; extra == \"pandas\"",
+        "pyarrow>=7.0.0; extra == \"pyarrow\"",
+        "pydantic; extra == \"pydantic\"",
+        "fastexcel>=0.9; extra == \"calamine\"",
+        "openpyxl>=3.0.0; extra == \"openpyxl\"",
+        "xlsx2csv>=0.8.0; extra == \"xlsx2csv\"",
+        "xlsxwriter; extra == \"xlsxwriter\"",
+        "polars[calamine,openpyxl,xlsx2csv,xlsxwriter]; extra == \"excel\"",
+        "adbc-driver-manager[dbapi]; extra == \"adbc\"",
+        "adbc-driver-sqlite[dbapi]; extra == \"adbc\"",
+        "connectorx>=0.3.2; extra == \"connectorx\"",
+        "sqlalchemy; extra == \"sqlalchemy\"",
+        "polars[pandas]; extra == \"sqlalchemy\"",
+        "polars[adbc,connectorx,sqlalchemy]; extra == \"database\"",
+        "nest-asyncio; extra == \"database\"",
+        "fsspec; extra == \"fsspec\"",
+        "deltalake>=0.19.0; extra == \"deltalake\"",
+        "pyiceberg>=0.5.0; extra == \"iceberg\"",
+        "gevent; extra == \"async\"",
+        "cloudpickle; extra == \"cloudpickle\"",
+        "matplotlib; extra == \"graph\"",
+        "altair>=5.4.0; extra == \"plot\"",
+        "great-tables>=0.8.0; extra == \"style\"",
+        "tzdata; platform_system == \"Windows\" and extra == \"timezone\"",
+        "cudf-polars-cu12; extra == \"gpu\"",
+        "polars[async,cloudpickle,database,deltalake,excel,fsspec,graph,iceberg,numpy,pandas,plot,pyarrow,pydantic,style,timezone]; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "polars",
+          "version": "1.18.0",
+          "filename": "polars-1.18.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/f4/cd/cd49096ead3dd208495945021d3042dad01d0dd63702b6f4f4f7e3a3983b/polars-1.18.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "a333ff578373e29e0cacc79c35afe42c0620813c9b0c832009ab8b330e421093",
+          "size_bytes": 32287987,
+          "upload_utc": "2024-12-24T08:48:56.634548Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pola-rs/polars",
+          "tag": "py-1.18.0",
+          "tag_object": "93ceaccdac6f05c9b07a5117f3a4a90c238dbd29",
+          "commit_candidate": "93ceaccdac6f05c9b07a5117f3a4a90c238dbd29",
+          "peeled": false
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "duckdb",
+      "version": "1.1.3",
+      "cutoff_exclusive_utc": "2025-01-01",
+      "pilot": true,
+      "first_upload_utc": "2024-11-04T14:01:05.885672Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.7.0",
+      "requires_dist": [],
+      "wheel_candidates": [
+        {
+          "package": "duckdb",
+          "version": "1.1.3",
+          "filename": "duckdb-1.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/bf/56/f627b6fcd4aa34015a15449d852ccb78d7cc6eda654aa20c1d378e99fa76/duckdb-1.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "9d0767ada9f06faa5afcf63eb7ba1befaccfbcfdac5ff86f0168c673dd1f47aa",
+          "size_bytes": 20149376,
+          "upload_utc": "2024-11-04T14:01:39.917525Z",
+          "requires_python": ">=3.7.0"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v1.1.3",
+          "tag_object": "19864453f7d0ed095256d848b46e7b8630989bac",
+          "commit_candidate": "19864453f7d0ed095256d848b46e7b8630989bac",
+          "peeled": false
+        }
+      ],
+      "engine_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v1.1.3",
+          "tag_object": "19864453f7d0ed095256d848b46e7b8630989bac",
+          "commit_candidate": "19864453f7d0ed095256d848b46e7b8630989bac",
+          "peeled": false
+        }
+      ]
+    },
+    {
+      "package": "pandas",
+      "version": "2.3.3",
+      "cutoff_exclusive_utc": "2026-01-01",
+      "pilot": false,
+      "first_upload_utc": "2025-09-29T23:16:53.287821Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "numpy>=1.22.4; python_version < \"3.11\"",
+        "numpy>=1.23.2; python_version == \"3.11\"",
+        "numpy>=1.26.0; python_version >= \"3.12\"",
+        "python-dateutil>=2.8.2",
+        "pytz>=2020.1",
+        "tzdata>=2022.7",
+        "hypothesis>=6.46.1; extra == \"test\"",
+        "pytest>=7.3.2; extra == \"test\"",
+        "pytest-xdist>=2.2.0; extra == \"test\"",
+        "pyarrow>=10.0.1; extra == \"pyarrow\"",
+        "bottleneck>=1.3.6; extra == \"performance\"",
+        "numba>=0.56.4; extra == \"performance\"",
+        "numexpr>=2.8.4; extra == \"performance\"",
+        "scipy>=1.10.0; extra == \"computation\"",
+        "xarray>=2022.12.0; extra == \"computation\"",
+        "fsspec>=2022.11.0; extra == \"fss\"",
+        "s3fs>=2022.11.0; extra == \"aws\"",
+        "gcsfs>=2022.11.0; extra == \"gcp\"",
+        "pandas-gbq>=0.19.0; extra == \"gcp\"",
+        "odfpy>=1.4.1; extra == \"excel\"",
+        "openpyxl>=3.1.0; extra == \"excel\"",
+        "python-calamine>=0.1.7; extra == \"excel\"",
+        "pyxlsb>=1.0.10; extra == \"excel\"",
+        "xlrd>=2.0.1; extra == \"excel\"",
+        "xlsxwriter>=3.0.5; extra == \"excel\"",
+        "pyarrow>=10.0.1; extra == \"parquet\"",
+        "pyarrow>=10.0.1; extra == \"feather\"",
+        "tables>=3.8.0; extra == \"hdf5\"",
+        "pyreadstat>=1.2.0; extra == \"spss\"",
+        "SQLAlchemy>=2.0.0; extra == \"postgresql\"",
+        "psycopg2>=2.9.6; extra == \"postgresql\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"postgresql\"",
+        "SQLAlchemy>=2.0.0; extra == \"mysql\"",
+        "pymysql>=1.0.2; extra == \"mysql\"",
+        "SQLAlchemy>=2.0.0; extra == \"sql-other\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"sql-other\"",
+        "adbc-driver-sqlite>=0.8.0; extra == \"sql-other\"",
+        "beautifulsoup4>=4.11.2; extra == \"html\"",
+        "html5lib>=1.1; extra == \"html\"",
+        "lxml>=4.9.2; extra == \"html\"",
+        "lxml>=4.9.2; extra == \"xml\"",
+        "matplotlib>=3.6.3; extra == \"plot\"",
+        "jinja2>=3.1.2; extra == \"output-formatting\"",
+        "tabulate>=0.9.0; extra == \"output-formatting\"",
+        "PyQt5>=5.15.9; extra == \"clipboard\"",
+        "qtpy>=2.3.0; extra == \"clipboard\"",
+        "zstandard>=0.19.0; extra == \"compression\"",
+        "dataframe-api-compat>=0.1.7; extra == \"consortium-standard\"",
+        "adbc-driver-postgresql>=0.8.0; extra == \"all\"",
+        "adbc-driver-sqlite>=0.8.0; extra == \"all\"",
+        "beautifulsoup4>=4.11.2; extra == \"all\"",
+        "bottleneck>=1.3.6; extra == \"all\"",
+        "dataframe-api-compat>=0.1.7; extra == \"all\"",
+        "fastparquet>=2022.12.0; extra == \"all\"",
+        "fsspec>=2022.11.0; extra == \"all\"",
+        "gcsfs>=2022.11.0; extra == \"all\"",
+        "html5lib>=1.1; extra == \"all\"",
+        "hypothesis>=6.46.1; extra == \"all\"",
+        "jinja2>=3.1.2; extra == \"all\"",
+        "lxml>=4.9.2; extra == \"all\"",
+        "matplotlib>=3.6.3; extra == \"all\"",
+        "numba>=0.56.4; extra == \"all\"",
+        "numexpr>=2.8.4; extra == \"all\"",
+        "odfpy>=1.4.1; extra == \"all\"",
+        "openpyxl>=3.1.0; extra == \"all\"",
+        "pandas-gbq>=0.19.0; extra == \"all\"",
+        "psycopg2>=2.9.6; extra == \"all\"",
+        "pyarrow>=10.0.1; extra == \"all\"",
+        "pymysql>=1.0.2; extra == \"all\"",
+        "PyQt5>=5.15.9; extra == \"all\"",
+        "pyreadstat>=1.2.0; extra == \"all\"",
+        "pytest>=7.3.2; extra == \"all\"",
+        "pytest-xdist>=2.2.0; extra == \"all\"",
+        "python-calamine>=0.1.7; extra == \"all\"",
+        "pyxlsb>=1.0.10; extra == \"all\"",
+        "qtpy>=2.3.0; extra == \"all\"",
+        "scipy>=1.10.0; extra == \"all\"",
+        "s3fs>=2022.11.0; extra == \"all\"",
+        "SQLAlchemy>=2.0.0; extra == \"all\"",
+        "tables>=3.8.0; extra == \"all\"",
+        "tabulate>=0.9.0; extra == \"all\"",
+        "xarray>=2022.12.0; extra == \"all\"",
+        "xlrd>=2.0.1; extra == \"all\"",
+        "xlsxwriter>=3.0.5; extra == \"all\"",
+        "zstandard>=0.19.0; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "pandas",
+          "version": "2.3.3",
+          "filename": "pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/bf/c9/63f8d545568d9ab91476b1818b4741f521646cbdd151c6efebf40d6de6f7/pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "b98560e98cb334799c0b07ca7967ac361a47326e9b4e5a7dfb5ab2b1c9d35a1b",
+          "size_bytes": 12789281,
+          "upload_utc": "2025-09-29T23:18:56.834437Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pandas-dev/pandas",
+          "tag": "v2.3.3",
+          "tag_object": "1efe64945e7faf6255e83ea9df50abaec9a5bc69",
+          "commit_candidate": "9c8bc3e55188c8aff37207a74f1dd144980b8874",
+          "peeled": true
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "polars",
+      "version": "1.36.1",
+      "cutoff_exclusive_utc": "2026-01-01",
+      "pilot": false,
+      "first_upload_utc": "2025-12-10T01:13:53.838297Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "polars-runtime-32==1.36.1",
+        "polars-runtime-64==1.36.1; extra == \"rt64\"",
+        "polars-runtime-compat==1.36.1; extra == \"rtcompat\"",
+        "polars_cloud>=0.4.0; extra == \"polars-cloud\"",
+        "numpy>=1.16.0; extra == \"numpy\"",
+        "pandas; extra == \"pandas\"",
+        "polars[pyarrow]; extra == \"pandas\"",
+        "pyarrow>=7.0.0; extra == \"pyarrow\"",
+        "pydantic; extra == \"pydantic\"",
+        "fastexcel>=0.9; extra == \"calamine\"",
+        "openpyxl>=3.0.0; extra == \"openpyxl\"",
+        "xlsx2csv>=0.8.0; extra == \"xlsx2csv\"",
+        "xlsxwriter; extra == \"xlsxwriter\"",
+        "polars[calamine,openpyxl,xlsx2csv,xlsxwriter]; extra == \"excel\"",
+        "adbc-driver-manager[dbapi]; extra == \"adbc\"",
+        "adbc-driver-sqlite[dbapi]; extra == \"adbc\"",
+        "connectorx>=0.3.2; extra == \"connectorx\"",
+        "sqlalchemy; extra == \"sqlalchemy\"",
+        "polars[pandas]; extra == \"sqlalchemy\"",
+        "polars[adbc,connectorx,sqlalchemy]; extra == \"database\"",
+        "fsspec; extra == \"fsspec\"",
+        "deltalake>=1.0.0; extra == \"deltalake\"",
+        "pyiceberg>=0.7.1; extra == \"iceberg\"",
+        "gevent; extra == \"async\"",
+        "cloudpickle; extra == \"cloudpickle\"",
+        "matplotlib; extra == \"graph\"",
+        "altair>=5.4.0; extra == \"plot\"",
+        "great-tables>=0.8.0; extra == \"style\"",
+        "tzdata; platform_system == \"Windows\" and extra == \"timezone\"",
+        "cudf-polars-cu12; extra == \"gpu\"",
+        "polars[async,cloudpickle,database,deltalake,excel,fsspec,graph,iceberg,numpy,pandas,plot,pyarrow,pydantic,style,timezone]; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "polars",
+          "version": "1.36.1",
+          "filename": "polars-1.36.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/f6/c6/36a1b874036b49893ecae0ac44a2f63d1a76e6212631a5b2f50a86e0e8af/polars-1.36.1-py3-none-any.whl",
+          "sha256": "853c1bbb237add6a5f6d133c15094a9b727d66dd6a4eb91dbb07cdb056b2b8ef",
+          "size_bytes": 802429,
+          "upload_utc": "2025-12-10T01:13:53.838297Z",
+          "requires_python": ">=3.9"
+        },
+        {
+          "package": "polars-runtime-32",
+          "version": "1.36.1",
+          "filename": "polars_runtime_32-1.36.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/54/1e/2707bee75a780a953a77a2c59829ee90ef55708f02fc4add761c579bf76e/polars_runtime_32-1.36.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "899b9ad2e47ceb31eb157f27a09dbc2047efbf4969a923a6b1ba7f0412c3e64c",
+          "size_bytes": 44511780,
+          "upload_utc": "2025-12-10T01:14:02.285274Z",
+          "requires_python": ">=3.9"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pola-rs/polars",
+          "tag": "py-1.36.1",
+          "tag_object": "2a151c10fa76790711c2f75e6d012dd69c627ddd",
+          "commit_candidate": "2a151c10fa76790711c2f75e6d012dd69c627ddd",
+          "peeled": false
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "duckdb",
+      "version": "1.4.3",
+      "cutoff_exclusive_utc": "2026-01-01",
+      "pilot": false,
+      "first_upload_utc": "2025-12-09T10:57:46.847367Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.9.0",
+      "requires_dist": [
+        "ipython; extra == \"all\"",
+        "fsspec; extra == \"all\"",
+        "numpy; extra == \"all\"",
+        "pandas; extra == \"all\"",
+        "pyarrow; extra == \"all\"",
+        "adbc-driver-manager; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "duckdb",
+          "version": "1.4.3",
+          "filename": "duckdb-1.4.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/df/5f/a6c1862ed8a96d8d930feb6af5e55aadd983310aab75142468c2cb32a2a3/duckdb-1.4.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "a7c864df027da1ee95f0c32def67e15d02cd4a906c9c1cbae82c09c5112f526b",
+          "size_bytes": 20471399,
+          "upload_utc": "2025-12-09T10:58:09.714739Z",
+          "requires_python": ">=3.9.0"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "duckdb/duckdb-python",
+          "tag": "v1.4.3",
+          "tag_object": "49da1d7f2396cade0a84af275e1b8601b64054c6",
+          "commit_candidate": "49da1d7f2396cade0a84af275e1b8601b64054c6",
+          "peeled": false
+        }
+      ],
+      "engine_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v1.4.3",
+          "tag_object": "d1dc88f950d456d72493df452dabdcd13aa413dd",
+          "commit_candidate": "d1dc88f950d456d72493df452dabdcd13aa413dd",
+          "peeled": false
+        }
+      ]
+    },
+    {
+      "package": "pandas",
+      "version": "3.1.2",
+      "cutoff_exclusive_utc": "2026-12-01",
+      "pilot": true,
+      "first_upload_utc": "2026-11-30T17:12:33.275630Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "numexpr!=2.14.1,>=2.11.0; extra == \"performance\"",
+        "numpy>=2.0.2; python_version < \"3.14\"",
+        "numpy>=2.3.3; python_version >= \"3.14\"",
+        "python-dateutil>=2.9.0",
+        "tzdata; sys_platform == \"win32\"",
+        "tzdata; sys_platform == \"emscripten\"",
+        "pytest>=8.3.4; extra == \"test\"",
+        "pytest-xdist>=3.6.1; extra == \"test\"",
+        "pyarrow>=16.0.0; extra == \"pyarrow\"",
+        "bottleneck>=1.5.0; extra == \"performance\"",
+        "numba>=0.61.2; extra == \"performance\"",
+        "scipy>=1.16.1; extra == \"computation\"",
+        "xarray>=2025.7.1; extra == \"computation\"",
+        "fsspec>=2025.7.0; extra == \"fss\"",
+        "s3fs>=2025.7.0; extra == \"aws\"",
+        "gcsfs>=2025.7.0; extra == \"gcp\"",
+        "odfpy>=1.4.1; extra == \"excel\"",
+        "openpyxl>=3.1.5; extra == \"excel\"",
+        "python-calamine>=0.4.0; extra == \"excel\"",
+        "pyxlsb>=1.0.10; extra == \"excel\"",
+        "xlrd>=2.0.2; extra == \"excel\"",
+        "xlsxwriter>=3.2.5; extra == \"excel\"",
+        "pandas[pyarrow]; extra == \"parquet\"",
+        "pandas[pyarrow]; extra == \"feather\"",
+        "pyiceberg>=0.9.1; extra == \"iceberg\"",
+        "tables>=3.10.2; extra == \"hdf5\"",
+        "pyreadstat>=1.3.0; extra == \"spss\"",
+        "SQLAlchemy>=2.0.42; extra == \"postgresql\"",
+        "psycopg2>=2.9.10; extra == \"postgresql\"",
+        "adbc-driver-postgresql>=1.7.0; extra == \"postgresql\"",
+        "SQLAlchemy>=2.0.42; extra == \"mysql\"",
+        "pymysql>=1.1.1; extra == \"mysql\"",
+        "SQLAlchemy>=2.0.42; extra == \"sql-other\"",
+        "adbc-driver-postgresql>=1.7.0; extra == \"sql-other\"",
+        "adbc-driver-sqlite>=1.7.0; extra == \"sql-other\"",
+        "beautifulsoup4>=4.13.4; extra == \"html\"",
+        "html5lib>=1.1; extra == \"html\"",
+        "lxml>=6.0.0; extra == \"html\"",
+        "lxml>=6.0.0; extra == \"xml\"",
+        "matplotlib>=3.10.5; extra == \"plot\"",
+        "jinja2>=3.1.6; extra == \"output-formatting\"",
+        "tabulate>=0.9.0; extra == \"output-formatting\"",
+        "PyQt5>=5.15.11; extra == \"clipboard\"",
+        "qtpy>=2.4.3; extra == \"clipboard\"",
+        "zstandard>=0.23.0; extra == \"compression\"",
+        "pytz>=2020.1; extra == \"timezone\"",
+        "pandas[aws,clipboard,compression,computation,excel,feather,fss,gcp,hdf5,html,iceberg,mysql,output-formatting,parquet,performance,plot,postgresql,pyarrow,spss,sql-other,test,timezone,xml]; extra == \"all\"",
+        "fastparquet>=2024.11.0; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "pandas",
+          "version": "3.1.2",
+          "filename": "pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/de/69/7062050d295addc084c5fe1890b74ae24ff2d84a3ac4b94a86766d54b673/pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "430246ff24c68d22e83a00976928095bee4bf82885ce5123ef71baa0f303dbbd",
+          "size_bytes": 12364446,
+          "upload_utc": "2026-11-30T17:12:42.284171Z",
+          "requires_python": ">=3.11"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pandas-dev/pandas",
+          "tag": "v3.1.2",
+          "tag_object": "fa0ed0ef95c0f1b791606a7af5caca0f35eaa1b9",
+          "commit_candidate": "c00460c6f8607524c07f0b506fb232256e1dded2",
+          "peeled": true
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "polars",
+      "version": "2.2.0",
+      "cutoff_exclusive_utc": "2026-12-01",
+      "pilot": true,
+      "first_upload_utc": "2026-11-24T18:15:56.740158Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "polars-runtime-32==2.2.0",
+        "polars-runtime-64==2.2.0; extra == \"rt64\"",
+        "polars-runtime-compat==2.2.0; extra == \"rtcompat\"",
+        "polars_cloud>=0.13.0; extra == \"polars-cloud\"",
+        "polars_nanook>=0.13.0; extra == \"polars-nanook\"",
+        "numpy>=1.16.0; extra == \"numpy\"",
+        "pandas; extra == \"pandas\"",
+        "polars[pyarrow]; extra == \"pandas\"",
+        "pyarrow>=7.0.0; extra == \"pyarrow\"",
+        "pydantic; extra == \"pydantic\"",
+        "fastexcel>=0.9; extra == \"calamine\"",
+        "openpyxl>=3.0.0; extra == \"openpyxl\"",
+        "xlsx2csv>=0.8.0; extra == \"xlsx2csv\"",
+        "xlsxwriter; extra == \"xlsxwriter\"",
+        "polars[calamine,openpyxl,xlsx2csv,xlsxwriter]; extra == \"excel\"",
+        "adbc-driver-manager[dbapi]; extra == \"adbc\"",
+        "adbc-driver-sqlite[dbapi]; extra == \"adbc\"",
+        "connectorx>=0.3.2; extra == \"connectorx\"",
+        "sqlalchemy; extra == \"sqlalchemy\"",
+        "polars[pandas]; extra == \"sqlalchemy\"",
+        "polars[adbc,connectorx,sqlalchemy]; extra == \"database\"",
+        "connectorx>=0.4.6; extra == \"database\"",
+        "sqlalchemy>=2.0; extra == \"database\"",
+        "polars-database<1.0.0,>=0.1.2; extra == \"database\"",
+        "fsspec; extra == \"fsspec\"",
+        "deltalake!=1.5.*,>=1.2.0; extra == \"deltalake\"",
+        "pyiceberg>=0.12.0; extra == \"iceberg\"",
+        "polars-iceberg<1.0.0,>=0.1.1; extra == \"iceberg\"",
+        "gevent; extra == \"async\"",
+        "cloudpickle; extra == \"cloudpickle\"",
+        "matplotlib; extra == \"graph\"",
+        "altair>=5.4.0; extra == \"plot\"",
+        "great-tables>=0.8.0; extra == \"style\"",
+        "tzdata; platform_system == \"Windows\" and extra == \"timezone\"",
+        "cudf-polars-cu12; extra == \"gpu\"",
+        "polars[async,cloudpickle,database,deltalake,excel,fsspec,graph,iceberg,numpy,pandas,plot,pyarrow,pydantic,style,timezone]; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "polars",
+          "version": "2.2.0",
+          "filename": "polars-2.2.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/03/bd/f7e92f928be51649fb5ab5b230a5a1ff86c43402836b8989d16c6491fe75/polars-2.2.0-py3-none-any.whl",
+          "sha256": "892770de126ceb0233e7dee9084c69bd49dd3c8939f90c4a53eb7b5dc735d60f",
+          "size_bytes": 1031193,
+          "upload_utc": "2026-11-24T18:15:56.740158Z",
+          "requires_python": ">=3.11"
+        },
+        {
+          "package": "polars-runtime-32",
+          "version": "2.2.0",
+          "filename": "polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/ef/f8/45a4df9586584f0ed5e5f06b684e7b1e83fa1e38eb1b67efd73647c07f66/polars_runtime_32-2.2.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "4e5aea725db862ebbaf7f54511d0b2a89b40c8e8fcf6b4ba8cd61331579c9ba9",
+          "size_bytes": 52143061,
+          "upload_utc": "2026-11-24T18:16:08.850564Z",
+          "requires_python": ">=3.11"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "pola-rs/polars",
+          "tag": "py-2.2.0",
+          "tag_object": "08b2814ce6386c0efe0fea512912353f42a8b7b6",
+          "commit_candidate": "08b2814ce6386c0efe0fea512912353f42a8b7b6",
+          "peeled": false
+        }
+      ],
+      "engine_tags": []
+    },
+    {
+      "package": "duckdb",
+      "version": "2.0.1",
+      "cutoff_exclusive_utc": "2026-12-01",
+      "pilot": true,
+      "first_upload_utc": "2026-11-20T13:35:14.673887Z",
+      "status": "metadata_candidate",
+      "requires_python": ">=3.11.0",
+      "requires_dist": [
+        "ipython; extra == \"all\"",
+        "fsspec; extra == \"all\"",
+        "numpy; extra == \"all\"",
+        "pandas; extra == \"all\"",
+        "pyarrow; extra == \"all\"",
+        "adbc-driver-manager; extra == \"all\""
+      ],
+      "wheel_candidates": [
+        {
+          "package": "duckdb",
+          "version": "2.0.1",
+          "filename": "duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/d2/9a/e8dd25bbd9bc0589efbe96ed50c83251bce2448b09a4e31905b311791733/duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "eb32b389d99d14cbbec4c110f58237c77eacefc65ef6f737619f413c97a91a77",
+          "size_bytes": 24925733,
+          "upload_utc": "2026-11-20T13:35:25.772903Z",
+          "requires_python": ">=3.11.0"
+        }
+      ],
+      "source_tags": [
+        {
+          "repo": "duckdb/duckdb-python",
+          "tag": "v2.0.1",
+          "tag_object": "de8eed775826e6c515af3656a6a88e00559a903b",
+          "commit_candidate": "de8eed775826e6c515af3656a6a88e00559a903b",
+          "peeled": false
+        }
+      ],
+      "engine_tags": [
+        {
+          "repo": "duckdb/duckdb",
+          "tag": "v2.0.1",
+          "tag_object": "8d78114e90a53823803660bf821f6073ac87da8c",
+          "commit_candidate": "8d78114e90a53823803660bf821f6073ac87da8c",
+          "peeled": false
+        }
+      ]
+    }
+  ]
+}

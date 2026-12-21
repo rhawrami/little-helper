@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Offline feasibility on the reference x86-64 Linux desktop; cached wheel availability, not a historical sampling rule",
+  "environments": [
+    {"id": "numpy-1.26.4", "project": "numpy", "version": "1.26.4", "python_series": "3.10", "wheels": [
+      ["numpy", "1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64"]]},
+    {"id": "numpy-2.2.6", "project": "numpy", "version": "2.2.6", "python_series": "3.10", "wheels": [
+      ["numpy", "2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64"]]},
+    {"id": "polars-2.0.0", "project": "polars", "version": "2.0.0", "python_series": "3.11", "wheels": [
+      ["polars", "2.0.0-py3-none-any"], ["polars-runtime-32", "2.0.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"]]},
+    {"id": "polars-2.1.0", "project": "polars", "version": "2.1.0", "python_series": "3.11", "wheels": [
+      ["polars", "2.1.0-py3-none-any"], ["polars-runtime-32", "2.1.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"]]},
+    {"id": "duckdb-1.5.6", "project": "duckdb", "version": "1.5.6", "python_series": "3.14", "wheels": [
+      ["duckdb", "1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64"]]},
+    {"id": "duckdb-2.0.0", "project": "duckdb", "version": "2.0.0", "python_series": "3.14", "wheels": [
+      ["duckdb", "2.0.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64"]]}
+  ]
+}

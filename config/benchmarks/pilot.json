@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite_id": "cpu-feasibility-v1",
+  "purpose": "Exploratory harness validation, not a calendar-time panel",
+  "seed": 24301,
+  "cases": [
+    {"id": "numpy-filter-reduce-250k", "project": "numpy", "task": "filter_reduce", "rows": 250000, "groups": 1000},
+    {"id": "numpy-filter-reduce-1m", "project": "numpy", "task": "filter_reduce", "rows": 1000000, "groups": 1000},
+    {"id": "numpy-matmul-256", "project": "numpy", "task": "matmul", "size": 256},
+    {"id": "numpy-matmul-768", "project": "numpy", "task": "matmul", "size": 768},
+    {"id": "polars-group-250k", "project": "polars", "task": "filter_group", "rows": 250000, "groups": 1000},
+    {"id": "polars-group-1m-high", "project": "polars", "task": "filter_group", "rows": 1000000, "groups": 100000},
+    {"id": "polars-top-1m", "project": "polars", "task": "filter_top", "rows": 1000000, "groups": 1000, "limit": 1000},
+    {"id": "duckdb-group-250k", "project": "duckdb", "task": "filter_group", "rows": 250000, "groups": 1000},
+    {"id": "duckdb-group-1m-high", "project": "duckdb", "task": "filter_group", "rows": 1000000, "groups": 100000},
+    {"id": "duckdb-top-1m", "project": "duckdb", "task": "filter_top", "rows": 1000000, "groups": 1000, "limit": 1000}
+  ]
+}

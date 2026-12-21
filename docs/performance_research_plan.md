@@ -1,6 +1,8 @@
 # Longitudinal software performance: research design
 
-Status: proposed design, 2026-12-18. This is Phase 2 of little-helper, not an implemented benchmark or a preregistered analysis. The collection and sample-selection work remains unchanged.
+Status: proposed design, 2026-12-18; feasibility harness and initial exploratory local timings completed 2026-12-19 (see [local performance pilot](performance_pilot.md)). This is not a preregistered analysis or a frozen historical benchmark panel. The collection and sample-selection work remains unchanged.
+
+**2026-12-20 update:** the next pilot is narrowed to pandas, Polars and DuckDB through their Python packages. See [dataframe pilot protocol](dataframe_benchmark_design.md) for collected release catalogs, proposed dependency locks, workload/cache contracts and static schedule. No timed runs under this protocol have been performed. The other project candidates below are for future expansion.
 
 ## 1. Question and scope
 
@@ -165,4 +167,4 @@ Describe distributions and trajectories, annualized changes on matched intervals
 
 Open choices: actual pinned time window per project; representation of release lines; benchmark coverage and realistic usage evidence; how large the out-of-core track should be; exact hardware and spend cap; tolerable measurement variance; build-environment coverage; index weights; which historical ecosystem images are reproducible; whether to build a benchmark dashboard.
 
-No machines are provisioned and no performance data have been collected as part of this design.
+No additional machines have been provisioned. The exploratory local measurements are documented in [performance_pilot.md](performance_pilot.md); they validate feasibility, not the research hypotheses.
