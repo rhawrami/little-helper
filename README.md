@@ -5,7 +5,7 @@ little-helper is a project for studying the impacts of large language models on 
 
 We identify those projects, clone their repositories, and track their progression from inception to now: commits, change proposals (accepted, rejected and pending), issues, diff size and breadth, review, contributor concentration, AI policies and visible AI markers. Projects are not limited to GitHub. A project hosted on a mailing list, GitLab, Gerrit or Forgejo is included when it passes the significance gate, and the data we can collect depends on where its review happens ([data regimes A–E](docs/sample_selection.md)).
 
-Phase 2 studies computational efficiency across released software versions on fixed hardware, separate from the collection/analysis of development activity. The local feasibility harness (`lh bench`) is now implemented; the pandas/Polars/DuckDB pilot infrastructure has been staged, pending isolated correctness validation and approval for timings.
+Phase 2 studies computational efficiency across released software versions on fixed hardware, separate from the collection/analysis of development activity. The local feasibility harness (`lh bench`) is implemented; the pandas/Polars/DuckDB monthly sentinel campaign completed 1,998 valid observations across 108 releases. The runtime-conditioning probe is correctness-qualified but not timed, expanded stages are pending, and scientific computing/serialization release candidates are prepared. See the current [performance handoff](docs/performance_handoff.md) before starting further runs.
 
 The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API (and other forges' APIs later), polars for data wrangling, and plotly for visualization. Everything is recreatable and timestamped: every downloaded file is listed in a manifest with its URL, retrieval time and sha256.
 
@@ -28,7 +28,14 @@ The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API
 - [Monthly dataframe release panel](docs/dataframe_monthly_release_panel.md): frozen 2022–2026 monthly grid, selected versions, compatibility and cost tradeoffs
 - [Dataframe qualification results](docs/dataframe_qualification_results.md): first repeatability campaign, measured latency/resource tradeoffs, limitations and next steps
 - [Dataframe pilot implementation](docs/dataframe_pilot_implementation.md): verified wheels, generated fixtures, offline image context, execution safeguards, readiness and remaining validation gates
-- [Handoff](docs/handoff.md): where the collection stands, what is left (Linux) and the working rules
+- [Scientific computing pilot draft](docs/scientific_computing_pilot_proposal.md): historical release selection and numerical workload preparation
+- [Serialization pilot draft](docs/serialization_pilot_proposal.md): four JSON libraries, deterministic fixture contracts and release candidate preparation
+- [Performance domain expansion](docs/performance_domain_expansion.md): candidate software domains and comparability requirements
+- [Performance handoff (2026-12-21)](docs/performance_handoff.md): current Phase 2 state, exact next commands, expansion work and blockers
+- [Temporal performance analysis](docs/performance_temporal_analysis.md): change rates, convergence and development-data coverage
+- [Dataframe release mechanisms](docs/dataframe_release_mechanisms.md): candidate explanations and PR-level evidence
+- [Expansion input inventory](docs/performance_expansion_inputs.md): real dataset and PR metadata snapshot provenance
+- [Census handoff](docs/handoff.md): earlier collection status and standing working rules
 
 ## Setup
 

@@ -1,6 +1,6 @@
 # Handoff: status and next steps (2026-12-17)
 
-Where the census collection stands after the droplet run, and what is left to do on another machine. Anyone picking up the work, including a new Claude session, should read this first.
+Where the census collection stands after the droplet run, and what is left to do on another machine. Anyone picking up census work should read this first. For the subsequently developed longitudinal performance workstream, use the [current Phase 2 handoff](performance_handoff.md) instead; the standing working rules below still apply.
 
 ## Status
 

@@ -1,0 +1,59 @@
+{
+  "status": "candidate_only_unverified_dependencies",
+  "policy": "Highest stable surviving non-yanked version before exclusive midpoint; no fallback; yanking as observed at snapshot; manylinux x86-64 glibc <=2.36; interpreter targets not historical runtime availability.",
+  "inputs": [
+    {
+      "project": "numpy",
+      "url": "https://pypi.org/pypi/numpy/json",
+      "sha256": "10d91786fcf2e82de96eed03bf278257bd28db8285462841f0bc2af2e56873fa",
+      "bytes": 3848977,
+      "file_mtime_utc": "2026-12-21T22:08:31.645338+00:00"
+    },
+    {
+      "project": "scipy",
+      "url": "https://pypi.org/pypi/scipy/json",
+      "sha256": "c7dd5fc98d72cfb6c1171fdd265cb0448cbee407c7b66867bf4c62dec967eaf5",
+      "bytes": 2346394,
+      "file_mtime_utc": "2026-12-21T22:08:35.451351+00:00"
+    },
+    {
+      "project": "scikit-learn",
+      "url": "https://pypi.org/pypi/scikit-learn/json",
+      "sha256": "972a6a61e03b8d6497ba6ba5cc01f33a2c716e75de29e03cff120ca743b41e32",
+      "bytes": 1481595,
+      "file_mtime_utc": "2026-12-21T22:08:39.547365+00:00"
+    },
+    {
+      "project": "orjson",
+      "url": "https://pypi.org/pypi/orjson/json",
+      "sha256": "8a40378d0f35ef0a2256e932b892dc02c6d12043e0a89b833accf663bd9506de",
+      "bytes": 4567824,
+      "file_mtime_utc": "2026-12-21T22:08:42.545376+00:00"
+    },
+    {
+      "project": "ujson",
+      "url": "https://pypi.org/pypi/ujson/json",
+      "sha256": "209f4df0c3296012f7abd3b2b38f6f517529ea388c1d9f410c3ac62e7b7a4b93",
+      "bytes": 1409435,
+      "file_mtime_utc": "2026-12-21T22:08:48.359396+00:00"
+    },
+    {
+      "project": "python-rapidjson",
+      "url": "https://pypi.org/pypi/python-rapidjson/json",
+      "sha256": "a3258fc159fa5b82b648530f17f62423892e9e657ebc4fc91de71de1cbf0c5b2",
+      "bytes": 1844305,
+      "file_mtime_utc": "2026-12-21T22:08:52.777411+00:00"
+    },
+    {
+      "project": "msgspec",
+      "url": "https://pypi.org/pypi/msgspec/json",
+      "sha256": "bb6cd51c84f31298183fcc80f0cd9040897bd3db0f09fdcf641cf93c7fa63bf1",
+      "bytes": 1092840,
+      "file_mtime_utc": "2026-12-21T22:08:55.913422+00:00"
+    }
+  ],
+  "outputs": {
+    "monthly.csv": "bdfde16ac21ae152fee4730ff136d35edb093b3e57ea9d81153a921c5181d80b",
+    "preferred-wheels.json": "8a836eb04453682ebd0cf968919d40614a0332500060c68deecaff009bac383e"
+  }
+}

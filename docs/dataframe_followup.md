@@ -251,3 +251,12 @@ compatibility. No assumption of successful qualification is made.
   arm-specific validation gate, mocked warmup/cold eviction sequencing,
   fail-closed cache failure, mapping parser and paired arm summary.
   These unit tests do not establish native-package runtime compatibility.
+
+## Handoff status (2026-12-21)
+
+The runtime-probe tiny and 1M correctness reports are both valid; the twelve
+follow-up images exist. The owner will run timing later. No timed runtime
+probe directory exists as of handoff. See [current performance handoff](performance_handoff.md)
+for the verified commands and next-stage decision rules, including the
+separate legacy multicore pilot. Preserve existing results and choose the
+expanded arm only after probe review.

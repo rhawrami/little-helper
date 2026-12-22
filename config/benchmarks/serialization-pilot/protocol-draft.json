@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "suite_id": "serialization-v1",
+  "status": "draft_not_authorized_for_timing",
+  "calendar": {"first": "2022-11", "last": "2026-12", "cutoff": "exact_utc_midpoint_exclusive", "anchor_months": ["2022-11", "2024-12", "2025-12", "2026-12"]},
+  "projects": ["orjson", "ujson", "python-rapidjson", "msgspec"],
+  "same_interpreter_control": "stdlib-json",
+  "python_candidates": ["3.11.16", "3.13.0"],
+  "fixture_seed": 247103,
+  "scales": {
+    "tiny": {"requests": 12, "catalog_rows": 32, "telemetry_rows": 64, "events": 24},
+    "standard": {"requests": 256, "catalog_rows": 4096, "telemetry_rows": 16384, "events": 4096},
+    "large": {"requests": 1024, "catalog_rows": 32768, "telemetry_rows": 131072, "events": 32768}
+  },
+  "cases": [
+    {"id": "request-encode", "fixture": "requests", "task": "encode_documents"},
+    {"id": "request-decode", "fixture": "requests", "task": "decode_documents"},
+    {"id": "catalog-encode", "fixture": "catalog", "task": "encode_documents"},
+    {"id": "catalog-decode", "fixture": "catalog", "task": "decode_documents"},
+    {"id": "telemetry-encode", "fixture": "telemetry", "task": "encode_documents"},
+    {"id": "telemetry-decode", "fixture": "telemetry", "task": "decode_documents"},
+    {"id": "events-encode-ndjson", "fixture": "events", "task": "encode_ndjson"},
+    {"id": "events-decode-ndjson", "fixture": "events", "task": "decode_ndjson"},
+    {"id": "events-filter-ndjson", "fixture": "events", "task": "filter_ndjson"}
+  ],
+  "sentinels": ["request-encode", "request-decode", "catalog-encode", "catalog-decode", "events-filter-ndjson"],
+  "design": {
+    "threads": 1,
+    "blocks": 6,
+    "latest_duplicate_anchors": true,
+    "runtime_condition": "pending_conditioning_probe",
+    "output_contract": "compact_UTF8_bytes_untyped_JSON",
+    "input_location": "resident_python_objects_or_identical_UTF8_bytes",
+    "timing": "materialized_result_excludes_validation",
+    "format": "JSON_only"
+  }
+}

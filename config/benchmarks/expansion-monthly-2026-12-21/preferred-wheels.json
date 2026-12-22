@@ -1,0 +1,4618 @@
+[
+  {
+    "package": "numpy",
+    "version": "1.23.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.23.4",
+      "filename": "numpy-1.23.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5a/7b/653f2c23240e80a560f3043bfe94f7d3804badf969b89273d8ab141133d9/numpy-1.23.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "7a70a7d3ce4c0e9284e92285cba91a4a3f5214d87ee0e95928f3614a256a1488",
+      "size_bytes": 17052533,
+      "upload_utc": "2022-10-12T14:45:31.229754Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2022-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.9.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.9.3",
+      "filename": "scipy-1.9.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/92/f9/7ae2c1ae200212bc84b5a8369a10d644aa8b588140fe292d59db3b4a2545/scipy-1.9.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "abaf921531b5aeaafced90157db505e10345e45038c39e5d9b6c7922d68085cb",
+      "size_bytes": 33430216,
+      "upload_utc": "2022-10-20T00:50:29.655623Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2022-11-16T00:00:00+00:00",
+      "2022-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.1.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.1.3",
+      "filename": "scikit_learn-1.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/53/d8/4eb42e5a2f7bb0e9d376de7013235694f811af70b6bab66a92f30e4bc8be/scikit_learn-1.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "250da993701da88bf475e7c5746abf1285ea0ae47e4d0917cd13afd6600bb162",
+      "size_bytes": 31992405,
+      "upload_utc": "2022-10-26T14:33:37.654067Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2022-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.8.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.8.1",
+      "filename": "orjson-3.8.1-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5e/7a/d1ca10b5d5455eb9dae1c600982f206942bce6e45e3012f3883179628283/orjson-3.8.1-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "d8ed77098c2e22181fce971f49a34204c38b79ca91c01d515d07015339ae8165",
+      "size_bytes": 143685,
+      "upload_utc": "2022-10-25T16:05:46.256920Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2022-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.5.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.5.0",
+      "filename": "ujson-5.5.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/61/4f/57f46d7c22b0f9e7b133d1acbc39c89d5d95d6ab7235250551a2e644178b/ujson-5.5.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "d5bea13c73f36c4346808df3fa806596163a7962b6d28001ca2a391cab856089",
+      "size_bytes": 46054,
+      "upload_utc": "2022-09-15T18:15:02.188545Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2022-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.9",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.9",
+      "filename": "python_rapidjson-1.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/09/65/a7cac67305fd68070f683d133362e192b822cb05f61a59bebe2a15b6c7ed/python_rapidjson-1.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a8bccf158e78a299d95bcebba17a50640aabd96a737a6c51054dcacfc90fc8af",
+      "size_bytes": 1623992,
+      "upload_utc": "2022-10-17T07:40:26.266639Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2022-11-16T00:00:00+00:00",
+      "2022-12-16T12:00:00+00:00",
+      "2023-01-16T12:00:00+00:00",
+      "2023-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.9.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.9.1",
+      "filename": "msgspec-0.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/00/c5/2f98e56327485ab17f3f45fc997a5beb651de1e73a6ee8b6cc931321106d/msgspec-0.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fb2d0b74b08115c7c4b06b5e373560970afcea06b810f47306e247a529d5ac25",
+      "size_bytes": 133592,
+      "upload_utc": "2022-10-28T02:26:07.582975Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2022-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.23.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.23.5",
+      "filename": "numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e8/ad/b935c7421657a032fd2a5332eed098f3b9993a155afceb1daa280ff6611f/numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "58f545efd1108e647604a1b5aa809591ccd2540f468a880bedb97247e72db387",
+      "size_bytes": 17056806,
+      "upload_utc": "2022-11-20T01:24:45.574281Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2022-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.2.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.2.0",
+      "filename": "scikit_learn-1.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b4/56/4282c0f73a49009f30b8c60b348c71b136036f608320cfba9ea744214f71/scikit_learn-1.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4e1ea0bc1706da45589bcf2490cde6276490a1b88f9af208dbb396fdc3a0babf",
+      "size_bytes": 9451431,
+      "upload_utc": "2022-12-08T14:11:52.288310Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2022-12-16T12:00:00+00:00",
+      "2023-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.8.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.8.3",
+      "filename": "orjson-3.8.3-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/92/ae/57571282612245cefe4f141040bf24d40930f30210b6dd6fc4e4488dbe5b/orjson-3.8.3-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "54f3ef512876199d7dacd348a0fc53392c6be15bdf857b2d67fa1b089d561b98",
+      "size_bytes": 144916,
+      "upload_utc": "2022-12-02T15:39:38.461632Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2022-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.6.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.6.0",
+      "filename": "ujson-5.6.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/2c/d2/eb3905868fb7b43632902a221ad36e843711f06ca9075d3d06832d93cfa6/ujson-5.6.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "3ad74eb53ee07e76c82f9ef8e7256c33873b81bd1f97a274fdb65ed87c2801f6",
+      "size_bytes": 52630,
+      "upload_utc": "2022-12-01T13:58:50.463149Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2022-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.10.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.10.1",
+      "filename": "msgspec-0.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/93/70/19587fa7385866b477fb3e8fd302f5fd4c52641a379dba768a9e8c9fb9ff/msgspec-0.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4c1f6cd279ef1e4fb78844924f28676a78bb64da4da01c320740c5a65d3b2b91",
+      "size_bytes": 147399,
+      "upload_utc": "2022-12-08T18:31:41.131349Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2022-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.24.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.24.1",
+      "filename": "numpy-1.24.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/db/24/5343241cabd04224e4fc4f2cf12b35146a90a83f53bef9b541c439a7dada/numpy-1.24.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "0044f7d944ee882400890f9ae955220d29b33d809a038923d88e4e01d652acd9",
+      "size_bytes": 17274991,
+      "upload_utc": "2022-12-26T13:41:21.848019Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.10.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.10.0",
+      "filename": "scipy-1.10.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/da/b8/03dae1cd4fa687d84cd60513aef17efecf7c277bc771bb96a1d8780dd734/scipy-1.10.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "2ad449db4e0820e4b42baccefc98ec772ad7818dcbc9e28b85aa05a536b0f1a2",
+      "size_bytes": 34124731,
+      "upload_utc": "2023-01-03T22:34:48.641469Z",
+      "requires_python": "<3.12,>=3.8"
+    },
+    "cutoffs": [
+      "2023-01-16T12:00:00+00:00",
+      "2023-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.8.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.8.5",
+      "filename": "orjson-3.8.5-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/21/90/919212967f8f2356742c536161b0d5c45fc7f04faf8061ede68804f53828/orjson-3.8.5-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "758238364142fcbeca34c968beefc0875ffa10aa2f797c82f51cfb1d22d0934e",
+      "size_bytes": 140729,
+      "upload_utc": "2023-01-10T15:37:28.938060Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.7.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.7.0",
+      "filename": "ujson-5.7.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b5/27/b8d3830cb60adc08505321b21cd2ae3930fe9d140728026dee17b2f795ef/ujson-5.7.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "d8cd622c069368d5074bd93817b31bdb02f8d818e57c29e206f10a1f9c6337dd",
+      "size_bytes": 52784,
+      "upload_utc": "2023-01-06T20:05:10.371816Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-01-16T12:00:00+00:00",
+      "2023-02-15T00:00:00+00:00",
+      "2023-03-16T12:00:00+00:00",
+      "2023-04-16T00:00:00+00:00",
+      "2023-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.12.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.12.0",
+      "filename": "msgspec-0.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7a/67/88fd582a3b8f0bf315eb3a8b49eaf664fee2eaa80853899e2a9465ccf3ee/msgspec-0.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "ad43ccaf17deee41ed84dacc6619d2ccd3847fdebe9fc5f2b887bbf4b938724f",
+      "size_bytes": 154791,
+      "upload_utc": "2023-01-05T19:54:06.516180Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.24.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.24.2",
+      "filename": "numpy-1.24.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b6/d7/b208a4a534732e4a978003768ac7b8c14fcd4ca5b1653ce4fb4c2826f3a4/numpy-1.24.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9a23f8440561a633204a67fb44617ce2a299beecf3295f0d13c495518908e910",
+      "size_bytes": 17276093,
+      "upload_utc": "2023-02-05T19:48:57.086096Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-02-15T00:00:00+00:00",
+      "2023-03-16T12:00:00+00:00",
+      "2023-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.2.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.2.1",
+      "filename": "scikit_learn-1.2.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/80/53/47bed2190d2d86914223454f69744553521bc20c7de922d6a3b5300316ab/scikit_learn-1.2.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "479aedd0abedbda6b8b4529145fe4cd8622f69f726a72cef8f75548a93eeb1e1",
+      "size_bytes": 9550852,
+      "upload_utc": "2023-01-24T16:42:46.278075Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.8.6",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.8.6",
+      "filename": "orjson-3.8.6-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7c/00/35cc222abef5b6990f37d81dba4c72915d6215c6bf54c33975f74f115dfb/orjson-3.8.6-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "583338b7dabb509ca4c3b4f160f58a5228bf6c6e0f8a2981663f683791f39d45",
+      "size_bytes": 140902,
+      "upload_utc": "2023-02-09T15:42:29.823721Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.13.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.13.1",
+      "filename": "msgspec-0.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ac/54/dd0e34241074a72cf11bd9ccd2d368fbd53c5b243e1761ab60281afadaa9/msgspec-0.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "7b0e594996a042fb6dcd9839094b6ef8768e7707bf1567e4d61cbf07c1d12f24",
+      "size_bytes": 177314,
+      "upload_utc": "2023-02-10T06:55:43.313383Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-02-15T00:00:00+00:00",
+      "2023-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.10.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.10.1",
+      "filename": "scipy-1.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/21/cd/fe2d4af234b80dc08c911ce63fdaee5badcdde3e9bcd9a68884580652ef0/scipy-1.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "15a35c4242ec5f292c3dd364a7c71a61be87a3d4ddcc693372813c0b73c9af1d",
+      "size_bytes": 34124096,
+      "upload_utc": "2023-02-19T20:45:27.415158Z",
+      "requires_python": "<3.12,>=3.8"
+    },
+    "cutoffs": [
+      "2023-03-16T12:00:00+00:00",
+      "2023-04-16T00:00:00+00:00",
+      "2023-05-16T12:00:00+00:00",
+      "2023-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.2.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.2.2",
+      "filename": "scikit_learn-1.2.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/4c/64/a1e6e92b850b39200c82e3bc54d556b2c634b3904c39ac5cdb10b1c5765f/scikit_learn-1.2.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "bf036ea7ef66115e0d49655f16febfa547886deba20149555a41d28f56fd6d3c",
+      "size_bytes": 9562879,
+      "upload_utc": "2023-03-09T09:57:30.038743Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-03-16T12:00:00+00:00",
+      "2023-04-16T00:00:00+00:00",
+      "2023-05-16T12:00:00+00:00",
+      "2023-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.8.7",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.8.7",
+      "filename": "orjson-3.8.7-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/56/5a/cfbb50035c2cdc71671060db1b7042c76de46ef4e829d6b1ba4134ba0a65/orjson-3.8.7-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "51b275475d4e36118b65ad56f9764056a09d985c5d72e64579bf8816f1356a5e",
+      "size_bytes": 140892,
+      "upload_utc": "2023-02-28T14:12:40.158083Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.10",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.10",
+      "filename": "python_rapidjson-1.10-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/11/be/d07b2c7538e4f6f08537e46132159779ea212fd43e4da21c8a8eca7002f6/python_rapidjson-1.10-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "3f27c0601792533ab6e98452961d61566480dc155da19d2a358a5fd9a85d9321",
+      "size_bytes": 1676010,
+      "upload_utc": "2023-03-15T14:10:44.288176Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2023-03-16T12:00:00+00:00",
+      "2023-04-16T00:00:00+00:00",
+      "2023-05-16T12:00:00+00:00",
+      "2023-06-16T00:00:00+00:00",
+      "2023-07-16T12:00:00+00:00",
+      "2023-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.8.10",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.8.10",
+      "filename": "orjson-3.8.10-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8c/ac/4f014e9fc7bf4d33af31a77da3f01cd1b3785c11a900804662d1c7f92a5a/orjson-3.8.10-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "1810e5446fe68d61732e9743592da0ec807e63972eef076d09e02878c2f5958e",
+      "size_bytes": 140559,
+      "upload_utc": "2023-04-09T16:10:04.660802Z",
+      "requires_python": ">= 3.7"
+    },
+    "cutoffs": [
+      "2023-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.14.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.14.1",
+      "filename": "msgspec-0.14.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/09/51/4e3da9bda7d61f6e2f00a2a4f25122775d1e501b15437c25fa182d646a41/msgspec-0.14.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c5c2041a49a4a97328237af0c6c596b98e3aa26f8561ab2c30a0524cb6340a5e",
+      "size_bytes": 181376,
+      "upload_utc": "2023-04-07T16:30:06.991466Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.24.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.24.3",
+      "filename": "numpy-1.24.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/82/19/321d369ede7458500f59151101470129d14f3b6768bb9b99bb7156f526b5/numpy-1.24.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a1d3c026f57ceaad42f8231305d4653d5f05dc6332a730ae5c0bea3513de0950",
+      "size_bytes": 17278482,
+      "upload_utc": "2023-04-22T21:33:05.897862Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-05-16T12:00:00+00:00",
+      "2023-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.8.12",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.8.12",
+      "filename": "orjson-3.8.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bd/9d/6361f9333d9ec3593164e0cee538f66c1cdba317ff5f2d6e7debd5501541/orjson-3.8.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f480ae7b84369b1860d8867f0baf8d885fede400fda390ce088bfa8edf97ffdc",
+      "size_bytes": 137234,
+      "upload_utc": "2023-05-07T19:17:49.691355Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.15.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.15.0",
+      "filename": "msgspec-0.15.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c4/25/2fd3c28ccfb3580b3f27372eea38cfe06b414fb30b0a6b0013729e0eb7f6/msgspec-0.15.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "20bf8018bff6bb85f5315ba6fd47b2f9373ab67e8bb59b0d7a7def22bbbf9f70",
+      "size_bytes": 182890,
+      "upload_utc": "2023-05-10T17:57:39.308713Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.1",
+      "filename": "orjson-3.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/2e/0a/20e91274d3f07206e94431b5b1c095606131c81c566b1f55045f89ac1798/orjson-3.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "103952c21575b9805803c98add2eaecd005580a1e746292ed2ec0d76dd3b9746",
+      "size_bytes": 136983,
+      "upload_utc": "2023-06-09T15:08:06.177709Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.8.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.8.0",
+      "filename": "ujson-5.8.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8b/9e/a2abe7d666047bbb9d77c1da287513e64448bddc4e3738ec0dc04961606b/ujson-5.8.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "27a2a3c7620ebe43641e926a1062bc04e92dbe90d3501687957d71b4bdddaec4",
+      "size_bytes": 53931,
+      "upload_utc": "2023-06-11T08:50:14.139937Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-06-16T00:00:00+00:00",
+      "2023-07-16T12:00:00+00:00",
+      "2023-08-16T12:00:00+00:00",
+      "2023-09-16T00:00:00+00:00",
+      "2023-10-16T12:00:00+00:00",
+      "2023-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.16.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.16.0",
+      "filename": "msgspec-0.16.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/59/9f/0208124aab3c77492c683d02f0e0dc74ec502293e3c513794193b24d58ba/msgspec-0.16.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "71f710d8b1992cf0690c9feeebd741d69c3627bace3f16e09e8556d65eb012fe",
+      "size_bytes": 186782,
+      "upload_utc": "2023-06-12T15:29:42.897764Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.25.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.25.1",
+      "filename": "numpy-1.25.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f0/5a/9b7b7bae29f9f5f8a976607cd30139c1fec9076c0e65ea918d3400924acf/numpy-1.25.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "d5154b1a25ec796b1aee12ac1b22f414f94752c5f94832f14d8d6c9ac40bcca6",
+      "size_bytes": 17603702,
+      "upload_utc": "2023-07-08T21:43:00.845499Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2023-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.11.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.11.1",
+      "filename": "scipy-1.11.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b8/46/1d255bb55e63de02f7b2f3a2f71b59b840db21d61ff7cd41edbfc2da448a/scipy-1.11.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "b4bb943010203465ac81efa392e4645265077b4d9e99b66cf3ed33ae12254173",
+      "size_bytes": 36242335,
+      "upload_utc": "2023-06-28T21:59:45.937640Z",
+      "requires_python": "<3.13,>=3.9"
+    },
+    "cutoffs": [
+      "2023-07-16T12:00:00+00:00",
+      "2023-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.3.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.3.0",
+      "filename": "scikit_learn-1.3.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1f/ad/9799aabeabcb9a293c87b6f96cc78655b8abc7d35560cd99007093b5d445/scikit_learn-1.3.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9d953531f5d9f00c90c34fa3b7d7cfb43ecff4c605dac9e4255a20b114a27369",
+      "size_bytes": 10871748,
+      "upload_utc": "2023-06-30T07:55:25.939763Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-07-16T12:00:00+00:00",
+      "2023-08-16T12:00:00+00:00",
+      "2023-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.2",
+      "filename": "orjson-3.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b4/7e/12240e7d30d3c8a0abb13fad9f016ac051594c2219d407af1fc7d462ead0/orjson-3.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "275b5a18fd9ed60b2720543d3ddac170051c43d680e47d04ff5203d2c6d8ebf1",
+      "size_bytes": 138720,
+      "upload_utc": "2023-07-07T15:45:14.248746Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.17.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.17.0",
+      "filename": "msgspec-0.17.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/60/99/24d8bbbe107c6d506e3799db7581461953e5f309d339853a7cd84f2e2080/msgspec-0.17.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4b0c52118aec347d15f75354b2fa27f1c9cd29b6ec12b74ef2ef988a0d702f5d",
+      "size_bytes": 196417,
+      "upload_utc": "2023-07-12T01:27:03.802858Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.25.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.25.2",
+      "filename": "numpy-1.25.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/32/6a/65dbc57a89078af9ff8bfcd4c0761a50172d90192eaeb1b6f56e5fbf1c3d/numpy-1.25.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "60e7f0f7f6d0eee8364b9a6304c2845b9c491ac706048c7e8cf47b83123b8dbf",
+      "size_bytes": 18209344,
+      "upload_utc": "2023-07-31T14:55:08.584521Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2023-08-16T12:00:00+00:00",
+      "2023-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.4",
+      "filename": "orjson-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/13/bc/2647d01d8a16af04a788de838261ce49be563579bef50ca36c4ef9ca879a/orjson-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1e4b20164809b21966b63e063f894927bc85391e60d0a96fa0bb552090f1319c",
+      "size_bytes": 140288,
+      "upload_utc": "2023-08-07T23:24:00.315571Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.18.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.18.1",
+      "filename": "msgspec-0.18.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1a/89/469676081c9c5aaf69a49b456b6f71cb3e5ac1a2f32a251499851aa68bdd/msgspec-0.18.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "914ab6407fdce1bc795583ba0428f49baf6eedd40df117200ec8fe7666ca2ec4",
+      "size_bytes": 200652,
+      "upload_utc": "2023-08-16T05:54:16.825626Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.11.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.11.2",
+      "filename": "scipy-1.11.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/0e/a0/8606a7eef659f3d5f79d9efb92eed3ed1243178f4ae962614e1b202935a6/scipy-1.11.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "3aeb87661de987f8ec56fa6950863994cd427209158255a389fc5aea51fa7055",
+      "size_bytes": 36252967,
+      "upload_utc": "2023-08-17T22:09:05.064438Z",
+      "requires_python": "<3.13,>=3.9"
+    },
+    "cutoffs": [
+      "2023-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.7",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.7",
+      "filename": "orjson-3.9.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/0b/e1/2c6e894de23c1bb5c76eff087c99fc3c7ce8f317a793f8c80767f4225733/orjson-3.9.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "e5205ec0dfab1887dd383597012199f5175035e782cdb013c542187d280ca443",
+      "size_bytes": 138733,
+      "upload_utc": "2023-09-08T16:54:42.479672Z",
+      "requires_python": ">=3.7"
+    },
+    "cutoffs": [
+      "2023-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.11",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.11",
+      "filename": "python_rapidjson-1.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8f/06/9f2ffd4dc3bba9f9e98960edc3ae3edb9e80591fa5c89ac6f2116e42441f/python_rapidjson-1.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f2dec01050418764e07e3d752f9203d774d05fb91c636ca7f20b78a5c17ea1a1",
+      "size_bytes": 1682829,
+      "upload_utc": "2023-09-11T08:27:04.109853Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2023-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.18.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.18.2",
+      "filename": "msgspec-0.18.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ba/9d/541a84ffba4f5f5cba57980d919d6ca154fde6356e6ea207fe906c545e64/msgspec-0.18.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "80e57102469ee0d2186c72d42fa9460981ccd4252bdb997bf04ef2af0818984f",
+      "size_bytes": 201049,
+      "upload_utc": "2023-08-26T21:38:29.598550Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.26.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.26.1",
+      "filename": "numpy-1.26.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8a/08/a7e5dadc21fe193baea5f257e11b7b70cc27a89692fc9e3ed690e55cc4b6/numpy-1.26.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "6081aed64714a18c72b168a9276095ef9155dd7888b9e74b5987808f0dd0a974",
+      "size_bytes": 18190343,
+      "upload_utc": "2023-10-14T19:43:50.377286Z",
+      "requires_python": "<3.13,>=3.9"
+    },
+    "cutoffs": [
+      "2023-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.11.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.11.3",
+      "filename": "scipy-1.11.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ef/1b/7538792254aec6850657d5b940fd05fe60582af829ffe40d6c054f065f34/scipy-1.11.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "5f290cf561a4b4edfe8d1001ee4be6da60c1c4ea712985b58bf6bc62badee221",
+      "size_bytes": 36401766,
+      "upload_utc": "2023-09-27T21:56:42.467816Z",
+      "requires_python": "<3.13,>=3.9"
+    },
+    "cutoffs": [
+      "2023-10-16T12:00:00+00:00",
+      "2023-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.3.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.3.1",
+      "filename": "scikit_learn-1.3.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8f/87/5969092159207f583481ad80a03f09e2d4af1ebd197f4530ca4e906c947e/scikit_learn-1.3.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c6448c37741145b241eeac617028ba6ec2119e1339b1385c9720dae31367f2be",
+      "size_bytes": 10883382,
+      "upload_utc": "2023-09-21T07:51:14.387500Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.9",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.9",
+      "filename": "orjson-3.9.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bd/9f/67ac40f606f36acd1716179b9c7c4943cf5e1c2c15663fdf04374be922a5/orjson-3.9.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "0f89dc338a12f4357f5bf1b098d3dea6072fb0b643fd35fec556f4941b31ae27",
+      "size_bytes": 138706,
+      "upload_utc": "2023-10-12T23:25:51.213264Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.12",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.12",
+      "filename": "python_rapidjson-1.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ce/0b/1a15f73ffe1b3eed2dd017e1733db9f9fe52ac871836bfb35a8bc9a8be64/python_rapidjson-1.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4ef3fb9543a5e2eaddd805a200689db6352695b59ce8acf93304e561690c10bf",
+      "size_bytes": 1682848,
+      "upload_utc": "2023-10-07T10:18:22.507463Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2023-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.18.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.18.4",
+      "filename": "msgspec-0.18.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c4/db/143d1e58ffd80a9a7d0d728478e3376c246a19b56c5dbfd847e5298cbef0/msgspec-0.18.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "826dcb0dfaac0abbcf3a3ae991749900671796eb688b017a69a82bde1e624662",
+      "size_bytes": 201102,
+      "upload_utc": "2023-10-05T05:13:53.281557Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-10-16T12:00:00+00:00",
+      "2023-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.26.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.26.2",
+      "filename": "numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b6/ab/5b893944b1602a366893559bfb227fdfb3ad7c7629b2a80d039bb5924367/numpy-1.26.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "96ca5482c3dbdd051bcd1fce8034603d6ebfc125a7bd59f55b40d8f5d246832b",
+      "size_bytes": 18238922,
+      "upload_utc": "2023-11-12T22:59:13.134661Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2023-11-16T00:00:00+00:00",
+      "2023-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.3.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.3.2",
+      "filename": "scikit_learn-1.3.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/0c/2a/d3ff6091406bc2207e0adb832ebd15e40ac685811c7e2e3b432bfd969b71/scikit_learn-1.3.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fc4144a5004a676d5022b798d9e573b05139e77f271253a4703eed295bde0433",
+      "size_bytes": 10884422,
+      "upload_utc": "2023-10-23T13:46:58.087830Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-11-16T00:00:00+00:00",
+      "2023-12-16T12:00:00+00:00",
+      "2024-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.10",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.10",
+      "filename": "orjson-3.9.10-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5a/23/42d1db93fd31ee9fea79c448ddb511fa574f6f281d3bdfa9e2c7d943296a/orjson-3.9.10-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1d0dc4310da8b5f6415949bd5ef937e60aeb0eb6b16f95041b5e43e6200821fb",
+      "size_bytes": 138722,
+      "upload_utc": "2023-10-26T14:50:17.266616Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-11-16T00:00:00+00:00",
+      "2023-12-16T12:00:00+00:00",
+      "2024-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.13",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.13",
+      "filename": "python_rapidjson-1.13-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5c/b5/6a616832eefc6c5f9a996fb139f3e01209a17feb245d8362f010d99bed01/python_rapidjson-1.13-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9b951a1bece7ad6224c00634f0e2b52311830b10dead62713d2822979013a0eb",
+      "size_bytes": 1681122,
+      "upload_utc": "2023-10-29T10:22:06.420344Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2023-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.11.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.11.4",
+      "filename": "scipy-1.11.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6b/d4/d62ce38ba00dc67d7ec4ec5cc19d36958d8ed70e63778715ad626bcbc796/scipy-1.11.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "530f9ad26440e85766509dbf78edcfe13ffd0ab7fec2560ee5c36ff74d6269ff",
+      "size_bytes": 36402732,
+      "upload_utc": "2023-11-18T21:02:39.762444Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2023-12-16T12:00:00+00:00",
+      "2024-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.9.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.9.0",
+      "filename": "ujson-5.9.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d3/93/de6fff3ae06351f3b1c372f675fe69bc180f93d237c9e496c05802173dd6/ujson-5.9.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "8ba7cac47dd65ff88571eceeff48bf30ed5eb9c67b34b88cb22869b7aa19600d",
+      "size_bytes": 53246,
+      "upload_utc": "2023-12-10T22:49:07.691792Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-12-16T12:00:00+00:00",
+      "2024-01-16T12:00:00+00:00",
+      "2024-02-15T12:00:00+00:00",
+      "2024-03-16T12:00:00+00:00",
+      "2024-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.14",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.14",
+      "filename": "python_rapidjson-1.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/3c/a4/773a15f2c278b64ce145b892b70be835bd781d4bb374b9955612b7bdbde0/python_rapidjson-1.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1d2dfbbaa3be9f4cff96b89a2f2dc25589d50db00ff44799fc575775628342e8",
+      "size_bytes": 1681165,
+      "upload_utc": "2023-12-14T08:03:05.415481Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2023-12-16T12:00:00+00:00",
+      "2024-01-16T12:00:00+00:00",
+      "2024-02-15T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.18.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.18.5",
+      "filename": "msgspec-0.18.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/95/b0/eb20eff8da97b8c7614d2a95ecee2eff6f511bccb6c2698f2f650866d715/msgspec-0.18.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "01ed3472a0508f88a25a9d3bccafb840110f0fc5eb493b4baa43646e4e7c75c2",
+      "size_bytes": 202714,
+      "upload_utc": "2023-12-13T04:37:09.249191Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2023-12-16T12:00:00+00:00",
+      "2024-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.26.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.26.3",
+      "filename": "numpy-1.26.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5a/62/007b63f916aca1d27f5fede933fda3315d931ff9b2c28b9c2cf388cd8edb/numpy-1.26.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f25e2811a9c932e43943a2615e65fc487a0b6b49218899e62e426e7f0a57eeda",
+      "size_bytes": 18251823,
+      "upload_utc": "2024-01-02T22:25:39.242589Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "1.26.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "1.26.4",
+      "filename": "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/3a/d0/edc009c27b406c4f9cbc79274d6e46d634d139075492ad055e3d68445925/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5",
+      "size_bytes": 18252005,
+      "upload_utc": "2024-02-05T23:53:15.637779Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-02-15T12:00:00+00:00",
+      "2024-03-16T12:00:00+00:00",
+      "2024-04-16T00:00:00+00:00",
+      "2024-05-16T12:00:00+00:00",
+      "2024-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.12.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.12.0",
+      "filename": "scipy-1.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d4/b8/7169935f9a2ea9e274ad8c21d6133d492079e6ebc3fc69a915c2375616b0/scipy-1.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "8b8066bce124ee5531d12a74b617d9ac0ea59245246410e19bca549656d9a40a",
+      "size_bytes": 38418720,
+      "upload_utc": "2024-01-20T21:11:33.479331Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-02-15T12:00:00+00:00",
+      "2024-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.4.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.4.0",
+      "filename": "scikit_learn-1.4.0-1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5b/be/208f17ce87a5e55094b0e8ffd55b06919ab9b56e7e4ce2a64cd9095ec5d2/scikit_learn-1.4.0-1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "2b465dd1dcd237b7b1dcd1a9048ccbf70a98c659474324fa708464c3a2533fad",
+      "size_bytes": 12125296,
+      "upload_utc": "2024-01-18T20:53:31.812017Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-02-15T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.14",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.14",
+      "filename": "orjson-3.9.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/98/6c/6043c22dc6f9fb64d3d46285fe31e2cab55dd4278fa5d92b5f8970f1067c/orjson-3.9.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "2eefc41ba42e75ed88bc396d8fe997beb20477f3e7efa000cd7a47eda452fbb2",
+      "size_bytes": 138991,
+      "upload_utc": "2024-02-14T03:53:01.077397Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-02-15T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.18.6",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.18.6",
+      "filename": "msgspec-0.18.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6a/73/1b2f991dc26899d2f999c938cbc82c858b3cb7e3ccaad317b32760dbe1da/msgspec-0.18.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "e3b524df6ea9998bbc99ea6ee4d0276a101bcc1aa8d14887bb823914d9f60d07",
+      "size_bytes": 209538,
+      "upload_utc": "2024-01-22T04:34:24.607915Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-02-15T12:00:00+00:00",
+      "2024-03-16T12:00:00+00:00",
+      "2024-04-16T00:00:00+00:00",
+      "2024-05-16T12:00:00+00:00",
+      "2024-06-16T00:00:00+00:00",
+      "2024-07-16T12:00:00+00:00",
+      "2024-08-16T12:00:00+00:00",
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00",
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.4.1.post1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.4.1.post1",
+      "filename": "scikit_learn-1.4.1.post1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b2/08/3696c9426c65e8a27831c7270d8df0facc023b65aee318f18cf9dacf10f3/scikit_learn-1.4.1.post1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4ba516fcdc73d60e7f48cbb0bccb9acbdb21807de3651531208aac73c758e3ab",
+      "size_bytes": 12141819,
+      "upload_utc": "2024-02-16T08:57:17.395281Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.9.15",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.9.15",
+      "filename": "orjson-3.9.15-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/37/ee/22f74928f9df8d3d5a17fa61c7c5456ad854029b9390548bd28e9fcf79f2/orjson-3.9.15-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "12365576039b1a5a47df01aadb353b68223da413e2e7f98c02403061aad34bde",
+      "size_bytes": 138527,
+      "upload_utc": "2024-02-23T17:36:59.343068Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.16",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.16",
+      "filename": "python_rapidjson-1.16-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7b/79/0775b10e1e40e5843439b28daa2e690d81675844b6594c492f69e2789f34/python_rapidjson-1.16-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "184ae8afe84002afae957657424bf05a46da62ace567a7a1b80113f9848a7873",
+      "size_bytes": 1681981,
+      "upload_utc": "2024-02-28T19:18:05.830001Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2024-03-16T12:00:00+00:00",
+      "2024-04-16T00:00:00+00:00",
+      "2024-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.13.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.13.0",
+      "filename": "scipy-1.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e8/fb/e5955e2ddbdf2baee461eb53ec8d0adedd20a6dfc5510ef8d5e7e44ba461/scipy-1.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9ff7dad5d24a8045d836671e082a490848e8639cabb3dbdacb29f943a678683d",
+      "size_bytes": 38562576,
+      "upload_utc": "2024-04-02T21:42:22.983311Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-04-16T00:00:00+00:00",
+      "2024-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.4.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.4.2",
+      "filename": "scikit_learn-1.4.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/4e/53/14405a47292b59235d811a2af8634aba188ccfd1a38ef4b8042f3447d79a/scikit_learn-1.4.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "44c62f2b124848a28fd695db5bc4da019287abf390bfce602ddc8aa1ec186aae",
+      "size_bytes": 12146964,
+      "upload_utc": "2024-04-09T19:53:32.662593Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-04-16T00:00:00+00:00",
+      "2024-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.1",
+      "filename": "orjson-3.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/40/c8/bc8e7d389efcbb1e55cc7ddab05233ec66d4e764ada2dda19891cdb5b4de/orjson-3.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "e852a83d7803d3406135fb7a57cf0c1e4a3e73bac80ec621bd32f01c653849c5",
+      "size_bytes": 141074,
+      "upload_utc": "2024-04-15T22:08:28.455320Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.3",
+      "filename": "orjson-3.10.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/0b/ad/6eaf1425afc6d57a8f492264835f22618ae3d635238ccc06be1672cdf18b/orjson-3.10.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9a7bc9e8bc11bac40f905640acd41cbeaa87209e7e1f57ade386da658092dc16",
+      "size_bytes": 142512,
+      "upload_utc": "2024-05-03T15:08:38.933676Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.10.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.10.0",
+      "filename": "ujson-5.10.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/29/45/f5f5667427c1ec3383478092a414063ddd0dfbebbcc533538fe37068a0a3/ujson-5.10.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "129e39af3a6d85b9c26d5577169c21d53821d8cf68e079060602e861c6e5da1b",
+      "size_bytes": 53561,
+      "upload_utc": "2024-05-14T02:00:52.146520Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-05-16T12:00:00+00:00",
+      "2024-06-16T00:00:00+00:00",
+      "2024-07-16T12:00:00+00:00",
+      "2024-08-16T12:00:00+00:00",
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00",
+      "2024-12-16T12:00:00+00:00",
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00",
+      "2025-07-16T12:00:00+00:00",
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.10.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.10.0",
+      "filename": "ujson-5.10.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b4/9d/8061934f960cdb6dd55f0b3ceeff207fcc48c64f58b43403777ad5623d9e/ujson-5.10.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "d7d0e0ceeb8fe2468c70ec0c37b439dd554e2aa539a8a56365fd761edb418988",
+      "size_bytes": 53693,
+      "upload_utc": "2024-05-14T02:01:23.742255Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-05-16T12:00:00+00:00",
+      "2024-06-16T00:00:00+00:00",
+      "2024-07-16T12:00:00+00:00",
+      "2024-08-16T12:00:00+00:00",
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00",
+      "2024-12-16T12:00:00+00:00",
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00",
+      "2025-07-16T12:00:00+00:00",
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.13.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.13.1",
+      "filename": "scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/36/07/035d22ff9795129c5a847c64cb43c1fa9188826b59344fee28a3ab02e283/scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a78b4b3345f1b6f68a763c6e25c0c9a23a9fd0f39f5f3d200efe8feda560a5fa",
+      "size_bytes": 38569931,
+      "upload_utc": "2024-05-23T03:20:01.820569Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.5.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.5.0",
+      "filename": "scikit_learn-1.5.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/46/c0/63d3a8da39a2ee051df229111aa93f6dca2b56f8080abd34993938166455/scikit_learn-1.5.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "118a8d229a41158c9f90093e46b3737120a165181a1b58c03461447aa4657415",
+      "size_bytes": 13328661,
+      "upload_utc": "2024-05-21T16:33:29.627702Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.5",
+      "filename": "orjson-3.10.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b6/07/ee750a4d955315508d04185d8f5a7343adbb00ffc5627fe3124b517beec0/orjson-3.10.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "10c0eb7e0c75e1e486c7563fe231b40fdd658a035ae125c6ba651ca3b07936f5",
+      "size_bytes": 144983,
+      "upload_utc": "2024-06-13T23:33:00.761280Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.17",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.17",
+      "filename": "python_rapidjson-1.17-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c5/5f/e45df1c5b6e0099ddb980b161e0daddf14962e122f198eb4a4ac77db927c/python_rapidjson-1.17-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "e45146f8549a34d22e992eef1bde42e074ee24dfe0f5d2df5a74bb9632150765",
+      "size_bytes": 1675164,
+      "upload_utc": "2024-05-18T12:48:01.003668Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2024-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.17",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.17",
+      "filename": "python_rapidjson-1.17-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/da/d9/cd005fe78dc3bdeb62128e78dd6e2b337ff1d0262a5bbbb52f961370a3c2/python_rapidjson-1.17-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "44532140a00217f3949344136a3875903eaf7598a3671ad840aa001104639b42",
+      "size_bytes": 1696633,
+      "upload_utc": "2024-05-18T12:48:44.908809Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2024-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.0.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.0.0",
+      "filename": "numpy-2.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d1/27/2a7bd6855dc717aeec5f553073a3c426b9c816126555f8e616392eab856b/numpy-2.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a7039a136017eaa92c1848152827e1424701532ca8e8967fe480fe1569dae581",
+      "size_bytes": 19292279,
+      "upload_utc": "2024-06-16T13:11:54.793533Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.14.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.14.0",
+      "filename": "scipy-1.14.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/89/bb/80c9c98d887c855710fd31fc5ae5574133e98203b3475b07579251803662/scipy-1.14.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9e3154691b9f7ed73778d746da2df67a19d046a6c8087c8b385bc4cdb2cfca74",
+      "size_bytes": 41132874,
+      "upload_utc": "2024-06-24T20:33:26.984005Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-07-16T12:00:00+00:00",
+      "2024-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.5.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.5.1",
+      "filename": "scikit_learn-1.5.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/32/63/ed228892adad313aab0d0f9261241e7bf1efe36730a2788ad424bcad00ca/scikit_learn-1.5.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "689b6f74b2c880276e365fe84fe4f1befd6a774f016339c65655eaff12e10cbf",
+      "size_bytes": 13335048,
+      "upload_utc": "2024-07-03T09:11:39.005813Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-07-16T12:00:00+00:00",
+      "2024-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.6",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.6",
+      "filename": "orjson-3.10.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/09/28/2f44c58edd42d53ef4a994e0a548eef1df170454fb74416ef80271850588/orjson-3.10.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "05ac3d3916023745aa3b3b388e91b9166be1ca02b7c7e41045da6d12985685f0",
+      "size_bytes": 141064,
+      "upload_utc": "2024-07-02T16:56:32.442269Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.18",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.18",
+      "filename": "python_rapidjson-1.18-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f4/fc/5aa74ae525cfd48469b3fec7035bc93a0b2419f07d86e3c0b36e085458ab/python_rapidjson-1.18-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4b7e22b841fda1ec8c9e0a49069fbc6579363ba79fa5398fc7d37666357068cf",
+      "size_bytes": 1677469,
+      "upload_utc": "2024-06-29T08:05:36.827936Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2024-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.18",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.18",
+      "filename": "python_rapidjson-1.18-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d1/2c/11012ee673e56000a9d05f66c79481217ad12cbcfbbbc4e89517df7685be/python_rapidjson-1.18-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "20256271a00f758a96ccfdd61434c11a1fc6b5e3fd4e7324dd832e576c9f720b",
+      "size_bytes": 1698317,
+      "upload_utc": "2024-06-29T08:06:28.158774Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2024-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.0.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.0.1",
+      "filename": "numpy-2.0.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ef/27/39622993e8688a1f05898a3c3b2836b856f79c06637ebd4b71cb35cc9b18/numpy-2.0.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "15eb4eca47d36ec3f78cde0a3a2ee24cf05ca7396ef808dda2c0ddad7c2bde67",
+      "size_bytes": 19540260,
+      "upload_utc": "2024-07-21T13:35:09.114051Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.7",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.7",
+      "filename": "orjson-3.10.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d3/cb/55205f3f1ee6ba80c0a9a18ca07423003ca8de99192b18be30f1f31b4cdd/orjson-3.10.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "b58d3795dafa334fc8fd46f7c5dc013e6ad06fd5b9a4cc98cb1456e7d3558bd6",
+      "size_bytes": 141895,
+      "upload_utc": "2024-08-09T03:05:35.987712Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-08-16T12:00:00+00:00",
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.7",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.7",
+      "filename": "orjson-3.10.7-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/73/7f/8d6ccd64a6f8bdbfe6c9be7c58aeb8094aa52a01fbbb2cda42ff7e312bd7/orjson-3.10.7-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9ea2c232deedcb605e853ae1db2cc94f7390ac776743b699b50b071b02bea6fe",
+      "size_bytes": 142012,
+      "upload_utc": "2024-08-09T03:05:39.838320Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-08-16T12:00:00+00:00",
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.20",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.20",
+      "filename": "python_rapidjson-1.20-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8a/09/d4558c5ddc0c141295bf2c02f20f63f5e5bd3188c4adfe4042a22b39c73c/python_rapidjson-1.20-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "7dd9c5e661d17eafa44b2875f6ce55178cc87388575ce3cd3c606d5a33772b49",
+      "size_bytes": 1678686,
+      "upload_utc": "2024-08-05T17:55:11.535961Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2024-08-16T12:00:00+00:00",
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00",
+      "2024-12-16T12:00:00+00:00",
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.20",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.20",
+      "filename": "python_rapidjson-1.20-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7d/2e/eb7255601b81a5b70f2bff05caab136e191b66825c16db3e7db1bdaa8314/python_rapidjson-1.20-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "bf3c0e2a5b97b0d07311f15f0dce4434e43dec865c3794ad1b10d968460fd665",
+      "size_bytes": 1700484,
+      "upload_utc": "2024-08-05T17:55:57.846844Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2024-08-16T12:00:00+00:00",
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00",
+      "2024-12-16T12:00:00+00:00",
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.1.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.1.1",
+      "filename": "numpy-2.1.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d9/37/108d692f7e2544b9ae972c7bfa06c26717871c273ccec86470bc3132b04d/numpy-2.1.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "d51fc141ddbe3f919e91a096ec739f49d686df8af254b2053ba21a910ae518bf",
+      "size_bytes": 16337778,
+      "upload_utc": "2024-09-03T15:06:07.736906Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.1.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.1.1",
+      "filename": "numpy-2.1.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/42/78/75bcf16e6737cd196ff7ecf0e1fd3f953293a34dff4fd93fb488e8308536/numpy-2.1.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "2ca4b53e1e0b279142113b8c5eb7d7a877e967c306edc34f3b58e9be12fda8df",
+      "size_bytes": 16037763,
+      "upload_utc": "2024-09-03T15:12:36.792222Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.14.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.14.1",
+      "filename": "scipy-1.14.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/93/6b/701776d4bd6bdd9b629c387b5140f006185bd8ddea16788a44434376b98f/scipy-1.14.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fef8c87f8abfb884dac04e97824b61299880c43f4ce675dd2cbeadd3c9b466d2",
+      "size_bytes": 41165244,
+      "upload_utc": "2024-08-21T00:05:00.489728Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00",
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.14.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.14.1",
+      "filename": "scipy-1.14.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/56/46/2449e6e51e0d7c3575f289f6acb7f828938eaab8874dbccfeb0cd2b71a27/scipy-1.14.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "5149e3fd2d686e42144a093b206aef01932a0059c2a33ddfa67f5f035bdfe13e",
+      "size_bytes": 40798288,
+      "upload_utc": "2024-08-21T00:06:54.182498Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00",
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.5.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.5.2",
+      "filename": "scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/49/21/3723de321531c9745e40f1badafd821e029d346155b6c79704e0b7197552/scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f8b0ccd4a902836493e026c03256e8b206656f91fbcc4fde28c57a5b752561f1",
+      "size_bytes": 13322034,
+      "upload_utc": "2024-09-11T15:49:41.452589Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-09-16T00:00:00+00:00",
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.1.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.1.2",
+      "filename": "numpy-2.1.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/23/69/538317f0d925095537745f12aced33be1570bbdc4acde49b33748669af96/numpy-2.1.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "e2b49c3c0804e8ecb05d59af8386ec2f74877f7ca8fd9c1e00be2672e4d399b1",
+      "size_bytes": 16338306,
+      "upload_utc": "2024-10-05T18:33:03.610813Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.1.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.1.2",
+      "filename": "numpy-2.1.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/44/26/63f5f4e5089654dfb858f4892215ed968cd1a68e6f4a83f9961f84f855cb/numpy-2.1.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "43cca367bf94a14aca50b89e9bc2061683116cfe864e56740e083392f533ce7a",
+      "size_bytes": 16038090,
+      "upload_utc": "2024-10-05T18:39:34.351751Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.5.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.5.2",
+      "filename": "scikit_learn-1.5.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/48/fbfb4dc72bed0fe31fe045fb30e924909ad03f717c36694351612973b1a9/scikit_learn-1.5.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f7284ade780084d94505632241bf78c44ab3b6f1e8ccab3d2af58e0e950f9c12",
+      "size_bytes": 13002811,
+      "upload_utc": "2024-10-02T18:35:43.280011Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-10-16T12:00:00+00:00",
+      "2024-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.1.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.1.3",
+      "filename": "numpy-2.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7a/f0/80811e836484262b236c684a75dfc4ba0424bc670e765afaa911468d9f39/numpy-2.1.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "bc6f24b3d1ecc1eebfbf5d6051faa49af40b03be1aaa781ebdadcbc090b4539b",
+      "size_bytes": 16339644,
+      "upload_utc": "2024-11-02T17:35:30.888569Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.1.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.1.3",
+      "filename": "numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/70/50/73f9a5aa0810cdccda9c1d20be3cbe4a4d6ea6bfd6931464a44c95eef731/numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "5641516794ca9e5f8a4d17bb45446998c6554704d888f86df9b200e66bdcce56",
+      "size_bytes": 16039822,
+      "upload_utc": "2024-11-02T17:42:07.595571Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.11",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.11",
+      "filename": "orjson-3.10.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/49/24/55eeb05cfb36b9e950d05743e6f6fdb7d5f33ca951a27b06ea6d03371aed/orjson-3.10.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "03246774131701de8e7059b2e382597da43144a9a7400f178b2a32feafc54bd5",
+      "size_bytes": 142522,
+      "upload_utc": "2024-11-02T00:51:16.893209Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.11",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.11",
+      "filename": "orjson-3.10.11-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ad/18/9b9664d7d4af5b4fe9fe6600b7654afc0684bba528260afdde10c4a530aa/orjson-3.10.11-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a2fc947e5350fdce548bfc94f434e8760d5cafa97fb9c495d2fef6757aa02ec0",
+      "size_bytes": 142593,
+      "upload_utc": "2024-11-02T00:51:38.091571Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.0",
+      "filename": "numpy-2.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/52/33/10825f580f42a353f744abc450dcd2a4b1e6f1931abb0ccbd1d63bd3993c/numpy-2.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c2aed8fcf8abc3020d6a9ccb31dbc9e7d7819c56a348cc88fd44be269b37427e",
+      "size_bytes": 16390204,
+      "upload_utc": "2024-12-08T15:25:45.414187Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.0",
+      "filename": "numpy-2.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/df/54/13535f74391dbe5f479ceed96f1403267be302c840040700d4fd66688089/numpy-2.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a7d41d1612c1a82b64697e894b75db6758d4f21c3ec069d841e60ebe54b5b571",
+      "size_bytes": 16093419,
+      "upload_utc": "2024-12-08T15:34:53.056418Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.6.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.6.0",
+      "filename": "scikit_learn-1.6.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/0e/ec/1b15b59c6cc7a993320a52234369e787f50345a4753e50d5a015a91e1a20/scikit_learn-1.6.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "3c716d13ba0a2f8762d96ff78d3e0cde90bc9c9b5c13d6ab6bb9b2d6ca6705fd",
+      "size_bytes": 13489728,
+      "upload_utc": "2024-12-09T16:01:26.294098Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.6.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.6.0",
+      "filename": "scikit_learn-1.6.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/15/a4/f4fdcdd11d82837804c888097ad02aa6381c4bbd57b9d3074ecf9eba8f42/scikit_learn-1.6.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "b44e3a51e181933bdf9a4953cc69c6025b40d2b49e238233f149b98849beb4bf",
+      "size_bytes": 13164436,
+      "upload_utc": "2024-12-09T16:01:54.447331Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.12",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.12",
+      "filename": "orjson-3.10.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/98/7e/8d5835449ddd873424ee7b1c4ba73a0369c1055750990d824081652874d6/orjson-3.10.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "362d204ad4b0b8724cf370d0cd917bb2dc913c394030da748a3bb632445ce7c4",
+      "size_bytes": 131279,
+      "upload_utc": "2024-11-23T19:41:19.293580Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.12",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.12",
+      "filename": "orjson-3.10.12-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/2e/77/55835914894e00332601a74540840f7665e81f20b3e2b9a97614af8565ed/orjson-3.10.12-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "accfe93f42713c899fdac2747e8d0d5c659592df2792888c6c5f829472e4f85e",
+      "size_bytes": 131507,
+      "upload_utc": "2024-11-23T19:41:57.942080Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2024-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.1",
+      "filename": "numpy-2.2.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f2/d4/f999444e86986f3533e7151c272bd8186c55dda554284def18557e013a2a/numpy-2.2.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "38efc1e56b73cc9b182fe55e56e63b044dd26a72128fd2fbd502f75555d92591",
+      "size_bytes": 16391057,
+      "upload_utc": "2024-12-21T22:29:06.549527Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.1",
+      "filename": "numpy-2.2.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f1/5a/e572284c86a59dec0871a49cd4e5351e20b9c751399d5f1d79628c0542cb/numpy-2.2.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f74e6fdeb9a265624ec3a3918430205dff1df7e95a230779746a6af78bc615af",
+      "size_bytes": 16094100,
+      "upload_utc": "2024-12-21T22:39:12.904136Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.15.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.15.1",
+      "filename": "scipy-1.15.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/fc/da/452e1119e6f720df3feb588cce3c42c5e3d628d4bfd4aec097bd30b7de0c/scipy-1.15.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "395be70220d1189756068b3173853029a013d8c8dd5fd3d1361d505b2aa58fa7",
+      "size_bytes": 40588469,
+      "upload_utc": "2025-01-11T00:01:00.149140Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.15.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.15.1",
+      "filename": "scipy-1.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f1/26/98585cbf04c7cf503d7eb0a1966df8a268154b5d923c5fe0c1ed13154c49/scipy-1.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "070d10654f0cb6abd295bc96c12656f948e623ec5f9a4eab0ddb1466c000716e",
+      "size_bytes": 40210217,
+      "upload_utc": "2025-01-11T00:04:05.615470Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.6.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.6.1",
+      "filename": "scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a8/f3/62fc9a5a659bb58a03cdd7e258956a5824bdc9b4bb3c5d932f55880be569/scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "25fc636bdaf1cc2f4a124a116312d837148b5e10872147bdaf4887926b8c03d8",
+      "size_bytes": 13497069,
+      "upload_utc": "2025-01-10T08:06:32.515576Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.6.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.6.1",
+      "filename": "scikit_learn-1.6.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/94/be/47e16cdd1e7fcf97d95b3cb08bde1abb13e627861af427a3651fcb80b517/scikit_learn-1.6.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "e8ca8cb270fee8f1f76fa9bfd5c3507d60c6438bbee5687f81042e2bb98e5a97",
+      "size_bytes": 13171776,
+      "upload_utc": "2025-01-10T08:07:11.715046Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.14",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.14",
+      "filename": "orjson-3.10.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7c/47/1c2a840f27715e8bc2bbafffc851512ede6e53483593eded190919bdcaf4/orjson-3.10.14-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "36f5bfc0399cd4811bf10ec7a759c7ab0cd18080956af8ee138097d5b5296a95",
+      "size_bytes": 130413,
+      "upload_utc": "2025-01-08T16:57:03.460554Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.14",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.14",
+      "filename": "orjson-3.10.14-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c0/ae/461f78b1c98de1bc034af88bc21c6a792cc63373261fbc10a6ee560814fa/orjson-3.10.14-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "90937664e776ad316d64251e2fa2ad69265e4443067668e4727074fe39676414",
+      "size_bytes": 130604,
+      "upload_utc": "2025-01-08T16:57:52.551795Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.19.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.19.0",
+      "filename": "msgspec-0.19.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/85/2e/db7e189b57901955239f7689b5dcd6ae9458637a9c66747326726c650523/msgspec-0.19.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "6c7adf191e4bd3be0e9231c3b6dc20cf1199ada2af523885efc2ed218eafd011",
+      "size_bytes": 210682,
+      "upload_utc": "2024-12-27T17:39:36.384512Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00",
+      "2025-07-16T12:00:00+00:00",
+      "2025-08-16T12:00:00+00:00",
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.19.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.19.0",
+      "filename": "msgspec-0.19.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/9d/87/bc14f49bc95c4cb0dd0a8c56028a67c014ee7e6818ccdce74a4862af259b/msgspec-0.19.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "60ef4bdb0ec8e4ad62e5a1f95230c08efb1f64f32e6e8dd2ced685bcc73858b5",
+      "size_bytes": 213563,
+      "upload_utc": "2024-12-27T17:40:10.516161Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-01-16T12:00:00+00:00",
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00",
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00",
+      "2025-07-16T12:00:00+00:00",
+      "2025-08-16T12:00:00+00:00",
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.3",
+      "filename": "numpy-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e6/d7/3cd47b00b8ea95ab358c376cf5602ad21871410950bc754cf3284771f8b6/numpy-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f2712c5179f40af9ddc8f6727f2bd910ea0eb50206daea75f58ddd9fa3f715bb",
+      "size_bytes": 16411356,
+      "upload_utc": "2025-02-13T16:46:38.300916Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.3",
+      "filename": "numpy-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e4/43/619c2c7a0665aafc80efca465ddb1f260287266bdbdce517396f2f145d49/numpy-2.2.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "52659ad2534427dffcc36aac76bebdd02b67e3b7a619ac67543bc9bfe6b7cdb1",
+      "size_bytes": 16114758,
+      "upload_utc": "2025-02-13T16:54:03.466984Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.15",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.15",
+      "filename": "orjson-3.10.15-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b2/c4/c1fb835bb23ad788a39aa9ebb8821d51b1c03588d9a9e4ca7de5b354fdd5/orjson-3.10.15-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "b0482b21d0462eddd67e7fce10b89e0b6ac56570424662b685a0d6fccf581e13",
+      "size_bytes": 130349,
+      "upload_utc": "2025-01-18T18:11:56.885495Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.15",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.15",
+      "filename": "orjson-3.10.15-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/22/86/65dc69bd88b6dd254535310e97bc518aa50a39ef9c5a2a5d518e7a223710/orjson-3.10.15-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "e117eb299a35f2634e25ed120c37c641398826c2f5a3d3cc39f5993b96171b9e",
+      "size_bytes": 130583,
+      "upload_utc": "2025-01-18T18:12:04.343783Z",
+      "requires_python": ">=3.8"
+    },
+    "cutoffs": [
+      "2025-02-15T00:00:00+00:00",
+      "2025-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.15.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.15.2",
+      "filename": "scipy-1.15.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/32/ea/564bacc26b676c06a00266a3f25fdfe91a9d9a2532ccea7ce6dd394541bc/scipy-1.15.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "28a0d2c2075946346e4408b211240764759e0fabaeb08d871639b5f3b1aca8a0",
+      "size_bytes": 37634077,
+      "upload_utc": "2025-02-17T00:31:15.191390Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.15.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.15.2",
+      "filename": "scipy-1.15.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/03/5a/fc34bf1aa14dc7c0e701691fa8685f3faec80e57d816615e3625f28feb43/scipy-1.15.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fb530e4794fc8ea76a4a21ccb67dea33e5e0e60f07fc38a49e821e1eae3b71a0",
+      "size_bytes": 37255404,
+      "upload_utc": "2025-02-17T00:33:22.210923Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-03-16T12:00:00+00:00",
+      "2025-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.4",
+      "filename": "numpy-2.2.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c5/5c/ceefca458559f0ccc7a982319f37ed07b0d7b526964ae6cc61f8ad1b6119/numpy-2.2.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f4162988a360a29af158aeb4a2f4f09ffed6a969c9776f8f3bdee9b06a8ab7e5",
+      "size_bytes": 16428819,
+      "upload_utc": "2025-03-16T18:07:44.188411Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.4",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.4",
+      "filename": "numpy-2.2.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/4b/04/e208ff3ae3ddfbafc05910f89546382f15a3f10186b1f56bd99f159689c2/numpy-2.2.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "bce43e386c16898b91e162e5baaad90c4b06f9dcbe36282490032cec98dc8ae7",
+      "size_bytes": 16132202,
+      "upload_utc": "2025-03-16T18:15:22.035457Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.16",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.16",
+      "filename": "orjson-3.10.16-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/92/18/5b1e1e995bffad49dc4311a0bdfd874bc6f135fd20f0e1f671adc2c9910e/orjson-3.10.16-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "31b98bc9b40610fec971d9a4d67bb2ed02eec0a8ae35f8ccd2086320c28526ca",
+      "size_bytes": 132800,
+      "upload_utc": "2025-03-24T16:59:09.529573Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.16",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.16",
+      "filename": "orjson-3.10.16-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/92/0e/3bd8f2197d27601f16b4464ae948826da2bcf128af31230a9dbbad7ceb57/orjson-3.10.16-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c83655cfc247f399a222567d146524674a7b217af7ef8289c0ff53cfe8db09f0",
+      "size_bytes": 133168,
+      "upload_utc": "2025-03-24T16:59:51.027062Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.5",
+      "filename": "numpy-2.2.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ad/c9/1bf6ada582eebcbe8978f5feb26584cd2b39f94ededeea034ca8f84af8c8/numpy-2.2.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "262d23f383170f99cd9191a7c85b9a50970fe9069b2f8ab5d786eca8a675d60b",
+      "size_bytes": 16430306,
+      "upload_utc": "2025-04-19T22:35:57.573792Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.2.5",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.2.5",
+      "filename": "numpy-2.2.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/aa/fc/ebfd32c3e124e6a1043e19c0ab0769818aa69050ce5589b63d05ff185526/numpy-2.2.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "2ba321813a00e508d5421104464510cc962a6f791aa2fca1c97b1e65027da80d",
+      "size_bytes": 16133807,
+      "upload_utc": "2025-04-19T22:42:44.433964Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.15.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.15.3",
+      "filename": "scipy-1.15.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bd/37/89f19c8c05505d0601ed5650156e50eb881ae3918786c8fd7262b4ee66d3/scipy-1.15.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "39cb9c62e471b1bb3750066ecc3a3f3052b37751c7c3dfd0fd7e48900ed52982",
+      "size_bytes": 37652622,
+      "upload_utc": "2025-05-08T16:05:40.762918Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.15.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.15.3",
+      "filename": "scipy-1.15.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b5/09/c5b6734a50ad4882432b6bb7c02baf757f5b2f256041da5df242e2d7e6b6/scipy-1.15.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c9deabd6d547aee2c9a81dee6cc96c6d7e9a9b1953f74850c179f91fdc729cb7",
+      "size_bytes": 37269716,
+      "upload_utc": "2025-05-08T16:07:25.712955Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.18",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.18",
+      "filename": "orjson-3.10.18-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d2/78/ddd3ee7873f2b5f90f016bc04062713d567435c53ecc8783aab3a4d34915/orjson-3.10.18-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9da552683bc9da222379c7a01779bddd0ad39dd699dd6300abaf43eadee38334",
+      "size_bytes": 132805,
+      "upload_utc": "2025-04-29T23:28:40.969303Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.10.18",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.10.18",
+      "filename": "orjson-3.10.18-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6d/4c/2bda09855c6b5f2c055034c9eda1529967b042ff8d81a05005115c4e6772/orjson-3.10.18-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "bb70d489bc79b7519e5803e2cc4c72343c9dc1154258adf2f8925d0b60da7c58",
+      "size_bytes": 133135,
+      "upload_utc": "2025-04-29T23:29:29.726949Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-05-16T12:00:00+00:00",
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.0",
+      "filename": "numpy-2.3.0-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/0a/92/0528a563dfc2cdccdcb208c0e241a4bb500d7cde218651ffb834e8febc50/numpy-2.3.0-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "7729c8008d55e80784bd113787ce876ca117185c579c0d626f59b87d433ea779",
+      "size_bytes": 16929402,
+      "upload_utc": "2025-06-07T14:38:24.343226Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.0",
+      "filename": "numpy-2.3.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1c/12/734dce1087eed1875f2297f687e671cfe53a091b6f2f55f0c7241aad041b/numpy-2.3.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "sha256": "87717eb24d4a8a64683b7a4e91ace04e2f5c7c77872f823f02a94feee186168f",
+      "size_bytes": 16628765,
+      "upload_utc": "2025-06-07T14:45:35.076036Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.7.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.7.0",
+      "filename": "scikit_learn-1.7.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c6/38/48b75c3d8d268a3f19837cb8a89155ead6e97c6892bb64837183ea41db2b/scikit_learn-1.7.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9dbe48d69aa38ecfc5a6cda6c5df5abef0c0ebdb2468e92437e2053f84abb8bc",
+      "size_bytes": 12873961,
+      "upload_utc": "2025-06-05T22:02:03.951396Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-06-16T00:00:00+00:00",
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.7.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.7.0",
+      "filename": "scikit_learn-1.7.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d5/cd/a19722241d5f7b51e08351e1e82453e0057aeb7621b17805f31fcb57bb6c/scikit_learn-1.7.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1babf2511e6ffd695da7a983b4e4d6de45dce39577b26b721610711081850906",
+      "size_bytes": 12461075,
+      "upload_utc": "2025-06-05T22:02:31.233817Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-06-16T00:00:00+00:00",
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.1",
+      "filename": "numpy-2.3.1-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/75/c9/9bec03675192077467a9c7c2bdd1f2e922bd01d3a69b15c3a0fdcd8548f6/numpy-2.3.1-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "sha256": "afed2ce4a84f6b0fc6c1ce734ff368cbf5a5e24e8954a338f3bdffa0718adffb",
+      "size_bytes": 16930354,
+      "upload_utc": "2025-06-21T11:49:17.473959Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.1",
+      "filename": "numpy-2.3.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/50/30/af1b277b443f2fb08acf1c55ce9d68ee540043f158630d62cef012750f9f/numpy-2.3.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "sha256": "5902660491bd7a48b2ec16c23ccb9124b8abfd9583c5fdfa123fe6b421e03de1",
+      "size_bytes": 16627546,
+      "upload_utc": "2025-06-21T12:20:31.002432Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.0",
+      "filename": "scipy-1.16.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/af/2c/40108915fd340c830aee332bb85a9160f99e90893e58008b659b9f3dddc0/scipy-1.16.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "a2f0bf2f58031c8701a8b601df41701d2a7be17c7ffac0a4816aeba89c4cdac8",
+      "size_bytes": 35284126,
+      "upload_utc": "2025-06-22T16:18:43.605116Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.0",
+      "filename": "scipy-1.16.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/11/6b/3443abcd0707d52e48eb315e33cc669a95e29fc102229919646f5a501171/scipy-1.16.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "1d8747f7736accd39289943f7fe53a8333be7f15a82eea08e4afe47d79568c32",
+      "size_bytes": 35083410,
+      "upload_utc": "2025-06-22T16:20:21.734711Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.0",
+      "filename": "orjson-3.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/67/4f/d22f79a3c56dde563c4fbc12eebf9224a1b87af5e4ec61beb11f9b3eb499/orjson-3.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4bfcfe498484161e011f8190a400591c52b026de96b3b3cbd3f21e8999b9dc0e",
+      "size_bytes": 127930,
+      "upload_utc": "2025-07-15T16:06:56.001274Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.0",
+      "filename": "orjson-3.11.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f8/4e/ef43582ef3e3dfd2a39bc3106fa543364fde1ba58489841120219da6e22f/orjson-3.11.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "2a585042104e90a61eda2564d11317b6a304eb4e71cd33e839f5af6be56c34d3",
+      "size_bytes": 128234,
+      "upload_utc": "2025-07-15T16:07:48.123670Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.21",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.21",
+      "filename": "python_rapidjson-1.21-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/73/4a/1947410485d22d6f40232b6cf713a52afce9e77ccc4c2922258e26d91eef/python_rapidjson-1.21-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "9f47e5e126a2052fbb8a2f3e6c40b7ab52334e57ed8665733c277027f6caa6fa",
+      "size_bytes": 1702270,
+      "upload_utc": "2025-07-10T07:18:50.877653Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00",
+      "2025-08-16T12:00:00+00:00",
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.21",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.21",
+      "filename": "python_rapidjson-1.21-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/67/0b/7c27a2473edfb9d40eb65e5a225dc2e833a5e355f228502aa19c2bdf6679/python_rapidjson-1.21-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "3194bde069c3f03f3c425de7037cca37d337b6c7ac30f42cd2f17e15f1c4da3a",
+      "size_bytes": 1718857,
+      "upload_utc": "2025-07-10T07:19:24.369249Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2025-07-16T12:00:00+00:00",
+      "2025-08-16T12:00:00+00:00",
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.2",
+      "filename": "numpy-2.3.2-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c8/b0/fbeee3000a51ebf7222016e2939b5c5ecf8000a19555d04a18f1e02521b8/numpy-2.3.2-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "20b8200721840f5621b7bd03f8dcd78de33ec522fc40dc2641aa09537df010c3",
+      "size_bytes": 16938816,
+      "upload_utc": "2025-07-24T20:26:05.721401Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.2",
+      "filename": "numpy-2.3.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1d/0f/571b2c7a3833ae419fe69ff7b479a78d313581785203cc70a8db90121b9a/numpy-2.3.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "938065908d1d869c7d75d8ec45f735a034771c6ea07088867f713d1cd3bbbe4f",
+      "size_bytes": 16635989,
+      "upload_utc": "2025-07-24T20:44:34.880947Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.1",
+      "filename": "scipy-1.16.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bb/ba/63f402e74875486b87ec6506a4f93f6d8a0d94d10467280f3d9d7837ce3a/scipy-1.16.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "adccd93a2fa937a27aae826d33e3bfa5edf9aa672376a4852d23a7cd67a2e5b7",
+      "size_bytes": 35376776,
+      "upload_utc": "2025-07-27T16:27:06.639459Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.1",
+      "filename": "scipy-1.16.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e4/82/08e4076df538fb56caa1d489588d880ec7c52d8273a606bb54d660528f7c/scipy-1.16.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "fedc2cbd1baed37474b1924c331b97bdff611d762c196fac1a9b71e67b813b1b",
+      "size_bytes": 35176096,
+      "upload_utc": "2025-07-27T16:29:17.091933Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.7.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.7.1",
+      "filename": "scikit_learn-1.7.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/26/92/85ec172418f39474c1cd0221d611345d4f433fc4ee2fc68e01f524ccc4e4/scikit_learn-1.7.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "40daccd1b5623f39e8943ab39735cadf0bdce80e67cdca2adcb5426e987320a8",
+      "size_bytes": 9718677,
+      "upload_utc": "2025-07-18T08:01:15.649024Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.7.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.7.1",
+      "filename": "scikit_learn-1.7.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/99/72/c86a4cd867816350fe8dee13f30222340b9cd6b96173955819a5561810c5/scikit_learn-1.7.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "13679981fdaebc10cc4c13c43344416a86fcbc61449cb3e6517e1df9d12c8309",
+      "size_bytes": 9436142,
+      "upload_utc": "2025-07-18T08:01:37.397566Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.2",
+      "filename": "orjson-3.11.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/57/c2/b3c346f78b1ff2da310dd300cb0f5d32167f872b4d3bb1ad122c889d97b0/orjson-3.11.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "140f84e3c8d4c142575898c91e3981000afebf0333df753a90b3435d349a5fe5",
+      "size_bytes": 121061,
+      "upload_utc": "2025-08-12T15:10:52.381606Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.2",
+      "filename": "orjson-3.11.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bd/a6/ce4287c412dff81878f38d06d2c80845709c60012ca8daf861cb064b4574/orjson-3.11.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c56777cab2a7b2a8ea687fedafb84b3d7fdafae382165c31a2adf88634c432fa",
+      "size_bytes": 121225,
+      "upload_utc": "2025-08-12T15:11:36.133506Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.3",
+      "filename": "numpy-2.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/10/a2/010b0e27ddeacab7839957d7a8f00e91206e0c2c47abbb5f35a2630e5387/numpy-2.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "bc92a5dedcc53857249ca51ef29f5e5f2f8c513e22cfb90faeb20343b8c6f7a6",
+      "size_bytes": 16938714,
+      "upload_utc": "2025-09-09T15:56:14.637187Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.3",
+      "filename": "numpy-2.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/9a/a5/bf3db6e66c4b160d6ea10b534c381a1955dfab34cb1017ea93aa33c70ed3/numpy-2.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "5b83648633d46f77039c29078751f80da65aa64d5622a3cd62aaef9d835b6c93",
+      "size_bytes": 16636301,
+      "upload_utc": "2025-09-09T15:57:14.245271Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.2",
+      "filename": "scipy-1.16.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1a/bc/a5c75095089b96ea72c1bd37a4497c24b581ec73db4ef58ebee142ad2d14/scipy-1.16.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "f5db5ba6188d698ba7abab982ad6973265b74bb40a1efe1821b58c87f73892b9",
+      "size_bytes": 35883427,
+      "upload_utc": "2025-09-11T17:39:57.406594Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.2",
+      "filename": "scipy-1.16.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/da/6a/1a927b14ddc7714111ea51f4e568203b2bb6ed59bdd036d62127c1a360c8/scipy-1.16.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "c2275ff105e508942f99d4e3bc56b6ef5e4b3c0af970386ca56b777608ce95b7",
+      "size_bytes": 35681881,
+      "upload_utc": "2025-09-11T17:42:13.255717Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.7.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.7.2",
+      "filename": "scikit_learn-1.7.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ef/0e/97dbca66347b8cf0ea8b529e6bb9367e337ba2e8be0ef5c1a545232abfde/scikit_learn-1.7.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "89877e19a80c7b11a2891a27c21c4894fb18e2c2e077815bcade10d34287b20d",
+      "size_bytes": 9715424,
+      "upload_utc": "2025-09-09T08:20:36.776842Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.7.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.7.2",
+      "filename": "scikit_learn-1.7.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/46/af/c5e286471b7d10871b811b72ae794ac5fe2989c0a2df07f0ec723030f5f5/scikit_learn-1.7.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "502c18e39849c0ea1a5d681af1dbcf15f6cce601aebb657aabbfe84133c1907f",
+      "size_bytes": 9434180,
+      "upload_utc": "2025-09-09T08:20:59.671809Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.3",
+      "filename": "orjson-3.11.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bb/6a/e5bf7b70883f374710ad74faf99bacfc4b5b5a7797c1d5e130350e0e28a3/orjson-3.11.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f9d4a5e041ae435b815e568537755773d05dac031fee6a57b4ba70897a44d9d2",
+      "size_bytes": 132741,
+      "upload_utc": "2025-08-26T17:45:03.663805Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.3",
+      "filename": "orjson-3.11.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d0/b4/f98355eff0bd1a38454209bbc73372ce351ba29933cb3e2eba16c04b9448/orjson-3.11.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "b822caf5b9752bc6f246eb08124c3d12bf2175b66ab74bac2ef3bbf9221ce1b2",
+      "size_bytes": 132908,
+      "upload_utc": "2025-08-26T17:45:48.126981Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.11.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.11.0",
+      "filename": "ujson-5.11.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5d/7c/48706f7c1e917ecb97ddcfb7b1d756040b86ed38290e28579d63bd3fcc48/ujson-5.11.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "7e0ec1646db172beb8d3df4c32a9d78015e671d2000af548252769e33079d9a6",
+      "size_bytes": 57284,
+      "upload_utc": "2025-08-20T11:55:24.010242Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00",
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.11.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.11.0",
+      "filename": "ujson-5.11.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/fe/a3/292551f936d3d02d9af148f53e1bc04306b00a7cf1fcbb86fa0d1c887242/ujson-5.11.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "837da4d27fed5fdc1b630bd18f519744b23a0b5ada1bbde1a36ba463f2900c03",
+      "size_bytes": 57363,
+      "upload_utc": "2025-08-20T11:55:54.843691Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-09-16T00:00:00+00:00",
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00",
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.4",
+      "filename": "numpy-2.3.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bb/32/67e3b0f07b0aba57a078c4ab777a9e8e6bc62f24fb53a2337f75f9691699/numpy-2.3.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a7b2f9a18b5ff9824a6af80de4f37f4ec3c2aab05ef08f51c77a093f5b89adda",
+      "size_bytes": 16939602,
+      "upload_utc": "2025-10-15T16:15:31.106544Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.4",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.4",
+      "filename": "numpy-2.3.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/9e/7e/7d306ff7cb143e6d975cfa7eb98a93e73495c4deabb7d1b5ecf09ea0fd69/numpy-2.3.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "fc8a63918b04b8571789688b2780ab2b4a33ab44bfe8ccea36d3eba51228c953",
+      "size_bytes": 16636543,
+      "upload_utc": "2025-10-15T16:16:21.072038Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-10-16T12:00:00+00:00",
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.3",
+      "filename": "scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ca/6e/8942461cf2636cdae083e3eb72622a7fbbfa5cf559c7d13ab250a5dbdc01/scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "0151a0749efeaaab78711c78422d413c583b8cdd2011a3c1d6c794938ee9fdb2",
+      "size_bytes": 35899798,
+      "upload_utc": "2025-10-28T17:32:12.665086Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-11-16T00:00:00+00:00",
+      "2025-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.16.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.16.3",
+      "filename": "scipy-1.16.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/21/f6/4bfb5695d8941e5c570a04d9fcd0d36bce7511b7d78e6e75c8f9791f82d0/scipy-1.16.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "7dc1360c06535ea6116a2220f760ae572db9f661aba2d88074fe30ec2aa1ff88",
+      "size_bytes": 35697297,
+      "upload_utc": "2025-10-28T17:34:04.722967Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-11-16T00:00:00+00:00",
+      "2025-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.4",
+      "filename": "orjson-3.11.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b5/18/bf8581eaae0b941b44efe14fee7b7862c3382fbc9a0842132cfc7cf5ecf4/orjson-3.11.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "95713e5fc8af84d8edc75b785d2386f653b63d62b16d681687746734b4dfc0be",
+      "size_bytes": 136160,
+      "upload_utc": "2025-10-24T15:48:59.631761Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.4",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.4",
+      "filename": "orjson-3.11.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/aa/fd/d0733fcb9086b8be4ebcfcda2d0312865d17d0d9884378b7cffb29d0763f/orjson-3.11.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1469d254b9884f984026bd9b0fa5bbab477a4bfe558bba6848086f6d43eb5e73",
+      "size_bytes": 136293,
+      "upload_utc": "2025-10-24T15:49:42.347307Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.22",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.22",
+      "filename": "python_rapidjson-1.22-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/e5/6b/16c6f490cb788cc21e9344579bba60874e63c693c84d2dd0d22e4549ee2e/python_rapidjson-1.22-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8a55f77d1028723fb62c9267c60eb3c7aca87dacbce51a758a1a8a8c1239d68e",
+      "size_bytes": 1702503,
+      "upload_utc": "2025-10-21T07:04:21.257503Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.22",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.22",
+      "filename": "python_rapidjson-1.22-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ce/26/f0fd34f3944c02357e8739842ddb2e731053877e072e78959d53b2b88206/python_rapidjson-1.22-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "6b5b499cd5c0490de73c2965377913f949103b5f93767348f47540793737ab42",
+      "size_bytes": 1719096,
+      "upload_utc": "2025-10-21T07:04:52.331023Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2025-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.5",
+      "filename": "numpy-2.3.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/65/fb/2b23769462b34398d9326081fad5655198fcf18966fcb1f1e49db44fbf31/numpy-2.3.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8cba086a43d54ca804ce711b2a940b16e452807acebe7852ff327f1ecd49b0d4",
+      "size_bytes": 16897903,
+      "upload_utc": "2025-11-16T22:49:34.191513Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.3.5",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.3.5",
+      "filename": "numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f5/10/ca162f45a102738958dcec8023062dad0cbc17d1ab99d68c4e4a6c45fb2b/numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "11e06aa0af8c0f05104d56450d6093ee639e15f24ecf62d417329d06e522e017",
+      "size_bytes": 16597430,
+      "upload_utc": "2025-11-16T22:50:31.560994Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.8.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.8.0",
+      "filename": "scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/36/4d/4a67f30778a45d542bbea5db2dbfa1e9e100bf9ba64aefe34215ba9f11f6/scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "ada8121bcb4dac28d930febc791a69f7cb1673c8495e5eee274190b73a4559c1",
+      "size_bytes": 9103788,
+      "upload_utc": "2025-12-10T07:07:45.982902Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.8.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.8.0",
+      "filename": "scikit_learn-1.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/38/cf/06896db3f71c75902a8e9943b444a56e727418f6b4b4a90c98c934f51ed4/scikit_learn-1.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8fdf95767f989b0cfedb85f7ed8ca215d4be728031f56ff5a519ee1e3276dc2e",
+      "size_bytes": 8900022,
+      "upload_utc": "2025-12-10T07:08:09.862927Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.5",
+      "filename": "orjson-3.11.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a7/34/8acb12ff0299385c8bbcbb19fbe40030f23f15a6de57a9c587ebf71483fb/orjson-3.11.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "c2021afda46c1ed64d74b555065dbd4c2558d510d8cec5ea6a53001b3e5e82a9",
+      "size_bytes": 138784,
+      "upload_utc": "2025-12-06T15:54:11.022592Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.5",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.5",
+      "filename": "orjson-3.11.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/9a/b3/dc0d3771f2e5d1f13368f56b339c6782f955c6a20b50465a91acb79fe961/orjson-3.11.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "75bc2e59e6a2ac1dd28901d07115abdebc4563b5b07dd612bf64260a201b1c7f",
+      "size_bytes": 138993,
+      "upload_utc": "2025-12-06T15:54:50.939593Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.23",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.23",
+      "filename": "python_rapidjson-1.23-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/99/8f/fb06132f7dc816b9689d43294bf58dd979da702cbdfe9fb265c5e7d54e6f/python_rapidjson-1.23-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "d0702eae42704948320df851a35371db3e7a9494c123896cbb069cc8b56e3c4e",
+      "size_bytes": 1745736,
+      "upload_utc": "2025-12-07T07:19:04.798492Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.23",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.23",
+      "filename": "python_rapidjson-1.23-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/45/15/e96287d928f15cd812ea2b6090f1fc2dd43b3064f504288f35b8a91f300a/python_rapidjson-1.23-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "b918f1672bfc08a93680b5bc70f2d60a4c2c001d29d105b3013865235c1d88fa",
+      "size_bytes": 1760253,
+      "upload_utc": "2025-12-07T07:19:31.876090Z",
+      "requires_python": ">=3.6"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.20.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.20.0",
+      "filename": "msgspec-0.20.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6b/96/5c095b940de3aa6b43a71ec76275ac3537b21bd45c7499b5a17a429110fa/msgspec-0.20.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "bb4d873f24ae18cd1334f4e37a178ed46c9d186437733351267e0a269bdf7e53",
+      "size_bytes": 219896,
+      "upload_utc": "2025-11-24T03:55:25.356484Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.20.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.20.0",
+      "filename": "msgspec-0.20.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/28/83/36557b04cfdc317ed8a525c4993b23e43a8fbcddaddd78619112ca07138c/msgspec-0.20.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "7fac7e9c92eddcd24c19d9e5f6249760941485dff97802461ae7c995a2450111",
+      "size_bytes": 224917,
+      "upload_utc": "2025-11-24T03:55:48.060191Z",
+      "requires_python": ">=3.9"
+    },
+    "cutoffs": [
+      "2025-12-16T12:00:00+00:00",
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.1",
+      "filename": "numpy-2.4.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5d/9d/7862db06743f489e6a502a3b93136d73aea27d97b2cf91504f70a27501d6/numpy-2.4.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "538bf4ec353709c765ff75ae616c34d3c3dca1a68312727e8f2676ea644f8509",
+      "size_bytes": 16651501,
+      "upload_utc": "2026-01-10T06:42:25.909506Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.1",
+      "filename": "numpy-2.4.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ba/87/d341e519956273b39d8d47969dd1eaa1af740615394fe67d06f1efa68773/numpy-2.4.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "d3e3087f53e2b4428766b54932644d148613c5a595150533ae7f00dab2f319a8",
+      "size_bytes": 16359305,
+      "upload_utc": "2026-01-10T06:43:19.376045Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-01-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.17.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.17.0",
+      "filename": "scipy-1.17.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ef/df/df1457c4df3826e908879fe3d76bc5b6e60aae45f4ee42539512438cfd5d/scipy-1.17.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "dac97a27520d66c12a34fd90a4fe65f43766c18c0d6e1c0a80f114d2260080e4",
+      "size_bytes": 35112380,
+      "upload_utc": "2026-01-10T21:24:58.433626Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.17.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.17.0",
+      "filename": "scipy-1.17.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/63/1e/12fbf2a3bb240161651c94bb5cdd0eae5d4e8cc6eaeceb74ab07b12a753d/scipy-1.17.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "6680f2dfd4f6182e7d6db161344537da644d1cf85cf293f015c60a17ecf08752",
+      "size_bytes": 34977201,
+      "upload_utc": "2026-01-10T21:27:03.501791Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-01-16T12:00:00+00:00",
+      "2026-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.2",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.2",
+      "filename": "numpy-2.4.2-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1b/46/6fa4ea94f1ddf969b2ee941290cca6f1bfac92b53c76ae5f44afe17ceb69/numpy-2.4.2-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c02ef4401a506fb60b411467ad501e1429a3487abca4664871d9ae0b46c8ba32",
+      "size_bytes": 16899477,
+      "upload_utc": "2026-01-31T23:10:37.075874Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.2",
+      "filename": "numpy-2.4.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/04/dc/46066ce18d01645541f0186877377b9371b8fa8017fa8262002b4ef22612/numpy-2.4.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "d0d9b7c93578baafcbc5f0b83eaf17b79d345c6f36917ba0c67f45226911d499",
+      "size_bytes": 16607311,
+      "upload_utc": "2026-01-31T23:11:28.117873Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-02-15T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.7",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.7",
+      "filename": "orjson-3.11.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/28/e6/59f932bcabd1eac44e334fe8e3281a92eacfcb450586e1f4bde0423728d8/orjson-3.11.7-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9c0b51672e466fd7e56230ffbae7f1639e18d0ce023351fb75da21b71bc2c960",
+      "size_bytes": 133444,
+      "upload_utc": "2026-02-02T15:37:35.446015Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.7",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.7",
+      "filename": "orjson-3.11.7-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c9/ec/c68e3b9021a31d9ec15a94931db1410136af862955854ed5dd7e7e4f5bff/orjson-3.11.7-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "a12b80df61aab7b98b490fe9e4879925ba666fccdfcd175252ce4d9035865ace",
+      "size_bytes": 133373,
+      "upload_utc": "2026-02-02T15:38:16.109005Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-02-15T00:00:00+00:00",
+      "2026-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.3",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.3",
+      "filename": "numpy-2.4.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/78/51/9f5d7a41f0b51649ddf2f2320595e15e122a40610b233d51928dd6c92353/numpy-2.4.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "715de7f82e192e8cae5a507a347d97ad17598f8e026152ca97233e3666daaa71",
+      "size_bytes": 16901035,
+      "upload_utc": "2026-03-09T07:56:09.405013Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.3",
+      "filename": "numpy-2.4.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7e/eb/7daecbea84ec935b7fc732e18f532073064a3816f0932a40a17f3349185f/numpy-2.4.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "d5f51900414fc9204a0e0da158ba2ac52b75656e7dce7e77fb9f84bfa343b4cc",
+      "size_bytes": 16608916,
+      "upload_utc": "2026-03-09T07:57:04.008624Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-03-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.17.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.17.1",
+      "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/09/7d/af933f0f6e0767995b4e2d705a0665e454d1c19402aa7e895de3951ebb04/scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+      "size_bytes": 35349300,
+      "upload_utc": "2026-02-23T00:16:49.108754Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.17.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.17.1",
+      "filename": "scipy-1.17.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f5/5f/f17563f28ff03c7b6799c50d01d5d856a1d55f2676f537ca8d28c7f627cd/scipy-1.17.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "581b2264fc0aa555f3f435a5944da7504ea3a065d7029ad60e7c3d1ae09c5464",
+      "size_bytes": 35203952,
+      "upload_utc": "2026-02-23T00:19:42.259625Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.12.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.12.0",
+      "filename": "ujson-5.12.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d7/3a/b100735a2b43ee6e8fe4c883768e362f53576f964d4ea841991060aeaf35/ujson-5.12.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "89e302abd3749f6d6699691747969a5d85f7c73081d5ed7e2624c7bd9721a2ab",
+      "size_bytes": 57409,
+      "upload_utc": "2026-03-11T22:18:08.790677Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.12.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.12.0",
+      "filename": "ujson-5.12.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c7/17/0d36c2fee0a8d8dc37b011ccd5bbdcfaff8b8ec2bcfc5be998661cdc935b/ujson-5.12.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "2ea6206043385343aff0b7da65cf73677f6f5e50de8f1c879e557f4298cac36a",
+      "size_bytes": 57465,
+      "upload_utc": "2026-03-11T22:18:36.644438Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-03-16T12:00:00+00:00",
+      "2026-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.4",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.4",
+      "filename": "numpy-2.4.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/cf/c5/9fcb7e0e69cef59cf10c746b84f7d58b08bc66a6b7d459783c5a4f6101a6/numpy-2.4.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "df3775294accfdd75f32c74ae39fcba920c9a378a2fc18a12b6820aa8c1fb502",
+      "size_bytes": 16925137,
+      "upload_utc": "2026-03-29T13:18:30.140157Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.4",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.4",
+      "filename": "numpy-2.4.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/d1/73/a9d864e42a01896bb5974475438f16086be9ba1f0d19d0bb7a07427c4a8b/numpy-2.4.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c901b15172510173f5cb310eae652908340f8dede90fff9e3bf6c0d8dfd92f83",
+      "size_bytes": 16632682,
+      "upload_utc": "2026-03-29T13:19:37.336236Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.8",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.8",
+      "filename": "orjson-3.11.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f8/fc/55e667ec9c85694038fcff00573d221b085d50777368ee3d77f38668bf3c/orjson-3.11.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "5f8952d6d2505c003e8f0224ff7858d341fa4e33fef82b91c4ff0ef070f2393c",
+      "size_bytes": 133580,
+      "upload_utc": "2026-03-31T16:15:00.519150Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.8",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.8",
+      "filename": "orjson-3.11.8-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/23/91/7e722f352ad67ca573cee44de2a58fb810d0f4eb4e33276c6a557979fd8a/orjson-3.11.8-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "705b895b781b3e395c067129d8551655642dfe9437273211d5404e87ac752b53",
+      "size_bytes": 133637,
+      "upload_utc": "2026-03-31T16:15:48.123829Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-04-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.21.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.21.1",
+      "filename": "msgspec-0.21.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/9f/75/bb79c8b89a93ae23cd33c0d802373f16feaf9633f05d8af77091350dda0a/msgspec-0.21.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "6badc03b9725352219cca017bfe71c61f2fbd0fb5982b410ac17c97c213deb30",
+      "size_bytes": 219856,
+      "upload_utc": "2026-04-12T21:44:00.015011Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00",
+      "2026-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.21.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.21.1",
+      "filename": "msgspec-0.21.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/74/66/2bb344f34abb4b57e60c7c9c761994e0417b9718ec1460bf00c296f2a7ea/msgspec-0.21.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a9aa659ebb0101b1cbc31461212b87e341d961f0ab0772aaf068a99e001ec4aa",
+      "size_bytes": 225050,
+      "upload_utc": "2026-04-12T21:44:21.577910Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-04-16T00:00:00+00:00",
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00",
+      "2026-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.5",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.5",
+      "filename": "numpy-2.4.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/03/39/70bcd187eb4d223c21fde02c2bdfbffbffef3288cbb3947c04c74ae39a08/numpy-2.4.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "07ce7e74da92d7c71b5df157b9758bcdd53d7fea10602154de3afd2b3ddc34dd",
+      "size_bytes": 16918685,
+      "upload_utc": "2026-05-15T20:22:34.759996Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.5",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.5",
+      "filename": "numpy-2.4.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/44/e5/679f6ffeb01294b0008e5ada4a113cb47617bc0e1819a529fd7973c6d7f4/numpy-2.4.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "1616bde34b2bcba2fa9bde06217ce00da4f3d1bdfb264d54525a99e8fe170d83",
+      "size_bytes": 16633390,
+      "upload_utc": "2026-05-15T20:23:31.622166Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.9",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.9",
+      "filename": "orjson-3.11.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/49/bd/360686f39348aa88827cb6fbf7dc606fd41c831a35235e1abf1db8e3a9e6/orjson-3.11.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "147302878da387104b66bb4a8b0227d1d487e976ce41a8501916161072ed87b1",
+      "size_bytes": 133971,
+      "upload_utc": "2026-05-06T15:09:45.239185Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.11.9",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.11.9",
+      "filename": "orjson-3.11.9-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a1/08/dca0082dd2a194acb93e5457e73455388e2e2ca464a2672449a9ddbb679d/orjson-3.11.9-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4e39364e726a8fff737309aff059ff67d8a8c8d5b677be7bb49a8b3e84b7e218",
+      "size_bytes": 134033,
+      "upload_utc": "2026-05-06T15:10:31.152768Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-05-16T12:00:00+00:00",
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.12.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.12.1",
+      "filename": "ujson-5.12.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f1/19/0634cf9a5f03c70388fbc3890b84ee0d38d51df3a524c515e3930cc75c9d/ujson-5.12.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "f75caed5b6d1fc271bb720a780c4199914267f7b865f9bf17826c4feccea582c",
+      "size_bytes": 59079,
+      "upload_utc": "2026-05-05T22:03:21.291089Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.12.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.12.1",
+      "filename": "ujson-5.12.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6c/15/ec46b1757c8f7770d8c101b8a463bec67c19e89c46c608d01e4b193cc64a/ujson-5.12.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8aa731138d6dfca4ab84501b72384e6c544bfb48cb87a0dd4d304df3246cac25",
+      "size_bytes": 59120,
+      "upload_utc": "2026-05-05T22:03:54.064505Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-05-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.6",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.6",
+      "filename": "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/02/03/74fe2a4cb3817d94d86402f2506554130a2f01414e299b5a843e5a8a957f/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93",
+      "size_bytes": 16918164,
+      "upload_utc": "2026-05-18T23:33:29.955928Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.4.6",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.4.6",
+      "filename": "numpy-2.4.6-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a5/9d/3584b9984ca4c047aea75214ce1a4c4c73d849bd71b604264b7f5653f8a8/numpy-2.4.6-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a7830bab239b79cda9c08c2da014761cafb48da6150e1da17ac06283f43b6089",
+      "size_bytes": 16633220,
+      "upload_utc": "2026-05-18T23:34:45.075155Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-06-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.9.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.9.0",
+      "filename": "scikit_learn-1.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/8d/da/4810a28e473185429e45a57eebcc91fc991b33d889cc0676063e671db03d/scikit_learn-1.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "f7e254636164090da847715a27f8e5478feb98c40a9e0ee90cbd277de9e5ceb8",
+      "size_bytes": 9281411,
+      "upload_utc": "2026-06-02T11:53:15.063006Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.9.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.9.0",
+      "filename": "scikit_learn-1.9.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1f/88/8dab5de10c638c083772a6be83a3d8106ced492f74a928c8693638e5bb50/scikit_learn-1.9.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "da76d09304a4706db7cc1e3ebaa3b6b98a67365cc11d2996c4f1e58ba47df714",
+      "size_bytes": 9087723,
+      "upload_utc": "2026-06-02T11:53:50.702806Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.13.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.13.0",
+      "filename": "ujson-5.13.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ad/8e/9d11af9d1d19ea239b0d289cf62a611cb4f2da9ec0d46b826767f4ab1768/ujson-5.13.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "e2282039eb26f08ed1a1381360395f8a310f39a45ef7314cb0f258a7d2917ea3",
+      "size_bytes": 57874,
+      "upload_utc": "2026-06-14T22:35:20.896588Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "5.13.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "5.13.0",
+      "filename": "ujson-5.13.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/66/34/b64278f67e19052f09810576c7e50b3da8d4f5218b226046324d4d5c24b4/ujson-5.13.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "496e662a6b46d5f936d77fb68259cece19213bb2301ddd520dbd75ac7c90c5f4",
+      "size_bytes": 57941,
+      "upload_utc": "2026-06-14T22:35:49.674240Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-06-16T00:00:00+00:00",
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.5.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.5.1",
+      "filename": "numpy-2.5.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ed/a7/2bcd3fdbb87804755c35b729bf8709d62025c5f4cfd7d5b2415997097515/numpy-2.5.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "9726558e8db4a5bf7929a70ae50f63abda4daf0efe810e3bfbab95976f75fc1a",
+      "size_bytes": 16661440,
+      "upload_utc": "2026-07-04T17:06:52.061614Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-07-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.18.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.18.0",
+      "filename": "scipy-1.18.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f6/af/e8fe5fb136f51e2b01678b92cb4106d10d8cd68ec147ead2e7cb0ac75398/scipy-1.18.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a46f9273dbd0eb1cefba61c9b8648b4dfe3cbc14a080176f9a73e44b8336dc7f",
+      "size_bytes": 35266390,
+      "upload_utc": "2026-06-19T15:00:28.059542Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-07-16T12:00:00+00:00",
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.5.2",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.5.2",
+      "filename": "numpy-2.5.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7b/44/59a1eb68e773c4098d107ef34a0dbdeca501d72ffcfbff9a7707343921ce/numpy-2.5.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "29b86ff8a6cc556b47ec6b64b194815cc80e6bf5eedcc6cddfd65318cb0b4eee",
+      "size_bytes": 16709995,
+      "upload_utc": "2026-08-09T13:45:43.661655Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-08-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.12.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.12.0",
+      "filename": "orjson-3.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5b/e1/15169e9d22b59a406264f99d6db387c0b0b12b6357a8a0169917c2a713eb/orjson-3.12.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9caf3d09f47c3c70c4451ada20ef9bc4a4cdffa26f49862cf0a253b329aae2d5",
+      "size_bytes": 131285,
+      "upload_utc": "2026-08-14T16:12:20.251469Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-08-16T12:00:00+00:00",
+      "2026-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.12.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.12.0",
+      "filename": "orjson-3.12.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/bc/74/89bb236deb9565f99434b13052bb40ddfcce4adf3afbfa3132ee7e421468/orjson-3.12.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1c680706fc8396d95e7c4c1f9482563f552137aef91b57237a3ad5aaf64629df",
+      "size_bytes": 131075,
+      "upload_utc": "2026-08-14T16:12:50.692956Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-08-16T12:00:00+00:00",
+      "2026-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.5.3",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.5.3",
+      "filename": "numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/3a/1b/3b16a9bc514a440a7a0883684111dcb1ef1aee960af2ca95da8fc775f124/numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a5fa86b80fd24bcd1aff83ad23be44ea323de3f787be8f8b15d4a65621e25321",
+      "size_bytes": 16708577,
+      "upload_utc": "2026-09-06T16:25:14.171616Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scipy",
+    "version": "1.18.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scipy",
+      "version": "1.18.1",
+      "filename": "scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/41/48/6450ed9243315322bbc19ac57b9b70d66a20bf1d38d124c96bc4bf6af9ea/scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "fdaf5ea890a6183d0565f51a61799d67081bd5b1cf03c5f4b3fd3732108625c9",
+      "size_bytes": 35312578,
+      "upload_utc": "2026-08-21T23:25:00.440087Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00",
+      "2026-10-16T12:00:00+00:00",
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.9.1",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.9.1",
+      "filename": "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/69/46/f8b95a7a16fd13b458401d5e85a63d88ecb3679f3649812d5fdbea4c8357/scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "52a0703bbc07ad27f560fa63fa68e4c54dd735bfbbf65b4dd3c225dc7547b6df",
+      "size_bytes": 9315422,
+      "upload_utc": "2026-09-10T18:32:36.581445Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00",
+      "2026-10-16T12:00:00+00:00",
+      "2026-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.9.1",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.9.1",
+      "filename": "scikit_learn-1.9.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/23/e5/688703d357e5393f708d98eb189fd415ae69e39f6de03c6bd4005aef6118/scikit_learn-1.9.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "55e79d6e9b0923f1a978179822bd43d7f5543f45e970a00fe861f43486380aba",
+      "size_bytes": 9121732,
+      "upload_utc": "2026-09-10T18:33:02.825630Z",
+      "requires_python": ">=3.11"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00",
+      "2026-10-16T12:00:00+00:00",
+      "2026-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "6.0.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "6.0.0",
+      "filename": "ujson-6.0.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/86/b5/68e1eeee2c35f79a0d720ac066236f0ddfb9a29864cec5dbe9ec006a0f74/ujson-6.0.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "fd26d4b182b7138fc948cda55fe2e91b70d987731e169e628f42ba22cc6e3cce",
+      "size_bytes": 56248,
+      "upload_utc": "2026-09-04T03:53:30.171364Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00",
+      "2026-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "6.0.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "6.0.0",
+      "filename": "ujson-6.0.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/45/ad/26f40cdffaebd1158b1083d6c89efd9e056badd706022386a0e9567ae499/ujson-6.0.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "b3967550c8952bc516c79c40726a54313aceeb3162a8d5cc655362ab83d0957c",
+      "size_bytes": 56413,
+      "upload_utc": "2026-09-04T03:54:02.019243Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00",
+      "2026-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.25",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.25",
+      "filename": "python_rapidjson-1.25-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/1c/d0/9eb9433a7fb384053217a1ba8e39fa0e429c4cfe52982f66490f97777966/python_rapidjson-1.25-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "d2975f036913143206ab034c90b888cf16a1b40440011b2e8ebedfb95e07d089",
+      "size_bytes": 1745704,
+      "upload_utc": "2026-09-06T08:12:58.324340Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00",
+      "2026-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.25",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.25",
+      "filename": "python_rapidjson-1.25-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/ad/9c/defd4e07e296f0b8befd9c7a40cb96fb9759062bc1c99e8868440e7ba07b/python_rapidjson-1.25-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8b8f76797188e6e60bf291f11cfb354fef1f45737eee0c4b90846ce9ba4acab2",
+      "size_bytes": 1761317,
+      "upload_utc": "2026-09-06T08:13:23.604335Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-09-16T00:00:00+00:00",
+      "2026-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.5.4",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.5.4",
+      "filename": "numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/da/24/3bd070f3269dc609d8f26b2643f62ef91bb415841c0b294805aaf7fe06da/numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "6ffa07666f8da0eef81d149934a626d0d95fbd6838432a33e66245423a9062c0",
+      "size_bytes": 16718044,
+      "upload_utc": "2026-10-10T20:03:21.386135Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-10-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.13.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.13.0",
+      "filename": "orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/cd/cc/c0874f13819ae346d69ca00d074d464710b494abd4442bdebf75ac404a98/orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "89bcf2d4bc6c9a7e1763c8cf534f38712e66b76a0fefda7fb7785462f0d635e4",
+      "size_bytes": 130518,
+      "upload_utc": "2026-10-07T14:08:14.392057Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-10-16T12:00:00+00:00",
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "orjson",
+    "version": "3.13.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "orjson",
+      "version": "3.13.0",
+      "filename": "orjson-3.13.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/45/46/f8d83189ff5b7b2ff225a58c5908618cc4e86afe09e65d17a30ac68c9da4/orjson-3.13.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "cbed5f4c4b88d94bcc36115f4c3bb3aa25da1563a5c3328aa3acebce2b083040",
+      "size_bytes": 130370,
+      "upload_utc": "2026-10-07T14:08:45.132373Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-10-16T12:00:00+00:00",
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.22.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.22.0",
+      "filename": "msgspec-0.22.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7b/e6/16ddb09185d79dc00177994cf0bdb1cd8e5cc44a1d1bfba61bdda5f382cb/msgspec-0.22.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a6db3806b3b76ca78064255eac6fa101a8a64fe6f698d80fbaf81fdfa21217d4",
+      "size_bytes": 225251,
+      "upload_utc": "2026-09-29T14:12:27.559953Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-10-16T12:00:00+00:00",
+      "2026-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.22.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.22.0",
+      "filename": "msgspec-0.22.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/46/64/f33fdfe95aca76601194a7064d14816c7c22c4eccc1b03a5335785895fa3/msgspec-0.22.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c6c310ef83e7e291b01a63298828f848348bb99e84a1098c4b3923c05674d032",
+      "size_bytes": 230472,
+      "upload_utc": "2026-09-29T14:12:57.648484Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-10-16T12:00:00+00:00",
+      "2026-11-16T00:00:00+00:00"
+    ]
+  },
+  {
+    "package": "numpy",
+    "version": "2.5.5",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "numpy",
+      "version": "2.5.5",
+      "filename": "numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/40/d6/68dd5a83914bbcaf32b3165993f7955979916708cb0156d1e28231e18803/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4",
+      "size_bytes": 15713899,
+      "upload_utc": "2026-11-15T21:30:44.066162Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "6.1.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "6.1.0",
+      "filename": "ujson-6.1.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/a0/36/3ee1f0a5912cce901146545db092bfb4156ca80cfa9f6ec2074979e570c7/ujson-6.1.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "1134719e111d00d81f185972a1180f35219027b05683d8999e2c893edd849c1b",
+      "size_bytes": 56248,
+      "upload_utc": "2026-11-03T11:35:13.177005Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "ujson",
+    "version": "6.1.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "ujson",
+      "version": "6.1.0",
+      "filename": "ujson-6.1.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/58/32/ce259f0edc360b3b2d08921332b619847f16d45c18257843b134a4fd23b0/ujson-6.1.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "b6f56bd474e726627b25d245c6c7c77f74c0cc36de6c08a49036b641936735e9",
+      "size_bytes": 56412,
+      "upload_utc": "2026-11-03T11:35:50.992318Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.26",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.26",
+      "filename": "python_rapidjson-1.26-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/f6/70/2fcb9f7da37c710cdc0b436857db3e77df6db449eb18be717911d9eec358/python_rapidjson-1.26-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a1049e9bd6cb0988cb377c66a222bf766dadfb2382c113f19809942345143ade",
+      "size_bytes": 1789933,
+      "upload_utc": "2026-11-01T08:56:49.972107Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "python-rapidjson",
+    "version": "1.26",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "python-rapidjson",
+      "version": "1.26",
+      "filename": "python_rapidjson-1.26-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/c8/10/6d135d745fc8e556f0b1499202dd4fa0690a0b3afd1e7d7e7799d01bccb9/python_rapidjson-1.26-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "47c3fa954e78ff42663294ad9d4f14baf8472d58c234fda716f5bf0fe5b2b3e8",
+      "size_bytes": 1802568,
+      "upload_utc": "2026-11-01T08:57:23.796332Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-11-16T00:00:00+00:00",
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.10.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "scikit-learn",
+      "version": "1.10.0",
+      "filename": "scikit_learn-1.10.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b5/30/c2a7ca188cb526c55c2a7701436b3a64e7a2015bea0328c01ad08c440968/scikit_learn-1.10.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "5fd305166f8215a7ce8a0e2dd98627098328fcf6aaaeb0f012c999e2dc2f9102",
+      "size_bytes": 9546811,
+      "upload_utc": "2026-12-09T17:58:08.378673Z",
+      "requires_python": ">=3.12"
+    },
+    "cutoffs": [
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.23.0",
+    "python": "3.11.16",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.23.0",
+      "filename": "msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5c/79/7844827ee0c6e6bc0bf5546b3b9aa30f0352a2fcc00161ac4285c5a36d5c/msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "2e514e5b2a23e376f545f4962834b7312d9400705627c53330116b46daddfbe3",
+      "size_bytes": 232334,
+      "upload_utc": "2026-11-28T19:27:37.509624Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-12-16T12:00:00+00:00"
+    ]
+  },
+  {
+    "package": "msgspec",
+    "version": "0.23.0",
+    "python": "3.13.0",
+    "preferred_artifact": {
+      "package": "msgspec",
+      "version": "0.23.0",
+      "filename": "msgspec-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/31/c3/eb7c8be54416b678286221728e196484b73c6abb47bab8a356d196a71475/msgspec-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "35bfe3b61fbb966610c4071c02a27ea8c81ace0effce2aa67acc3ea03b93559b",
+      "size_bytes": 236671,
+      "upload_utc": "2026-11-28T19:28:03.222682Z",
+      "requires_python": ">=3.10"
+    },
+    "cutoffs": [
+      "2026-12-16T12:00:00+00:00"
+    ]
+  }
+]

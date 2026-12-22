@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "suite_id": "scientific-v1",
+  "status": "draft_not_authorized_for_timing",
+  "calendar": {"first": "2022-11", "last": "2026-12", "cutoff": "exact_utc_midpoint_exclusive", "anchor_months": ["2022-11", "2024-12", "2025-12", "2026-12"]},
+  "python_candidates": ["3.11.16", "3.13.0"],
+  "fixture_seed": 180731,
+  "scales": {
+    "tiny": {"train": 128, "test": 64, "features": 8, "matrix": 16},
+    "standard": {"train": 10000, "test": 2000, "features": 32, "matrix": 768},
+    "large": {"train": 100000, "test": 20000, "features": 128, "matrix": 1536}
+  },
+  "cases": [
+    {"id": "numpy-gemm", "project": "numpy", "phase": "matmul", "dtype": "float64"},
+    {"id": "scipy-solve", "project": "scipy", "phase": "solve", "dtype": "float64"},
+    {"id": "sklearn-ols-fit", "project": "scikit-learn", "phase": "fit", "dtype": "float64", "estimator": "ols"},
+    {"id": "sklearn-logistic-fit", "project": "scikit-learn", "phase": "fit", "dtype": "float64", "estimator": "logistic"},
+    {"id": "sklearn-logistic-pipeline", "project": "scikit-learn", "phase": "fit_predict", "dtype": "float64", "estimator": "standardized_logistic"},
+    {"id": "sklearn-ridge-fit", "project": "scikit-learn", "phase": "fit", "dtype": "float64", "estimator": "ridge"},
+    {"id": "sklearn-lasso-fit", "project": "scikit-learn", "phase": "fit", "dtype": "float64", "estimator": "lasso"},
+    {"id": "sklearn-knn-predict", "project": "scikit-learn", "phase": "predict", "dtype": "float64", "estimator": "knn"}
+  ],
+  "sentinels": ["numpy-gemm", "scipy-solve", "sklearn-ols-fit", "sklearn-logistic-fit", "sklearn-logistic-pipeline"],
+  "design": {"threads": 1, "blocks": 6, "latest_duplicate_anchors": true, "runtime_condition": "pending_dataframe_probe", "dependency_arms": ["constant_compatible_lock", "contemporaneous_lock"], "validation": "untimed_reference_before_timing"}
+}
