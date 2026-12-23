@@ -12,25 +12,36 @@ import json
 import platform
 from pathlib import Path
 
-from .serialization_cases import prepare_case
-from .serialization_plan import PROJECTS
+from .serialization_cases import PROJECTS, prepare_case
 
 
-def validate(protocol_path, fixture_path, project, expected_version):
+def installed_version(project):
+    return platform.python_version() if project == "stdlib-json" else importlib.metadata.version(project)
+
+
+def validate(protocol_path, fixture_path, project, expected_version, collect_errors=False):
+    """Raise on the first bad case, or with collect_errors record every failure."""
     protocol_path, fixture_path = Path(protocol_path), Path(fixture_path)
     protocol_raw = protocol_path.read_bytes()
     manifest_raw = (fixture_path / "manifest.json").read_bytes()
     protocol = json.loads(protocol_raw)
-    actual = platform.python_version() if project == "stdlib-json" else importlib.metadata.version(project)
+    actual = installed_version(project)
     if actual != expected_version:
         raise ValueError(f"version mismatch: expected {expected_version}, found {actual}")
     results = []
     for case in protocol["cases"]:
-        call, verify, meta = prepare_case(project, case, fixture_path)
-        result = call()
-        results.append({"id": case["id"], "status": "valid", "fixture_sha256": meta["sha256"],
-                        **verify(result)})
-    return {"status": "contract_checks_only_not_timing_authorization", "project": project,
+        try:
+            call, verify, meta = prepare_case(project, case, fixture_path)
+            results.append({"id": case["id"], "status": "valid", "fixture_sha256": meta["sha256"],
+                            **verify(call())})
+            verify(call())  # the warmed-up arm repeats calls on the same inputs
+        except Exception as exc:
+            if not collect_errors:
+                raise
+            results.append({"id": case["id"], "status": "failed",
+                            "error": f"{type(exc).__name__}: {exc}"[:500]})
+    failed = any(r["status"] != "valid" for r in results)
+    return {"status": "contract_checks_failed" if failed else "contract_checks_only_not_timing_authorization", "project": project,
             "version": actual, "python": platform.python_version(),
             "protocol_sha256": hashlib.sha256(protocol_raw).hexdigest(),
             "fixture_manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),

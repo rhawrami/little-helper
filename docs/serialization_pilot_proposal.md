@@ -1,7 +1,8 @@
 # Longitudinal serialization pilot
 
-2026-12-21. Draft preparation, no locked environments, timed campaign or
-target-package imports. Complements the dataframe and scientific computing
+2026-12-21. All 81 selected CPython 3.11 releases are locked, built and
+correctness-checked ([status](#environment-qualification)), and the
+[timing runner](#timing-runner) is ready. Nothing has been timed. Complements the dataframe and scientific computing
 families. Scope is JSON first; MessagePack, Protocol Buffers and other wire
 formats are separate future comparisons, not commensurate JSON workloads.
 
@@ -183,13 +184,11 @@ speedups; memory/bytes and correctness are separate outcomes.
 
 Six complete randomized blocks with newest A/A anchors are provisional;
 runtime probe estimates repetition, run order and setup costs prior to
-full collection. A control/phase conditioning probe, actual image
-builds, untimed all-native tiny + standard qualification, resource
-binding, frozen plan and explicit ready approval are outstanding.
+full collection. See [Timing runner](#timing-runner) for the frozen stages.
 
 ## Implemented preparation
 
-- `config/benchmarks/serialization-pilot/protocol-draft.json`
+- `config/benchmarks/serialization-pilot/protocol.json`
 - `src/little_helper/performance/serialization_plan.py`
 - `src/little_helper/performance/serialization_cases.py`
 - `src/little_helper/performance/serialization_validate.py`
@@ -199,7 +198,7 @@ Fixture-only command, separate from release selection/timing:
 
 ```bash
 .venv/bin/python -m little_helper.performance.serialization_cases \
-  --protocol config/benchmarks/serialization-pilot/protocol-draft.json \
+  --protocol config/benchmarks/serialization-pilot/protocol.json \
   --scale tiny --output data/benchmark-local/serialization-v1/fixture-tiny --generate
 ```
 
@@ -209,11 +208,111 @@ and access to the module and fixture can run
 The report records protocol/fixture hashes, Python and installed
 distribution version plus exact per-case checks. It is deliberately
 not a timing authorization or full resource/isolation validation.
-No timed entry point yet.
 
 Twenty-one lightweight tests passed: synthetic dates and cutoff/wheel
 missingness, deduplication, manifest reproducibility, nine all-tiny
 stdlib task checks, strict reference/NDJSON and mutation-sensitive
 semantics, fake adapter byte normalization and untimed report/version
-mismatch. No actual third-party package native tests yet; packages not
-installed in orchestrator and no downloads/installs/builds performed.
+mismatch. Target packages are never installed in the orchestrator.
+
+## Environment qualification
+
+Completed 2026-12-21 for CPython 3.11.16, the one interpreter with wheels
+for all four libraries in all 50 months. The 3.13 arm is not built.
+
+- `config/benchmarks/serialization-pilot/wheel-lock.json`: 81 releases
+  (36 orjson, 12 ujson, 15 python-rapidjson, 18 msgspec) and a stdlib
+  `json` control. Every wheel matched its PyPI digest, RECORD and METADATA;
+  none needs another package at runtime.
+- 82 images built offline on the dataframe campaign's pinned Bookworm base,
+  in its dedicated rootless Podman store.
+- Nine cases on the tiny and standard fixtures: 738/738 checks valid at each
+  scale. No release needed a version-specific adapter. Encoded sizes are
+  identical across all 82 environments for every encode case, so output size
+  does not distinguish the libraries on these fixtures.
+
+This shows equal results on these valid synthetic inputs only. It does not
+cover the large fixture, malformed input or real documents, and it says
+nothing about speed. Images embed the worker code and protocol, so changing
+either means staging a new context, rebuilding and rechecking; the runner
+refuses images that do not match the checkout.
+
+Reproduce (new context, image and output names each time; nothing is overwritten):
+
+```bash
+CMD="uv run python -m little_helper.performance.serialization_backend"
+$CMD acquire
+$CMD stage context-04
+$CMD build context-04 images-04.json
+$CMD check context-04 images-04.json tiny check-04-tiny
+$CMD check context-04 images-04.json standard check-04-standard
+```
+
+`fixture tiny` and `fixture standard` generate the inputs if they are absent;
+`build --endpoints` builds only the oldest and newest release of each library.
+Reports are under `data/benchmark-local/serialization-v1/` (ignored by Git):
+
+| File | SHA-256 |
+|---|---|
+| `context-03/context.json` | `7fa39d1431cbae0e91730c4b47325b4127f4446a856bd5465d45b50f2696d414` |
+| `images-03.json` | `f5c4ff06b99103e07d07035582a43d141ad9731e48cbdb413ecb37dbc378731e` |
+| `check-03-tiny/validation.json` | `7a79d894e48a22338f7cf41eeae62bda7bc0ce6ddd92b4f189ae747b4a2ae400` |
+| `check-03-standard/validation.json` | `397f79efa48a60aa1676f2e31151b832d2cb25aa560dbbd38f8e3028d5a561e9` |
+
+`CONTEXT` and `IMAGES` in `serialization_campaign.py`, and the report names in
+`run`, name the set above; update them when switching to a new one.
+
+`check-03-tiny-interrupted` is a partial report: Podman took over 30 seconds to
+remove a container while 82 new images were still being written to disk. No
+check failed. The build now flushes to disk before returning.
+
+This lock and these images are x86-64 only. The ARM version for the MacBook Air is
+planned [separately](macbook_benchmarks.md).
+
+## Timing runner
+
+`serialization_campaign.py` runs one fresh container per observation, pinned
+to CPU 0, in randomized complete blocks. It reuses the dataframe campaign's
+isolation, phase metrics and idle-host gate. Protocol SHA-256:
+`3aaa70830e80acd471a03eda63c668b243921d0579bf5845e247422219740307`.
+
+| Stage | Releases | Arms | Observations |
+|---|---:|---|---:|
+| `runtime-probe` | 17 (four anchor months and the control) | first-use, hot-runtime | 1,020 |
+| `monthly-first-use` | 82 | first-use | 2,610 |
+| `monthly-hot-runtime` | 82 | hot-runtime | 2,610 |
+
+All stages use the five sentinel cases, the standard fixture and six blocks.
+Monthly stages add 150 same-version controls and refuse to start without a
+complete, valid probe. Pick one monthly arm after reviewing the probe, on
+stability and realism, not on which shows more improvement.
+
+- **First use:** one call after import and input preparation. The
+  request cases can finish in well under a millisecond, so expect this arm to
+  be noisier there.
+- **Hot runtime:** one discarded warmup call, then enough consecutive calls to
+  process 32 MiB of fixture. The count depends only on the input, so every
+  library does the same work. Freeing earlier results is inside the phase.
+- Garbage collection stays on. Prepared inputs are frozen first, so
+  collections during the phase do not rescan them.
+- Every observation's final output is checked against the reference after timing.
+
+Run with the machine idle, from a normal terminal:
+
+```bash
+bash scripts/run-serialization.sh runtime-probe
+```
+
+Summarize without running anything (times are per call):
+
+```bash
+uv run python -m little_helper.performance.serialization_campaign summary data/benchmark-local/serialization-v1/runtime-probe-run-01
+```
+
+A rough guess is 25 to 40 minutes for the probe and one to one and a half hours
+for a monthly stage. No timed run has calibrated this. An existing campaign
+directory is never overwritten; keep and inspect a partial one.
+
+`serialization_campaign smoke` runs all nine cases in both arms on the oldest
+and newest releases with the tiny fixture and discards the timings: 162/162
+passed on 2026-12-21.

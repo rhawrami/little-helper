@@ -5,7 +5,7 @@ little-helper is a project for studying the impacts of large language models on 
 
 We identify those projects, clone their repositories, and track their progression from inception to now: commits, change proposals (accepted, rejected and pending), issues, diff size and breadth, review, contributor concentration, AI policies and visible AI markers. Projects are not limited to GitHub. A project hosted on a mailing list, GitLab, Gerrit or Forgejo is included when it passes the significance gate, and the data we can collect depends on where its review happens ([data regimes A–E](docs/sample_selection.md)).
 
-Phase 2 studies computational efficiency across released software versions on fixed hardware, separate from the collection/analysis of development activity. The local feasibility harness (`lh bench`) is implemented; the pandas/Polars/DuckDB monthly sentinel campaign completed 1,998 valid observations across 108 releases. The runtime-conditioning probe is correctness-qualified but not timed, expanded stages are pending, and scientific computing/serialization release candidates are prepared. See the current [performance handoff](docs/performance_handoff.md) before starting further runs.
+Phase 2 studies computational efficiency across released software versions on fixed hardware, separate from the collection/analysis of development activity. The local feasibility harness (`lh bench`) is implemented; the pandas/Polars/DuckDB monthly sentinel campaign completed 1,998 valid observations across 108 releases. The runtime-conditioning probe is correctness-qualified but not timed, expanded stages are pending, 81 JSON serialization releases are built and correctness-checked but not timed, and scientific computing release candidates are prepared. See the current [performance handoff](docs/performance_handoff.md) before starting further runs.
 
 The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API (and other forges' APIs later), polars for data wrangling, and plotly for visualization. Everything is recreatable and timestamped: every downloaded file is listed in a manifest with its URL, retrieval time and sha256.
 
@@ -19,6 +19,7 @@ The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API
 - [Public benchmark archive audit (2026-12-21)](docs/performance_public_snapshot_2026-12-21.md): frozen acquisitions, coverage and candidate comparison strata
 - [External performance analysis follow-up](docs/performance_external_analysis_2026-12-21.md): ClickHouse fixed candidate basket, pandas commit-level indices and rerun calibration, H2O protocol-stratified convergence
 - [Performance hardware and hosting](docs/performance_hardware.md): candidate physical and virtual machines, pricing and pilot recommendations
+- [MacBook Air M4 benchmark cohort](docs/macbook_benchmarks.md): plan and agent brief for the second machine, not yet built or timed
 - [Local performance pilot](docs/performance_pilot.md): implemented harness, commands, preliminary feasibility results and next steps
 - [Dataframe pilot design](docs/dataframe_benchmark_design.md): pandas/Polars/DuckDB release census, release and wheel selection, workload and measurement protocol, static schedule
 - [Monthly sentinel campaign](docs/dataframe_monthly_campaign.md): exact acquired wheel locks, staged environments, full correctness gates and one-command run
@@ -29,7 +30,7 @@ The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API
 - [Dataframe qualification results](docs/dataframe_qualification_results.md): first repeatability campaign, measured latency/resource tradeoffs, limitations and next steps
 - [Dataframe pilot implementation](docs/dataframe_pilot_implementation.md): verified wheels, generated fixtures, offline image context, execution safeguards, readiness and remaining validation gates
 - [Scientific computing pilot draft](docs/scientific_computing_pilot_proposal.md): historical release selection and numerical workload preparation
-- [Serialization pilot draft](docs/serialization_pilot_proposal.md): four JSON libraries, deterministic fixture contracts and release candidate preparation
+- [Serialization pilot draft](docs/serialization_pilot_proposal.md): four JSON libraries, 81 releases built and correctness-checked, timing runner ready, not yet timed
 - [Performance domain expansion](docs/performance_domain_expansion.md): candidate software domains and comparability requirements
 - [Performance handoff (2026-12-21)](docs/performance_handoff.md): current Phase 2 state, exact next commands, expansion work and blockers
 - [Temporal performance analysis](docs/performance_temporal_analysis.md): change rates, convergence and development-data coverage

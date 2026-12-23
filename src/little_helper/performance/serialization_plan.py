@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 
 from .package_panel import build_candidate_rows, candidate_environments
+from .serialization_cases import PROJECTS
 
-PROJECTS = ("orjson", "ujson", "python-rapidjson", "msgspec")
 PYTHONS = ("3.11.16", "3.13.0")
 
 

@@ -14,6 +14,7 @@ import math
 import random
 from pathlib import Path
 
+PROJECTS = ("orjson", "ujson", "python-rapidjson", "msgspec")
 FILES = {
     "requests": "requests.ndjson",
     "catalog": "catalog.json",
