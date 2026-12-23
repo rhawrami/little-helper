@@ -266,7 +266,7 @@ Reports are under `data/benchmark-local/serialization-v1/` (ignored by Git):
 remove a container while 82 new images were still being written to disk. No
 check failed. The build now flushes to disk before returning.
 
-This lock and these images are x86-64 only. The ARM version for the MacBook Air is
+This lock and these images are x86-64 only. The native macOS version for the MacBook Air is
 planned [separately](macbook_benchmarks.md).
 
 ## Timing runner

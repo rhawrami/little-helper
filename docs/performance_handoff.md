@@ -29,7 +29,8 @@ older census handoff is a current inventory of Phase 2.
   and exact output correctness before timing; no global cache drops or
   automatic disabling of swap. Use different hardware as separate cohorts.
 - Added 2026-12-23: the owner's MacBook Air M4 is the second cohort, running
-  the same releases and workloads on ARM Linux. Its timings are never pooled with
+  the same releases and workloads natively on macOS. The aim is to compare trends
+  between machines, not device speed. Its timings are never pooled with
   the desktop's. Building and untimed checks are requested; timing is not yet
   approved. See the [MacBook plan](macbook_benchmarks.md).
 - The owner asked to do expansion workstreams 1–4 (release history and
@@ -51,7 +52,7 @@ older census handoff is a current inventory of Phase 2.
 | External archives | ClickHouse, pandas ASV and H2O candidate panel analyses complete, archive limitations documented. |
 | Serialization | 81 releases locked, built and correctness-checked on tiny and standard fixtures; see [qualification](serialization_pilot_proposal.md#environment-qualification). Timing runner ready, `runtime-probe` stage first; **not timed**. |
 | Scientific | Draft fixture generators, native task contracts, candidate release grid and tests. No historical environments qualified or timed. |
-| MacBook Air M4 cohort | [Plan and agent brief](macbook_benchmarks.md) written; ARM wheel coverage checked from saved metadata. **Not built or timed**. |
+| MacBook Air M4 cohort | [Plan and agent brief](macbook_benchmarks.md) written; Apple silicon wheel coverage checked from saved metadata. **Not built or timed**. |
 
 Monthly raw source:
 `data/benchmark-local/dataframe-v1/monthly-run-01/runs.jsonl`

@@ -116,7 +116,7 @@ Hardware is a measured interaction, not merely a nuisance. Older software cannot
 Proposed progression:
 - One fixed bare-metal contemporary x86-64 Linux machine for feasibility and the primary initial series (the available Ryzen desktop is a candidate).
 - Replicate a strategically selected subset on an older x86-64 CPU with a broadly supported ISA baseline, a newer ARM64 server (record actual SVE/SME/NEON availability rather than assuming it from architecture), and optionally a many-core enterprise server.
-- Added 2026-12-23: the owner's MacBook Air M4 is the first ARM64 cohort, in a Linux VM ([plan](macbook_benchmarks.md)). It adds current consumer hardware but does not replace an ARM64 server.
+- Added 2026-12-23: the owner's MacBook Air M4 is the first ARM64 cohort, running natively on macOS ([plan](macbook_benchmarks.md)). It adds current consumer hardware but does not replace an ARM64 server.
 - Benchmark the *same* release/task combinations on each machine, compare within hardware first, and report between-machine interactions separately. Hardware changes create new series. To renew a machine, overlap a frozen bridge panel on old and new; preserve originals, never splice timings unannounced.
 
 For fixed workload w, version v and hardware h, define relative speed S(v,w,h) = T(baseline,w,h) / T(v,w,h). A hardware interaction between old and new hardware is S(v,w,new) / S(v,w,old). A fixed modern machine measures modernization inclusive of newfound hardware utilization; a historical or ISA-restricted track shows what improvements translate to older resources. ISA restriction where feasible is diagnostic, not a perfect substitute for old hardware (caches, bandwidth, microarchitecture differ).
