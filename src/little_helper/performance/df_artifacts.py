@@ -76,13 +76,13 @@ def download_wheel(a, directory):
     return path
 
 
-def verify_wheel(path, a):
+def verify_wheel(path, a, rank=wheel_rank):
     """Check archive hash, names, RECORD hashes/sizes and actual METADATA."""
     from packaging.utils import canonicalize_name
     from packaging.version import Version
     if path.stat().st_size != a["size_bytes"] or sha256(path) != a["sha256"]:
         raise ValueError(f"artifact does not match lock: {path}")
-    if wheel_rank(path.name) is None:
+    if rank(path.name) is None:
         raise ValueError(f"unsupported wheel candidate {path.name}")
     with zipfile.ZipFile(path) as z:
         names = [i.filename for i in z.infolist() if not i.is_dir()]
@@ -123,16 +123,19 @@ def verify_wheel(path, a):
                 "metadata_sha256":hashlib.sha256(z.read(prefix+"METADATA")).hexdigest()}
 
 
-def verify_requirements(env, reports, python_version):
+LINUX_X86_64 = {"platform_machine":"x86_64", "platform_system":"Linux", "sys_platform":"linux"}
+
+
+def verify_requirements(env, reports, python_version, platform=LINUX_X86_64):
     from packaging.requirements import Requirement
     from packaging.specifiers import SpecifierSet
     from packaging.utils import canonicalize_name
     from packaging.version import Version
     pins = {canonicalize_name(k):Version(v) for k,v in env["pins"].items()}
     marker = {"implementation_name":"cpython", "implementation_version":python_version, "os_name":"posix",
-              "platform_machine":"x86_64", "platform_release":"", "platform_system":"Linux", "platform_version":"",
+              "platform_release":"", "platform_version":"",
               "platform_python_implementation":"CPython","python_full_version":python_version,
-              "python_version":".".join(python_version.split(".")[:2]),"sys_platform":"linux","extra":""}
+              "python_version":".".join(python_version.split(".")[:2]),"extra":"", **platform}
     for a in env["artifacts"]:
         r = reports[a["filename"]]
         if r["requires_python"] and Version(python_version) not in SpecifierSet(r["requires_python"]):
@@ -146,7 +149,8 @@ def verify_requirements(env, reports, python_version):
                 raise ValueError(f"{env['id']}: unsatisfied actual wheel requirement {text}")
 
 
-def acquire(lock_path, root, jobs=4):
+def acquire(lock_path, root, jobs=4, rank=wheel_rank, platform=LINUX_X86_64):
+    """Defaults are the desktop's x86-64 Linux; another machine passes its own wheel rank and markers."""
     root=Path(root); root.mkdir(parents=True,exist_ok=True)
     wheels=root/"wheels"; wheels.mkdir(exist_ok=True)
     lock=json.loads(Path(lock_path).read_text())
@@ -160,13 +164,13 @@ def acquire(lock_path, root, jobs=4):
                 if attempt==3:raise
                 print(f"retry {a['filename']} ({attempt}/3): {exc}",flush=True)
                 time.sleep(attempt)
-        verified=verify_wheel(p,a)
+        verified=verify_wheel(p,a,rank)
         print(f"verified {p.name}",flush=True)
         return p.name,verified
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         reports=dict(pool.map(get,index.values()))
     for e in envs:
-        verify_requirements(e,reports,lock["python"])
+        verify_requirements(e,reports,lock["python"],platform)
     out={"schema_version":1,"lock_sha256":sha256(lock_path),"python":lock["python"],
          "status":"verified_archives_and_metadata_not_installed","wheels":reports,
          "environment_ids":[e["id"] for e in envs]}

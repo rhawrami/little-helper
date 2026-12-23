@@ -27,10 +27,10 @@ def select_version(releases,cutoff):
     valid=[v for v,files in releases.items() if stable(v) and available_files(files,cutoff)]
     return max(valid,key=Version,default=None)
 
-def wheel_candidates(files,cutoff,python):
+def wheel_candidates(files,cutoff,python,platforms=PLATFORMS):
     ver=Version(python)
     pair=ver.release[:2]
-    tags=list(cpython_tags(pair,platforms=PLATFORMS))+list(compatible_tags(pair,interpreter=f"cp{pair[0]}{pair[1]}",platforms=PLATFORMS))
+    tags=list(cpython_tags(pair,platforms=platforms))+list(compatible_tags(pair,interpreter=f"cp{pair[0]}{pair[1]}",platforms=platforms))
     rank={}
     for i,t in enumerate(tags):
         rank.setdefault(t,i)
@@ -43,7 +43,7 @@ def wheel_candidates(files,cutoff,python):
         if match:candidates.append((min(rank[t] for t in match),f["filename"],f))
     return [f for _,_,f in sorted(candidates,key=lambda x:x[:2])]
 
-def build_candidate_rows(metadata, projects, pythons, cutoffs=None):
+def build_candidate_rows(metadata, projects, pythons, cutoffs=None, platforms=PLATFORMS):
     """Choose the same release for all interpreters before checking wheels."""
     rows = []
     for day in (midpoint_cutoffs()[10:] if cutoffs is None else cutoffs):
@@ -52,7 +52,7 @@ def build_candidate_rows(metadata, projects, pythons, cutoffs=None):
             releases = metadata[project]
             version = select_version(releases, cutoff)
             for python in pythons:
-                wheels = wheel_candidates(releases[version], cutoff, python) if version else []
+                wheels = wheel_candidates(releases[version], cutoff, python, platforms) if version else []
                 rows.append({
                     "package": project,
                     "cutoff_exclusive_utc": day,

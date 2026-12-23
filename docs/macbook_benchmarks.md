@@ -1,9 +1,65 @@
 # MacBook Air M4 benchmark cohort
 
 2026-12-23. Plan and brief for running the Phase 2 benchmarks natively on the
-owner's MacBook Air M4, as a second and separate machine. **Nothing is built or
-timed on it yet.** Read the [performance handoff](performance_handoff.md) first;
+owner's MacBook Air M4, as a second and separate machine. **The harness is built and
+every planned result is checked; nothing has been timed** ([status](#status)). Read the [performance handoff](performance_handoff.md) first;
 its rules apply here too.
+
+## Status
+
+2026-12-23. Built and checked on a MacBook Air (Mac16,13): Apple M4 with 4 fast and 6
+slow cores, 16 GiB memory, macOS 27.0.1.
+
+| Item | Result |
+|---|---|
+| Native releases | 108 of 108 dataframe, 76 of 81 JSON, plus the stdlib control. Only python-rapidjson 1.9 to 1.13 are unavailable. PyArrow 18.1.0 has a native wheel. |
+| Python | CPython 3.11.16 arm64, python-build-standalone, Clang 22.1.3 |
+| Adapter profiles | All 108 match the desktop's |
+| Inputs | Tiny, 1M and JSON fixtures are byte-identical to the desktop's, Parquet included |
+| Correctness, untimed | Every planned release and case valid on tiny and full-size inputs, for all seven stages |
+| Timed path | 342/342 on tiny inputs, oldest and newest releases; timings discarded |
+| Disk | About 10 GB used; about 14 GB was free afterwards |
+
+The code is `mac_harness.py`, `mac_worker.py`, `mac_metrics.py` and `mac_lock.py`.
+Records are in `config/benchmarks/macbook-air-m4/`. The worker runs the desktop's own
+`check_case` and `timed_case` unmodified and replaces only their Linux helpers, so
+what is prepared, warmed, timed and checked is the same code on both machines.
+Schedules are the desktop's exact order with unavailable cells removed.
+
+Differences from the desktop's tests:
+
+- No CPU pinning. Workers request the highest quality of service, and each result
+  records the share of cycles spent on fast cores, plus instructions and cycles.
+- No memory limit and no per-phase peak; the whole-process peak is recorded.
+- `sandbox-exec` instead of a container: no network, no writes outside a scratch
+  folder, no reads of the rest of the home folder.
+- The three cold-file cases are left out, so the expanded stage is 702 observations.
+- NumPy 2.2.6 (pandas 3.x environments) uses its macOS 14 wheel, the one an
+  installer picks here.
+
+Each run needs mains power, Low Power Mode off, no thermal pressure, at most 10% CPU
+use, 4 GiB available and no swapping over ten seconds, with up to six attempts. It
+stops if mains power is lost. Thermal pressure and off-fast-core runs are recorded
+and never used to drop an observation.
+
+```bash
+CMD="uv run python -m little_helper.performance.mac_harness"
+$CMD plan      # stage sizes and the protocol digest; runs nothing
+$CMD doctor    # is the machine ready?
+```
+
+Stage 1, **only after the owner approves timing**:
+
+```bash
+uv run python -m little_helper.performance.mac_harness run dataframe-monthly --execute --approve-protocol-sha256 9dc76d7a36d3a7d2300dadd8dc95c5de1df96a23f668d286a421dcaf03eb40e4
+uv run python -m little_helper.performance.mac_harness report data/benchmark-local/macbook-air-m4/runs/dataframe-monthly-run-01
+```
+
+`report` gives the same-version ratios, spread, first-to-last drift and thermal events.
+Still to agree first: what would make this machine too noisy to continue. To rebuild
+from scratch, run `lock` (needs PyPI JSON in `metadata/` and the locks removed),
+`acquire`, `prepare`, `profiles`, `fixture`, `check` and `smoke`. Changing worker code,
+locks, environments or the Mac protocol invalidates the correctness reports.
 
 ## Goal: the same tests, not the same device
 

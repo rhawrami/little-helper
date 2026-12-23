@@ -52,7 +52,7 @@ older census handoff is a current inventory of Phase 2.
 | External archives | ClickHouse, pandas ASV and H2O candidate panel analyses complete, archive limitations documented. |
 | Serialization | 81 releases locked, built and correctness-checked on tiny and standard fixtures; see [qualification](serialization_pilot_proposal.md#environment-qualification). Timing runner ready, `runtime-probe` stage first; **not timed**. |
 | Scientific | Draft fixture generators, native task contracts, candidate release grid and tests. No historical environments qualified or timed. |
-| MacBook Air M4 cohort | [Plan and agent brief](macbook_benchmarks.md) written; Apple silicon wheel coverage checked from saved metadata. **Not built or timed**. |
+| MacBook Air M4 cohort | [Native harness built](macbook_benchmarks.md#status); 184 releases and the stdlib control correctness-checked on inputs identical to the desktop's. **Not timed**; needs the owner's go-ahead. |
 
 Monthly raw source:
 `data/benchmark-local/dataframe-v1/monthly-run-01/runs.jsonl`
@@ -329,9 +329,8 @@ benchmark artifacts are ignored and must be preserved independently of Git.
    cases/limitations; integrate lagged development measures only with
    coverage and ancestry. Census currently covers pandas/sklearn 49 of
    50 months, not DuckDB/Polars/ClickHouse; missing is not zero.
-5. In parallel, on its own machine: build and check the
-   [MacBook cohort](macbook_benchmarks.md) without changing any file the desktop's
-   images are tied to.
+5. In parallel, on its own machine: the [MacBook cohort](macbook_benchmarks.md) is
+   built and checked. Owner agrees a noise limit and approves its stage 1.
 6. Revisit generalization, dedicated/cloud hardware and other domains after
    local evidence, not before readiness. No optimization-suitability scoring
    at this time.

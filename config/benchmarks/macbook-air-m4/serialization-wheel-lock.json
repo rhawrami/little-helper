@@ -1,0 +1,2131 @@
+{
+  "schema_version": 1,
+  "kind": "macos_arm64_wheel_lock",
+  "python": "3.11.16",
+  "platform": "macOS arm64, wheel tags up to 27.0",
+  "desktop_lock_sha256": "b8d0b3d1aead00fc26d4586c11511b3efa3525d6d171c5d57c95e6d0ad95ead1",
+  "metadata_sha256": {
+    "msgspec": "bb6cd51c84f31298183fcc80f0cd9040897bd3db0f09fdcf641cf93c7fa63bf1",
+    "orjson": "3cb83ea701dada18235123a39a54e8b475556502dd58408904eb939694c8ddae",
+    "python-rapidjson": "a3258fc159fa5b82b648530f17f62423892e9e657ebc4fc91de71de1cbf0c5b2",
+    "ujson": "209f4df0c3296012f7abd3b2b38f6f517529ea388c1d9f410c3ac62e7b7a4b93"
+  },
+  "environments": [
+    {
+      "id": "orjson-3.8.1",
+      "package": "orjson",
+      "version": "3.8.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.8.1"
+      },
+      "cutoffs": [
+        "2022-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.8.1",
+          "filename": "orjson-3.8.1-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/fc/f3/442dfeb3fc6beef17d516e205c5e82b00a5e309fc5cbc8a0b7d52affdfa0/orjson-3.8.1-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "sha256": "a4244f4199a160717f0027e434abb886e322093ceadb2f790ff0c73ed3e17662",
+          "size_bytes": 490365,
+          "upload_utc": "2022-10-25T15:45:52.285092Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.8.3",
+      "package": "orjson",
+      "version": "3.8.3",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.8.3"
+      },
+      "cutoffs": [
+        "2022-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.8.3",
+          "filename": "orjson-3.8.3-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/7f/85/c4be36a3c6ae507116b8a110504fc87ce50ebec62a99cb68d7ac5fb30f18/orjson-3.8.3-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "sha256": "d30d427a1a731157206ddb1e95620925298e4c7c3f93838f53bd19f6069be244",
+          "size_bytes": 493635,
+          "upload_utc": "2022-12-02T15:30:44.935595Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.8.5",
+      "package": "orjson",
+      "version": "3.8.5",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.8.5"
+      },
+      "cutoffs": [
+        "2023-01-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.8.5",
+          "filename": "orjson-3.8.5-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/ed/47/1c82e0db111fc770e93a4171ef3ada47b1f11c1979362b04703592db61f6/orjson-3.8.5-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "sha256": "544f1240b295083697027a5093ec66763218ff16f03521d5020e7a436d2e417b",
+          "size_bytes": 489234,
+          "upload_utc": "2023-01-10T15:31:11.528287Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.8.6",
+      "package": "orjson",
+      "version": "3.8.6",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.8.6"
+      },
+      "cutoffs": [
+        "2023-02-15T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.8.6",
+          "filename": "orjson-3.8.6-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/92/47/613ddd3cd9adbbc11678d82cce8654424de054154a0f2ef4a4b87480ddb6/orjson-3.8.6-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "sha256": "d44d89314a66e98e690ce64c8771d963eb64ae6cea662d0a1d077ed024627228",
+          "size_bytes": 489346,
+          "upload_utc": "2023-02-09T15:09:27.305367Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.8.7",
+      "package": "orjson",
+      "version": "3.8.7",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.8.7"
+      },
+      "cutoffs": [
+        "2023-03-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.8.7",
+          "filename": "orjson-3.8.7-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/7d/ae/3c4d940166b032b60663f2f8e3b17f4614f9292a2e6ab5a5066b45bd53af/orjson-3.8.7-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "sha256": "3ffaabb380cd0ee187b4fc362516df6bf739808130b1339445c7d8878fca36e7",
+          "size_bytes": 489325,
+          "upload_utc": "2023-02-28T14:09:54.139916Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.8.10",
+      "package": "orjson",
+      "version": "3.8.10",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.8.10"
+      },
+      "cutoffs": [
+        "2023-04-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.8.10",
+          "filename": "orjson-3.8.10-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/18/4f/3a8896a34fd1cb3137ff89939999005fc453a20941c4e3d6f5ecfc30773e/orjson-3.8.10-cp311-cp311-macosx_10_9_x86_64.macosx_11_0_arm64.macosx_10_9_universal2.whl",
+          "sha256": "b2c4faf20b6bb5a2d7ac0c16f58eb1a3800abcef188c011296d1dc2bb2224d48",
+          "size_bytes": 482631,
+          "upload_utc": "2023-04-09T15:52:11.647472Z",
+          "requires_python": ">= 3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.8.12",
+      "package": "orjson",
+      "version": "3.8.12",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.8.12"
+      },
+      "cutoffs": [
+        "2023-05-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.8.12",
+          "filename": "orjson-3.8.12-cp311-cp311-macosx_11_0_x86_64.macosx_11_0_arm64.macosx_11_0_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/15/87/cd5a506935f80a75b0675aa06106efefb1379c1ed9bbb942794073cd8793/orjson-3.8.12-cp311-cp311-macosx_11_0_x86_64.macosx_11_0_arm64.macosx_11_0_universal2.whl",
+          "sha256": "9a6c1594d5a9ff56e5babc4a87ac372af38d37adef9e06744e9f158431e33f43",
+          "size_bytes": 239667,
+          "upload_utc": "2023-05-07T18:15:47.394699Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.1",
+      "package": "orjson",
+      "version": "3.9.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.1"
+      },
+      "cutoffs": [
+        "2023-06-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.1",
+          "filename": "orjson-3.9.1-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/fa/60/46d78e622a238ce13f1055b9ec85eb82951b02098f28d94eb7d87f76f3f1/orjson-3.9.1-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "761b6efd33c49de20dd73ce64cc59da62c0dab10aa6015f582680e0663cc792c",
+          "size_bytes": 240498,
+          "upload_utc": "2023-06-09T14:24:13.025105Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.2",
+      "package": "orjson",
+      "version": "3.9.2",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.2"
+      },
+      "cutoffs": [
+        "2023-07-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.2",
+          "filename": "orjson-3.9.2-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/a4/4b/cec1f51b550a6d87968cf8567394732086e4ee2adc918eb59b0c4211f6e1/orjson-3.9.2-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "02ef014f9a605e84b675060785e37ec9c0d2347a04f1307a9d6840ab8ecd6f55",
+          "size_bytes": 242823,
+          "upload_utc": "2023-07-07T15:12:24.435805Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.4",
+      "package": "orjson",
+      "version": "3.9.4",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.4"
+      },
+      "cutoffs": [
+        "2023-08-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.4",
+          "filename": "orjson-3.9.4-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/7c/25/27f9286d34728fde61627afb8193b3f8f7ba83e329e4f44e56cf6ffa375d/orjson-3.9.4-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "daeed2502ddf1f2b29ec8da2fe2ea82807a5c4acf869608ce6c476db8171d070",
+          "size_bytes": 247097,
+          "upload_utc": "2023-08-07T22:40:58.365974Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.7",
+      "package": "orjson",
+      "version": "3.9.7",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.7"
+      },
+      "cutoffs": [
+        "2023-09-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.7",
+          "filename": "orjson-3.9.7-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/dc/e4/604e0e8b5b4f1564bb6c55875ca8a0b17f01bc76afe90142839babfc86df/orjson-3.9.7-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "1f8b47650f90e298b78ecf4df003f66f54acdba6a0f763cc4df1eab048fe3738",
+          "size_bytes": 242169,
+          "upload_utc": "2023-09-08T16:11:20.946689Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.9",
+      "package": "orjson",
+      "version": "3.9.9",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.9"
+      },
+      "cutoffs": [
+        "2023-10-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.9",
+          "filename": "orjson-3.9.9-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/28/f2/9a40587a174e6d90833a83f086b13d0e5ae808b26914ccc98a7b20e26194/orjson-3.9.9-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "31d676bc236f6e919d100fb85d0a99812cff1ebffaa58106eaaec9399693e227",
+          "size_bytes": 241841,
+          "upload_utc": "2023-10-12T22:55:46.644113Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.10",
+      "package": "orjson",
+      "version": "3.9.10",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.10"
+      },
+      "cutoffs": [
+        "2023-11-16T00:00:00+00:00",
+        "2023-12-16T12:00:00+00:00",
+        "2024-01-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.10",
+          "filename": "orjson-3.9.10-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/a9/96/fab12f5c586b1cabd11886d9c67044af68916a5cdaf6f00b25b86a5604c2/orjson-3.9.10-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "cff7570d492bcf4b64cc862a6e2fb77edd5e5748ad715f487628f102815165e9",
+          "size_bytes": 242037,
+          "upload_utc": "2023-10-26T14:31:54.840817Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.14",
+      "package": "orjson",
+      "version": "3.9.14",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.14"
+      },
+      "cutoffs": [
+        "2024-02-15T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.14",
+          "filename": "orjson-3.9.14-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/eb/ba/120212f8f4a93f58b6d8291030dff3ec3c122218be9bd219eb0f45084531/orjson-3.9.14-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "c19009ff37f033c70acd04b636380379499dac2cba27ae7dfc24f304deabbc81",
+          "size_bytes": 253192,
+          "upload_utc": "2024-02-14T03:42:26.150511Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.9.15",
+      "package": "orjson",
+      "version": "3.9.15",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.9.15"
+      },
+      "cutoffs": [
+        "2024-03-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.9.15",
+          "filename": "orjson-3.9.15-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/bf/82/26a887226e5df7a592e5e6c25eff237a109dfdc123c787c543ac246ea685/orjson-3.9.15-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "c8e8fe01e435005d4421f183038fc70ca85d2c1e490f51fb972db92af6e047c2",
+          "size_bytes": 248585,
+          "upload_utc": "2024-02-23T17:29:05.566218Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.1",
+      "package": "orjson",
+      "version": "3.10.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.1"
+      },
+      "cutoffs": [
+        "2024-04-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.1",
+          "filename": "orjson-3.10.1-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/5e/05/6bff1dc3cf8823ae17f4c105e763680c15754d4c43d15073df825fbec6dc/orjson-3.10.1-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "b345a3d6953628df2f42502297f6c1e1b475cfbf6268013c94c5ac80e8abc04c",
+          "size_bytes": 250594,
+          "upload_utc": "2024-04-15T22:08:17.543459Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.3",
+      "package": "orjson",
+      "version": "3.10.3",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.3"
+      },
+      "cutoffs": [
+        "2024-05-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.3",
+          "filename": "orjson-3.10.3-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/99/14/f3f3caa710b31889cb15bbfb4ad0b2031f7da2dbf84e7e25da58981dfe6d/orjson-3.10.3-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "73100d9abbbe730331f2242c1fc0bcb46a3ea3b4ae3348847e5a141265479700",
+          "size_bytes": 253578,
+          "upload_utc": "2024-05-03T15:08:27.671131Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.5",
+      "package": "orjson",
+      "version": "3.10.5",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.5"
+      },
+      "cutoffs": [
+        "2024-06-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.5",
+          "filename": "orjson-3.10.5-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/5b/0d/96079bcd0d7f6cda1719c1cbb07bb136049123f46b70be085610f625f6cd/orjson-3.10.5-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "cdf7365063e80899ae3a697def1277c17a7df7ccfc979990a403dfe77bb54d40",
+          "size_bytes": 258728,
+          "upload_utc": "2024-06-13T23:32:51.562938Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.6",
+      "package": "orjson",
+      "version": "3.10.6",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.6"
+      },
+      "cutoffs": [
+        "2024-07-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.6",
+          "filename": "orjson-3.10.6-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/c2/88/9b7f032f11eef88e56559fb7d8fff70dbc43b95de4acd0b43acf1b235034/orjson-3.10.6-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "b1ec490e10d2a77c345def52599311849fc063ae0e67cf4f84528073152bb2ba",
+          "size_bytes": 250490,
+          "upload_utc": "2024-07-02T16:56:18.952428Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.7",
+      "package": "orjson",
+      "version": "3.10.7",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.7"
+      },
+      "cutoffs": [
+        "2024-08-16T12:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-10-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.7",
+          "filename": "orjson-3.10.7-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/89/c9/dd286c97c2f478d43839bd859ca4d9820e2177d4e07a64c516dc3e018062/orjson-3.10.7-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "7db8539039698ddfb9a524b4dd19508256107568cdad24f3682d5773e60504a2",
+          "size_bytes": 251312,
+          "upload_utc": "2024-08-09T00:17:42.795260Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.11",
+      "package": "orjson",
+      "version": "3.10.11",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.11"
+      },
+      "cutoffs": [
+        "2024-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.11",
+          "filename": "orjson-3.10.11-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/1e/25/c869a1fbd481dcb02c70032fd6a7243de7582bc48c7cae03d6f0985a11c0/orjson-3.10.11-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "1444f9cb7c14055d595de1036f74ecd6ce15f04a715e73f33bb6326c9cef01b6",
+          "size_bytes": 266432,
+          "upload_utc": "2024-11-02T00:51:06.058048Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.12",
+      "package": "orjson",
+      "version": "3.10.12",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.12"
+      },
+      "cutoffs": [
+        "2024-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.12",
+          "filename": "orjson-3.10.12-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/d3/48/7c3cd094488f5a3bc58488555244609a8c4d105bc02f2b77e509debf0450/orjson-3.10.12-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "a734c62efa42e7df94926d70fe7d37621c783dea9f707a98cdea796964d4cf74",
+          "size_bytes": 248687,
+          "upload_utc": "2024-11-23T19:41:11.841955Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.14",
+      "package": "orjson",
+      "version": "3.10.14",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.14"
+      },
+      "cutoffs": [
+        "2025-01-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.14",
+          "filename": "orjson-3.10.14-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/bf/18/26721760368e12b691fb6811692ed21ae5275ea918db409ba26866cacbe8/orjson-3.10.14-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "f506fd666dd1ecd15a832bebc66c4df45c1902fd47526292836c339f7ba665a9",
+          "size_bytes": 249437,
+          "upload_utc": "2025-01-08T16:56:51.077650Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.15",
+      "package": "orjson",
+      "version": "3.10.15",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.15"
+      },
+      "cutoffs": [
+        "2025-02-15T00:00:00+00:00",
+        "2025-03-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.15",
+          "filename": "orjson-3.10.15-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/7a/a2/21b25ce4a2c71dbb90948ee81bd7a42b4fbfc63162e57faf83157d5540ae/orjson-3.10.15-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "c4cc83960ab79a4031f3119cc4b1a1c627a3dc09df125b27c4201dff2af7eaa6",
+          "size_bytes": 249533,
+          "upload_utc": "2025-01-18T15:53:41.572352Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.16",
+      "package": "orjson",
+      "version": "3.10.16",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.16"
+      },
+      "cutoffs": [
+        "2025-04-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.16",
+          "filename": "orjson-3.10.16-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "url": "https://files.pythonhosted.org/packages/97/29/43f91a5512b5d2535594438eb41c5357865fd5e64dec745d90a588820c75/orjson-3.10.16-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl",
+          "sha256": "44fcbe1a1884f8bc9e2e863168b0f84230c3d634afe41c678637d2728ea8e739",
+          "size_bytes": 249180,
+          "upload_utc": "2025-03-24T16:59:01.507482Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.10.18",
+      "package": "orjson",
+      "version": "3.10.18",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.10.18"
+      },
+      "cutoffs": [
+        "2025-05-16T12:00:00+00:00",
+        "2025-06-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.10.18",
+          "filename": "orjson-3.10.18-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/9e/60/a9c674ef1dd8ab22b5b10f9300e7e70444d4e3cda4b8258d6c2488c32143/orjson-3.10.18-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "5ef7c164d9174362f85238d0cd4afdeeb89d9e523e4651add6a5d458d6f7d42d",
+          "size_bytes": 133364,
+          "upload_utc": "2025-04-29T23:28:32.392699Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.0",
+      "package": "orjson",
+      "version": "3.11.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.0"
+      },
+      "cutoffs": [
+        "2025-07-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.0",
+          "filename": "orjson-3.11.0-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/f4/5a/f79ccd63d378b9c7c771d7a54c203d261b4c618fe3034ae95cd30f934f34/orjson-3.11.0-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "a57899bebbcea146616a2426d20b51b3562b4bc9f8039a3bd14fae361c23053d",
+          "size_bytes": 129320,
+          "upload_utc": "2025-07-15T16:06:47.249751Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.2",
+      "package": "orjson",
+      "version": "3.11.2",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.2"
+      },
+      "cutoffs": [
+        "2025-08-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.2",
+          "filename": "orjson-3.11.2-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/65/21/ffb0f10ea04caf418fb4e7ad1fda4b9ab3179df9d7a33b69420f191aadd5/orjson-3.11.2-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "83387cc8b26c9fa0ae34d1ea8861a7ae6cff8fb3e346ab53e987d085315a728e",
+          "size_bytes": 115999,
+          "upload_utc": "2025-08-12T15:10:43.738639Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.3",
+      "package": "orjson",
+      "version": "3.11.3",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.3"
+      },
+      "cutoffs": [
+        "2025-09-16T00:00:00+00:00",
+        "2025-10-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.3",
+          "filename": "orjson-3.11.3-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/05/3d/5fa9ea4b34c1a13be7d9046ba98d06e6feb1d8853718992954ab59d16625/orjson-3.11.3-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "ba21dbb2493e9c653eaffdc38819b004b7b1b246fb77bfc93dc016fe664eac91",
+          "size_bytes": 127713,
+          "upload_utc": "2025-08-26T17:44:55.596178Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.4",
+      "package": "orjson",
+      "version": "3.11.4",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.4"
+      },
+      "cutoffs": [
+        "2025-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.4",
+          "filename": "orjson-3.11.4-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/37/d7/ffed10c7da677f2a9da307d491b9eb1d0125b0307019c4ad3d665fd31f4f/orjson-3.11.4-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "5c3aedecfc1beb988c27c79d52ebefab93b6c3921dbec361167e6559aba2d36d",
+          "size_bytes": 128961,
+          "upload_utc": "2025-10-24T15:48:49.571704Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.5",
+      "package": "orjson",
+      "version": "3.11.5",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.5"
+      },
+      "cutoffs": [
+        "2025-12-16T12:00:00+00:00",
+        "2026-01-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.5",
+          "filename": "orjson-3.11.5-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e9/00/92db122261425f61803ccf0830699ea5567439d966cbc35856fe711bfe6b/orjson-3.11.5-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "7bb2ce0b82bc9fd1168a513ddae7a857994b780b2945a8c51db4ab1c4b751ebc",
+          "size_bytes": 129491,
+          "upload_utc": "2025-12-06T15:54:03.877344Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.7",
+      "package": "orjson",
+      "version": "3.11.7",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.7"
+      },
+      "cutoffs": [
+        "2026-02-15T00:00:00+00:00",
+        "2026-03-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.7",
+          "filename": "orjson-3.11.7-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/c1/c2/5885e7a5881dba9a9af51bc564e8967225a642b3e03d089289a35054e749/orjson-3.11.7-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "79cacb0b52f6004caf92405a7e1f11e6e2de8bdf9019e4f76b44ba045125cd6b",
+          "size_bytes": 125344,
+          "upload_utc": "2026-02-02T15:37:26.920034Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.8",
+      "package": "orjson",
+      "version": "3.11.8",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.8"
+      },
+      "cutoffs": [
+        "2026-04-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.8",
+          "filename": "orjson-3.11.8-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/0a/d7/57e7f2458e0a2c41694f39fc830030a13053a84f837a5b73423dca1f0938/orjson-3.11.8-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "ed193ce51d77a3830cad399a529cd4ef029968761f43ddc549e1bc62b40d88f8",
+          "size_bytes": 128871,
+          "upload_utc": "2026-03-31T16:14:51.888385Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.11.9",
+      "package": "orjson",
+      "version": "3.11.9",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.11.9"
+      },
+      "cutoffs": [
+        "2026-05-16T12:00:00+00:00",
+        "2026-06-16T00:00:00+00:00",
+        "2026-07-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.11.9",
+          "filename": "orjson-3.11.9-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/16/fa/9d54b07cb3f3b0bfd57841478e42d7a0ece4a9f49f9907eecf5a45461687/orjson-3.11.9-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "3ebca4179031ee716ed076ffadc29428e900512f6fccee8614c9983157fcf19c",
+          "size_bytes": 128463,
+          "upload_utc": "2026-05-06T15:09:37.063079Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.12.0",
+      "package": "orjson",
+      "version": "3.12.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.12.0"
+      },
+      "cutoffs": [
+        "2026-08-16T12:00:00+00:00",
+        "2026-09-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.12.0",
+          "filename": "orjson-3.12.0-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/05/34/c2eb3b2900e5597db7841a4c6416ac2d90081bd956b02d4dd1833fa2b96b/orjson-3.12.0-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "a696529ec96a90d9a5f9570207efe403c8b08f8e4aa2783ee3403511e2fdfa10",
+          "size_bytes": 124015,
+          "upload_utc": "2026-08-14T16:12:14.025030Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "orjson-3.13.0",
+      "package": "orjson",
+      "version": "3.13.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "orjson": "3.13.0"
+      },
+      "cutoffs": [
+        "2026-10-16T12:00:00+00:00",
+        "2026-11-16T00:00:00+00:00",
+        "2026-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "orjson",
+          "version": "3.13.0",
+          "filename": "orjson-3.13.0-cp311-cp311-macosx_15_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/9e/f7/665935edb16163f8b764182e29a30cf056947a66893ed032191e5f01eb3d/orjson-3.13.0-cp311-cp311-macosx_15_0_arm64.whl",
+          "sha256": "1807c2fa49d393c7ee95fd1ef1b39cbb24aa3ccd81f30b84503ba59407666960",
+          "size_bytes": 123546,
+          "upload_utc": "2026-10-07T14:08:08.324768Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.5.0",
+      "package": "ujson",
+      "version": "5.5.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.5.0"
+      },
+      "cutoffs": [
+        "2022-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.5.0",
+          "filename": "ujson-5.5.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/f6/16/821b04b006f3e1d1ce44397a99a13190693e5677457f8d60278780fcccb9/ujson-5.5.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "9585892091ae86045135d6a6129a644142d6a51b23e1428bb5de6d10bc0ce0c7",
+          "size_bytes": 45099,
+          "upload_utc": "2022-09-15T18:12:10.696803Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.6.0",
+      "package": "ujson",
+      "version": "5.6.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.6.0"
+      },
+      "cutoffs": [
+        "2022-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.6.0",
+          "filename": "ujson-5.6.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e0/dc/ac0f2e70f3d1308b267ba1ed07ea6302c11d946b477df211da3d28d50e70/ujson-5.6.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "fecf83b2ef3cbce4f5cc573df6f6ded565e5e27c1af84038bae5ade306686d82",
+          "size_bytes": 53540,
+          "upload_utc": "2022-12-01T13:57:56.000612Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.7.0",
+      "package": "ujson",
+      "version": "5.7.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.7.0"
+      },
+      "cutoffs": [
+        "2023-01-16T12:00:00+00:00",
+        "2023-02-15T00:00:00+00:00",
+        "2023-03-16T12:00:00+00:00",
+        "2023-04-16T00:00:00+00:00",
+        "2023-05-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.7.0",
+          "filename": "ujson-5.7.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/87/f1/d5ee0307d455aab6fe90fde167a00feeb8f71eaf66292d2926221d1de2fe/ujson-5.7.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "67a19fd8e7d8cc58a169bea99fed5666023adf707a536d8f7b0a3c51dd498abf",
+          "size_bytes": 53672,
+          "upload_utc": "2023-01-06T20:07:19.079470Z",
+          "requires_python": ">=3.7"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.8.0",
+      "package": "ujson",
+      "version": "5.8.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.8.0"
+      },
+      "cutoffs": [
+        "2023-06-16T00:00:00+00:00",
+        "2023-07-16T12:00:00+00:00",
+        "2023-08-16T12:00:00+00:00",
+        "2023-09-16T00:00:00+00:00",
+        "2023-10-16T12:00:00+00:00",
+        "2023-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.8.0",
+          "filename": "ujson-5.8.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/bd/5f/80db257901ba5c3aea02bab7c0a4f40fc79d46ef9f7165261815f9b4be5f/ujson-5.8.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "4ddeabbc78b2aed531f167d1e70387b151900bc856d61e9325fcdfefb2a51ad8",
+          "size_bytes": 54828,
+          "upload_utc": "2023-06-11T08:50:10.878381Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.9.0",
+      "package": "ujson",
+      "version": "5.9.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.9.0"
+      },
+      "cutoffs": [
+        "2023-12-16T12:00:00+00:00",
+        "2024-01-16T12:00:00+00:00",
+        "2024-02-15T12:00:00+00:00",
+        "2024-03-16T12:00:00+00:00",
+        "2024-04-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.9.0",
+          "filename": "ujson-5.9.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/34/5f/c27fa9a1562c96d978c39852b48063c3ca480758f3088dcfc0f3b09f8e93/ujson-5.9.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "6974b3a7c17bbf829e6c3bfdc5823c67922e44ff169851a755eab79a3dd31ec0",
+          "size_bytes": 54092,
+          "upload_utc": "2023-12-10T22:49:05.194533Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.10.0",
+      "package": "ujson",
+      "version": "5.10.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.10.0"
+      },
+      "cutoffs": [
+        "2024-05-16T12:00:00+00:00",
+        "2024-06-16T00:00:00+00:00",
+        "2024-07-16T12:00:00+00:00",
+        "2024-08-16T12:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-10-16T12:00:00+00:00",
+        "2024-11-16T00:00:00+00:00",
+        "2024-12-16T12:00:00+00:00",
+        "2025-01-16T12:00:00+00:00",
+        "2025-02-15T00:00:00+00:00",
+        "2025-03-16T12:00:00+00:00",
+        "2025-04-16T00:00:00+00:00",
+        "2025-05-16T12:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-07-16T12:00:00+00:00",
+        "2025-08-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.10.0",
+          "filename": "ujson-5.10.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/8d/9f/4731ef0671a0653e9f5ba18db7c4596d8ecbf80c7922dd5fe4150f1aea76/ujson-5.10.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "502bf475781e8167f0f9d0e41cd32879d120a524b22358e7f205294224c71126",
+          "size_bytes": 51813,
+          "upload_utc": "2024-05-14T02:00:49.280065Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.11.0",
+      "package": "ujson",
+      "version": "5.11.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.11.0"
+      },
+      "cutoffs": [
+        "2025-09-16T00:00:00+00:00",
+        "2025-10-16T12:00:00+00:00",
+        "2025-11-16T00:00:00+00:00",
+        "2025-12-16T12:00:00+00:00",
+        "2026-01-16T12:00:00+00:00",
+        "2026-02-15T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.11.0",
+          "filename": "ujson-5.11.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/57/df/b53e747562c89515e18156513cc7c8ced2e5e3fd6c654acaa8752ffd7cd9/ujson-5.11.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "d8951bb7a505ab2a700e26f691bdfacf395bc7e3111e3416d325b513eea03a58",
+          "size_bytes": 53156,
+          "upload_utc": "2025-08-20T11:55:20.174861Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.12.0",
+      "package": "ujson",
+      "version": "5.12.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.12.0"
+      },
+      "cutoffs": [
+        "2026-03-16T12:00:00+00:00",
+        "2026-04-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.12.0",
+          "filename": "ujson-5.12.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/c6/fd/6839adff4fc0164cbcecafa2857ba08a6eaeedd7e098d6713cb899a91383/ujson-5.12.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "9b3cf13facf6f77c283af0e1713e5e8c47a0fe295af81326cb3cb4380212e797",
+          "size_bytes": 53836,
+          "upload_utc": "2026-03-11T22:18:05.662953Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.12.1",
+      "package": "ujson",
+      "version": "5.12.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.12.1"
+      },
+      "cutoffs": [
+        "2026-05-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.12.1",
+          "filename": "ujson-5.12.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/40/c8/347a29f9f9dc7e3e30fcabc2dc0fec4c553a6c37dd77afdf7c88d1d40ec0/ujson-5.12.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "bca3f04b2f590a8211acdc3ca06649b65a7ed1e999437dccf095310be9d3ba4e",
+          "size_bytes": 55488,
+          "upload_utc": "2026-05-05T22:03:17.278604Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "ujson-5.13.0",
+      "package": "ujson",
+      "version": "5.13.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "5.13.0"
+      },
+      "cutoffs": [
+        "2026-06-16T00:00:00+00:00",
+        "2026-07-16T12:00:00+00:00",
+        "2026-08-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "5.13.0",
+          "filename": "ujson-5.13.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/b5/c6/83db69f96dc12509c9510084c0389c4aff4dcf427f9b613d1a23abd446ce/ujson-5.13.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "09effd42924a80df20a63b31a1ede905e66b0ce24aafe7a4cbedb05c783f8bb3",
+          "size_bytes": 54300,
+          "upload_utc": "2026-06-14T22:35:15.522777Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "ujson-6.0.0",
+      "package": "ujson",
+      "version": "6.0.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "6.0.0"
+      },
+      "cutoffs": [
+        "2026-09-16T00:00:00+00:00",
+        "2026-10-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "6.0.0",
+          "filename": "ujson-6.0.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/4a/f8/4b927dc315819479058551d9b18307460a5e1a07ff0e7470a82aedf63c1a/ujson-6.0.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "ff3b33d8c8dbbe32936d2056296324371a07ed0b29177e2eb8ec46569436817f",
+          "size_bytes": 54233,
+          "upload_utc": "2026-09-04T03:53:24.334158Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "ujson-6.1.0",
+      "package": "ujson",
+      "version": "6.1.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "ujson": "6.1.0"
+      },
+      "cutoffs": [
+        "2026-11-16T00:00:00+00:00",
+        "2026-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "ujson",
+          "version": "6.1.0",
+          "filename": "ujson-6.1.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/6e/b9/d6476fbeba2af3eeee36956f138b362daf29e8a64328bea8b184a991c7f2/ujson-6.1.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "e6f1553812fbcf31170910c3a0859dae6f11c534f7462501e2df8499337e487f",
+          "size_bytes": 54231,
+          "upload_utc": "2026-11-03T11:35:06.908981Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.14",
+      "package": "python-rapidjson",
+      "version": "1.14",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.14"
+      },
+      "cutoffs": [
+        "2023-12-16T12:00:00+00:00",
+        "2024-01-16T12:00:00+00:00",
+        "2024-02-15T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.14",
+          "filename": "python_rapidjson-1.14-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/c6/c3/5df7ef2747eb414914cdbe85707fa961c5aeaf2aa97bd3ef63cdb076def2/python_rapidjson-1.14-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "8f6e7b870857d9879076a5de11eb28eec978fd6aa2578af6178c56532c8bd4dd",
+          "size_bytes": 204602,
+          "upload_utc": "2023-12-14T08:02:59.525383Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.16",
+      "package": "python-rapidjson",
+      "version": "1.16",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.16"
+      },
+      "cutoffs": [
+        "2024-03-16T12:00:00+00:00",
+        "2024-04-16T00:00:00+00:00",
+        "2024-05-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.16",
+          "filename": "python_rapidjson-1.16-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/90/c6/1ace8dd1e64c268484f48e640b457b8485b784d4c8407f42fbc0955b16f7/python_rapidjson-1.16-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "0982f3040e539e0629328f51469e45b680167e5340296360c85f5fc2c25162e3",
+          "size_bytes": 207181,
+          "upload_utc": "2024-02-28T19:18:00.051465Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.17",
+      "package": "python-rapidjson",
+      "version": "1.17",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.17"
+      },
+      "cutoffs": [
+        "2024-06-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.17",
+          "filename": "python_rapidjson-1.17-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/8f/97/b6006c8412bd97bc3ae3861e6500bc4711e7459cf1f8fb8fe1c3cf511233/python_rapidjson-1.17-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "2ef881461db16a7e09273b8a3ea36777a0ac8405d5eec507c365f408dd657a22",
+          "size_bytes": 207497,
+          "upload_utc": "2024-05-18T12:47:55.212694Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.18",
+      "package": "python-rapidjson",
+      "version": "1.18",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.18"
+      },
+      "cutoffs": [
+        "2024-07-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.18",
+          "filename": "python_rapidjson-1.18-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/3b/69/d0913f525a3c2340c3ecfb2b3d67c41ef9af6087d6e06a37178fbd201f24/python_rapidjson-1.18-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "0f45a02e4593879772099cf88d18dbde3376334684a809feb9228b8745c0c08c",
+          "size_bytes": 209333,
+          "upload_utc": "2024-06-29T08:05:28.632592Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.20",
+      "package": "python-rapidjson",
+      "version": "1.20",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.20"
+      },
+      "cutoffs": [
+        "2024-08-16T12:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-10-16T12:00:00+00:00",
+        "2024-11-16T00:00:00+00:00",
+        "2024-12-16T12:00:00+00:00",
+        "2025-01-16T12:00:00+00:00",
+        "2025-02-15T00:00:00+00:00",
+        "2025-03-16T12:00:00+00:00",
+        "2025-04-16T00:00:00+00:00",
+        "2025-05-16T12:00:00+00:00",
+        "2025-06-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.20",
+          "filename": "python_rapidjson-1.20-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/7a/68/d65ae2af413c5159fedcb7ce6fa491437439767e7ff0cbd4efea78395e8b/python_rapidjson-1.20-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "fc7a095f77eb3bb6acff94acf868a100faaf06028c4b513428f161cd55030476",
+          "size_bytes": 210272,
+          "upload_utc": "2024-08-05T17:55:06.101128Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.21",
+      "package": "python-rapidjson",
+      "version": "1.21",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.21"
+      },
+      "cutoffs": [
+        "2025-07-16T12:00:00+00:00",
+        "2025-08-16T12:00:00+00:00",
+        "2025-09-16T00:00:00+00:00",
+        "2025-10-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.21",
+          "filename": "python_rapidjson-1.21-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/90/eb/529d07149945b77b6276deb0f657599d699ef78dc325ee4dd00db2f5b099/python_rapidjson-1.21-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "7eafd20dfb972d16f7284e1f0a02fc7603b657f847dab3308c129fb41f214030",
+          "size_bytes": 209481,
+          "upload_utc": "2025-07-10T07:18:46.490917Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.22",
+      "package": "python-rapidjson",
+      "version": "1.22",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.22"
+      },
+      "cutoffs": [
+        "2025-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.22",
+          "filename": "python_rapidjson-1.22-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/55/eb/105f6cbf37d5ece1e52e6f1f4c7d2c71480374af8a14f1f55863bb0396ac/python_rapidjson-1.22-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "a626af0bac6aa6f46ad1977b5bdbc1929274c7af546ccf5472147c53cd46d7bc",
+          "size_bytes": 209720,
+          "upload_utc": "2025-10-21T07:04:17.157824Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.23",
+      "package": "python-rapidjson",
+      "version": "1.23",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.23"
+      },
+      "cutoffs": [
+        "2025-12-16T12:00:00+00:00",
+        "2026-01-16T12:00:00+00:00",
+        "2026-02-15T00:00:00+00:00",
+        "2026-03-16T12:00:00+00:00",
+        "2026-04-16T00:00:00+00:00",
+        "2026-05-16T12:00:00+00:00",
+        "2026-06-16T00:00:00+00:00",
+        "2026-07-16T12:00:00+00:00",
+        "2026-08-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.23",
+          "filename": "python_rapidjson-1.23-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/c4/95/7df68969ef598f32c0ee187712a215666cf382e1e85bcd8855efb253ac89/python_rapidjson-1.23-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "316e1541c98af3af4bc0908cb9baaa44019dcedcad69a9944e2237607deb3ce5",
+          "size_bytes": 212838,
+          "upload_utc": "2025-12-07T07:19:00.645971Z",
+          "requires_python": ">=3.6"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.25",
+      "package": "python-rapidjson",
+      "version": "1.25",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.25"
+      },
+      "cutoffs": [
+        "2026-09-16T00:00:00+00:00",
+        "2026-10-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.25",
+          "filename": "python_rapidjson-1.25-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/55/a4/de2fd5d5e16d7e0acc726eb874b7a6143860bb06f24731cb49a51af847ba/python_rapidjson-1.25-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "65c9954e8723fb7cb87e7b0c68831971f7d862e529089d9d67167e45c16f8ad2",
+          "size_bytes": 213253,
+          "upload_utc": "2026-09-06T08:12:54.057885Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.26",
+      "package": "python-rapidjson",
+      "version": "1.26",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.26"
+      },
+      "cutoffs": [
+        "2026-11-16T00:00:00+00:00",
+        "2026-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "python-rapidjson",
+          "version": "1.26",
+          "filename": "python_rapidjson-1.26-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/7c/2c/dec377b860ce05d0ef53fff571c0328b1dfed61426bfc2f4c3a45c13eefe/python_rapidjson-1.26-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "4720b43a7072ecb8d64405e8d33944248c20944f0b664fb2a3b38d544591f5a0",
+          "size_bytes": 196108,
+          "upload_utc": "2026-11-01T08:56:46.112372Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.9.1",
+      "package": "msgspec",
+      "version": "0.9.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.9.1"
+      },
+      "cutoffs": [
+        "2022-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.9.1",
+          "filename": "msgspec-0.9.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/b9/bf/bd9a094130c0397558d615af30f5f9ec541dc996591c95c67ad0d8bccdda/msgspec-0.9.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "9516612c285535effdca6d9b74c2f23f1947711b86e93e4a6f99d307474de580",
+          "size_bytes": 116030,
+          "upload_utc": "2022-10-28T02:26:04.386584Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.10.1",
+      "package": "msgspec",
+      "version": "0.10.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.10.1"
+      },
+      "cutoffs": [
+        "2022-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.10.1",
+          "filename": "msgspec-0.10.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/7b/1d/1adbacdc0512328708a47014254b11849b08a95a9dcf2876174becad2c7a/msgspec-0.10.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "22920e23e57b1db92171aa52a785e47a04f5a21a84cf92caf7ad78c9200ddd06",
+          "size_bytes": 128033,
+          "upload_utc": "2022-12-08T18:31:38.097722Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.12.0",
+      "package": "msgspec",
+      "version": "0.12.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.12.0"
+      },
+      "cutoffs": [
+        "2023-01-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.12.0",
+          "filename": "msgspec-0.12.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/8d/71/e63aa0a8bd50325dd1c00abcabb1442cf4d4de36008043ad2de86de99242/msgspec-0.12.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "72b55df12dbcd89f636165bc1b76ac174917e7756105496b685a7970f5e9d70c",
+          "size_bytes": 134960,
+          "upload_utc": "2023-01-05T19:54:03.800024Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.13.1",
+      "package": "msgspec",
+      "version": "0.13.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.13.1"
+      },
+      "cutoffs": [
+        "2023-02-15T00:00:00+00:00",
+        "2023-03-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.13.1",
+          "filename": "msgspec-0.13.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/a3/20/06458192e69c7413cb74a46ef63532d4de289e321394afc88ce460f7c143/msgspec-0.13.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "b8853fdf1c44cb874c786133ce1062b6d9a484e0fa48f7174035eb506f462042",
+          "size_bytes": 158295,
+          "upload_utc": "2023-02-10T06:55:40.708702Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.14.1",
+      "package": "msgspec",
+      "version": "0.14.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.14.1"
+      },
+      "cutoffs": [
+        "2023-04-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.14.1",
+          "filename": "msgspec-0.14.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/31/53/c3824d7d343bbe97b4287231eddbc3252794a841e77dfda54ea5dec5e0f8/msgspec-0.14.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "1439a41e963e316abcbfdd5481ef95d828272df8d8e503aa779152d7c9058dd1",
+          "size_bytes": 164499,
+          "upload_utc": "2023-04-07T16:30:03.522649Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.15.0",
+      "package": "msgspec",
+      "version": "0.15.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.15.0"
+      },
+      "cutoffs": [
+        "2023-05-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.15.0",
+          "filename": "msgspec-0.15.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/b3/d8/05e26b695f273d6aa21825a964ec5742726f0336486c39f49846fd4fcb15/msgspec-0.15.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "381c7a891adcc741e617956ba987912bc21864f9dd27b8cfb03bfb0aded5e1fd",
+          "size_bytes": 166073,
+          "upload_utc": "2023-05-10T17:57:37.048788Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.16.0",
+      "package": "msgspec",
+      "version": "0.16.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.16.0"
+      },
+      "cutoffs": [
+        "2023-06-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.16.0",
+          "filename": "msgspec-0.16.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/59/ad/19fa77e13065d44522a0c2acd01ce31247c07fd0d56567930b47330b2f49/msgspec-0.16.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "2a4f641e10d4ef70a77184c002ec1512c0b83ddbb6c21314c85f9507c029b997",
+          "size_bytes": 168928,
+          "upload_utc": "2023-06-12T15:29:38.957241Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.17.0",
+      "package": "msgspec",
+      "version": "0.17.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.17.0"
+      },
+      "cutoffs": [
+        "2023-07-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.17.0",
+          "filename": "msgspec-0.17.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/ba/40/dedb81abc00f943c486cf262e91997648e32c1ac3e731a4dfa550cae6b20/msgspec-0.17.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "f8096ca82e9a3e6fa09106bfac27eb8296c4cead02fdd297bb8af87254e58bad",
+          "size_bytes": 176624,
+          "upload_utc": "2023-07-12T01:27:00.113745Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.18.1",
+      "package": "msgspec",
+      "version": "0.18.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.18.1"
+      },
+      "cutoffs": [
+        "2023-08-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.18.1",
+          "filename": "msgspec-0.18.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/72/fc/1df26eb2e522021e72a0b38474c007c899609a85962b10183850c5aa3851/msgspec-0.18.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "944af5f9ec66de8e21b30ccafdab3e87be11d757ca9304c01e3b2efc373f3293",
+          "size_bytes": 181083,
+          "upload_utc": "2023-08-16T05:54:13.392355Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.18.2",
+      "package": "msgspec",
+      "version": "0.18.2",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.18.2"
+      },
+      "cutoffs": [
+        "2023-09-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.18.2",
+          "filename": "msgspec-0.18.2-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e5/b9/4d25d26ac43866827bc532e3844ca0215ff8f1655943b9f1089086034934/msgspec-0.18.2-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "e03ff009f3a2e1fe883703f98098d12aea6b30934707b404fd994e9ea1c1bfa7",
+          "size_bytes": 181029,
+          "upload_utc": "2023-08-26T21:38:27.584785Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.18.4",
+      "package": "msgspec",
+      "version": "0.18.4",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.18.4"
+      },
+      "cutoffs": [
+        "2023-10-16T12:00:00+00:00",
+        "2023-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.18.4",
+          "filename": "msgspec-0.18.4-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/77/40/c4b840a8df05b7d49e4eb132e45bcff23dce157d57bc61c7f32066440690/msgspec-0.18.4-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "acdcef2fccfff02f80ac8673dbeab205c288b680d81e05bfb5ae0be6b1502a7e",
+          "size_bytes": 181073,
+          "upload_utc": "2023-10-05T05:13:49.511554Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.18.5",
+      "package": "msgspec",
+      "version": "0.18.5",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.18.5"
+      },
+      "cutoffs": [
+        "2023-12-16T12:00:00+00:00",
+        "2024-01-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.18.5",
+          "filename": "msgspec-0.18.5-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/71/d6/af62787df3fbbadbfcb785585f2bf46ef12ac549d058debb54719b96ab50/msgspec-0.18.5-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "0017f6af35a3959002df4c82af60c1df2160701529dd89b17df971fde5945257",
+          "size_bytes": 182853,
+          "upload_utc": "2023-12-13T04:37:06.328731Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.18.6",
+      "package": "msgspec",
+      "version": "0.18.6",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.18.6"
+      },
+      "cutoffs": [
+        "2024-02-15T12:00:00+00:00",
+        "2024-03-16T12:00:00+00:00",
+        "2024-04-16T00:00:00+00:00",
+        "2024-05-16T12:00:00+00:00",
+        "2024-06-16T00:00:00+00:00",
+        "2024-07-16T12:00:00+00:00",
+        "2024-08-16T12:00:00+00:00",
+        "2024-09-16T00:00:00+00:00",
+        "2024-10-16T12:00:00+00:00",
+        "2024-11-16T00:00:00+00:00",
+        "2024-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.18.6",
+          "filename": "msgspec-0.18.6-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/25/8c/75bfafb040934dd3eb46234a2bd4d8fcc7b646f77440866f954b60e0886b/msgspec-0.18.6-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "d5351afb216b743df4b6b147691523697ff3a2fc5f3d54f771e91219f5c23aaa",
+          "size_bytes": 189108,
+          "upload_utc": "2024-01-22T04:34:20.648108Z",
+          "requires_python": ">=3.8"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.19.0",
+      "package": "msgspec",
+      "version": "0.19.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.19.0"
+      },
+      "cutoffs": [
+        "2025-01-16T12:00:00+00:00",
+        "2025-02-15T00:00:00+00:00",
+        "2025-03-16T12:00:00+00:00",
+        "2025-04-16T00:00:00+00:00",
+        "2025-05-16T12:00:00+00:00",
+        "2025-06-16T00:00:00+00:00",
+        "2025-07-16T12:00:00+00:00",
+        "2025-08-16T12:00:00+00:00",
+        "2025-09-16T00:00:00+00:00",
+        "2025-10-16T12:00:00+00:00",
+        "2025-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.19.0",
+          "filename": "msgspec-0.19.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/2b/c0/18226e4328897f4f19875cb62bb9259fe47e901eade9d9376ab5f251a929/msgspec-0.19.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "047cfa8675eb3bad68722cfe95c60e7afabf84d1bd8938979dd2b92e9e4a9551",
+          "size_bytes": 182202,
+          "upload_utc": "2024-12-27T17:39:33.633579Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.20.0",
+      "package": "msgspec",
+      "version": "0.20.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.20.0"
+      },
+      "cutoffs": [
+        "2025-12-16T12:00:00+00:00",
+        "2026-01-16T12:00:00+00:00",
+        "2026-02-15T00:00:00+00:00",
+        "2026-03-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.20.0",
+          "filename": "msgspec-0.20.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/5a/15/3c225610da9f02505d37d69a77f4a2e7daae2a125f99d638df211ba84e59/msgspec-0.20.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "23ee3787142e48f5ee746b2909ce1b76e2949fbe0f97f9f6e70879f06c218b54",
+          "size_bytes": 186867,
+          "upload_utc": "2025-11-24T03:55:22.400768Z",
+          "requires_python": ">=3.9"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.21.1",
+      "package": "msgspec",
+      "version": "0.21.1",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.21.1"
+      },
+      "cutoffs": [
+        "2026-04-16T00:00:00+00:00",
+        "2026-05-16T12:00:00+00:00",
+        "2026-06-16T00:00:00+00:00",
+        "2026-07-16T12:00:00+00:00",
+        "2026-08-16T12:00:00+00:00",
+        "2026-09-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.21.1",
+          "filename": "msgspec-0.21.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/c1/60/504886af1aaf854112663b842d5eea9a15d9588f9bf7d0d2df736424b84d/msgspec-0.21.1-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "4692b7c1609155708c4418f88e92f63c13fdf08aa095c84bae82bad75b53389b",
+          "size_bytes": 186597,
+          "upload_utc": "2026-04-12T21:43:57.242032Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.22.0",
+      "package": "msgspec",
+      "version": "0.22.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.22.0"
+      },
+      "cutoffs": [
+        "2026-10-16T12:00:00+00:00",
+        "2026-11-16T00:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.22.0",
+          "filename": "msgspec-0.22.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/34/79/1cf725694125051e866066d74e6199206838d1465cbfc35081dc29b6e366/msgspec-0.22.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "dce29a04966e31abf9b83b697c6d672486526dc5d03fcd6970cb56d5dc1fbeea",
+          "size_bytes": 190911,
+          "upload_utc": "2026-09-29T14:12:24.636666Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "msgspec-0.23.0",
+      "package": "msgspec",
+      "version": "0.23.0",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "msgspec": "0.23.0"
+      },
+      "cutoffs": [
+        "2026-12-16T12:00:00+00:00"
+      ],
+      "artifacts": [
+        {
+          "package": "msgspec",
+          "version": "0.23.0",
+          "filename": "msgspec-0.23.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/d3/9e/ee945746966e04dfd45a43dbf0ed09832138b63e8e90c3c7f59955ada7e6/msgspec-0.23.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "68adebfc001bb6bafbbfade8d922691e13ac654293435b5e61f1cb38218a1636",
+          "size_bytes": 196849,
+          "upload_utc": "2026-11-28T19:27:34.821801Z",
+          "requires_python": ">=3.10"
+        }
+      ]
+    },
+    {
+      "id": "stdlib-json-3.11.16",
+      "package": "stdlib-json",
+      "version": "3.11.16",
+      "pilot": true,
+      "bridge": false,
+      "pins": {},
+      "cutoffs": [],
+      "artifacts": []
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "python-rapidjson-1.9",
+      "package": "python-rapidjson",
+      "version": "1.9",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.9"
+      },
+      "cutoffs": [
+        "2022-11-16T00:00:00+00:00",
+        "2022-12-16T12:00:00+00:00",
+        "2023-01-16T12:00:00+00:00",
+        "2023-02-15T00:00:00+00:00"
+      ],
+      "status": "environment_unavailable",
+      "missing_wheels": [
+        "python-rapidjson 1.9"
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.10",
+      "package": "python-rapidjson",
+      "version": "1.10",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.10"
+      },
+      "cutoffs": [
+        "2023-03-16T12:00:00+00:00",
+        "2023-04-16T00:00:00+00:00",
+        "2023-05-16T12:00:00+00:00",
+        "2023-06-16T00:00:00+00:00",
+        "2023-07-16T12:00:00+00:00",
+        "2023-08-16T12:00:00+00:00"
+      ],
+      "status": "environment_unavailable",
+      "missing_wheels": [
+        "python-rapidjson 1.10"
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.11",
+      "package": "python-rapidjson",
+      "version": "1.11",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.11"
+      },
+      "cutoffs": [
+        "2023-09-16T00:00:00+00:00"
+      ],
+      "status": "environment_unavailable",
+      "missing_wheels": [
+        "python-rapidjson 1.11"
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.12",
+      "package": "python-rapidjson",
+      "version": "1.12",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.12"
+      },
+      "cutoffs": [
+        "2023-10-16T12:00:00+00:00"
+      ],
+      "status": "environment_unavailable",
+      "missing_wheels": [
+        "python-rapidjson 1.12"
+      ]
+    },
+    {
+      "id": "python-rapidjson-1.13",
+      "package": "python-rapidjson",
+      "version": "1.13",
+      "pilot": true,
+      "bridge": false,
+      "pins": {
+        "python-rapidjson": "1.13"
+      },
+      "cutoffs": [
+        "2023-11-16T00:00:00+00:00"
+      ],
+      "status": "environment_unavailable",
+      "missing_wheels": [
+        "python-rapidjson 1.13"
+      ]
+    }
+  ]
+}
