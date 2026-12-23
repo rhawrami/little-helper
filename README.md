@@ -19,7 +19,7 @@ The setup stays simple: Python managed with uv, httpx for the GitHub GraphQL API
 - [Public benchmark archive audit (2026-12-21)](docs/performance_public_snapshot_2026-12-21.md): frozen acquisitions, coverage and candidate comparison strata
 - [External performance analysis follow-up](docs/performance_external_analysis_2026-12-21.md): ClickHouse fixed candidate basket, pandas commit-level indices and rerun calibration, H2O protocol-stratified convergence
 - [Performance hardware and hosting](docs/performance_hardware.md): candidate physical and virtual machines, pricing and pilot recommendations
-- [MacBook Air M4 benchmark cohort](docs/macbook_benchmarks.md): second machine, built natively and correctness-checked, not yet timed
+- [MacBook Air M4 benchmark cohort](docs/macbook_benchmarks.md): second machine, built natively and timed ([results](docs/macbook_results.md))
 - [Local performance pilot](docs/performance_pilot.md): implemented harness, commands, preliminary feasibility results and next steps
 - [Dataframe pilot design](docs/dataframe_benchmark_design.md): pandas/Polars/DuckDB release census, release and wheel selection, workload and measurement protocol, static schedule
 - [Monthly sentinel campaign](docs/dataframe_monthly_campaign.md): exact acquired wheel locks, staged environments, full correctness gates and one-command run

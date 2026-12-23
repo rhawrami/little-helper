@@ -1,8 +1,8 @@
 # MacBook Air M4 benchmark cohort
 
 2026-12-23. Plan and brief for running the Phase 2 benchmarks natively on the
-owner's MacBook Air M4, as a second and separate machine. **The harness is built and
-every planned result is checked; nothing has been timed** ([status](#status)). Read the [performance handoff](performance_handoff.md) first;
+owner's MacBook Air M4, as a second and separate machine. **All seven
+stages are timed; stage 1 failed its noise limit** ([results](macbook_results.md)). Read the [performance handoff](performance_handoff.md) first;
 its rules apply here too.
 
 ## Status
@@ -18,6 +18,7 @@ slow cores, 16 GiB memory, macOS 27.0.1.
 | Inputs | Tiny, 1M and JSON fixtures are byte-identical to the desktop's, Parquet included |
 | Correctness, untimed | Every planned release and case valid on tiny and full-size inputs, for all seven stages |
 | Timed path | 342/342 on tiny inputs, oldest and newest releases; timings discarded |
+| Timed runs | 9,714 of 9,714 valid across seven stages; see the [results](macbook_results.md) |
 | Disk | About 10 GB used; about 14 GB was free afterwards |
 
 The code is `mac_harness.py`, `mac_worker.py`, `mac_metrics.py` and `mac_lock.py`.
@@ -48,7 +49,7 @@ $CMD plan      # stage sizes and the protocol digest; runs nothing
 $CMD doctor    # is the machine ready?
 ```
 
-Stage 1, **only after the owner approves timing**:
+Stage 1, already run once with the owner's approval. A rerun needs a new go-ahead:
 
 ```bash
 uv run python -m little_helper.performance.mac_harness run dataframe-monthly --execute --approve-protocol-sha256 9dc76d7a36d3a7d2300dadd8dc95c5de1df96a23f668d286a421dcaf03eb40e4
@@ -56,7 +57,9 @@ uv run python -m little_helper.performance.mac_harness report data/benchmark-loc
 ```
 
 `report` gives the same-version ratios, spread, first-to-last drift and thermal events.
-Still to agree first: what would make this machine too noisy to continue. To rebuild
+The agreed noise limit was at least 7 of 9 same-version ratios within 5% of 1, median
+spread at most 10% and drift at most 5%. Stage 1 failed the first (3 of 9); the owner
+then asked to run everything regardless. To rebuild
 from scratch, run `lock` (needs PyPI JSON in `metadata/` and the locks removed),
 `acquire`, `prepare`, `profiles`, `fixture`, `check` and `smoke`. Changing worker code,
 locks, environments or the Mac protocol invalidates the correctness reports.

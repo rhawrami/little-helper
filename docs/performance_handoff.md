@@ -31,8 +31,8 @@ older census handoff is a current inventory of Phase 2.
 - Added 2026-12-23: the owner's MacBook Air M4 is the second cohort, running
   the same releases and workloads natively on macOS. The aim is to compare trends
   between machines, not device speed. Its timings are never pooled with
-  the desktop's. Building and untimed checks are requested; timing is not yet
-  approved. See the [MacBook plan](macbook_benchmarks.md).
+  the desktop's. All seven stages were timed with the owner's approval; reruns need a
+  new one. See the [results](macbook_results.md).
 - The owner asked to do expansion workstreams 1–4 (release history and
   compatibility, real datasets, PR evidence, reusable infrastructure),
   **skip workstream 5 (optimization-suitability scoring) for now**.
@@ -52,7 +52,7 @@ older census handoff is a current inventory of Phase 2.
 | External archives | ClickHouse, pandas ASV and H2O candidate panel analyses complete, archive limitations documented. |
 | Serialization | 81 releases locked, built and correctness-checked on tiny and standard fixtures; see [qualification](serialization_pilot_proposal.md#environment-qualification). Timing runner ready, `runtime-probe` stage first; **not timed**. |
 | Scientific | Draft fixture generators, native task contracts, candidate release grid and tests. No historical environments qualified or timed. |
-| MacBook Air M4 cohort | [Native harness built](macbook_benchmarks.md#status); 184 releases and the stdlib control correctness-checked on inputs identical to the desktop's. **Not timed**; needs the owner's go-ahead. |
+| MacBook Air M4 cohort | [Native harness built](macbook_benchmarks.md#status); 184 releases and the stdlib control correctness-checked on inputs identical to the desktop's. **All seven stages timed**; stage 1 failed its noise limit, hot runtime was steadiest ([results](macbook_results.md)). |
 
 Monthly raw source:
 `data/benchmark-local/dataframe-v1/monthly-run-01/runs.jsonl`
@@ -330,7 +330,8 @@ benchmark artifacts are ignored and must be preserved independently of Git.
    coverage and ancestry. Census currently covers pandas/sklearn 49 of
    50 months, not DuckDB/Polars/ClickHouse; missing is not zero.
 5. In parallel, on its own machine: the [MacBook cohort](macbook_benchmarks.md) is
-   built and checked. Owner agrees a noise limit and approves its stage 1.
+   timed; see the [results](macbook_results.md). Its monthly dataframe trend still
+   needs a hot-runtime stage, which is not in the Mac protocol yet.
 6. Revisit generalization, dedicated/cloud hardware and other domains after
    local evidence, not before readiness. No optimization-suitability scoring
    at this time.
