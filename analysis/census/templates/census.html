@@ -107,7 +107,6 @@ noscript, .error { display: block; padding: 12px; color: #8b3426; background: #f
   </div>
 </header>
 <main class="wrap">
-  <noscript>Enable JavaScript to filter the census, render the charts, and export the selected data.</noscript>
   <p id="problem" class="error" hidden role="alert"></p>
   <form class="filters" id="filters">
     <div class="filter-row">
@@ -237,8 +236,6 @@ noscript, .error { display: block; padding: 12px; color: #8b3426; background: #f
 <footer id="downloads"><div class="wrap">
   <div class="action-row"><strong>Parquet datasets</strong><a href="projects.parquet">Projects</a><a href="project_month.parquet">Project-month panel</a><a href="group_period.parquet">Group totals</a><a href="group_growth.parquet">Group growth</a><a href="assisted_by_tool_month.parquet">Assisted-by tools</a><a href="https://observablehq.com/plot/">Observable Plot</a></div>
 </div></footer>
-<!--LIBRARIES-->
-<script id="payload" type="application/json"><!--REPORT DATA--></script>
 <script>
 "use strict";
 (async () => {
@@ -253,9 +250,7 @@ const signed = (n) => n == null ? "—" : `${n > 0 ? "+" : ""}${fmtPct(n)}`;
 const ratio = (a, b) => b > 0 ? a / b : null;
 const divide = (a, b) => b > 0 ? (a - b) / b : null;
 const objectRows = (table) => table.rows.map(row => Object.fromEntries(table.columns.map((c, i) => [c, row[i]])));
-const bytes = Uint8Array.from(atob($("payload").textContent.trim()), c => c.charCodeAt(0));
-const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-const data = await new Response(stream).json();
+const data = await ReportUI.data();
 const projects = objectRows(data.projects);
 const criteria = new Map(objectRows(data.project_selection).map(p=>[p.project,p]));
 const panel = objectRows(data.project_month);
@@ -320,7 +315,7 @@ function seriesChart(id, rows, series, options = {}) {
   }
   const graphRows = chosen.flatMap(row => series.map((s, i) =>
     ({date:row.date, label:s.label, value:row[s.key], color:s.color, series:i, context:options.context?.(row)})));
-  const marks = [Plot.ruleY([0], {stroke:"#d5dbd1"})];
+  const marks = [Plot.ruleY([0], {stroke:"#d5dbd1"}), ...ReportUI.releaseMarks(start,end)];
   for (const [index, s] of series.entries()) {
     const values = graphRows.filter(row => row.series === index);
     marks.push(Plot.lineY(values, {x:"date", y:"value", stroke:s.color, strokeWidth:2}));
@@ -329,12 +324,12 @@ function seriesChart(id, rows, series, options = {}) {
     }
   }
   if (options.guide !== false && start<=parse("2022-12-01") && end>=parse("2022-12-01")) {
-    marks.push(Plot.ruleX([parse("2022-12-01")], {stroke:"#829287", strokeDasharray:"4,4", opacity:.8}));
+    marks.push(Plot.ruleX([parse("2022-12-01")], {stroke:"#829287", opacity:.8}));
   }
   marks.push(Plot.tip(graphRows.filter(d=>Number.isFinite(d.value)), Plot.pointerX({
-    x:"date", y:"value", title:d => `${monthFormat.format(d.date)}\n${d.label}: ${options.percent ? fmtPct(d.value) : fmtCount(d.value)}${d.context ? "\n"+d.context : ""}`,
+    x:"date", y:"value", title:d => `${monthFormat.format(d.date)}\n${d.label}: ${options.percent ? fmtPct(d.value) : fmtCount(d.value)}${d.context ? "\n"+d.context : ""}${ReportUI.releaseNote(d.date)}`,
   })));
-  $(id).replaceChildren(Plot.plot({
+  $(id).replaceChildren(ReportUI.timePlot({
     width: Math.max(290, $(id).clientWidth), height: options.height || 251, marginLeft:66, marginRight:22,
     x:{type:"utc", label:null, tickFormat:d3.utcFormat(end-start<63072000000?"%b %y":"%Y"),
        ticks:Math.max(3,Math.floor($(id).clientWidth/90)),domain:[start,start<end?end:offset(end,1)]},

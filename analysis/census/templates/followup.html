@@ -40,7 +40,6 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
  </div>
 </header>
 <main class="wrap">
- <noscript><p class="err">Enable JavaScript to browse the charts and filters. The results and Parquets are linked below.</p></noscript>
  <p class="err" id="error" role="alert" hidden></p>
  <form class="controls" id="filters">
   <div class="filters">
@@ -116,14 +115,11 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
 <footer id="downloads"><div class="wrap"><strong>Follow-up Parquets</strong><br>
  <a href="git_contributor_month.parquet">Git identities & retention</a><a href="github_account_month.parquet">GitHub account entry</a><a href="pr_issue_month.parquet">PR issue links</a><a href="commit_issue_month.parquet">Commit issue links</a><a href="patch_tenure_month.parquet">Patch size</a><a href="patch_directory_month.parquet">Directories</a><a href="epoch_linux_comparison.parquet">Epoch comparison</a><a href="policy_events.parquet">Reviewed policies</a><a href="agent_file_adoption.parquet">Agent files</a><a href="policy_event_summary.parquet">Event estimates</a><a href="policy_event_month.parquet">Event-month estimates</a><a href="policy_event_controls.parquet">Comparators</a>
 </div></footer>
-<!--LIBRARIES-->
-<script id="payload" type="application/json"><!--REPORT DATA--></script>
 <script>
 "use strict";
 (async()=>{
 const $=id=>document.getElementById(id);
-const bytes=Uint8Array.from(atob($("payload").textContent.trim()),c=>c.charCodeAt(0));
-const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+const data = await ReportUI.data();
 const toRows=t=>data[t].rows.map(r=>Object.fromEntries(data[t].columns.map((key,i)=>[key,r[i]])));
 const colors=[ReportUI.color.green,ReportUI.color.blue,ReportUI.color.red,ReportUI.color.gold];
 const projects=toRows("projects"),registry=toRows("matched_policy_events"),policy=toRows("policy_events");
@@ -175,11 +171,11 @@ function line(id,rows,series,percent=false){
  if(!rows.some(r=>series.some(s=>Number.isFinite(r[s.key])))){empty(id);return;}
  const width=Math.max(290,$(id).clientWidth);
  const points=rows.flatMap(r=>series.map(s=>({date:r.date,value:r[s.key],series:s})));
- const marks=[Plot.ruleY([0],{stroke:"#d5dbd1"}),
+ const marks=[Plot.ruleY([0],{stroke:"#d5dbd1"}),...ReportUI.releaseMarks(start,end),
    ...series.map(s=>Plot.lineY(rows,{x:"date",y:s.key,stroke:s.color,strokeWidth:2})),
    Plot.tip(points.filter(p=>Number.isFinite(p.value)),Plot.pointerX({x:"date",y:"value",
-        title:p=>fmtDay(p.date)+"\n"+p.series.label+": "+format(p.value,percent)}))];
- $(id).replaceChildren(Plot.plot({width,height:240,marginLeft:55,marginRight:20,
+        title:p=>fmtDay(p.date)+"\n"+p.series.label+": "+format(p.value,percent)+ReportUI.releaseNote(p.date)}))];
+ $(id).replaceChildren(ReportUI.timePlot({width,height:240,marginLeft:55,marginRight:20,
   x:{type:"utc",domain:[start,start<end?end:d3.utcMonth.offset(end)],ticks:width>550?8:4,tickFormat:d3.utcFormat(end-start<63072000000?"%b %y":"%Y"),label:null},
   y:{grid:true,label:null,tickFormat:percent?d3.format(".0%"):d3.format("~s"),zero:true,domain:percent?[0,1]:undefined},
   style:{background:"transparent",fontSize:11},ariaLabel:id.replace("-chart",""),marks}));

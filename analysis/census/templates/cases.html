@@ -30,7 +30,6 @@ th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}th:fi
 <p>Explore Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject through November 2026.</p>
 </div></header>
 <main class="wrap">
-<noscript>Enable JavaScript to view the charts and project comparisons.</noscript>
 <p id="problem" role="alert" hidden></p>
 <div class="controls" id="filters">
 <label>Project<select id="project"></select></label>
@@ -64,15 +63,12 @@ th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}th:fi
 <p class="note">Commits exclude merges, recognized bots, and Boost pointer-only changes. New authors use project-level alias matching. The Boost row describes the superproject.</p>
 </section>
 </main>
-<!--LIBRARIES-->
-<script id="payload" type="application/json"><!--REPORT DATA--></script>
 <script>
 "use strict";
 (async()=>{
 const $=id=>document.getElementById(id);
 const unpack=table=>table.rows.map(values=>Object.fromEntries(table.columns.map((k,i)=>[k,values[i]])));
-const bytes=Uint8Array.from(atob($("payload").textContent.trim()),ch=>ch.charCodeAt(0));
-const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+const data = await ReportUI.data();
 const iso=key=>new Date(key+"T00:00:00Z");
 const until=iso(data.freeze);
 const shift=(date,months)=>new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+months,1));
@@ -116,16 +112,16 @@ function plot(id,series,rows,guide){
     ReportUI.chartValues(id,[],[]);
     return;
   }
-  const marks=[Plot.ruleY([0])];
-  if(guide && rows[0].date<=guide && guide<shift(rows.at(-1).date,1))marks.push(Plot.ruleX([guide],{stroke:c.gold,strokeDasharray:"4 3"}));
+  const marks=[Plot.ruleY([0]),...ReportUI.releaseMarks(rows[0].date,rows.at(-1).date)];
+  if(guide && rows[0].date<=guide && guide<shift(rows.at(-1).date,1))marks.push(Plot.ruleX([guide],{stroke:c.gold}));
   for(const {key,color} of series){
     marks.push(Plot.lineY(rows,{x:"date",y:key,stroke:color,strokeWidth:2.3,strokeDasharray:key==="comparison"?"4 3":null}),
       Plot.dot(rows,{x:"date",y:key,fill:color,r:1.6}));
   }
   const tooltipRows=rows.filter(row=>series.some(s=>Number.isFinite(row[s.key])));
   marks.push(Plot.tip(tooltipRows,Plot.pointerX({x:"date",y:row=>row[series.find(s=>Number.isFinite(row[s.key])).key],
-    title:d=>[formatDate(d.date),...series.map(({key,label})=>label+" · "+(d[key]==null?"—":fmt(d[key])))].join("\n")})));
-  chart.replaceChildren(Plot.plot({width:Math.max(240,chart.clientWidth),height:236,marginLeft:54,
+    title:d=>[formatDate(d.date),...series.map(({key,label})=>label+" · "+(d[key]==null?"—":fmt(d[key])))].join("\n")+ReportUI.releaseNote(d.date)})));
+  chart.replaceChildren(ReportUI.timePlot({width:Math.max(240,chart.clientWidth),height:236,marginLeft:54,
     ariaLabel:chart.previousElementSibling.previousElementSibling.textContent,
     x:{type:"utc",label:null,ticks:chart.clientWidth<460?4:8},y:{label:null,grid:true,tickFormat:"~s"},marks}));
   ReportUI.timeValues(id,rows,series);
@@ -159,7 +155,7 @@ function render(){
   $("context").replaceChildren(notes[key][0]+" ",link);
 }
 render();
-for(const id of ["project","compare","range","through","window"])$(id).addEventListener("change",render);
+for(const id of ["project","compare","range","through","window","model-releases","hidden-companies"])$(id).addEventListener("change",render);
 $("reset-filters").addEventListener("click",()=>{syncView.reset();render();});
 window.addEventListener("resize",render);
 })().catch(error=>{

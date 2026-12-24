@@ -48,6 +48,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .report-data table { min-width:0; font-size:13px }
 .report-data th { background:#faf8ff; position:sticky; top:0; white-space:normal }
 .report-data th,.report-data td { padding:5px 8px; border-bottom:1px solid var(--line) }
+.company-toggles { margin-top:8px; font-size:13px; color:var(--muted) }
+.company-toggles button { display:inline-flex; align-items:center; gap:5px }
+.company-logo { flex:none; vertical-align:-1px; margin-right:5px }
+.company-toggles .company-logo { margin:0 }
+.release-names { fill:#453c59; font-size:10px }
+.release-list { margin-top:8px }
+.release-list p { margin:8px 0; max-width:78ch }
+.release-list table { width:100% }
+.release-list td,.release-list th { text-align:left }
+.release-list .legend-mark { display:inline-block; width:11px; height:8px; border-radius:3px; margin-right:5px }
 .report-pager { display:flex; align-items:center; flex-wrap:wrap; gap:7px; padding:7px 0; color:var(--muted); font-size:13px }
 .report-pager button { padding:3px 8px }
 .report-legend { display:flex; gap:5px 7px; flex-wrap:wrap; align-items:center; padding:5px 0 }

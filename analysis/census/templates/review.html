@@ -111,7 +111,6 @@ button:disabled { cursor: default; opacity: .55 }
   </div>
 </header>
 <main class="wrap">
-  <noscript>Enable JavaScript to filter the census, render charts, and export the selected data.</noscript>
   <p id="problem" class="error" role="alert" hidden></p>
   <form class="filters" id="filters">
     <div class="filter-row">
@@ -172,7 +171,7 @@ button:disabled { cursor: default; opacity: .55 }
       <div class="card"><h3>PRs referencing a prior issue</h3><p class="card-note">Known non-bot PRs with archived text in repositories with collected issues.</p><div id="links-legend" class="legends"></div><div id="links-chart" class="chart"></div></div>
       <div class="card"><h3>PRs with visible AI attribution</h3><p class="card-note">Share of observed PRs with a detected attribution or account signal.</p><div id="marked-legend" class="legends"></div><div id="marked-chart" class="chart"></div></div>
     </div>
-    <p class="caption">Issue mentions and closing keywords are evidence from PR text. The <a href="followup.html#prior">issue linkage study</a> also compares observed issue closure and stricter matching rules.</p>
+    <p class="caption">Issue mentions and closing keywords are evidence from PR text. The <a href="?report=followup#prior">issue linkage study</a> also compares observed issue closure and stricter matching rules.</p>
   </section>
   <section id="growth">
     <h2>Which kinds of projects grew?</h2>
@@ -214,8 +213,6 @@ button:disabled { cursor: default; opacity: .55 }
 <footer id="downloads"><div class="wrap"><div class="action-row">
   <strong>Aggregate Parquets</strong><a href="projects.parquet">Projects</a><a href="project_month.parquet">PR and issue openings</a><a href="issue_outcome_month.parquet">Issue closures</a><a href="github_account_month.parquet">GitHub account cohorts</a><a href="pr_issue_month.parquet">Prior-issue references</a>
 </div></div></footer>
-<!--LIBRARIES-->
-<script id="payload" type="application/json"><!--REPORT DATA--></script>
 <script>
 "use strict";
 (async () => {
@@ -232,8 +229,7 @@ const iso = date => date.toISOString().slice(0,10);
 const parse = key => new Date(key + "T00:00:00Z");
 const shift = (date,n) => new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+n,1));
 const unpack = table => table.rows.map(values => Object.fromEntries(table.columns.map((key,i) => [key,values[i]])));
-const bytes = Uint8Array.from(atob($("payload").textContent.trim()), ch => ch.charCodeAt(0));
-const data = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+const data = await ReportUI.data();
 const cutoff = parse(data.freeze);
 const lastMonth = shift(cutoff,-1);
 const recent = iso(shift(cutoff,-12)), previous = iso(shift(cutoff,-24));
@@ -321,10 +317,10 @@ function drawChart(name,rows,cutover) {
   }
   const maxRate = rate && $("rate-scale").value==="fit"
     ? Math.min(1,d3.max(hasValues,row=>d3.max(series,s=>get(row,s)))*1.12+0.01) : 1;
-  const marks = [Plot.ruleY([0])];
+  const marks = [Plot.ruleY([0]), ...ReportUI.releaseMarks(rows[0].date,rows.at(-1).date)];
   if (cutover && (name==="prs" || name==="pr-rates") && rows[0].date<=cutover &&
       cutover<shift(rows.at(-1).date,1)) {
-    marks.push(Plot.ruleX([cutover],{stroke:colors.gold,strokeDasharray:"4 3"}));
+    marks.push(Plot.ruleX([cutover],{stroke:colors.gold}));
   }
   for (const s of series) {
     const value = row=>get(row,s);
@@ -336,9 +332,9 @@ function drawChart(name,rows,cutover) {
     title:row=>[monthName.format(row.date),...series.map(s=>{
       const value=get(row,s);
       return s.label + " · " + (s.denom && value!=null ? pct(value)+" ("+fmt(row[s.denom])+" eligible)" : fmt(value));
-    })].join("\n"),
+    })].join("\n")+ReportUI.releaseNote(row.date),
   })));
-  $(id).replaceChildren(Plot.plot({
+  $(id).replaceChildren(ReportUI.timePlot({
     width:Math.max(240,$(id).clientWidth),height:242,marginLeft:61,
     ariaLabel:$(id).parentElement.querySelector("h3").textContent,
     style:{fontSize:12},x:{type:"utc",label:null,ticks:$(id).clientWidth<450?4:6},

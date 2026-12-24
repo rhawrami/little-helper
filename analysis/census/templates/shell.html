@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Helper</title>
+</head>
+<body>
+<noscript>Enable JavaScript to filter the reports, render the charts, and export the selected data.</noscript>
+<!--REPORTS-->
+<!--DATA-->
+<!--LIBRARIES-->
+<script>
+"use strict";
+// One report is on the page at a time, so reports can reuse element IDs and styles.
+(() => {
+const wanted = new URLSearchParams(location.search).get("report");
+const report = document.getElementById("report-" + wanted) || document.querySelector("template");
+document.title = report.dataset.title;
+const code = document.createElement("script");
+code.textContent = document.getElementById("code-" + report.id.slice(7)).textContent;
+document.body.prepend(report.content.cloneNode(true));
+document.body.append(code);
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

@@ -37,7 +37,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
 </div></header>
 <main class="wrap">
  <p id="error" class="alert" role="alert" hidden></p>
- <noscript><p class="alert">Enable JavaScript to use the filters and visualizations.</p></noscript>
  <form id="filters" class="filters"><div class="controls">
    <label>Cohort<select id="cohort"><option>Established before Dec 2022</option><option>Census</option></select></label>
    <label>Author segment<select id="segment"><option>Known non-bot</option><option>First PR</option><option>Returning</option><option>Bot</option></select></label>
@@ -101,14 +100,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
 <footer id="data"><div class="wrap"><strong>Reusable data</strong><br>
 <a href="pr_shape_census_quarter.parquet">Census quarterly sizes</a><a href="pr_shape_project_quarter.parquet">Project quarterly sizes</a><a href="pr_shape_project_year.parquet">Matched project-year sizes</a><a href="pr_size_project_year_by_cohort.parquet">First-time and returning author sizes</a><a href="pr_shape_comparison.parquet">Annual and AI-marker comparisons</a><a href="../RESULTS.md">Written results</a>
 </div></footer>
-<!--LIBRARIES-->
-<script id="payload" type="application/json"><!--REPORT DATA--></script>
 <script>
 "use strict";
 (async()=>{
 const $=id=>document.getElementById(id);
-const data=await new Response(new Blob([Uint8Array.from(atob($("payload").textContent.trim()),c=>c.charCodeAt(0))]).stream()
- .pipeThrough(new DecompressionStream("gzip"))).json();
+const data = await ReportUI.data();
 const rows=key=>data[key].rows.map(r=>Object.fromEntries(data[key].columns.map((k,i)=>[k,r[i]])));
 const census=rows("pr_shape_census_quarter"),projects=rows("projects"),annual=rows("pr_shape_comparison");
 const detail=d3.group(rows("pr_shape_project_quarter"),r=>r.project);
@@ -139,11 +135,11 @@ function line(rows,metric){
  if(!rows.some(r=>r[metric+"_p50"]!=null)){empty("size","No group has five observed PRs for this measure.");return;}
  const points=rows.flatMap(r=>series.map(s=>({date:date(r.quarter),value:r[metric+"_"+s.key],...s,n:r.prs})));
  const plotted=points.filter(r=>Number.isFinite(r.value));
- const plots=[Plot.ruleY([0],{stroke:ReportUI.color.axis}),
+ const plots=[Plot.ruleY([0],{stroke:ReportUI.color.axis}),...ReportUI.releaseMarks(points[0].date,points.at(-1).date,"quarter"),
   ...series.map(s=>Plot.lineY(points.filter(r=>r.key===s.key),{x:"date",y:"value",stroke:s.color,strokeWidth:2.4,strokeDasharray:s.key==="p90"?"5 4":null})),
   Plot.dot(plotted,{x:"date",y:"value",fill:"color",r:2}),
-  Plot.tip(plotted,Plot.pointerX({x:"date",y:"value",title:r=>quarterLabel(r.date.toISOString())+"\n"+r.label+" · "+fmt(r.value)+"\n"+fmt(r.n)+" PRs"}))];
- $("size").replaceChildren(Plot.plot({width:width("size"),height:250,marginLeft:64,x:{type:"utc",label:null,ticks:5},y:{label:null,grid:true,tickFormat:d3.format("~s")},style:{background:"transparent",fontSize:11},marks:plots}));
+  Plot.tip(plotted,Plot.pointerX({x:"date",y:"value",title:r=>quarterLabel(r.date.toISOString())+"\n"+r.label+" · "+fmt(r.value)+"\n"+fmt(r.n)+" PRs"+ReportUI.releaseNote(r.date,"quarter")}))];
+ $("size").replaceChildren(ReportUI.timePlot({width:width("size"),height:250,marginLeft:64,x:{type:"utc",label:null,ticks:5},y:{label:null,grid:true,tickFormat:d3.format("~s")},style:{background:"transparent",fontSize:11},marks:plots},"quarter"));
  ReportUI.chartValues("size",rows,[{label:"Quarter",get:r=>r.quarter,format:quarterLabel},
    {label:"PRs",get:r=>r.prs},...series.map(s=>({label:s.label,get:r=>r[metric+"_"+s.key]}))]);
 }
@@ -155,9 +151,10 @@ function mix(rows){
  if(!points.length){empty("mix","No typed PRs in this selection.");return;}
  const visible=new Set(series.map(s=>s.key));
  const plotted=points.filter(r=>visible.has(r.type));
- $("mix").replaceChildren(Plot.plot({width:width("mix"),height:250,marginLeft:52,x:{type:"utc",label:null,ticks:5},y:{label:null,...(isShare?{domain:[0,1]}:{}),tickFormat:d3.format(isShare?".0%":"~s"),grid:true},
+ $("mix").replaceChildren(ReportUI.timePlot({width:width("mix"),height:250,marginLeft:52,x:{type:"utc",label:null,ticks:5},y:{label:null,...(isShare?{domain:[0,1]}:{}),tickFormat:d3.format(isShare?".0%":"~s"),grid:true},
    color:{domain:types,range:color},style:{background:"transparent",fontSize:11},
-   marks:[Plot.areaY(plotted,Plot.stackY({x:"date",y:isShare?"share":"n",fill:"type",order:types,title:r=>r.type+"\n"+fmt(r.n)+" PRs"}))]}));
+   marks:[Plot.areaY(plotted,Plot.stackY({x:"date",y:isShare?"share":"n",fill:"type",order:types,title:r=>r.type+"\n"+fmt(r.n)+" PRs"})),
+     ...ReportUI.releaseMarks(d3.min(plotted,r=>r.date),d3.max(plotted,r=>r.date),"quarter")]},"quarter"));
  ReportUI.chartValues("mix",plotted,[{label:"Quarter",get:r=>r.date,format:d=>quarterLabel(d.toISOString())},
    {label:"PR type",get:r=>r.type},{label:"PRs",get:r=>r.n},{label:"Share of all PRs (%)",get:r=>r.share*100}]);
 }

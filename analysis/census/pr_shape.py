@@ -11,8 +11,8 @@ from tempfile import TemporaryDirectory
 
 import polars as pl
 
-from aggregate import Census, START, write_atomic
-from little_helper import config, freeze
+from aggregate import Census, START, add_set_options, projects_for, write_atomic
+from little_helper import freeze
 
 TABLES = ("change_proposals", "cp_files", "gh_ai_markers")
 FIELDS = ("id", "title", "labels", "body_len", "author", "author_type", "author_is_bot",
@@ -231,12 +231,15 @@ def annual_pr_size_by_author_cohort(view):
 
 
 def outputs(paths,base,out):
-    project = (pl.read_parquet(base/"projects.parquet").select("project","fixed_cohort","age_at_baseline","stack","genre"))
+    project = pl.read_parquet(base/"projects.parquet")
+    # Combined figures use the supplement's main groups only; single-project figures cover every group.
+    main = pl.col("panel")=="Main groups" if "panel" in project.columns else pl.lit(True)
+    project = project.select("project","fixed_cohort","age_at_baseline","stack","genre",main.alias("main"))
     full = pl.scan_parquet(paths).join(project.lazy(),on="project")
     known = full.filter(pl.col("segment").is_in(list(AUTHOR_COHORTS))).with_columns(pl.lit("Known non-bot").alias("segment"))
     first_return_bot = full.filter(pl.col("segment")!="Unknown")
     project_quarter = summaries(known,["project","quarter"]).collect()
-    census = pl.concat([known,first_return_bot],how="vertical")
+    census = pl.concat([known,first_return_bot],how="vertical").filter("main")
     census = pl.concat((census.with_columns(pl.lit("Census").alias("cohort")),
                         census.filter("fixed_cohort").with_columns(pl.lit("Established before Dec 2022").alias("cohort"))))
     census_quarter = summaries(census,["cohort","segment","quarter"]).collect()
@@ -271,12 +274,13 @@ def main():
     parser.add_argument("--base",type=Path,default=Path("data/analysis"))
     parser.add_argument("--workers",type=int,default=10)
     parser.add_argument("--projects",nargs="+")
+    add_set_options(parser)
     args = parser.parse_args()
     checkpoints = args.scratch/"pr-shape-checkpoints"
     checkpoints.mkdir(parents=True,exist_ok=True)
     at=freeze.study_freeze().at
-    projects=config.load_projects()
-    ids=[p for p in (args.projects or config.set_members("census")) if projects[p].wants("github_prs")]
+    projects=projects_for(args)
+    ids=[p for p in projects if projects[p].wants("github_prs")]
     dest={p:checkpoints/f"{p}.parquet" for p in ids}
     pending=[p for p in ids if not dest[p].exists()]
     if pending:

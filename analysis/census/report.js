@@ -19,6 +19,18 @@ const ReportUI = (() => {
   const month = d => d.toISOString().slice(0,7);
   const iso = value => value instanceof Date ? value.toISOString().slice(0,10) : value;
 
+  // Tables are stored once, compressed, and unpacked only for the report that asks for them.
+  async function data() {
+    const params=new URLSearchParams(location.search);
+    const catalog=JSON.parse(get("catalog").textContent);
+    const report=Object.hasOwn(catalog.reports,params.get("report"))?params.get("report"):Object.keys(catalog.reports)[0];
+    const entries=await Promise.all(Object.entries(catalog.reports[report]).map(async([name,id])=>{
+      const bytes=Uint8Array.from(atob(get(id).textContent),c=>c.charCodeAt(0));
+      return [name,await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json()];
+    }));
+    return {freeze:catalog.freeze,...Object.fromEntries(entries)};
+  }
+
   function dateEnd(id, min, max) {
     const input = get(id);
     const earliest = typeof min==="function" ? min : ()=>min;
@@ -117,7 +129,166 @@ const ReportUI = (() => {
     });
   }
 
+  // Model releases drawn as dashed lines. config/model_releases.csv says how they were chosen.
+  const tierColor={closed:color.purple,open:color.gold,both:color.muted};
+  const companies=["OpenAI","Anthropic","Google","xAI","DeepSeek","Moonshot","Z.ai"];
+  let releaseList=null, logoPaths=null;
+  const logos=()=>logoPaths??=JSON.parse(get("catalog").textContent).logos||{};
+  const releases=()=>releaseList??=(JSON.parse(get("catalog").textContent).releases||[])
+    .map(r=>({...r,at:new Date(r.date+"T00:00:00Z")}));
+  const hiddenCompanies=()=>new Set((get("hidden-companies")?.value||"").split(",").filter(c=>companies.includes(c)));
+  function listedReleases() {
+    const choice=get("model-releases")?.value;
+    if(!choice||choice==="off")return [];
+    if(choice==="best")return releases();
+    if(choice==="frontier")return releases().filter(r=>r.frontier);
+    if(choice==="closed"||choice==="open")return releases().filter(r=>r.frontier&&r.weights===choice);
+    return releases().filter(r=>r.company===choice);
+  }
+  function chosenReleases() {
+    if(companies.includes(get("model-releases")?.value))return listedReleases();
+    const hidden=hiddenCompanies();
+    return listedReleases().filter(r=>!hidden.has(r.company));
+  }
+  function logo(company, size) {
+    const svg=d3.create("svg").attr("viewBox","0 0 24 24").attr("width",size).attr("height",size).attr("aria-hidden","true").attr("class","company-logo");
+    svg.append("path").attr("d",logos()[company]).attr("fill","currentColor").attr("fill-rule","evenodd");
+    return svg.node();
+  }
+  // Each point covers a whole month or quarter, so a line sits on the period that contains the release.
+  const period=(date,unit)=>(unit==="quarter"?d3.utcMonth.every(3):d3.utcMonth).floor(date);
+  function releaseMarks(from, to, unit="month") {
+    const seen=new Map();
+    for(const r of chosenReleases()){
+      const x=period(r.at,unit);
+      if(x<from||x>to)continue;
+      const other=seen.get(+x);
+      seen.set(+x,{x,weights:other&&other.weights!==r.weights?"both":r.weights});
+    }
+    return seen.size?[Plot.ruleX([...seen.values()],{x:"x",stroke:r=>tierColor[r.weights],strokeWidth:1.1,strokeDasharray:"4 4",
+      strokeOpacity:.6,className:"model-releases"})]:[];
+  }
+  function releaseNote(date, unit="month") {
+    const found=chosenReleases().filter(r=>+period(r.at,unit)===+period(date,unit));
+    return found.length?"\nReleased: "+found.map(r=>r.model).join("\nReleased: "):"";
+  }
+  // Names go above the lines, upright, wherever neighboring lines leave room. A period with several releases
+  // names its highest-scoring model and counts the rest, or names more of them if there is space.
+  const nameStep=9.5, lineGap=7, logoSize=9;
+  const shortName=model=>model.replace(/ \([^)]*\)$/,"");
+  let ruler=null;
+  function nameWidth(text) {
+    ruler??=document.createElement("canvas").getContext("2d");
+    ruler.font="10px "+getComputedStyle(document.body).fontFamily;
+    return ruler.measureText(text).width;
+  }
+  function placeNames(plot, width, unit) {
+    const scale=plot.scale("x"), [from,to]=scale.domain;
+    const groups=d3.groups(chosenReleases().filter(r=>{const x=period(r.at,unit);return x>=from&&x<=to;}),r=>+period(r.at,unit))
+      .map(([key,rows])=>({x:scale.apply(new Date(key)),rows:rows.toSorted((a,b)=>b.eci-a.eci),shown:0})).sort((a,b)=>b.x-a.x);
+    const clear=groups.filter((g,i)=>[groups[i-1],groups[i+1]].every(other=>!other||Math.abs(other.x-g.x)>=lineGap));
+    const half=g=>g.shown*nameStep/2;
+    const fits=g=>g.x+half(g)<=width&&clear.every(other=>other===g||!other.shown||Math.abs(other.x-g.x)>=half(g)+half(other));
+    for(const g of clear){g.shown=1;if(!fits(g))g.shown=0;}
+    for(const g of clear)while(g.shown&&g.shown<g.rows.length){g.shown++;if(!fits(g)){g.shown--;break;}}
+    const names=clear.flatMap(g=>g.rows.slice(0,g.shown).map((r,i)=>({company:r.company,model:r.model,date:r.date,
+      x:g.x-half(g)+(i+.5)*nameStep,
+      text:shortName(r.model)+(i===g.shown-1&&g.shown<g.rows.length?" +"+(g.rows.length-g.shown):"")})));
+    return names;
+  }
+  function timePlot(options, unit="month") {
+    const plot=Plot.plot(options);
+    if(!chosenReleases().length)return plot;
+    const names=placeNames(plot,options.width,unit);
+    if(!names.length)return plot;
+    const lane=Math.ceil(d3.max(names,d=>nameWidth(d.text)))+logoSize+10;
+    const taller=Plot.plot({...options,height:options.height+lane-14,marginTop:lane+6});
+    const item=d3.select(taller).append("g").attr("class","release-names").selectAll("g").data(names).join("g")
+      .attr("transform",d=>`translate(${d.x},${lane+3})`);
+    item.append("title").text(d=>d.company+" · "+d.model+" · "+d.date);
+    item.append("path").attr("d",d=>logos()[d.company]).attr("fill-rule","evenodd")
+      .attr("transform",`translate(${-logoSize/2},${-logoSize}) scale(${logoSize/24})`);
+    item.append("text").attr("text-anchor","start").attr("transform","rotate(-90)").attr("x",logoSize+3).attr("dy","0.33em").text(d=>d.text);
+    return taller;
+  }
+  let syncCompanies=()=>{};
+  function releaseControl(host) {
+    if(!releases().length||!get("filters")?.contains(host))return;
+    const label=node("label","Model releases"), select=node("select");
+    select.id="model-releases";
+    for(const [value,text] of [["frontier","Frontier models"],["closed","Frontier, closed weights"],["open","Frontier, open weights"],
+      ["best","Each company's best so far"],...companies.map(c=>[c,"Only "+c+": best so far"]),["off","Hide"]])
+      select.add(new Option(text,value));
+    label.append(select);
+    (get("reset-filters")||host).before(label);
+    const hidden=node("input"), toggles=node("div",null,"report-legend company-toggles");
+    hidden.type="hidden";
+    hidden.id="hidden-companies";
+    toggles.setAttribute("role","group");
+    toggles.setAttribute("aria-label","Companies shown in model releases");
+    toggles.append(node("span","Companies shown"),...companies.map(company=>{
+      const button=node("button");
+      button.type="button";
+      button.dataset.company=company;
+      button.append(logo(company,12),company);
+      button.addEventListener("click",()=>{
+        const off=hiddenCompanies();
+        if(!off.delete(company))off.add(company);
+        hidden.value=companies.filter(c=>off.has(c)).join(",");
+        for(const type of ["input","change"])hidden.dispatchEvent(new Event(type,{bubbles:true}));
+      });
+      return button;
+    }));
+    get("filters").append(hidden,toggles);
+    syncCompanies=()=>{
+      const off=hiddenCompanies(), listed=new Set(listedReleases().map(r=>r.company));
+      toggles.hidden=select.value==="off"||companies.includes(select.value);
+      for(const button of toggles.querySelectorAll("button")){
+        const none=!listed.has(button.dataset.company);
+        button.disabled=none;
+        button.title=none?"No releases under this choice":"";
+        button.setAttribute("aria-pressed",String(none||!off.has(button.dataset.company)));
+      }
+    };
+    const details=node("details",null,"report-data release-list"), body=node("div");
+    details.append(node("summary","Which models are the dashed lines?"),body);
+    get("filters").append(details);
+    details.addEventListener("toggle",()=>{if(details.open)fill();});
+    for(const input of [select,hidden])input.addEventListener("change",()=>{syncCompanies();if(details.open)fill();});
+    function fill() {
+      const rule=node("p","Frontier means the model had the highest score on the Epoch Capabilities Index among models with the same kind of weights, "+
+        "open or closed, when it was released. All companies compete, but only these seven are drawn, and hiding one does not promote another. "+
+        "The best-so-far choices show each release that was its company's best so far among its own open or closed models. "+
+        "Scores are Epoch's estimates as of December 22, 2026, and dates are Epoch's. Lines sit on the month or quarter of release. "+
+        "Purple is closed weights, gold is open, and gray is both in the same period. "+
+        "Names appear where there is room, and pointing at a line chart shows every release in that period. "+
+        "A solid line, where a chart has one, marks December 2022 or a project's change of workflow. "+
+        "The lines show timing, not that a model caused a change. ");
+      const source=node("a","Epoch AI, CC BY 4.0");
+      source.href="https://epoch.ai/eci";
+      rule.append(source);
+      const table=node("table"), head=table.createTHead().insertRow();
+      for(const text of ["Released","Company","Model","Weights","Index"]){const th=node("th",text);th.scope="col";head.append(th);}
+      const rows=table.createTBody();
+      for(const r of chosenReleases().toReversed()){
+        const tr=rows.insertRow();
+        tr.insertCell().textContent=r.date;
+        tr.insertCell().append(logo(r.company,12),r.company);
+        tr.insertCell().textContent=r.model;
+        const cell=tr.insertCell(), mark=node("i",null,"legend-mark");
+        mark.style.background=tierColor[r.weights];
+        cell.append(mark,r.weights);
+        tr.insertCell().textContent=r.eci;
+      }
+      const frame=node("div",null,"table-scroll");
+      frame.append(table);
+      body.replaceChildren(rule,frame);
+    }
+  }
+
   function bindView(fields, host) {
+    releaseControl(host);
+    if(get("model-releases"))fields={...fields,models:"model-releases",hide:"hidden-companies"};
     const entries=Object.entries(fields).map(([key,id])=>[key,get(id)]);
     const defaults=new Map(entries.map(([key,input])=>[key,input.value]));
     const params=new URLSearchParams(location.search);
@@ -148,6 +319,7 @@ const ReportUI = (() => {
       return url;
     }
     function sync() {
+      syncCompanies();
       const selected=entries.find(([key])=>key==="project")?.[1].value.trim();
       const cohort=entries.find(([key])=>key==="cohort")?.[1].value;
       for(const link of document.querySelectorAll(".report-bar nav a")){
@@ -295,5 +467,5 @@ const ReportUI = (() => {
     chartValues(id,rows.filter(row=>series.some(s=>Number.isFinite(row[s.key]))),columns);
   }
 
-  return {color,fills,month,dateEnd,projectMatches,search,bindView,filterSeries,download,pager,chartValues,timeValues};
+  return {color,fills,data,month,dateEnd,projectMatches,search,bindView,releaseMarks,releaseNote,timePlot,filterSeries,download,pager,chartValues,timeValues};
 })();

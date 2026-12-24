@@ -14,10 +14,10 @@ import tempfile
 import polars as pl
 import zstandard
 
-from aggregate import Census, START, write_atomic
+from aggregate import Census, START, add_set_options, projects_for, write_atomic
 from git_measurements import submodule_only_ids
 from issue_links import prior_issue_flags, references
-from little_helper import config, freeze, objects
+from little_helper import freeze, objects
 from little_helper.classify import bots
 
 PR = ["id", "repo", "number", "author", "author_type", "author_is_bot", "created_at", "merged_at", "association"]
@@ -74,7 +74,9 @@ def first_archive(census, repo, keys, eligible_ids):
     """Retain only earliest archived observation metadata and parsed refs."""
     seen = {}
     for key in keys:
-        for attempt in range(3):
+        local = objects.path_for(key)
+        raw = local.read_bytes() if local.exists() else b""
+        for attempt in range(0 if raw else 3):
             try:
                 r = census.client.get_object(Bucket=census.settings.bucket, Key=key)
                 body = r["Body"]
@@ -263,22 +265,21 @@ def main():
     parser.add_argument("scratch",type=Path)
     parser.add_argument("--workers",type=int,default=10)
     parser.add_argument("--projects",nargs="+")
+    add_set_options(parser)
     args = parser.parse_args()
     args.scratch.mkdir(exist_ok=True,parents=True)
     checkpoints = args.scratch / "github-checkpoints"
     checkpoints.mkdir(exist_ok=True)
     at = freeze.study_freeze().at
-    config_by_id = config.load_projects()
-    ids = [pid for pid in (args.projects or config.set_members("census"))
+    config_by_id = projects_for(args)
+    ids = [pid for pid in config_by_id
            if config_by_id[pid].wants("github_prs") or config_by_id[pid].wants("github_issues")]
     todos = [pid for pid in ids if not (checkpoints / f"{pid}.json").exists()]
     if not todos:
         publish(args.scratch,ids)
         return
     census = Census(args.workers, ("commits", "issues", "issue_events", "change_proposals", "commit_files", "trees"))
-    issue_projects = [pid for pid in config.set_members("census") if config_by_id[pid].wants("github_issues")]
-    if args.projects:
-        issue_projects = [pid for pid in issue_projects if pid in ids]
+    issue_projects = [pid for pid in ids if config_by_id[pid].wants("github_issues")]
     with tempfile.TemporaryDirectory(prefix="lh-issues-index-") as work, ThreadPoolExecutor(max_workers=args.workers) as pool:
         def index(pid):
             path = Path(work) / pid

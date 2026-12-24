@@ -2,9 +2,9 @@
 
 Open [the public census overview](public/census.html) in a browser from a checkout. The HTML embeds Observable Plot, D3, and the aggregate data and works offline. Its Parquet links assume the datasets are in the same directory. The report accepts date, cohort, age, genre, stack, ecosystem, and project filters and can export the selected project-month rows as CSV. [Project coverage](public/census.html#coverage) counts selected projects with a panel row each month, including zero-commit months, and shows how many recorded a human-classified commit that month.
 
-Open [the PR and issue census](public/review.html) for the same project filters applied to GitHub intake, PR response and merge rates, issue closures, first-time accounts, and references to prior issues. Use its GitHub coverage filter to compare projects that have both venues. The report also works offline and exports the selected project-month rows.
+The same file holds five reports, listed in the bar at the top. Open [the PR and issue census](public/census.html?report=review) for the same project filters applied to GitHub intake, PR response and merge rates, issue closures, first-time accounts, and references to prior issues. Use its GitHub coverage filter to compare projects that have both venues. The report also works offline and exports the selected project-month rows.
 
-The [commit case studies](public/cases.html) compare Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject.
+The [commit case studies](public/census.html?report=cases) compare Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject.
 
 All five reports share navigation and open offline. In the project search, type a name or ID and use the arrow keys and Enter to choose a suggestion. Select a visible date range, toggle chart series in the legend, or open **Chart data** to inspect and export the plotted values. **Copy view link** keeps the current filter and comparison settings in the report URL. The case studies can overlay a second project, and the PR size report has a dedicated annual view for first-time and returning author cohorts.
 
@@ -50,14 +50,14 @@ Download the pinned browser libraries once, then render:
 ```bash
 curl -fL https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js -o data/analysis/d3-7.9.0.min.js
 curl -fL https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/dist/plot.umd.min.js -o data/analysis/plot-0.6.19.min.js
-uv run --frozen python analysis/census/render.py data/analysis
+uv run --frozen python analysis/census/render.py data/analysis --report census
 ```
 
 The November analysis outputs are local and under the repo’s existing `data/*` ignore rule.
 
 ## Public follow-up analysis
 
-The repo includes standalone reports under `public/` covering the census overview, the [contributor, prior-issue, and policy follow-up](public/followup.html), and [PR size and type](public/pr-shape.html). See [RESULTS.md](RESULTS.md) for findings and [SCHEMA.md](SCHEMA.md) for dataset grains. Published data products are aggregate Parquets. The scratch directory is intentionally ignored because policy screening writes text excerpts for manual review.
+`public/census.html` also contains the [contributor, prior-issue, and policy follow-up](public/census.html?report=followup) and [PR size and type](public/census.html?report=pr-shape). `render.py` builds it from the page sources in `templates/`; edit those, not the built file. See [RESULTS.md](RESULTS.md) for findings and [SCHEMA.md](SCHEMA.md) for dataset grains. Published data products are aggregate Parquets. The scratch directory is intentionally ignored because policy screening writes text excerpts for manual review.
 
 After building the base panel and downloading the pinned browser libraries as above:
 
@@ -72,12 +72,8 @@ uv run --frozen python analysis/census/policy_landing.py data/analysis/followup
 uv run --frozen python analysis/census/event_study.py data/analysis data/analysis/followup
 POLARS_MAX_THREADS=4 uv run --frozen python analysis/census/pr_shape.py data/analysis/pr-shape --workers 12
 uv run --frozen python analysis/census/publish.py data/analysis data/analysis/followup data/analysis/followup/epoch-linux.csv analysis/census/public --pr-shape data/analysis/pr-shape
-uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis
-uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --followup
-uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --pr-shape
 uv run --frozen python analysis/census/issue_activity.py analysis/census/public
-uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --review
-uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis --cases
+uv run --frozen python analysis/census/render.py analysis/census/public --libraries data/analysis
 ```
 
 The live Epoch CSV can change. The public comparison Parquet preserves the December 2026 observations used here. The Git, GitHub, and PR-size follow-ups reuse checkpoints in their scratch directories. Use a fresh scratch directory after changing metric or identity definitions.
@@ -93,3 +89,24 @@ Run `uv run --frozen python analysis/census/pr_outcomes.py data/analysis/peer-fo
 Newcomer growth compares December–November windows. PR outcomes and merged patch sizes compare December–August opening cohorts with a full 90 days of follow-up. The equal-project PR rate and paired patch-size change require at least 30 relevant PRs in each period. The largest-project check ranks by prior-year human-classified commits for Git authors and by prior-period PR openings for both PR outcomes.
 
 The [results and downloads](RESULTS.md#review-outcomes-and-sample-sensitivity) include the aggregate bootstrap summary, resampled estimates, and public project exclusions.
+
+## Census supplement
+
+`public/supplement.html` shows the census supplement in the same format. It is in progress while the GitHub crawl runs. Refresh it at any point with:
+
+```bash
+uv run --frozen python analysis/census/supplement.py data/analysis/supplement
+```
+
+Commit history covers all supplement projects. PR and issue figures use only projects whose crawl is complete, and the rest count as missing. The page opens on the main groups; quiet core and new projects are separate choices in its group filter. When the crawl is finished, run it with `--fresh`, because prior-issue links depend on which projects are included. The release-tag, contributor and policy follow-up, and case-study parts cover chosen census projects, so the supplement page leaves them out.
+
+## Model release lines
+
+The time charts in both pages can mark AI model releases with dashed lines, chosen under "Model releases". `config/model_releases.csv` holds the list, read from the [Epoch Capabilities Index](https://epoch.ai/eci) (Epoch AI, CC BY 4.0) on December 22, 2026. It covers OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot and Z.ai.
+
+- `frontier`: the model scored highest among all companies' models of the same weights (open or closed) when it was released. No xAI model has met this.
+- The other rows are releases that were their company's best so far within the same weights. They appear when that company is chosen.
+
+Scores are Epoch's current estimates applied to past release dates, so the ranking can differ from what people saw at the time, and Epoch can revise it. Dates are Epoch's, and lines sit at the start of the month or quarter of release. Update the CSV and rerun `render.py` to refresh the lines.
+
+"Companies shown" hides companies, and a view link keeps the choice. Hiding one does not promote another company's model to `frontier`. Names and logos appear above a line only when its neighbors are far enough away; `+1` means one more release in that period. The logo shapes in `company_logos.json` come from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT) and only identify the companies.
