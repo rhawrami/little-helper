@@ -28,6 +28,11 @@ older census handoff is a current inventory of Phase 2.
   base and fixed CPython in original dataframe panel. Resource isolation
   and exact output correctness before timing; no global cache drops or
   automatic disabling of swap. Use different hardware as separate cohorts.
+- Added 2026-12-23: the owner's MacBook Air M4 is the second cohort, running
+  the same releases and workloads natively on macOS. The aim is to compare trends
+  between machines, not device speed. Its timings are never pooled with
+  the desktop's. All seven stages were timed with the owner's approval; reruns need a
+  new one. See the [results](macbook_results.md).
 - The owner asked to do expansion workstreams 1–4 (release history and
   compatibility, real datasets, PR evidence, reusable infrastructure),
   **skip workstream 5 (optimization-suitability scoring) for now**.
@@ -45,7 +50,9 @@ older census handoff is a current inventory of Phase 2.
 | Expanded 12-case stages | Configurations exist; require new stage-specific validation; **not timed**. |
 | Multicore stage | Existing nine environments cover it; four physical cores, 5M rows, three cases, ten blocks; new stage-specific correctness needed. **Not timed**. |
 | External archives | ClickHouse, pandas ASV and H2O candidate panel analyses complete, archive limitations documented. |
-| Scientific & serialization | Draft fixture generators, native task contracts, candidate release grid and tests. No historical environments qualified or timed. |
+| Serialization | 81 releases locked, built and correctness-checked on tiny and standard fixtures; see [qualification](serialization_pilot_proposal.md#environment-qualification). Timing runner ready, `runtime-probe` stage first; **not timed**. |
+| Scientific | Draft fixture generators, native task contracts, candidate release grid and tests. No historical environments qualified or timed. |
+| MacBook Air M4 cohort | [Native harness built](macbook_benchmarks.md#status); 184 releases and the stdlib control correctness-checked on inputs identical to the desktop's. **Seven planned and two added stages timed**; stage 1 failed its noise limit, hot runtime was steadiest ([results](macbook_results.md)). |
 
 Monthly raw source:
 `data/benchmark-local/dataframe-v1/monthly-run-01/runs.jsonl`
@@ -270,10 +277,10 @@ draft: scientific fixture generation and `prepare_case` with independent
 numerical checks; serialization cases and standalone untimed validator.
 Read [scientific proposal](scientific_computing_pilot_proposal.md) and
 [serialization proposal](serialization_pilot_proposal.md).
-Next build shared untimed validation receipt (protocol, input, project,
-interpreter, exact environment hashes, correctness result), scientific
-validator, then wheel/image qualification and reusable resource isolation/
-measurement worker. Do not alter functioning historical dataframe runner
+Serialization now has verified wheels, images and untimed validation
+receipts (`serialization_backend.py`) and a gated
+[timing runner](serialization_pilot_proposal.md#timing-runner). Next: the
+scientific validator and wheel/image qualification. Do not alter functioning historical dataframe runner
 unnecessarily. Separate setup, timed phase and correctness. Check numerical
 objective/convergence, accuracy and output equivalence; prevent faster
 but lower-quality computations being called speedups.
@@ -316,12 +323,15 @@ benchmark artifacts are ignored and must be preserved independently of Git.
 1. Owner runs runtime probe; inspect raw/summary and select runtime arm.
 2. Stage-specific correctness gates, run expanded 1M; review results and
    decide additional matched core/size experiments.
-3. Finish scientific and serializer compatibility and validation; anchor
+3. Owner runs the JSON `runtime-probe`; finish scientific compatibility and validation; anchor
    pilot then dense monthly only once timing quality is established.
 4. Prepare real dataset variants and audit PR evidence, retaining negative
    cases/limitations; integrate lagged development measures only with
    coverage and ancestry. Census currently covers pandas/sklearn 49 of
    50 months, not DuckDB/Polars/ClickHouse; missing is not zero.
-5. Revisit generalization, dedicated/cloud hardware and other domains after
+5. In parallel, on its own machine: the [MacBook cohort](macbook_benchmarks.md) is
+   timed; see the [results](macbook_results.md). Monthly dataframe trends come from two
+   added hot-runtime stages; warmed-up monthly CSV reading is not timed.
+6. Revisit generalization, dedicated/cloud hardware and other domains after
    local evidence, not before readiness. No optimization-suitability scoring
    at this time.

@@ -1,3 +1,4 @@
+import os
 import json
 import sys
 from types import SimpleNamespace
@@ -59,6 +60,7 @@ def test_probe_unavailable_environment(tmp_path):
     assert result['status'] == 'environment_unavailable'
 
 
+@pytest.mark.skipif(not hasattr(os, "sched_getaffinity"), reason="Linux CPU affinity API is absent on macOS")
 def test_missing_project_is_explicit(tmp_path):
     manifest = tmp_path/'env.json'
     manifest.write_text(json.dumps({'schema_version':1,'environments':[
@@ -77,6 +79,7 @@ def test_child_env_does_not_inherit_credentials(tmp_path, monkeypatch):
     assert env['POLARS_MAX_THREADS'] == '2'
 
 
+@pytest.mark.skipif(not hasattr(os, "sched_getaffinity"), reason="Linux CPU affinity API is absent on macOS")
 def test_real_worker_small_polars(tmp_path):
     import importlib.metadata
     pytest.importorskip("polars")

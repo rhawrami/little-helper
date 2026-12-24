@@ -9,7 +9,7 @@ from little_helper.performance import serialization_cases as cases
 from little_helper.performance.serialization_plan import PROJECTS, build, candidate_environments
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = json.loads((ROOT / "config/benchmarks/serialization-pilot/protocol-draft.json").read_text())
+PROTOCOL = json.loads((ROOT / "config/benchmarks/serialization-pilot/protocol.json").read_text())
 
 
 def file(v, when, py="cp311", yanked=False, requires_python=">=3.10"):
@@ -118,7 +118,7 @@ def test_adapter_normalizes_str_to_bytes(monkeypatch, name, module_name):
 def test_validation_manifest_is_not_timing_authorization(fixture):
     import platform
     from little_helper.performance.serialization_validate import validate
-    protocol = ROOT / "config/benchmarks/serialization-pilot/protocol-draft.json"
+    protocol = ROOT / "config/benchmarks/serialization-pilot/protocol.json"
     report = validate(protocol, fixture, "stdlib-json", platform.python_version())
     assert report["status"] == "contract_checks_only_not_timing_authorization"
     assert len(report["cases"]) == len(PROTOCOL["cases"])

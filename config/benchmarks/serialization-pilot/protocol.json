@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "suite_id": "serialization-v1",
-  "status": "draft_not_authorized_for_timing",
+  "status": "timing_requires_explicit_approval_of_this_file_digest",
   "calendar": {"first": "2022-11", "last": "2026-12", "cutoff": "exact_utc_midpoint_exclusive", "anchor_months": ["2022-11", "2024-12", "2025-12", "2026-12"]},
   "projects": ["orjson", "ujson", "python-rapidjson", "msgspec"],
   "same_interpreter_control": "stdlib-json",
-  "python_candidates": ["3.11.16", "3.13.0"],
+  "python": "3.11.16",
   "fixture_seed": 247103,
   "scales": {
     "tiny": {"requests": 12, "catalog_rows": 32, "telemetry_rows": 64, "events": 24},
@@ -24,11 +24,20 @@
     {"id": "events-filter-ndjson", "fixture": "events", "task": "filter_ndjson"}
   ],
   "sentinels": ["request-encode", "request-decode", "catalog-encode", "catalog-decode", "events-filter-ndjson"],
+  "schedule_seed": 90417,
+  "stages": [
+    {"id": "runtime-probe", "scale": "standard", "releases": "anchor_months", "runtime_conditions": ["first-use", "hot-runtime"], "blocks": 6, "duplicate_anchors": false, "requires": null},
+    {"id": "monthly-first-use", "scale": "standard", "releases": "all", "runtime_conditions": ["first-use"], "blocks": 6, "duplicate_anchors": true, "requires": "runtime-probe"},
+    {"id": "monthly-hot-runtime", "scale": "standard", "releases": "all", "runtime_conditions": ["hot-runtime"], "blocks": 6, "duplicate_anchors": true, "requires": "runtime-probe"}
+  ],
+  "execution": {"cpu": 0, "memory_cap_bytes": 4294967296, "swap_cap_bytes": 0, "per_worker_timeout_seconds": 300},
   "design": {
     "threads": 1,
-    "blocks": 6,
-    "latest_duplicate_anchors": true,
-    "runtime_condition": "pending_conditioning_probe",
+    "latest_duplicate_anchors": "monthly stages, newest release of each library and the control",
+    "first_use": "one call after import and input preparation, nothing run before it",
+    "hot_runtime": "one discarded warmup call, then ceil(hot_phase_bytes / fixture bytes) consecutive calls",
+    "hot_phase_bytes": 33554432,
+    "garbage_collection": "enabled; prepared inputs and references are collected and frozen before the phase",
     "output_contract": "compact_UTF8_bytes_untyped_JSON",
     "input_location": "resident_python_objects_or_identical_UTF8_bytes",
     "timing": "materialized_result_excludes_validation",

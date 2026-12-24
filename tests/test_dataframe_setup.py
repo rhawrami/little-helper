@@ -1,4 +1,5 @@
 """Pure setup/correctness primitives; no target-library imports or benchmark runs."""
+import os
 import base64
 import csv
 import hashlib
@@ -148,6 +149,7 @@ def test_paired_summary_synthetic_only():
     assert x["aa_controls"][0]["geometric_speedup"]==1
 
 
+@pytest.mark.skipif(not hasattr(os, "sched_getaffinity"), reason="Linux CPU affinity API is absent on macOS")
 def test_process_affinity_without_delegated_cpuset(tmp_path,monkeypatch):
     import little_helper.performance.df_metrics as metrics
     for file,value in {"memory.max":"1000","memory.swap.max":"0","pids.max":"256","cpu.max":"max 100000"}.items():

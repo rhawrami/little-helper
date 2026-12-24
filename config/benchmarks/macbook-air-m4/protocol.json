@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "cohort_id": "macbook-air-m4-native-v1",
+  "status": "timing_requires_explicit_approval_of_this_file_digest",
+  "scope": "Compare change across releases within this machine. Never pool or splice timings with another machine.",
+  "follows": {
+    "dataframe-monthly": {
+      "path": "dataframe-monthly/protocol.json",
+      "sha256": "784269bb58279e905d754910280e3d5a5d8dab870e4c64d85cbe72d6daf8d1f4"
+    },
+    "dataframe-followup": {
+      "path": "dataframe-followup/protocol.json",
+      "sha256": "25a9829b9db8ffd6b50eda19c827cd58be03f796c696695200c4f04715dbf7de"
+    },
+    "serialization-pilot": {
+      "path": "serialization-pilot/protocol.json",
+      "sha256": "3aaa70830e80acd471a03eda63c668b243921d0579bf5845e247422219740307"
+    }
+  },
+  "python": "3.11.16",
+  "macos_wheel_tag": [
+    27,
+    0
+  ],
+  "excluded_cases": {
+    "csv-read-cold": "no verified cold file cache on macOS",
+    "parquet-read-cold": "no verified cold file cache on macOS",
+    "sales-report-cold": "no verified cold file cache on macOS"
+  },
+  "stages": [
+    {
+      "id": "dataframe-monthly",
+      "follows": "dataframe-monthly",
+      "desktop_stage": "monthly",
+      "scale": "1m",
+      "requires": null
+    },
+    {
+      "id": "json-runtime-probe",
+      "follows": "serialization-pilot",
+      "desktop_stage": "runtime-probe",
+      "scale": "standard",
+      "requires": null
+    },
+    {
+      "id": "dataframe-runtime-probe",
+      "follows": "dataframe-followup",
+      "desktop_stage": "runtime-probe",
+      "scale": "1m",
+      "requires": null
+    },
+    {
+      "id": "json-monthly-first-use",
+      "follows": "serialization-pilot",
+      "desktop_stage": "monthly-first-use",
+      "scale": "standard",
+      "requires": "json-runtime-probe"
+    },
+    {
+      "id": "json-monthly-hot-runtime",
+      "follows": "serialization-pilot",
+      "desktop_stage": "monthly-hot-runtime",
+      "scale": "standard",
+      "requires": "json-runtime-probe"
+    },
+    {
+      "id": "dataframe-expanded-first-use",
+      "follows": "dataframe-followup",
+      "desktop_stage": "expanded-first-use",
+      "scale": "1m",
+      "requires": "dataframe-runtime-probe"
+    },
+    {
+      "id": "dataframe-expanded-hot-runtime",
+      "follows": "dataframe-followup",
+      "desktop_stage": "expanded-hot-runtime",
+      "scale": "1m",
+      "requires": "dataframe-runtime-probe"
+    }
+  ],
+  "readiness": {
+    "sample_seconds": 10,
+    "attempts": 6,
+    "max_cpu_busy_fraction": 0.1,
+    "min_available_gib": 4,
+    "max_swap_pages": 0,
+    "max_thermal_pressure_level": 0
+  },
+  "diagnostic_flags": {
+    "note": "Recorded and reported, never used to drop an observation.",
+    "min_p_core_cycle_fraction": 0.95,
+    "min_cpu_core_equivalents": 0.95
+  },
+  "differences_from_desktop": [
+    "no CPU pinning; highest quality of service requested, core placement recorded",
+    "no memory limit; whole-process peak recorded",
+    "virtual environment and sandbox-exec instead of a container",
+    "no per-phase peak memory or cgroup data"
+  ]
+}

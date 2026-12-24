@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacBook Air M4 benchmark report</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.1);
+--pandas:#257de0;--polars:#f47230;--duckdb:#00b894;--orjson:#f2a600;--msgspec:#ee7fac;--ujson:#008a17;--python-rapidjson:#6a4ce2}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.1);
+--pandas:#338ced;--polars:#e76624;--duckdb:#00a888;--orjson:#d28e05;--msgspec:#e24d8b;--ujson:#0aac23;--python-rapidjson:#9887ef}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:56px 0 8px}
+h3{font-size:16px;margin:0 0 2px}
+p,ul,ol{max-width:70ch;margin:8px 0 14px}
+li{margin:6px 0}
+a{color:inherit;text-underline-offset:3px}
+.sub{color:var(--ink2);margin:0}
+.lead{font-size:18px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:18px;margin:16px 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ink2);margin:8px 0 2px}
+.key{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.box{width:11px;height:11px}
+.plot{position:relative}
+svg{display:block;width:100%;overflow:visible}
+svg:focus-visible{outline:2px solid var(--pandas);outline-offset:4px}
+svg text{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+svg text.end{fill:var(--ink)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:13px;white-space:nowrap;display:none;z-index:2}
+.tip div{margin-top:3px}
+.tip span:last-child{color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child,.l{text-align:left}
+td.w{white-space:normal;min-width:190px;text-align:left}
+th{color:var(--ink2);font-weight:500}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2)}
+details .scroll{max-height:320px;overflow:auto;margin-top:8px}
+pre{background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:14px;overflow-x:auto;font-size:13px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+</style>
+</head>
+<body><main>
+<h1>How fast are Python data libraries on a MacBook Air M4, release by release?</h1>
+<p class="sub">23 December 2026 · Apple M4, 16 GiB, macOS 27.0.1 · Python 3.11.16 · single-threaded</p>
+
+<p class="lead">We timed 108 releases of pandas, Polars and DuckDB, and 76 releases of four JSON libraries, going back to November 2022. All 11,712 timed runs gave correct answers. Six of the seven libraries got faster overall, once warmed up.</p>
+<ul>
+<li><strong>pandas 3.0.0 was its big jump.</strong> Reading Parquet became 2.04x faster, grouping 1.85x and the sales report 1.47x. Before that, pandas was mostly flat.</li>
+<li><strong>DuckDB improved most in 1.2.0 and 1.3.0.</strong> Parquet reading and the sales report are both now about twice as fast as in 0.6.0.</li>
+<li><strong>Polars gained on queries but lost on Parquet.</strong> Its sales report is 2.65x faster. Reading Parquet takes about three times as long as in 0.14.28, after a jump in 0.20.4.</li>
+<li><strong>orjson is the fastest JSON library here,</strong> at about 5x Python's built-in <code>json</code>. msgspec follows at 4.5x.</li>
+<li><strong>python-rapidjson got about 7% slower,</strong> with the loss appearing in 1.16.</li>
+</ul>
+
+<h2>Dataframe trends by month</h2>
+<p>Each point is the newest release available that month, working on one million rows. "Warmed up" means the same task ran once, untimed, just before the timed run. Lower is faster.</p>
+<div class="card"><h3>Reading a Parquet file</h3><p class="sub">Median milliseconds, warmed up</p><div data-chart="parquet-read-warm"></div></div>
+<div class="card"><h3>Grouping by a column with many distinct values</h3><p class="sub">Median milliseconds, warmed up</p><div data-chart="group-high"></div></div>
+<div class="card"><h3>Sales report: read files, join, filter and total</h3><p class="sub">Median milliseconds, warmed up</p><div data-chart="sales-report-warm"></div></div>
+
+<h3>Largest changes between neighbouring releases tested</h3>
+<div class="scroll"><table><thead><tr><th>Library</th><th class="l">From → to</th><th class="l">Task</th><th>Speedup</th></tr></thead><tbody>
+<tr><td>pandas</td><td class="l">2.0.3 → 2.1.0</td><td class="l">Grouping</td><td>1.21x</td></tr>
+<tr><td>pandas</td><td class="l">2.3.3 → 3.0.0</td><td class="l">Parquet / grouping / sales report</td><td>2.04x / 1.85x / 1.47x</td></tr>
+<tr><td>DuckDB</td><td class="l">1.1.3 → 1.2.0</td><td class="l">Parquet / sales report</td><td>1.49x / 1.14x</td></tr>
+<tr><td>DuckDB</td><td class="l">1.2.2 → 1.3.0</td><td class="l">Parquet / sales report</td><td>1.26x / 1.48x</td></tr>
+<tr><td>Polars</td><td class="l">0.19.19 → 0.20.4</td><td class="l">Parquet</td><td><strong>0.28x</strong></td></tr>
+<tr><td>Polars</td><td class="l">1.1.0 → 1.5.0</td><td class="l">Parquet / sales report</td><td>1.52x / 1.44x</td></tr>
+<tr><td>Polars</td><td class="l">1.25.2 → 1.27.1</td><td class="l">Sales report</td><td><strong>0.85x</strong></td></tr>
+<tr><td>Polars</td><td class="l">1.44.2 → 2.0.0</td><td class="l">Sales report</td><td>1.27x</td></tr>
+</tbody></table></div>
+<p class="sub">Below 1x means slower. We tested about one release a month, so a change may have landed in an untested release between the two.</p>
+
+<h2>Why Polars got slower at Parquet</h2>
+<p>We split the time into reading the file and converting the result to Arrow, the common format every library is compared in. The 0.20.4 jump is in the reading. In the two later versions, reading recovered to about 24 ms, but converting text columns added 11 to 12 ms. Work that stays inside Polars would not pay for that conversion.</p>
+<div class="card"><h3>Where the time goes</h3><p class="sub">Median milliseconds over 10 repeats, in a small side test outside the main benchmarks</p><div id="split"></div></div>
+<p>We have not traced which code change caused the jump.</p>
+
+<h2>First use and warmed up can disagree</h2>
+<p>A library's first run also pays to load and set up its code. For DuckDB, that changes the conclusion. Its newest release takes 48 ms to group on first use, against 27 ms for 0.6.0. Once warm, it takes 21 ms and is the faster of the two.</p>
+<div class="scroll"><table><thead><tr><th>Library</th><th class="l">Oldest → newest</th><th>First use</th><th>Warmed up</th></tr></thead><tbody>
+<tr><td>pandas</td><td class="l">1.5.1 → 3.1.2</td><td>1.82x</td><td>1.96x</td></tr>
+<tr><td>Polars</td><td class="l">0.14.28 → 2.2.0</td><td>1.48x</td><td>1.52x</td></tr>
+<tr><td>DuckDB</td><td class="l">0.6.0 → 2.0.1</td><td>1.06x</td><td>1.44x</td></tr>
+<tr><td>orjson</td><td class="l">3.8.1 → 3.13.0</td><td>1.18x</td><td>1.28x</td></tr>
+<tr><td>msgspec</td><td class="l">0.9.1 → 0.23.0</td><td>1.11x</td><td>1.14x</td></tr>
+<tr><td>ujson</td><td class="l">5.5.0 → 6.1.0</td><td>1.11x</td><td>1.12x</td></tr>
+<tr><td>python-rapidjson</td><td class="l">1.14 → 1.26</td><td>0.98x</td><td>0.93x</td></tr>
+</tbody></table></div>
+<p class="sub">Average speedup (geometric mean) over nine dataframe tasks or five JSON tasks. These are point estimates.</p>
+
+<h2>JSON libraries by month</h2>
+<div class="card"><h3>Speed compared with Python's built-in json</h3><p class="sub">Times faster, averaged over five tasks, warmed up. Higher is faster.</p><div data-chart="json"></div></div>
+<p>orjson's gains were uneven: it lost about 9 to 10% in 3.11.4 and again in 3.11.8, and recovered both times.</p>
+
+<h2>How far to trust each stage</h2>
+<p>We timed the newest release of each library twice in every round. Identical software should give a ratio near 1, so the share of ratios within 5% shows how noisy a stage was.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Runs</th><th>Ratios within 5%</th><th>Typical spread</th><th class="l">Verdict</th></tr></thead><tbody>
+<tr><td>Dataframe monthly, first use</td><td>1,998</td><td><strong>3 of 9</strong></td><td>2.8%</td><td class="w">Failed. Do not use for version changes</td></tr>
+<tr><td>Dataframe monthly, warmed up: queries</td><td>1,332</td><td>6 of 6</td><td>1.4%</td><td class="w">Good</td></tr>
+<tr><td>Dataframe monthly, warmed up: Parquet</td><td>666</td><td>3 of 3</td><td>1.5%</td><td class="w">Good</td></tr>
+<tr><td>Dataframe, nine tasks, first use</td><td>702</td><td>8 of 9</td><td>1.6%</td><td class="w">Good</td></tr>
+<tr><td>Dataframe, nine tasks, warmed up</td><td>702</td><td>9 of 9</td><td>1.2%</td><td class="w">Good</td></tr>
+<tr><td>JSON monthly, first use</td><td>2,460</td><td>24 of 25</td><td>2.3%</td><td class="w">Usable. The first round ran about 23% slower, cause unknown</td></tr>
+<tr><td>JSON monthly, warmed up</td><td>2,460</td><td>25 of 25</td><td>1.2%</td><td class="w">Good</td></tr>
+<tr><td>Dataframe probe</td><td>432</td><td>Not planned</td><td>1.0%</td><td class="w">Compares first use with warmed up</td></tr>
+<tr><td>JSON probe</td><td>960</td><td>Not planned</td><td>1.7%</td><td class="w">Compares first use with warmed up</td></tr>
+</tbody></table></div>
+<p><strong>The first stage failed the limit we set beforehand,</strong> which was at least 7 of 9. Most of its runs were loading library code from disk while being timed, so releases that had just run looked much faster. We continued by choice after seeing that, and timed both methods. The warmed-up monthly stages were added later to replace the failed one.</p>
+<p>No run showed thermal pressure or swapping, even though this laptop has no fan.</p>
+
+<h2>What we built and ran</h2>
+<ol>
+<li><strong>A native macOS test harness.</strong> It runs the desktop benchmark's own task code and replaces only the Linux-specific parts.</li>
+<li><strong>One isolated environment per release:</strong> 108 dataframe, 76 JSON and one for Python's built-in <code>json</code>. python-rapidjson 1.9 to 1.13 have no version for this Mac.</li>
+<li><strong>Inputs identical to the desktop's,</strong> byte for byte, with every answer checked before any timing.</li>
+<li><strong>Nine timed stages,</strong> about three hours in all. Each started only when the Mac was plugged in, idle and cool.</li>
+</ol>
+
+<h2>Limits</h2>
+<ul>
+<li>This is one laptop, one thread and mostly one-million-row data. Other sizes and machines may differ.</li>
+<li>The Parquet stage was chosen after we saw Polars slow down, in order to locate the change. It is exploratory.</li>
+<li>We looked at many release-to-release steps without correcting for that, so treat the smaller ones with caution.</li>
+<li>macOS cannot pin work to one core. Each run records how much ran on the fast cores.</li>
+<li>These timings should never be mixed with the desktop's. The two machines cannot be fairly compared yet, because the desktop has only timed the stage that failed here.</li>
+</ul>
+
+<h2>Next steps</h2>
+<ol>
+<li>Run the warmed-up stages on the desktop, to see whether the same trends appear.</li>
+<li>Time monthly CSV reading, warmed up. It was left out for time and needs roughly 35 minutes.</li>
+<li>Trace the Polars 0.20.4 Parquet change to its cause.</li>
+</ol>
+
+<h2>Where everything is</h2>
+<p>The work is on the <code>macbook-benchmarks</code> branch, in commits <code>db6709c</code>, <code>7dd8944</code> and <code>e54b381</code>.</p>
+<ul>
+<li><a href="macbook_results.md">macbook_results.md</a>: full result tables</li>
+<li><a href="macbook_benchmarks.md">macbook_benchmarks.md</a>: the plan, status and commands</li>
+<li><code>config/benchmarks/macbook-air-m4/</code>: test plans and exact package versions</li>
+<li><code>data/benchmark-local/macbook-air-m4/runs/</code>: raw runs, kept on this Mac and out of Git</li>
+</ul>
+<pre><code>CMD="uv run python -m little_helper.performance.mac_harness"
+$CMD plan       # list the stages; runs nothing
+$CMD doctor     # check whether the Mac is ready
+$CMD report data/benchmark-local/macbook-air-m4/runs/dataframe-monthly-hot-query-run-01</code></pre>
+</main>
+<script>
+const DATA={"df":{"sales-report-warm":{"polars":[["2022-11-16","0.14.28",85.1],["2022-12-16","0.15.6",88.1],["2023-01-16","0.15.15",86.2],["2023-02-15","0.16.5",87.3],["2023-03-16","0.16.13",87.4],["2023-04-16","0.17.3",87.2],["2023-05-16","0.17.13",87.4],["2023-06-16","0.18.2",88.1],["2023-07-16","0.18.7",89.2],["2023-08-16","0.18.15",89.1],["2023-09-16","0.19.3",88.4],["2023-10-16","0.19.7",88.7],["2023-11-16","0.19.13",82.1],["2023-12-16","0.19.19",87.2],["2024-01-16","0.20.4",85.7],["2024-02-15","0.20.8",77.1],["2024-03-16","0.20.15",74.0],["2024-04-16","0.20.21",71.6],["2024-05-16","0.20.26",71.6],["2024-06-16","0.20.31",71.5],["2024-07-16","1.1.0",63.0],["2024-08-16","1.5.0",43.8],["2024-09-16","1.7.1",43.8],["2024-10-16","1.9.0",43.8],["2024-11-16","1.12.0",45.4],["2024-12-16","1.17.1",44.1],["2025-01-16","1.19.0",43.7],["2025-02-15","1.22.0",42.6],["2025-03-16","1.25.2",42.9],["2025-04-16","1.27.1",50.7],["2025-05-16","1.29.0",48.2],["2025-06-16","1.30.0",48.3],["2025-07-16","1.31.0",48.5],["2025-08-16","1.32.3",48.0],["2025-09-16","1.33.1",48.6],["2025-10-16","1.34.0",48.7],["2025-11-16","1.35.2",48.6],["2025-12-16","1.36.1",48.6],["2026-01-16","1.37.1",48.3],["2026-02-15","1.38.1",48.3],["2026-03-16","1.39.0",46.7],["2026-04-16","1.39.3",46.8],["2026-05-16","1.40.1",47.3],["2026-06-16","1.41.2",46.9],["2026-07-16","1.42.1",47.4],["2026-08-16","1.43.2",47.0],["2026-09-16","1.44.2",47.8],["2026-10-16","2.0.0",37.5],["2026-11-16","2.1.0",37.1],["2026-12-16","2.2.0",32.0]],"pandas":[["2022-11-16","1.5.1",156.3],["2022-12-16","1.5.2",155.4],["2023-02-15","1.5.3",155.1],["2023-04-16","2.0.0",152.5],["2023-05-16","2.0.1",152.1],["2023-06-16","2.0.2",152.8],["2023-07-16","2.0.3",152.0],["2023-09-16","2.1.0",151.0],["2023-10-16","2.1.1",151.6],["2023-11-16","2.1.3",151.4],["2023-12-16","2.1.4",151.6],["2024-02-15","2.2.0",149.4],["2024-03-16","2.2.1",150.5],["2024-04-16","2.2.2",149.1],["2024-10-16","2.2.3",148.4],["2025-06-16","2.3.0",147.0],["2025-07-16","2.3.1",146.8],["2025-09-16","2.3.2",147.0],["2025-10-16","2.3.3",146.5],["2026-02-15","3.0.0",100.0],["2026-03-16","3.0.1",100.6],["2026-04-16","3.0.2",100.3],["2026-05-16","3.0.3",100.0],["2026-08-16","3.0.5",100.3],["2026-10-16","3.0.6",100.3],["2026-11-16","3.1.1",87.8],["2026-12-16","3.1.2",86.9]],"duckdb":[["2022-11-16","0.6.0",78.4],["2022-12-16","0.6.1",78.5],["2023-02-15","0.7.0",79.2],["2023-03-16","0.7.1",79.0],["2023-06-16","0.8.1",79.0],["2023-10-16","0.9.1",80.0],["2023-11-16","0.9.2",79.4],["2024-02-15","0.10.0",74.7],["2024-04-16","0.10.1",75.8],["2024-05-16","0.10.2",77.1],["2024-06-16","1.0.0",82.5],["2024-09-16","1.1.0",80.3],["2024-10-16","1.1.2",80.7],["2024-11-16","1.1.3",80.7],["2025-02-15","1.2.0",70.8],["2025-03-16","1.2.1",68.2],["2025-04-16","1.2.2",67.9],["2025-06-16","1.3.0",46.1],["2025-07-16","1.3.2",46.3],["2025-10-16","1.4.1",46.7],["2025-11-16","1.4.2",46.6],["2025-12-16","1.4.3",46.7],["2026-02-15","1.4.4",47.5],["2026-03-16","1.5.0",46.8],["2026-04-16","1.5.2",46.6],["2026-06-16","1.5.3",47.6],["2026-07-16","1.5.4",46.8],["2026-08-16","1.5.5",46.2],["2026-10-16","1.5.6",46.9],["2026-11-16","2.0.0",39.8],["2026-12-16","2.0.1",38.9]]},"group-high":{"polars":[["2022-11-16","0.14.28",48.6],["2022-12-16","0.15.6",59.9],["2023-01-16","0.15.15",56.6],["2023-02-15","0.16.5",61.5],["2023-03-16","0.16.13",63.2],["2023-04-16","0.17.3",51.7],["2023-05-16","0.17.13",50.2],["2023-06-16","0.18.2",42.5],["2023-07-16","0.18.7",43.8],["2023-08-16","0.18.15",44.0],["2023-09-16","0.19.3",43.2],["2023-10-16","0.19.7",43.4],["2023-11-16","0.19.13",43.6],["2023-12-16","0.19.19",46.6],["2024-01-16","0.20.4",43.7],["2024-02-15","0.20.8",33.5],["2024-03-16","0.20.15",27.1],["2024-04-16","0.20.21",27.4],["2024-05-16","0.20.26",27.5],["2024-06-16","0.20.31",35.9],["2024-07-16","1.1.0",36.3],["2024-08-16","1.5.0",30.9],["2024-09-16","1.7.1",31.1],["2024-10-16","1.9.0",31.5],["2024-11-16","1.12.0",30.6],["2024-12-16","1.17.1",28.9],["2025-01-16","1.19.0",30.1],["2025-02-15","1.22.0",27.3],["2025-03-16","1.25.2",28.1],["2025-04-16","1.27.1",29.7],["2025-05-16","1.29.0",29.8],["2025-06-16","1.30.0",30.0],["2025-07-16","1.31.0",29.4],["2025-08-16","1.32.3",29.9],["2025-09-16","1.33.1",28.7],["2025-10-16","1.34.0",28.2],["2025-11-16","1.35.2",29.5],["2025-12-16","1.36.1",28.7],["2026-01-16","1.37.1",28.4],["2026-02-15","1.38.1",29.1],["2026-03-16","1.39.0",29.9],["2026-04-16","1.39.3",29.0],["2026-05-16","1.40.1",29.9],["2026-06-16","1.41.2",31.5],["2026-07-16","1.42.1",31.4],["2026-08-16","1.43.2",30.7],["2026-09-16","1.44.2",31.4],["2026-10-16","2.0.0",30.9],["2026-11-16","2.1.0",31.2],["2026-12-16","2.2.0",31.3]],"pandas":[["2022-11-16","1.5.1",43.5],["2022-12-16","1.5.2",43.6],["2023-02-15","1.5.3",43.1],["2023-04-16","2.0.0",43.4],["2023-05-16","2.0.1",43.4],["2023-06-16","2.0.2",44.0],["2023-07-16","2.0.3",43.4],["2023-09-16","2.1.0",35.8],["2023-10-16","2.1.1",35.9],["2023-11-16","2.1.3",36.1],["2023-12-16","2.1.4",36.4],["2024-02-15","2.2.0",36.2],["2024-03-16","2.2.1",36.6],["2024-04-16","2.2.2",36.3],["2024-10-16","2.2.3",36.1],["2025-06-16","2.3.0",37.1],["2025-07-16","2.3.1",36.5],["2025-09-16","2.3.2",36.5],["2025-10-16","2.3.3",36.6],["2026-02-15","3.0.0",19.7],["2026-03-16","3.0.1",19.5],["2026-04-16","3.0.2",19.5],["2026-05-16","3.0.3",19.9],["2026-08-16","3.0.5",21.1],["2026-10-16","3.0.6",19.7],["2026-11-16","3.1.1",17.7],["2026-12-16","3.1.2",17.4]],"duckdb":[["2022-11-16","0.6.0",26.6],["2022-12-16","0.6.1",26.6],["2023-02-15","0.7.0",26.8],["2023-03-16","0.7.1",26.4],["2023-06-16","0.8.1",25.4],["2023-10-16","0.9.1",25.4],["2023-11-16","0.9.2",23.9],["2024-02-15","0.10.0",23.8],["2024-04-16","0.10.1",23.7],["2024-05-16","0.10.2",23.9],["2024-06-16","1.0.0",24.5],["2024-09-16","1.1.0",24.7],["2024-10-16","1.1.2",24.7],["2024-11-16","1.1.3",24.7],["2025-02-15","1.2.0",24.0],["2025-03-16","1.2.1",24.3],["2025-04-16","1.2.2",24.4],["2025-06-16","1.3.0",24.3],["2025-07-16","1.3.2",23.9],["2025-10-16","1.4.1",20.7],["2025-11-16","1.4.2",20.2],["2025-12-16","1.4.3",20.5],["2026-02-15","1.4.4",20.3],["2026-03-16","1.5.0",20.7],["2026-04-16","1.5.2",20.9],["2026-06-16","1.5.3",21.2],["2026-07-16","1.5.4",20.6],["2026-08-16","1.5.5",20.8],["2026-10-16","1.5.6",21.2],["2026-11-16","2.0.0",21.6],["2026-12-16","2.0.1",21.4]]},"parquet-read-warm":{"polars":[["2022-11-16","0.14.28",12.0],["2022-12-16","0.15.6",12.4],["2023-01-16","0.15.15",12.2],["2023-02-15","0.16.5",12.6],["2023-03-16","0.16.13",12.5],["2023-04-16","0.17.3",12.5],["2023-05-16","0.17.13",12.3],["2023-06-16","0.18.2",16.4],["2023-07-16","0.18.7",16.7],["2023-08-16","0.18.15",16.2],["2023-09-16","0.19.3",16.8],["2023-10-16","0.19.7",16.7],["2023-11-16","0.19.13",16.4],["2023-12-16","0.19.19",18.8],["2024-01-16","0.20.4",67.4],["2024-02-15","0.20.8",81.2],["2024-03-16","0.20.15",81.1],["2024-04-16","0.20.21",81.1],["2024-05-16","0.20.26",82.2],["2024-06-16","0.20.31",72.5],["2024-07-16","1.1.0",59.6],["2024-08-16","1.5.0",39.2],["2024-09-16","1.7.1",39.7],["2024-10-16","1.9.0",39.8],["2024-11-16","1.12.0",40.6],["2024-12-16","1.17.1",37.1],["2025-01-16","1.19.0",37.7],["2025-02-15","1.22.0",36.8],["2025-03-16","1.25.2",38.2],["2025-04-16","1.27.1",38.2],["2025-05-16","1.29.0",36.2],["2025-06-16","1.30.0",38.5],["2025-07-16","1.31.0",36.1],["2025-08-16","1.32.3",35.5],["2025-09-16","1.33.1",35.4],["2025-10-16","1.34.0",35.0],["2025-11-16","1.35.2",35.5],["2025-12-16","1.36.1",35.7],["2026-01-16","1.37.1",35.5],["2026-02-15","1.38.1",36.7],["2026-03-16","1.39.0",36.2],["2026-04-16","1.39.3",36.1],["2026-05-16","1.40.1",36.1],["2026-06-16","1.41.2",36.9],["2026-07-16","1.42.1",35.9],["2026-08-16","1.43.2",36.5],["2026-09-16","1.44.2",36.5],["2026-10-16","2.0.0",36.7],["2026-11-16","2.1.0",36.6],["2026-12-16","2.2.0",35.8]],"duckdb":[["2022-11-16","0.6.0",110.3],["2022-12-16","0.6.1",110.2],["2023-02-15","0.7.0",113.2],["2023-03-16","0.7.1",113.6],["2023-06-16","0.8.1",111.3],["2023-10-16","0.9.1",111.1],["2023-11-16","0.9.2",111.3],["2024-02-15","0.10.0",110.1],["2024-04-16","0.10.1",110.2],["2024-05-16","0.10.2",110.4],["2024-06-16","1.0.0",115.9],["2024-09-16","1.1.0",102.3],["2024-10-16","1.1.2",102.7],["2024-11-16","1.1.3",102.3],["2025-02-15","1.2.0",68.8],["2025-03-16","1.2.1",68.3],["2025-04-16","1.2.2",68.3],["2025-06-16","1.3.0",54.0],["2025-07-16","1.3.2",53.9],["2025-10-16","1.4.1",54.6],["2025-11-16","1.4.2",54.6],["2025-12-16","1.4.3",54.5],["2026-02-15","1.4.4",54.8],["2026-03-16","1.5.0",54.6],["2026-04-16","1.5.2",54.5],["2026-06-16","1.5.3",54.0],["2026-07-16","1.5.4",54.5],["2026-08-16","1.5.5",54.4],["2026-10-16","1.5.6",54.7],["2026-11-16","2.0.0",51.7],["2026-12-16","2.0.1",51.5]],"pandas":[["2022-11-16","1.5.1",97.0],["2022-12-16","1.5.2",97.7],["2023-02-15","1.5.3",96.6],["2023-04-16","2.0.0",97.7],["2023-05-16","2.0.1",97.1],["2023-06-16","2.0.2",97.0],["2023-07-16","2.0.3",97.8],["2023-09-16","2.1.0",97.5],["2023-10-16","2.1.1",96.6],["2023-11-16","2.1.3",97.4],["2023-12-16","2.1.4",98.8],["2024-02-15","2.2.0",97.5],["2024-03-16","2.2.1",97.6],["2024-04-16","2.2.2",98.3],["2024-10-16","2.2.3",97.6],["2025-06-16","2.3.0",97.3],["2025-07-16","2.3.1",96.7],["2025-09-16","2.3.2",96.6],["2025-10-16","2.3.3",97.5],["2026-02-15","3.0.0",48.2],["2026-03-16","3.0.1",46.8],["2026-04-16","3.0.2",47.6],["2026-05-16","3.0.3",47.4],["2026-08-16","3.0.5",47.8],["2026-10-16","3.0.6",48.0],["2026-11-16","3.1.1",47.7],["2026-12-16","3.1.2",47.0]]}},"json":{"orjson":[["2022-11-16","3.8.1",3.89],["2022-12-16","3.8.3",3.877],["2023-01-16","3.8.5",3.961],["2023-02-15","3.8.6",3.953],["2023-03-16","3.8.7",3.94],["2023-04-16","3.8.10",3.958],["2023-05-16","3.8.12",3.916],["2023-06-16","3.9.1",3.958],["2023-07-16","3.9.2",4.006],["2023-08-16","3.9.4",4.038],["2023-09-16","3.9.7",4.047],["2023-10-16","3.9.9",4.113],["2023-11-16","3.9.10",3.917],["2024-02-15","3.9.14",4.491],["2024-03-16","3.9.15",4.462],["2024-04-16","3.10.1",4.862],["2024-05-16","3.10.3",4.722],["2024-06-16","3.10.5",4.738],["2024-07-16","3.10.6",4.788],["2024-08-16","3.10.7",4.767],["2024-11-16","3.10.11",4.81],["2024-12-16","3.10.12",4.8],["2025-01-16","3.10.14",4.864],["2025-02-15","3.10.15",4.851],["2025-04-16","3.10.16",4.787],["2025-05-16","3.10.18",4.788],["2025-07-16","3.11.0",4.835],["2025-08-16","3.11.2",4.887],["2025-09-16","3.11.3",4.923],["2025-11-16","3.11.4",4.471],["2025-12-16","3.11.5",4.886],["2026-02-15","3.11.7",5.063],["2026-04-16","3.11.8",4.539],["2026-05-16","3.11.9",4.56],["2026-08-16","3.12.0",4.979],["2026-10-16","3.13.0",4.983]],"msgspec":[["2022-11-16","0.9.1",3.971],["2022-12-16","0.10.1",3.998],["2023-01-16","0.12.0",3.966],["2023-02-15","0.13.1",3.987],["2023-04-16","0.14.1",3.974],["2023-05-16","0.15.0",3.994],["2023-06-16","0.16.0",3.986],["2023-07-16","0.17.0",4.322],["2023-08-16","0.18.1",4.312],["2023-09-16","0.18.2",4.319],["2023-10-16","0.18.4",4.261],["2023-12-16","0.18.5",4.31],["2024-02-15","0.18.6",4.334],["2025-01-16","0.19.0",4.518],["2025-12-16","0.20.0",4.499],["2026-04-16","0.21.1",4.491],["2026-10-16","0.22.0",4.526],["2026-12-16","0.23.0",4.505]],"ujson":[["2022-11-16","5.5.0",1.888],["2022-12-16","5.6.0",1.879],["2023-01-16","5.7.0",1.875],["2023-06-16","5.8.0",1.878],["2023-12-16","5.9.0",1.98],["2024-05-16","5.10.0",1.976],["2025-09-16","5.11.0",1.974],["2026-03-16","5.12.0",1.978],["2026-05-16","5.12.1",1.97],["2026-06-16","5.13.0",1.979],["2026-09-16","6.0.0",2.12],["2026-11-16","6.1.0",2.116]],"python-rapidjson":[["2023-12-16","1.14",1.49],["2024-03-16","1.16",1.356],["2024-06-16","1.17",1.4],["2024-07-16","1.18",1.374],["2024-08-16","1.20",1.402],["2025-07-16","1.21",1.35],["2025-11-16","1.22",1.365],["2025-12-16","1.23",1.37],["2026-09-16","1.25",1.391],["2026-11-16","1.26",1.387]]}};
+const NAMES={pandas:'pandas',polars:'Polars',duckdb:'DuckDB'};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const color=p=>`var(--${p})`, time=d=>Date.parse(d+'T00:00:00Z');
+const month=d=>new Date(time(d)).toLocaleDateString('en',{month:'short',year:'numeric',timeZone:'UTC'});
+function legend(items,box){const l=h('div','legend');for(const [c,n] of items){const s=h('span'),k=h('span','key'+(box?' box':''));k.style.background=c;s.append(k,n);l.append(s)}return l}
+function table(head,rows){const d=h('details'),w=h('div','scroll'),t=h('table'),a=h('thead'),b=h('tbody'),r=h('tr');d.append(h('summary','','Show the data as a table'));
+ head.forEach(x=>r.append(h('th','',x)));a.append(r);for(const row of rows){const q=h('tr');row.forEach(x=>q.append(h('td','',x)));b.append(q)}t.append(a,b);w.append(t);d.append(w);return d}
+function lines(root){
+ const id=root.dataset.chart,json=id==='json',src=json?DATA.json:DATA.df[id];
+ const order=json?['orjson','msgspec','ujson','python-rapidjson']:['pandas','polars','duckdb'];
+ const name=p=>NAMES[p]||p,fmt=v=>json?v.toFixed(2)+'x':v.toFixed(1)+' ms';
+ const dates=[...new Set(order.flatMap(p=>src[p].map(r=>r[0])))].sort();
+ const at=(p,d)=>src[p].filter(r=>r[0]<=d).at(-1);
+ root.append(legend(order.map(p=>[color(p),name(p)])));
+ const plot=h('div','plot'),svg=el('svg',{tabindex:0,role:'img','aria-label':'Line chart. Use the left and right arrow keys to read values by month.'}),tip=h('div','tip');
+ plot.append(svg,tip);root.append(plot,table(['Month',...order.map(name)],dates.map(d=>[month(d),...order.map(p=>{const r=at(p,d);return r?`${fmt(r[2])} (${r[1]})`:'–'})])));
+ const max=Math.max(...order.flatMap(p=>src[p].map(r=>r[2]))),step=json?1:max>100?40:20,top=Math.ceil(max/step)*step;
+ let X,Y,H=250,cur=dates.length-1,cross;
+ function draw(){
+  const W=plot.clientWidth,L=36,R=json?118:62,T=10,B=26;svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const t0=time(dates[0]),t1=time(dates.at(-1));X=d=>L+(time(d)-t0)/(t1-t0)*(W-L-R);Y=v=>T+(1-v/top)*(H-T-B);
+  for(let v=0;v<=top;v+=step){svg.append(el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v?'var(--grid)':'var(--axis)'}),el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},json?v+'x':v))}
+  for(const y of [2023,2024,2025,2026])svg.append(el('text',{x:X(y+'-01-01'),y:H-6,'text-anchor':'middle'},y));
+  cross=el('line',{y1:T,y2:H-B,stroke:'var(--axis)',visibility:'hidden'});svg.append(cross);
+  const ends=[];
+  for(const p of order){const r=src[p];let d=`M${X(r[0][0])},${Y(r[0][2])}`;for(const q of r.slice(1))d+=`H${X(q[0])}V${Y(q[2])}`;d+=`H${X(dates.at(-1))}`;
+   svg.append(el('path',{d,fill:'none',stroke:color(p),'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));ends.push({p,y:Y(r.at(-1)[2])})}
+  ends.sort((a,b)=>a.y-b.y);ends.forEach((e,i)=>e.ly=i?Math.max(e.y,ends[i-1].ly+15):e.y);
+  for(const e of ends){const x=W-R;svg.append(el('circle',{cx:x,cy:e.y,r:4,fill:color(e.p),stroke:'var(--surface)','stroke-width':2}),el('line',{x1:x+5,x2:x+12,y1:e.y,y2:e.ly,stroke:'var(--axis)'}),el('text',{x:x+15,y:e.ly+4,class:'end'},name(e.p)))}
+ }
+ function show(i){cur=Math.max(0,Math.min(dates.length-1,i));const d=dates[cur],x=X(d);cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('visibility','visible');
+  tip.replaceChildren(h('strong','',month(d)));for(const p of order){const r=at(p,d);if(!r)continue;const q=h('div'),k=h('span','key');k.style.background=color(p);q.append(k,h('strong','',fmt(r[2])),' ',h('span','',`${name(p)} ${r[1]}`));tip.append(q)}
+  tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.max(0,x+12+w>plot.clientWidth?x-12-w:x+12)+'px'}
+ const hide=()=>{tip.style.display='none';cross.setAttribute('visibility','hidden')};
+ svg.addEventListener('pointermove',e=>{const x=e.clientX-svg.getBoundingClientRect().left;show(dates.reduce((b,d,i)=>Math.abs(X(d)-x)<Math.abs(X(dates[b])-x)?i:b,0))});
+ svg.addEventListener('pointerleave',hide);svg.addEventListener('blur',hide);svg.addEventListener('focus',()=>{if(svg.matches(':focus-visible'))show(cur)});
+ svg.addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();show(cur+s)}});
+ draw();let w=plot.clientWidth;new ResizeObserver(()=>{if(plot.clientWidth!==w){w=plot.clientWidth;hide();draw()}}).observe(plot);
+}
+document.querySelectorAll('[data-chart]').forEach(lines);
+(function(){
+ const rows=[['0.19.19',17.7,.1],['0.20.4',63.2,.1],['1.17.1',24.8,10.6],['2.2.0',23.7,11.7]],root=document.getElementById('split');
+ const c=['var(--polars)','var(--ink2)'];root.append(legend([[c[0],'Read the file'],[c[1],'Convert to Arrow']],true));
+ const g=h('div');g.style.cssText='display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;font-size:14px;margin-top:10px';
+ for(const [v,a,b] of rows){const bar=h('div');bar.style.cssText='display:flex;gap:2px;align-items:center';bar.title=`Read ${a} ms, convert ${b} ms`;
+  [a,b].forEach((x,i)=>{if(x<1)return;const s=h('div');s.style.cssText=`height:18px;width:${x/75*100}%;background:${c[i]};border-radius:${i||b<1?'0 4px 4px 0':'0'}`;bar.append(s)});
+  const n=h('span','',(a+b).toFixed(1)+' ms');n.style.cssText='margin-left:6px;white-space:nowrap';bar.append(n);g.append(h('span','','Polars '+v),bar)}
+ root.append(g,table(['Version','Read, ms','Convert, ms'],rows.map(r=>[r[0],r[1].toFixed(1),r[2].toFixed(1)])));
+})();
+</script>
+</body></html>
