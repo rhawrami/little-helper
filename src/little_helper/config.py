@@ -25,6 +25,7 @@ class Repo:
     github: str | None = None  # owner/name when the repo (or a mirror) is on GitHub
     role: str | None = None  # primary, official_mirror, unofficial_mirror
     size_mb: float | None = None  # GitHub diskUsage, used to schedule clones
+    branch: str | None = None  # read this branch as the default one (bash develops on `devel`)
 
     @property
     def slug(self) -> str:
@@ -62,7 +63,8 @@ def _project(doc: dict) -> Project:
         if gh and f"https://github.com/{gh}.git" not in urls:
             urls.append(f"https://github.com/{gh}.git")
         key = r.get("key") or (f"github.com/{gh}".lower() if gh else repo_key_from_url(urls[0]))
-        repos.append(Repo(key=key, clone_urls=urls, github=gh, role=r.get("role"), size_mb=r.get("size_mb")))
+        repos.append(Repo(key=key, clone_urls=urls, github=gh, role=r.get("role"), size_mb=r.get("size_mb"),
+                          branch=r.get("branch")))
     return Project(
         id=doc["id"], name=doc.get("name", doc["id"]), regime=doc.get("regime"), repos=repos,
         collect=doc.get("collect") or {}, paths=doc.get("paths") or {},

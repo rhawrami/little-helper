@@ -1,0 +1,82 @@
+date,company,model,eci,weights,frontier
+2023-03-14,OpenAI,GPT-4 (Mar 2023),122.76,closed,true
+2023-07-11,Anthropic,Claude 2,117.53,closed,false
+2023-11-02,DeepSeek,DeepSeek Coder 33B,74.42,open,false
+2023-12-13,Google,Gemini 1.0 Pro,114.59,closed,false
+2024-01-25,OpenAI,GPT-4 Turbo (Nov 2023),124.98,closed,true
+2024-02-21,Google,Gemma 7B,102.64,open,false
+2024-02-29,Anthropic,Claude 3 Opus,125.94,closed,true
+2024-04-09,OpenAI,GPT-4 Turbo (Apr 2024),126.26,closed,true
+2024-05-07,DeepSeek,"DeepSeek-V2 (MoE-236B, May 2024)",120.65,open,false
+2024-05-13,OpenAI,GPT-4o (May 2024),128.58,closed,true
+2024-05-14,Google,Gemini 1.5 Pro (May 2024),125.94,closed,false
+2024-06-20,Anthropic,Claude 3.5 Sonnet,130,closed,true
+2024-06-24,Google,Gemma 2 27B,119.03,open,false
+2024-09-12,OpenAI,o1-mini,135.2,closed,true
+2024-09-24,Google,Gemini 1.5 Pro (Sept 2024),130.47,closed,false
+2024-10-22,Anthropic,Claude 3.5 Sonnet (October 2024),133.12,closed,false
+2024-12-12,xAI,Grok-2 (Dec 2024),129.89,closed,false
+2024-12-17,OpenAI,o1,141.05,closed,true
+2024-12-26,DeepSeek,DeepSeek-V3,131.74,open,true
+2025-01-20,DeepSeek,DeepSeek-R1,138.64,open,true
+2025-01-21,Google,Gemini 2.0 Flash Thinking (Jan 2025),133.51,closed,false
+2025-02-05,Google,Gemini 2.0 Pro,135.36,closed,false
+2025-02-24,Anthropic,Claude 3.7 Sonnet,141.29,closed,true
+2025-03-12,Google,Gemma 3 27B,127.41,open,false
+2025-03-31,Google,Gemini 2.5 Pro (Mar 2025),144.28,closed,true
+2025-04-09,xAI,Grok 3,138.16,closed,false
+2025-04-16,OpenAI,o3,146.9,closed,true
+2025-05-22,Anthropic,Claude Opus 4,143.17,closed,false
+2025-05-28,DeepSeek,DeepSeek-R1 (May 2025),140.84,open,true
+2025-06-05,Google,Gemini 2.5 Pro (Jun 2025),144.78,closed,false
+2025-06-10,OpenAI,o3-pro,147.32,closed,true
+2025-06-24,xAI,Grok-3 mini,140.32,closed,false
+2025-07-09,xAI,Grok 4,146.59,closed,false
+2025-07-12,Moonshot,Kimi K2 (Jul 2025),140.48,open,false
+2025-08-05,Anthropic,Claude Opus 4.1,144.29,closed,false
+2025-08-05,OpenAI,gpt-oss-120b,139.73,open,false
+2025-08-07,OpenAI,GPT-5,150,closed,true
+2025-09-29,Anthropic,Claude Sonnet 4.5,147.15,closed,false
+2025-09-29,DeepSeek,DeepSeek-V3.2-Exp,144.47,open,true
+2025-10-07,OpenAI,GPT-5 Pro,151.48,closed,true
+2025-11-06,Moonshot,Kimi K2 Thinking,145.77,open,true
+2025-11-18,Google,Gemini 3 Pro,152.67,closed,true
+2025-11-24,Anthropic,Claude Opus 4.5,151.14,closed,false
+2025-12-01,DeepSeek,DeepSeek-V3.2,145.95,open,true
+2025-12-11,OpenAI,GPT-5.2 Pro,157.15,closed,true
+2025-12-22,Z.ai,GLM-4.7,143.85,open,false
+2026-01-27,Moonshot,Kimi K2.5,148.5,open,true
+2026-02-05,Anthropic,Claude Opus 4.6,155.99,closed,false
+2026-02-11,Z.ai,GLM-5,146.32,open,false
+2026-02-17,xAI,Grok 4.20,151.73,closed,false
+2026-02-19,Google,Gemini 3.1 Pro,155.75,closed,false
+2026-03-05,OpenAI,GPT-5.4 Pro,160.25,closed,true
+2026-04-02,Google,Gemma 4 31B IT,145.89,open,false
+2026-04-07,Z.ai,GLM-5.1,150.4,open,true
+2026-04-16,Anthropic,Claude Opus 4.7,156.92,closed,false
+2026-04-20,Moonshot,Kimi K2.6,151.51,open,true
+2026-04-23,OpenAI,GPT-5.5 Pro,162.96,closed,true
+2026-04-24,DeepSeek,DeepSeek-V4-Pro,149.95,open,false
+2026-05-28,Anthropic,Claude Opus 4.8,159.58,closed,false
+2026-06-09,Anthropic,Claude Fable 5,163.64,closed,true
+2026-06-16,Z.ai,GLM-5.2,152.97,open,true
+2026-07-08,xAI,Grok 4.5,154.73,closed,false
+2026-07-16,Moonshot,Kimi K3,158.37,open,true
+2026-07-24,Anthropic,Claude Opus 5,164.25,closed,true
+2026-07-31,DeepSeek,DeepSeek V4 Flash 0731,154.09,open,false
+2026-08-12,xAI,Grok 4.6,157.62,closed,false
+2026-08-13,Google,Gemini 3.7 Flash,158.36,closed,false
+2026-08-13,DeepSeek,DeepSeek V4 Pro 0813,155.68,open,false
+2026-08-14,Z.ai,GLM-5.3,156.82,open,false
+2026-09-01,Anthropic,Claude Fable 5.1,166.24,closed,true
+2026-09-03,OpenAI,GPT-6 Astra,169.43,closed,true
+2026-09-09,DeepSeek,DeepSeek V4.1 Flash,156.68,open,false
+2026-09-22,Anthropic,Claude Opus 5.5,168.29,closed,false
+2026-10-13,Google,Gemini 4 Argon,166.49,closed,false
+2026-10-17,DeepSeek,DeepSeek V4.1 Flash 1017,158.75,open,true
+2026-10-23,Moonshot,Kimi K3.1 Pro,161.07,open,true
+2026-11-09,Anthropic,Claude Fable 5.2,172.11,closed,true
+2026-11-10,Google,Gemini 4 Carbon,169.62,closed,false
+2026-11-17,OpenAI,GPT-6.2 Astra,171.07,closed,false
+2026-11-18,Google,Gemini 4 Neon,170.9,closed,false
+2026-11-23,Z.ai,GLM-5.4,157.54,closed,false

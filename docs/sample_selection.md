@@ -1,5 +1,7 @@
 # Sample selection: the pilot 50
 
+Proposed additions to the census (pending, missed and newer projects): [`census_extension_proposal.md`](census_extension_proposal.md).
+
 Status: pilot. Sources harvested 2026-11-13 (UTC); every raw response is listed with its URL, retrieval time and sha256 in `data/manifests/`. The sample itself is in [`config/selection/pilot.yaml`](../config/selection/pilot.yaml) (choices and reasons) and [`data/selection/pilot_sample.csv`](../data/selection/pilot_sample.csv) (one row per project with its evidence and data regime).
 
 In one paragraph: we nominated 138 candidate projects across 11 layers of the software stack. We measured how much other software relies on each one through six independent channels: language package graphs, container images, the Debian dependency graph, Debian installs, packaging across OS distributions, and hyperscaler managed services. A project passes the significance gate if it dominates one channel and is corroborated by a second, or if it is high in three. 111 passed. We then chose 50 for coverage and analytic contrast, not by rank: 46 gate-passers, 1 entrant (first release 2020 or later) through a lag-adjusted gate, and 3 declared design picks that fail the gate. The rest of this document explains each choice, what we deliberately refused to use, and what the pilot exposed about the process.

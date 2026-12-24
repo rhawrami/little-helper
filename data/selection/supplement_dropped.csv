@@ -1,0 +1,23 @@
+project,track,rule,reason
+jakarta-rest,successor,duplicate,already in the original census as jakartaee-rest
+maven,developer_tool,duplicate,already in the original census as apache-maven
+liquibase,package_dominant,licence,"Functional Source License, not free software"
+ansible-build-data,new_2020_22,not_software,generated release data
+baseline-browser-mapping,new_ai_era,not_software,browser support data
+default-icon-theme,quiet_core,not_software,icons
+fortawesome-font-awesome,quiet_core,not_software,icons and fonts
+jsonschema-specifications,new_ai_era,not_software,copies of the JSON Schema specification files
+lucide,new_2020_22,not_software,icons
+python-certifi,quiet_core,not_software,certificate list
+react-icons,package_dominant,not_software,icons
+securityadvisories,package_dominant,not_software,list of vulnerable package versions
+wiki,quiet_core,not_software,documentation
+code-generator,package_dominant,pieces,published from kubernetes/kubernetes
+dotnet-dotnet,new_2020_22,pieces,"the reverse case, a repository assembled from other .NET repositories' commits"
+illuminate-collections,new_2020_22,pieces,read-only split of laravel/framework
+illuminate-container,package_dominant,pieces,read-only split of laravel/framework
+illuminate-contracts,package_dominant,pieces,read-only split of laravel/framework
+uid,new_2020_22,pieces,read-only split of symfony/symfony
+jakarta-mail,successor,size,145 commits before December 2022
+pigz,developer_tool,size,251 commits before December 2022
+sdl2-compat,developer_tool,size,54 commits before December 2022

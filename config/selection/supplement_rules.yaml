@@ -1,0 +1,71 @@
+# Supplement cleanup rules agreed 2026-12-22 (docs/census_extension_proposal.md, section 4).
+# Size and duplicates are computed from data/selection/supplement_checks.csv; the drops below need a recorded reason.
+min_commits_pre: 300  # same as the original census; quiet core is exempt, new projects need this many in total
+drop:
+  pieces:
+    illuminate-container: read-only split of laravel/framework
+    illuminate-contracts: read-only split of laravel/framework
+    illuminate-collections: read-only split of laravel/framework
+    uid: read-only split of symfony/symfony
+    code-generator: published from kubernetes/kubernetes
+    dotnet-dotnet: the reverse case, a repository assembled from other .NET repositories' commits
+  not_software:
+    lucide: icons
+    react-icons: icons
+    fortawesome-font-awesome: icons and fonts
+    default-icon-theme: icons
+    wiki: documentation
+    ansible-build-data: generated release data
+    python-certifi: certificate list
+    securityadvisories: list of vulnerable package versions
+    baseline-browser-mapping: browser support data
+    jsonschema-specifications: copies of the JSON Schema specification files
+  licence:
+    liquibase: Functional Source License, not free software
+branches: {bash: devel}  # development branch, where the default branch only receives releases
+sources:  # GitHub owner/name, or a clone URL; replaces the repositories in the selection tables
+  # Development happens somewhere other than where the package points.
+  laravel: [laravel/framework]
+  lm-sensors: [lm-sensors/lm-sensors]  # the original is active, so rule 7 drops hramrach's fork
+  phpstan-phpstan: [phpstan/phpstan-src, phpstan/phpstan]
+  help2man: ["https://salsa.debian.org/bod/help2man.git"]
+  ghostpdl: [ArtifexSoftware/ghostpdl]
+  # Projects the selection tables have no repository for.
+  dnsmasq: ["https://thekelleys.org.uk/git/dnsmasq.git"]
+  libksba: ["https://github.com/gpg/libksba.git"]
+  nano: ["https://git.savannah.gnu.org/git/nano.git"]
+  parallel: ["https://git.savannah.gnu.org/git/parallel.git"]
+  socat: ["https://repo.or.cz/socat.git"]
+  zsh: ["https://git.code.sf.net/p/zsh/code"]
+  ansible: [ansible/ansible]
+  bubblewrap: [containers/bubblewrap]
+  buildx: [docker/buildx]
+  burntsushi-ripgrep: [BurntSushi/ripgrep]
+  c-ares: [c-ares/c-ares]
+  ccache: [ccache/ccache]
+  compose: [docker/compose]
+  espeak-ng: [espeak-ng/espeak-ng]
+  freerdp: [FreeRDP/FreeRDP]
+  hdf5: [HDFGroup/hdf5]
+  htop: [htop-dev/htop]
+  lcov: [linux-test-project/lcov]
+  libass: [libass/libass]
+  libfido2: [Yubico/libfido2]
+  libgit2: [libgit2/libgit2]
+  libjxl: [libjxl/libjxl]
+  neovim: [neovim/neovim]
+  nghttp3: [ngtcp2/nghttp3]
+  ngtcp2: [ngtcp2/ngtcp2]
+  nmap: [nmap/nmap]
+  openexr: [AcademySoftwareFoundation/openexr]
+  portaudio: [PortAudio/portaudio]
+  qrencode: [fukuchi/libqrencode]
+  rclone: [rclone/rclone]
+  shellcheck: [koalaman/shellcheck]
+  spotbugs: [spotbugs/spotbugs]
+  subversion: [apache/subversion]
+  tmux: [tmux/tmux]
+  tree-sitter: [tree-sitter/tree-sitter]
+  yq: [mikefarah/yq]
+  yt-dlp: [yt-dlp/yt-dlp]
+spin_offs: [formats, langsmith-python, pandas-stubs, pydantic-settings, test-utils, vite-plugin-react, vite-plugin-vue]

@@ -1,0 +1,20 @@
+# Proposed decisions for the 56 gate-passing projects left at `check` (reviewed 2026-12-21).
+# `in` and the successors feed the census supplement (little_helper.selection.supplement). The original census is unchanged.
+# Reasons and evidence: docs/census_extension_proposal.md
+in:
+  licence_metadata: [apparmor, dbus-dbus, freetype, imagemagick, jaxen, jline3, krb5, libbsd, libgd, libtiff, lsof,
+                     nose2, openldap, redis, reline, ruby-json-2, selinuxproject-selinux, sqlite, tcl-tk, vim]
+  mapping_confirmed: [antlr4, babel, beautifulsoup, gdbm, libtirpc, newt, nextjs, nss, r, slang, source]
+  maintained_fork: [lm-sensors, pyasn1, pyasn1-modules, webjars-locator-core]
+  source_or_collector_change: [bash, ghostpdl, help2man]
+replace_with_successor:  # moved before 2022-11-30; value is the live repository
+  findbugs: github.com/spotbugs/spotbugs
+  javaee-javamail: github.com/jakartaee/mail-api
+  jsr311: github.com/jakartaee/rest
+hold: [gmp, libcanberra]
+# Eligible, but in Mercurial or Subversion, which the collector cannot read (owner decision, 2026-12-22).
+deferred: [mercurial-devel, openpyxl, p-docutils-code, p-netpbm-code, svn]
+out:
+  not_a_software_project: [caniuse-lite, data, definitelytyped]
+  fork_with_little_own_history: [csstools-normalize.css, source-map-js]
+  too_little_or_no_history: [enum34, p-ruamel-yaml-clib-code, xmlto]

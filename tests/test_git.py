@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 
 import polars as pl
@@ -271,3 +272,19 @@ def test_refresh_re_extracts_only_repos_cloned_before_the_freeze(lh_env, project
     assert rows["example.org/demo/tiny"] == "ok"
     assert len(gitc.successful_runs("example.org/demo/tiny")) == 2
     assert gitc.cloned_at("example.org/demo/tiny") > cloned
+
+
+def test_a_submodule_in_a_policy_directory_is_skipped(tiny_repo, tmp_path):
+    """vercel/next.js committed worktrees under .claude/ as submodules, which have no content to read."""
+    def g(*args):
+        return subprocess.run(["git", *args], cwd=tiny_repo, check=True, capture_output=True, text=True).stdout.strip()
+
+    (tiny_repo / ".claude").mkdir()
+    (tiny_repo / ".claude" / "a.md").write_text("before\n")
+    (tiny_repo / ".claude" / "z.md").write_text("after\n")
+    g("add", ".claude")
+    g("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},.claude/worktrees/demo")  # not in this repository
+    g("-c", "user.name=T", "-c", "user.email=t@example.org", "commit", "-q", "-m", "Add a worktree by mistake")
+    gitc.extract(tiny_repo / ".git", tmp_path / "out", gitc.policy_regex())
+    pol = pl.read_parquet(tmp_path / "out" / "policy_files.parquet").filter(pl.col("path").str.starts_with(".claude/"))
+    assert dict(pol.select("path", "content").iter_rows()) == {".claude/a.md": "before\n", ".claude/z.md": "after\n"}

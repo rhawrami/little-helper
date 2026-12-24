@@ -329,7 +329,8 @@ def _policy_rows(gitdir: Path, hits: list[tuple[str, str]]) -> Iterator[dict]:
             try:
                 for sha, path in hits:
                     header = stream.readline().rstrip(b"\n")
-                    if header.endswith((b" missing", b" ambiguous")):
+                    # "submodule": a link to a commit in another repository, so there is no file to read.
+                    if header.endswith((b" missing", b" ambiguous", b" submodule")):
                         continue
                     fields = header.split()
                     if len(fields) != 3 or not fields[2].isdigit():
@@ -484,6 +485,9 @@ def collect_repo(job: Job, run_id: str, manifest: store.Manifest, *, keep: bool 
         # e.g. at the memory cap, never reaches the cleanup below and leaves its .partial behind).
         for stale in final.parent.glob("*.partial") if final.parent.exists() else ():
             shutil.rmtree(stale, ignore_errors=True)
+        if repo.branch:
+            git("rev-parse", "--verify", "-q", f"refs/heads/{repo.branch}", cwd=clone_dir)  # fails if it is gone
+            git("symbolic-ref", "HEAD", f"refs/heads/{repo.branch}", cwd=clone_dir)
         facts = extract(clone_dir, tmp_out, policy_regex(job.project.policy_paths), log=log)
         meta = {"status": "ok", "project": job.project.id, "repo": key, "run_id": run_id, "clone_url": url,
                 "cloned_at": cloned_at, "seconds_clone": round(t_clone, 1), "clone_bytes": clone_bytes,
