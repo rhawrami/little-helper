@@ -18,7 +18,7 @@ slow cores, 16 GiB memory, macOS 27.0.1.
 | Inputs | Tiny, 1M and JSON fixtures are byte-identical to the desktop's, Parquet included |
 | Correctness, untimed | Every planned release and case valid on tiny and full-size inputs, for all seven stages |
 | Timed path | 342/342 on tiny inputs, oldest and newest releases; timings discarded |
-| Timed runs | 9,714 of 9,714 valid across seven stages; see the [results](macbook_results.md) |
+| Timed runs | 11,712 of 11,712 valid across seven planned and two added stages; see the [results](macbook_results.md) |
 | Disk | About 10 GB used; about 14 GB was free afterwards |
 
 The code is `mac_harness.py`, `mac_worker.py`, `mac_metrics.py` and `mac_lock.py`.
@@ -48,6 +48,9 @@ CMD="uv run python -m little_helper.performance.mac_harness"
 $CMD plan      # stage sizes and the protocol digest; runs nothing
 $CMD doctor    # is the machine ready?
 ```
+
+The two added stages use `--protocol config/benchmarks/macbook-air-m4/protocol-extension.json`
+before the command name.
 
 Stage 1, already run once with the owner's approval. A rerun needs a new go-ahead:
 

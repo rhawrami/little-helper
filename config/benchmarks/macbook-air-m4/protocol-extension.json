@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "cohort_id": "macbook-air-m4-native-v1",
+  "status": "timing_requires_explicit_approval_of_this_file_digest",
+  "scope": "Compare change across releases within this machine. Never pool or splice timings with another machine. Extension added 2026-12-23 after reviewing the first seven stages; protocol.json stays frozen.",
+  "follows": {
+    "dataframe-monthly-hot": {
+      "path": "macbook-air-m4/dataframe-monthly-hot/protocol.json",
+      "sha256": "db6baa946c2648535a59ddacf924f71fa378387863915709baad97262584b31a"
+    }
+  },
+  "python": "3.11.16",
+  "macos_wheel_tag": [
+    27,
+    0
+  ],
+  "excluded_cases": {
+    "csv-read-cold": "no verified cold file cache on macOS",
+    "parquet-read-cold": "no verified cold file cache on macOS",
+    "sales-report-cold": "no verified cold file cache on macOS"
+  },
+  "stages": [
+    {
+      "id": "dataframe-monthly-hot-query",
+      "follows": "dataframe-monthly-hot",
+      "desktop_stage": "monthly-hot-query",
+      "scale": "1m",
+      "requires": "dataframe-runtime-probe"
+    },
+    {
+      "id": "dataframe-monthly-hot-parquet",
+      "follows": "dataframe-monthly-hot",
+      "desktop_stage": "monthly-hot-parquet",
+      "scale": "1m",
+      "requires": "dataframe-runtime-probe"
+    }
+  ],
+  "readiness": {
+    "sample_seconds": 10,
+    "attempts": 6,
+    "max_cpu_busy_fraction": 0.1,
+    "min_available_gib": 4,
+    "max_swap_pages": 0,
+    "max_thermal_pressure_level": 0
+  },
+  "diagnostic_flags": {
+    "note": "Recorded and reported, never used to drop an observation.",
+    "min_p_core_cycle_fraction": 0.95,
+    "min_cpu_core_equivalents": 0.95
+  },
+  "differences_from_desktop": [
+    "no CPU pinning; highest quality of service requested, core placement recorded",
+    "no memory limit; whole-process peak recorded",
+    "virtual environment and sandbox-exec instead of a container",
+    "no per-phase peak memory or cgroup data"
+  ]
+}

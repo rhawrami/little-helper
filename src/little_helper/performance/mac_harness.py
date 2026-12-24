@@ -613,7 +613,12 @@ def report(path):
 # --- command line -----------------------------------------------------------
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    global PROTOCOL
+    first = argparse.ArgumentParser(add_help=False)
+    first.add_argument("--protocol", type=Path, default=PROTOCOL, help="Mac protocol file; its stages are the choices")
+    known, rest = first.parse_known_args()
+    PROTOCOL = known.protocol
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, parents=[first])
     parser.add_argument("--root", type=Path, default=ROOT)
     commands = parser.add_subparsers(dest="command", required=True)
     stages = [s["id"] for s in read(PROTOCOL)["stages"]]
@@ -636,7 +641,7 @@ def main():
     p.add_argument("--approve-protocol-sha256", required=True)
     p = commands.add_parser("report", help="summarize a finished campaign")
     p.add_argument("run_directory", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(rest)
     root, protocol = args.root, load_protocol()
     if args.command == "report":
         print(json.dumps(report(args.run_directory), indent=2, allow_nan=False))

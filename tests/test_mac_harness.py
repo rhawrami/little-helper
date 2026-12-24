@@ -256,3 +256,15 @@ assert blocked(lambda: os.listdir({str(mac.Path.home())!r}))
     profile = mac.sandbox_profile((sys.base_prefix, sys.prefix), scratch)
     subprocess.run(["/usr/bin/sandbox-exec", "-p", profile, sys.executable, "-I", "-c", code], check=True, cwd=scratch)
     assert not secret.exists()
+
+
+def test_extension_covers_every_monthly_release_warmed_up(monkeypatch):
+    monkeypatch.setattr(mac, "PROTOCOL", mac.CONFIG / "protocol-extension.json")
+    protocol = mac.load_protocol()
+    seen = {}
+    for stage in protocol["stages"]:
+        jobs, _ = mac.plan(protocol, stage)
+        assert len({j["environment"] for j in jobs}) == 108
+        assert {j["runtime_condition"] for j in jobs} == {"hot-runtime"}
+        seen[stage["id"]] = len(jobs)
+    assert seen == {"dataframe-monthly-hot-query": 1332, "dataframe-monthly-hot-parquet": 666}

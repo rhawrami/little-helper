@@ -1,7 +1,8 @@
 # MacBook Air M4 results
 
-2026-12-23. All seven stages of the [MacBook plan](macbook_benchmarks.md) are timed:
-9,714 of 9,714 observations valid, with no thermal pressure or swapping recorded.
+2026-12-23. All seven planned stages of the [MacBook plan](macbook_benchmarks.md) and two
+added ones are timed: 11,712 of 11,712 observations valid, with no thermal pressure or
+swapping recorded.
 These are one machine's results. Never pool them with the desktop's.
 
 **Stage 1 failed its noise limit.** The limit agreed beforehand was to stop if fewer
@@ -21,7 +22,8 @@ neither was picked by its result.
 | Dataframe expanded, first use | 702 | 8 of 9 | 1.6% | 0.986 |
 | Dataframe expanded, hot runtime | 702 | 9 of 9 | 1.2% | 1.011 |
 
-- **Dataframe monthly:** do not read version changes from it. 1,866 of 1,998 runs read
+- **Dataframe monthly:** do not read version changes from it; use the
+  [hot-runtime trends](#monthly-trends-hot-runtime) instead. 1,866 of 1,998 runs read
   more than 1 MiB from disk while timed, and releases that had run recently were
   much faster.
 - **JSON first use:** all the drift is in block 1, about 23% slower than the
@@ -64,8 +66,8 @@ releases). These are point estimates without confidence intervals.
   both arms. 2.0.1 takes 48 ms on first use and 21 ms once warm. The higher first-use
   cost is already present in 1.1.3, the next release tested.
 - **Polars' Parquet read got slower.** Hot runtime went from 11.7 ms in 0.14.28 to
-  37.4 ms in 1.17.1 and 36.7 ms in 2.2.0. Only four releases were tested, so the change
-  is somewhere between the first two. The cause has not been investigated.
+  37.4 ms in 1.17.1 and 36.7 ms in 2.2.0. The
+  [monthly trend](#polars-parquet) places the jump at 0.20.4.
 
 ### JSON cases
 
@@ -81,6 +83,66 @@ releases). These are point estimates without confidence intervals.
   4.50x, ujson 2.12x, python-rapidjson 1.39x.
 - python-rapidjson's loss appears at 1.16. orjson's gains are not steady: the hot total
   falls by about 9 to 10% at 3.11.4 and 3.11.8 and recovers in later releases.
+
+## Monthly trends, hot runtime
+
+Two stages added after reviewing the first seven, under a separate
+`protocol-extension.json` (the original file is unchanged). They cover all 108 dataframe
+releases: 1,998 of 1,998 observations valid. CSV reading was left out for time.
+
+| Stage | Runs | Same-version ratios within 5% | Median spread | Last block / first |
+|---|---:|---:|---:|---:|
+| group-high and sales-report-warm | 1,332 | 6 of 6 | 1.4% | 0.971 |
+| parquet-read-warm | 666 | 3 of 3 | 1.5% | 1.002 |
+
+No run read more than 1 MiB from disk while timed. The 36 release/case cells shared with
+the expanded hot-runtime stage agree within 4%, with a median ratio of 0.999.
+**The Parquet case was chosen after seeing Polars' slowdown**, to locate it.
+
+| Oldest to newest speedup | pandas | Polars | DuckDB |
+|---|---:|---:|---:|
+| group-high | 2.47 | 1.56 | 1.25 |
+| sales-report-warm | 1.80 | 2.65 | 2.01 |
+| parquet-read-warm | 2.05 | **0.34** | 2.14 |
+
+Largest steps between neighbouring tested releases. Each is over 5% with a paired 95%
+interval that excludes 1; intervals are not corrected for the many steps examined.
+A step names the pair tested, not the exact release or change responsible.
+
+| Library | Step | Case | Speedup |
+|---|---|---|---:|
+| pandas | 2.0.3 to 2.1.0 | group-high | 1.21 |
+| pandas | 2.3.3 to 3.0.0 | parquet / group-high / sales report | 2.04 / 1.85 / 1.47 |
+| pandas | 3.0.6 to 3.1.1 | group-high / sales report | 1.11 / 1.14 |
+| DuckDB | 1.1.3 to 1.2.0 | parquet / sales report | 1.49 / 1.14 |
+| DuckDB | 1.2.2 to 1.3.0 | parquet / sales report | 1.26 / 1.48 |
+| DuckDB | 1.3.2 to 1.4.1 | group-high | 1.15 |
+| DuckDB | 1.5.6 to 2.0.0 | sales report | 1.18 |
+| Polars | 0.19.19 to 0.20.4 | parquet | **0.28** |
+| Polars | 0.20.31 to 1.1.0, then 1.5.0 | parquet | 1.23, then 1.52 |
+| Polars | 0.20.26 to 0.20.31 | group-high | 0.76 |
+| Polars | 1.1.0 to 1.5.0 | sales report | 1.44 |
+| Polars | 1.25.2 to 1.27.1 | sales report | 0.85 |
+| Polars | 1.44.2 to 2.0.0 | sales report | 1.27 |
+
+### Polars Parquet
+
+Median time was about 12 ms through 0.17, 19 ms in 0.19.19, 67 ms in 0.20.4 and 82 ms in
+0.20.26. It recovered to 39 ms by 1.5.0 and has stayed at 35 to 41 ms since.
+
+A small one-off diagnostic (10 repeats, one thread, outside the harness) split the time:
+
+| Polars | Read, ms | Convert to Arrow, ms |
+|---|---:|---:|
+| 0.19.19 | 17.7 | 0.1 |
+| 0.20.4 | 63.2 | 0.1 |
+| 1.17.1 | 24.8 | 10.6 |
+| 2.2.0 | 23.7 | 11.7 |
+
+So the 0.20.4 jump is in the read itself. In the two later releases, about a third of the
+time is conversion, nearly all of it for the two text columns; work that stays inside Polars
+would not pay that. Which code change caused the jump has not been investigated. This is one
+file, one thread and one machine.
 
 ## Limits
 
