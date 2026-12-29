@@ -103,10 +103,10 @@ def test_pr_type_conflicts_and_path_evidence():
 
 
 def test_annual_pr_cohort_percentiles_use_per_metric_coverage():
-    from pr_shape import annual_pr_size_by_author_cohort
+    from pr_shape import COMPARE_STARTS, annual_pr_size_by_author_cohort
 
-    start = date(2025, 12, 1)
-    out_of_window = date(2026, 12, 1)
+    start = COMPARE_STARTS[1]
+    out_of_window = start.replace(year=start.year + 1)
     view = pl.LazyFrame({
         "project": ["sample"] * 23,
         "opened": [start] * 22 + [out_of_window],

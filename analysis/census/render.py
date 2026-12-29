@@ -2,7 +2,7 @@
 
 import argparse
 import base64
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import gzip
 import hashlib
 from html import escape
@@ -84,6 +84,18 @@ def cut(text, pattern):
     text, n = re.subn(pattern, "", text, flags=re.S)
     if n != 1:
         raise ValueError(f"Expected one match, found {n}: {pattern}")
+    return text
+
+
+def dated(text, at):
+    """Fill the date placeholders in a template from the study freeze."""
+    last = at - timedelta(days=1)
+    recent, previous = at.replace(year=at.year - 1), at.replace(year=at.year - 2)
+    span = lambda start, end: f"{start:%B %Y}–{end - timedelta(days=1):%B %Y}"
+    for name, value in {"THROUGH": f"{last:%B %Y}", "LAST_MONTH": f"{last:%B}", "RECENT_MONTH": f"{recent:%Y-%m}",
+                        "LATEST_YEAR": span(recent, at), "PREVIOUS_YEAR": span(previous, recent),
+                        "YEAR_WINDOWS": f"{at:%B}–{last:%B}"}.items():
+        text = text.replace(f"%{name}%", value)
     return text
 
 
@@ -223,7 +235,7 @@ def between(text, start, end):
 
 def report_markup(report, included, css, edition="census", facts=None):
     """The report's page as an inert template, plus its script, which runs only when it is shown."""
-    text = (TEMPLATES / f"{report}.html").read_text()
+    text = dated((TEMPLATES / f"{report}.html").read_text(), freeze.study_freeze().at.date())
     if edition == "supplement":
         text = supplement_edition(report, text, facts)
     navigation, sections = report_navigation(report, included, edition)

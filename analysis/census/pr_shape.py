@@ -50,7 +50,9 @@ TITLE_HINTS = (
     ("Performance", re.compile(r"^\s*(?:optimi[sz]e\b|speed up\b|improve performance\b)", re.I)),
     ("Other maintenance", re.compile(r"^\s*(?:revert\b|clean up\b)", re.I)),
 )
-COMPARE_STARTS = (date(2024,12,1), date(2025,12,1))
+_UNTIL = freeze.study_freeze().at.date()
+# The two years being compared, counted back from the study freeze.
+COMPARE_STARTS = (_UNTIL.replace(year=_UNTIL.year - 2), _UNTIL.replace(year=_UNTIL.year - 1))
 AUTHOR_COHORTS = {"First PR": "first_pr", "Returning": "returning"}
 YEARLY_SIZE_METRICS = ("body_chars", "diff_churn", "source_churn", "files_changed")
 MIN_COHORT_OBSERVATIONS = 20

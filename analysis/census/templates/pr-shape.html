@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
 <!--REPORT NAV-->
 <header><div class="wrap">
 
-<p class="eyebrow">November 2026 freeze</p><h1>How PRs changed in size and purpose</h1>
+<p class="eyebrow">%THROUGH% freeze</p><h1>How PRs changed in size and purpose</h1>
 <p class="lede">Compare description length, the size of the patch, and the work it appears to do. GitHub records the diff size, and titles, labels, and paths provide evidence about purpose.</p>
 </div></header>
 <main class="wrap">
@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
  <h2>PR and diff size over time</h2>
  <p class="intro">The median describes the middle PR, and the 90th percentile shows the upper tail. Change the size measure above to inspect description length, total diff, or reconciled source-file changes.</p>
  <div class="grid">
-    <div class="card"><h3 id="metric-label"></h3><p class="note">Quarterly · the last quarter ends in November</p><div id="size-legend" class="legend"></div><div id="size" class="chart"></div></div>
+    <div class="card"><h3 id="metric-label"></h3><p class="note">Quarterly · the last quarter ends in %LAST_MONTH%</p><div id="size-legend" class="legend"></div><div id="size" class="chart"></div></div>
     <div class="card"><h3>Purpose of incoming PRs</h3><p class="note">Quarterly breakdown · ambiguous or sparse evidence stays visible</p><div id="mix-legend" class="legend"></div><div id="mix" class="chart"></div></div>
  </div>
  </section>
@@ -82,7 +82,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 38px}footer a{display:inl
   <h2>First-time and returning authors</h2>
   <div class="card">
    <label>Annual size measure<select id="author-size"><option value="diff_churn">Total changed lines</option><option value="source_churn">Source-file changed lines</option><option value="body_chars">Description characters</option><option value="files_changed">Files changed</option></select></label>
-   <p class="note">Project-level medians for the two December–November windows. A median is shown when at least 20 PRs in that group have an observed value. The chart includes all PR types.</p>
+   <p class="note">Project-level medians for the two %YEAR_WINDOWS% windows. A median is shown when at least 20 PRs in that group have an observed value. The chart includes all PR types.</p>
    <div id="authors-legend" class="legend"></div><div id="authors" class="chart"></div>
   </div>
  </section>
@@ -223,7 +223,7 @@ function render(){
  const q=d3.max(qs,r=>r.quarter);
  const pool=pid?slice.filter(r=>r.quarter===q):recent.filter(r=>r.marker==="All");
  const period=pid?(q?"Latest available quarter in view · "+quarterLabel(q):"No observations in the selected quarters"):
-   (periodChoice==="Previous twelve months"?"December 2024–November 2025":"December 2025–November 2026");
+   (periodChoice==="Previous twelve months"?"%PREVIOUS_YEAR%":"%LATEST_YEAR%");
  const main=pool.find(r=>r.type==="All types"),summary=pool.find(r=>r.type===type);
  $("n").textContent=fmt(summary?.prs);
  $("body").textContent=fmt(summary?.body_chars_p50);

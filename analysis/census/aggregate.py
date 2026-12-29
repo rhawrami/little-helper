@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 import json
 from pathlib import Path
 import re
@@ -24,8 +24,17 @@ from little_helper.normalize import partition_path
 START = date(2016, 1, 1)
 BASELINE = date(2019, 1, 1)
 CHANGES = date(2022, 12, 1)
-RECENT = date(2025, 12, 1)
-PREVIOUS = date(2024, 12, 1)
+# The latest year and the one before it, counted back from the study freeze.
+_UNTIL = freeze.study_freeze().at.date()
+RECENT = _UNTIL.replace(year=_UNTIL.year - 1)
+PREVIOUS = _UNTIL.replace(year=_UNTIL.year - 2)
+
+
+def period_label(start, end):
+    """Months from `start` up to, not including, `end`: "Dec 2022–Nov 2024"."""
+    return f"{start:%b %Y}–{end - timedelta(days=1):%b %Y}"
+
+
 PR_START = datetime(2016, 1, 1, tzinfo=timezone.utc)
 
 LAYERS = {
@@ -462,10 +471,10 @@ def assemble(output, selected, results, at, project_set="census"):
     panel_frame = pl.DataFrame(panel, infer_schema_length=None).sort("project", "month")
     joined = panel_frame.join(project_frame, on="project")
     periods = joined.filter(pl.col("month") >= BASELINE).with_columns(
-        pl.when(pl.col("month") < CHANGES).then(pl.lit("2019–Nov 2022"))
-        .when(pl.col("month") < PREVIOUS).then(pl.lit("Dec 2022–Nov 2024"))
-        .when(pl.col("month") < RECENT).then(pl.lit("Dec 2024–Nov 2025"))
-        .otherwise(pl.lit("Dec 2025–Nov 2026")).alias("period"),
+        pl.when(pl.col("month") < CHANGES).then(pl.lit(f"2019–{CHANGES - timedelta(days=1):%b %Y}"))
+        .when(pl.col("month") < PREVIOUS).then(pl.lit(period_label(CHANGES, PREVIOUS)))
+        .when(pl.col("month") < RECENT).then(pl.lit(period_label(PREVIOUS, RECENT)))
+        .otherwise(pl.lit(period_label(RECENT, _UNTIL))).alias("period"),
     )
     summary = []
     growth = []

@@ -27,14 +27,14 @@ th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}th:fi
 <header class="mast"><div class="wrap">
 
 <h1>Five commit case studies</h1>
-<p>Explore Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject through November 2026.</p>
+<p>Explore Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject through %THROUGH%.</p>
 </div></header>
 <main class="wrap">
 <p id="problem" role="alert" hidden></p>
 <div class="controls" id="filters">
 <label>Project<select id="project"></select></label>
 <label>Compare with<select id="compare"><option value="">No comparison</option></select></label>
-<label>Date range<select id="range"><option value="2024">2024 onward</option><option value="2016">2016 onward</option><option value="2025-12">Latest twelve months</option></select></label>
+<label>Date range<select id="range"><option value="2024">2024 onward</option><option value="2016">2016 onward</option><option value="%RECENT_MONTH%">Latest twelve months</option></select></label>
 <label>Through<input id="through" type="month"></label>
 <label>Chart window<select id="window"><option value="1">Monthly</option><option value="12">Trailing 12 months</option></select></label>
 <button type="button" id="reset-filters">Reset filters</button>

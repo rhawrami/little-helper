@@ -15,7 +15,8 @@ from little_helper import freeze
 from little_helper.classify.bots import is_bot_login
 from pr_shape import classify, file_summary
 
-START = datetime(2024, 12, 1, tzinfo=timezone.utc)
+_AT = freeze.study_freeze().at
+START = _AT.replace(year=_AT.year - 2)  # two comparison years before the freeze
 TABLES = ("change_proposals", "cp_events", "cp_reviews", "cp_comments", "cp_files")
 PR_FIELDS = [
     "id", "author", "author_type", "author_is_bot", "created_at", "merged_at",
@@ -242,8 +243,6 @@ def main():
     checkpoint = args.scratch / "pr-checkpoints"
     checkpoint.mkdir(exist_ok=True)
     cutoff = freeze.study_freeze().at
-    if cutoff != datetime(2026, 12, 1, tzinfo=timezone.utc):
-        raise ValueError("Comparison windows assume the December 2026 study freeze.")
     census = Census(args.workers, TABLES)
 
     def process(project):
