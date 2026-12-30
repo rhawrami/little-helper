@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 import json
 from pathlib import Path
 import re
@@ -24,8 +24,18 @@ from little_helper.normalize import partition_path
 START = date(2016, 1, 1)
 BASELINE = date(2019, 1, 1)
 CHANGES = date(2022, 12, 1)
-RECENT = date(2025, 12, 1)
-PREVIOUS = date(2024, 12, 1)
+# The latest year and the one before it, counted back from the study freeze.
+# Comparisons use whole months; a mid-month freeze only extends the charts.
+_UNTIL = freeze.study_freeze().at.date().replace(day=1)
+RECENT = _UNTIL.replace(year=_UNTIL.year - 1)
+PREVIOUS = _UNTIL.replace(year=_UNTIL.year - 2)
+
+
+def period_label(start, end):
+    """Months from `start` up to, not including, `end`: "Dec 2022–Nov 2024"."""
+    return f"{start:%b %Y}–{end - timedelta(days=1):%b %Y}"
+
+
 PR_START = datetime(2016, 1, 1, tzinfo=timezone.utc)
 
 LAYERS = {
@@ -85,6 +95,24 @@ TABLES = (
 )
 
 
+def add_set_options(parser):
+    parser.add_argument("--set", default="census", dest="project_set", help="named project set (default: census)")
+    parser.add_argument("--github-ready", type=Path, metavar="JSON",
+                        help="treat projects not listed under github_ready as having no GitHub data yet")
+
+
+def projects_for(args) -> dict[str, config.Project]:
+    """The selected projects in set order. Unfinished GitHub crawls count as missing, never as zero."""
+    index = config.load_projects()
+    chosen = {pid: index[pid] for pid in (args.projects or config.set_members(args.project_set))}
+    if args.github_ready:
+        ready = set(json.loads(args.github_ready.read_text())["github_ready"])
+        for pid, project in chosen.items():
+            if pid not in ready:
+                project.collect = {**project.collect, "github_prs": False, "github_issues": False}
+    return chosen
+
+
 def month(column: str) -> pl.Expr:
     return pl.col(column).dt.truncate("1mo").cast(pl.Date)
 
@@ -129,9 +157,10 @@ class Census:
              predicate: pl.Expr | None = None) -> pl.DataFrame:
         if pid not in self.inventory[table]:
             return pl.DataFrame()
-        local = directory / f"{table}.parquet"
-        key = objects.key(partition_path(table, pid))
-        for attempt in range(3):
+        kept = partition_path(table, pid)
+        local = kept if kept.exists() else directory / f"{table}.parquet"
+        key = objects.key(kept)
+        for attempt in range(0 if kept.exists() else 3):
             try:
                 response = self.client.get_object(Bucket=self.settings.bucket, Key=key)
                 body = response["Body"]
@@ -151,7 +180,8 @@ class Census:
                 scan = scan.filter(predicate)
             return scan.select([c if c in schema else pl.lit(None).alias(c) for c in columns]).collect()
         finally:
-            local.unlink(missing_ok=True)
+            if local != kept:
+                local.unlink(missing_ok=True)
 
 
 def type_and_ecosystem(project: config.Project, candidate: dict, curated: dict):
@@ -402,8 +432,8 @@ def age_band(first: date | None):
     return "20+ years"
 
 
-def assemble(output, selected, results, at):
-    candidate_rows = pl.read_csv(paths.published_dir("selection", "census_candidates.csv"), infer_schema=False).to_dicts()
+def assemble(output, selected, results, at, project_set="census"):
+    candidate_rows = pl.read_csv(paths.published_dir("selection", f"{project_set}_candidates.csv"), infer_schema=False).to_dicts()
     candidates = {row["project"]: row for row in candidate_rows}
     source = yaml.safe_load((paths.config_dir() / "selection" / "candidates.yaml").read_text())
     curated = {row["id"]: row for row in source}
@@ -422,7 +452,8 @@ def assemble(output, selected, results, at):
                          "baseline_commits": data["baseline_commits"],
                          "fixed_cohort": data["baseline_months"] >= 12,
                          "github_prs": project.wants("github_prs"), "github_issues": project.wants("github_issues"),
-                         "release_sample": pid in RELEASE_NAMES})
+                         "release_sample": pid in RELEASE_NAMES,
+                         **({"panel": candidates[pid]["panel"]} if "panel" in candidates.get(pid, {}) else {})})
         for when in all_months:
             row = data["months"].get(when.isoformat(), {})
             if (not first or when < first) and not row:
@@ -440,11 +471,11 @@ def assemble(output, selected, results, at):
     project_frame = pl.DataFrame(projects, infer_schema_length=None)
     panel_frame = pl.DataFrame(panel, infer_schema_length=None).sort("project", "month")
     joined = panel_frame.join(project_frame, on="project")
-    periods = joined.filter(pl.col("month") >= BASELINE).with_columns(
-        pl.when(pl.col("month") < CHANGES).then(pl.lit("2019–Nov 2022"))
-        .when(pl.col("month") < PREVIOUS).then(pl.lit("Dec 2022–Nov 2024"))
-        .when(pl.col("month") < RECENT).then(pl.lit("Dec 2024–Nov 2025"))
-        .otherwise(pl.lit("Dec 2025–Nov 2026")).alias("period"),
+    periods = joined.filter(pl.col("month") >= BASELINE, pl.col("month") < _UNTIL).with_columns(
+        pl.when(pl.col("month") < CHANGES).then(pl.lit(f"2019–{CHANGES - timedelta(days=1):%b %Y}"))
+        .when(pl.col("month") < PREVIOUS).then(pl.lit(period_label(CHANGES, PREVIOUS)))
+        .when(pl.col("month") < RECENT).then(pl.lit(period_label(PREVIOUS, RECENT)))
+        .otherwise(pl.lit(period_label(RECENT, _UNTIL))).alias("period"),
     )
     summary = []
     growth = []
@@ -487,17 +518,17 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument("--projects", nargs="+", help="Explicit subset for development")
+    add_set_options(parser)
     parser.add_argument("--assemble-only", action="store_true", help="Rebuild the tables from existing checkpoints")
     args = parser.parse_args()
     fr = freeze.study_freeze()
-    index = config.load_projects()
-    selected = [index[pid] for pid in (args.projects or config.set_members("census"))]
+    selected = list(projects_for(args).values())
     args.output.mkdir(parents=True, exist_ok=True)
     checkpoints = args.output / f".checkpoint-{fr.name}"
     checkpoints.mkdir(exist_ok=True)
     if args.assemble_only:
         results = {p.id: json.loads((checkpoints / f"{p.id}.json").read_text()) for p in selected}
-        assemble(args.output, selected, results, fr.at)
+        assemble(args.output, selected, results, fr.at, args.project_set)
         return
     census = Census(args.workers)
     results, failed = {}, []
@@ -514,7 +545,7 @@ def main():
                 print(f"Processed {i:,}/{len(selected):,} projects ({len(failed)} failed)", flush=True)
     if failed:
         raise SystemExit(f"{len(failed)} projects failed; rerun to retry their checkpoints")
-    assemble(args.output, selected, results, fr.at)
+    assemble(args.output, selected, results, fr.at, args.project_set)
 
 
 if __name__ == "__main__":

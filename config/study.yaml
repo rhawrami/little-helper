@@ -7,9 +7,10 @@
 # Every repo must be collected after `at`: `lh status` lists the ones that are not yet
 # (`lh collect git --refresh` re-extracts them; a GitHub re-run refreshes completed crawls).
 # 2026-12-05: set to the end of October 2026. 2026-12-09: moved to the end of November 2026.
+# 2026-12-29: December 2026 is being added a day at a time; `at` is the start of the first day not yet covered.
 freeze:
-  name: "2026-11"
-  at: "2026-12-01T00:00:00Z"
+  name: "2026-12-29"
+  at: "2026-12-29T00:00:00Z"
 
 git:
   # Clones in flight; clones >= big_clone_mb run alone. Measured 2026-11-15: four parallel

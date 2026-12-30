@@ -95,13 +95,10 @@ Performance report: [analysis/dataframe/performance.html](../analysis/dataframe/
 Its template is `analysis/dataframe/template.html`; template is not a
 separate finished report. Build paths in
 [monthly results](dataframe_monthly_results.md).
-Separate census dashboards: [index](../analysis/census/index.html),
-[PR shape](../analysis/census/pr-shape.html),
-[review](../analysis/census/review.html),
-[cases](../analysis/census/cases.html),
-[follow-up](../analysis/census/followup.html),
-[overall dashboard](../analysis/dashboard/index.html).
-Public variants under `analysis/census/public/`. Do not imply any
+Census reports: [one file](../analysis/census/public/census.html) holding all
+five, built by `analysis/census/render.py` from `analysis/census/templates/`.
+[overall dashboard](../analysis/dashboard/index.html) is the source of the
+private claude.ai page and does not open on its own. Do not imply any
 external sharing or collaboration has been arranged. Owner mentioned
 drafting outreach to Epoch AI; no email was sent by this session.
 

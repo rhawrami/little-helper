@@ -1,0 +1,37 @@
+slug,found,name_with_owner,is_mirror,issues_enabled,description,disk_mb,merged_prs,closed_prs,open_prs,issues,commits_all,probed
+academysoftwarefoundation/openexr,true,AcademySoftwareFoundation/openexr,false,true,"The OpenEXR project provides the specification and reference implementation of the EXR file format, the professional-grade image storage format of the motion picture industry.",66.7,1816,377,14,745,3339,2026-12-22
+ansible/ansible,true,ansible/ansible,false,true,"Ansible is a radically simple IT automation platform that makes your applications and systems easier to deploy and maintain. Automate everything from code deployment to network configuration to cloud management, in a language that approaches plain English, using SSH, with no agents to install on remote systems. https://docs.ansible.com.",261.1,40386,13372,396,33567,55655,2026-12-22
+apache/subversion,true,apache/subversion,false,false,Mirror of Apache Subversion,215.4,0,22,3,0,61780,2026-12-22
+artifexsoftware/ghostpdl,true,ArtifexSoftware/ghostpdl,false,false,This is a mirror: the canonical repo is: git.ghostscript.com/ghostpdl.git https://www.ghostscript.com,266.1,0,0,0,0,25141,2026-12-22
+burntsushi/ripgrep,true,BurntSushi/ripgrep,false,true,ripgrep recursively searches directories for a regex pattern while respecting your gitignore,5.9,655,577,26,1860,2381,2026-12-22
+c-ares/c-ares,true,c-ares/c-ares,false,true,A C library for asynchronous DNS requests,11.2,718,242,47,493,3128,2026-12-22
+ccache/ccache,true,ccache/ccache,false,true,ccache – a fast compiler cache,15.0,530,306,31,705,5465,2026-12-22
+containers/bubblewrap,true,containers/bubblewrap,false,true,Low-level unprivileged sandboxing tool used by Flatpak and similar projects,0.9,154,214,66,417,752,2026-12-22
+docker/buildx,true,docker/buildx,false,true,Docker CLI plugin for extended build capabilities with BuildKit,63.6,2125,358,73,1541,4862,2026-12-22
+docker/compose,true,docker/compose,false,true,Define and run multi-container applications with Docker,30.5,4298,1592,30,8481,6610,2026-12-22
+espeak-ng/espeak-ng,true,espeak-ng/espeak-ng,false,true,eSpeak NG is an open source speech synthesizer that supports more than hundred languages and accents.,80.9,906,455,185,1185,6654,2026-12-22
+freerdp/freerdp,true,FreeRDP/FreeRDP,false,true,FreeRDP is a free remote desktop protocol library and clients,102.9,7731,879,33,5386,28685,2026-12-22
+fukuchi/libqrencode,true,fukuchi/libqrencode,false,true,A fast and compact QR Code encoding library,1.5,45,25,20,151,807,2026-12-22
+hdfgroup/hdf5,true,HDFGroup/hdf5,false,true,Official HDF5® Library Repository,860.5,4922,544,64,1425,24697,2026-12-22
+htop-dev/htop,true,htop-dev/htop,false,true,htop - an interactive process viewer,6.9,986,221,117,866,4007,2026-12-22
+koalaman/shellcheck,true,koalaman/shellcheck,false,true,"ShellCheck, a static analysis tool for shell scripts",5.9,409,109,44,3063,2424,2026-12-22
+laravel/framework,true,laravel/framework,false,false,"Laravel is a web application framework with expressive, elegant syntax.",110.1,19434,18990,46,0,43542,2026-12-22
+libass/libass,true,libass/libass,false,true,libass is a portable subtitle renderer for the ASS/SSA (Advanced Substation Alpha/Substation Alpha) subtitle format.,3.3,268,112,78,526,2208,2026-12-22
+libgit2/libgit2,true,libgit2/libgit2,false,true,"A cross-platform, linkable library implementation of Git that you can use in your application.",75.2,3992,934,223,2279,16659,2026-12-22
+libjxl/libjxl,true,libjxl/libjxl,false,true,JPEG XL image format reference implementation,39.5,3459,339,207,1222,3496,2026-12-22
+linux-test-project/lcov,true,linux-test-project/lcov,false,true,LCOV,7.7,194,49,2,314,956,2026-12-22
+lm-sensors/lm-sensors,true,lm-sensors/lm-sensors,false,true,lm-sensors repository,20.2,98,76,34,383,5487,2026-12-22
+mikefarah/yq,true,mikefarah/yq,false,true,"yq is a portable command-line YAML, JSON, XML, CSV, TOML, HCL  and properties processor",12.4,626,187,89,1642,2412,2026-12-22
+neovim/neovim,true,neovim/neovim,false,true,Vim-fork focused on extensibility and usability,402.3,20725,5810,335,14961,39133,2026-12-22
+ngtcp2/nghttp3,true,ngtcp2/nghttp3,false,true,HTTP/3 library written in C,2.5,486,28,5,90,1533,2026-12-22
+ngtcp2/ngtcp2,true,ngtcp2/ngtcp2,false,true,ngtcp2 project is an effort to implement IETF QUIC protocol,18.8,1857,97,19,421,6917,2026-12-22
+nmap/nmap,true,nmap/nmap,false,true,Nmap - the Network Mapper. Github mirror of official SVN repository.,117.8,1,779,376,2137,13903,2026-12-22
+phpstan/phpstan,true,phpstan/phpstan,false,true,PHP Static Analysis Tool - discover bugs in your code without running it!,12585.1,2112,831,48,10796,16209,2026-12-22
+phpstan/phpstan-src,true,phpstan/phpstan-src,false,false,PHPStan's source code. This is where development happens. Check https://github.com/phpstan/phpstan for the distribution repository.,96.4,5325,1963,213,0,19898,2026-12-22
+portaudio/portaudio,true,PortAudio/portaudio,false,true,"PortAudio is a cross-platform, open-source C language library for real-time audio input and output.",6.1,334,94,33,747,1028,2026-12-22
+rclone/rclone,true,rclone/rclone,false,true,"""rsync for cloud storage"" - Google Drive, S3, Dropbox, Backblaze B2, One Drive, Swift, Hubic, Wasabi, Google Cloud Storage, Azure Blob, Azure Files, Yandex Files",257.4,2753,842,512,6481,10947,2026-12-22
+spotbugs/spotbugs,true,spotbugs/spotbugs,false,true,SpotBugs is FindBugs' successor. A tool for static analysis to look for bugs in Java code.,145.5,2472,348,61,1514,18528,2026-12-22
+tmux/tmux,true,tmux/tmux,false,true,tmux source code,26.9,60,1404,21,4343,13178,2026-12-22
+tree-sitter/tree-sitter,true,tree-sitter/tree-sitter,false,true,An incremental parsing system for programming tools,24.5,2482,684,3,1926,6888,2026-12-22
+yt-dlp/yt-dlp,true,yt-dlp/yt-dlp,false,true,A feature-rich command-line audio/video downloader,64.4,3597,886,664,12414,24159,2026-12-22
+yubico/libfido2,true,Yubico/libfido2,false,true,"Provides library functionality for FIDO2, including communication with a device over USB or NFC.",46.1,585,54,23,270,2168,2026-12-22

@@ -1,8 +1,8 @@
 # Foundational open source through November 2026
 
-[Census overview](public/census.html) · [PR and issue census](public/review.html) · [Commit case studies](public/cases.html) · [Contributor and policy study](public/followup.html) · [PR size and type](public/pr-shape.html) · [Data schema](SCHEMA.md)
+[Census overview](public/census.html) · [PR and issue census](public/census.html?report=review) · [Commit case studies](public/census.html?report=cases) · [Contributor and policy study](public/census.html?report=followup) · [PR size and type](public/census.html?report=pr-shape) · [Data schema](SCHEMA.md)
 
-The HTML reports work offline when opened from a checkout. Their Parquet links point to the adjacent files. All results use the common cutoff of December 1, 2026 at 00:00 UTC.
+The reports share one HTML file that works offline when opened from a checkout. Its Parquet links point to the adjacent files. All results use the common cutoff of December 1, 2026 at 00:00 UTC.
 
 ## What changed
 

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Helper · Commit case studies</title>
+<style>
+:root{color-scheme:light;--paper:#f3f1e8;--card:#fffef8;--ink:#182622;--muted:#52615a;--line:#d5dbd1;--green:#126759}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.mast{background:#132c26;color:#f6f6e9;padding:22px 0 48px;border-bottom:5px solid #b7cbad}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:20px;border-bottom:1px solid #4c645a}
+.brand{font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.mast a{color:#d4e5d4}a{color:var(--green);text-underline-offset:.2em}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 8px}h1{font-size:clamp(38px,6vw,68px);margin-top:22px}h2{font-size:clamp(24px,4vw,36px)}
+p{margin:0 0 10px}.mast p{font-size:17px}.card,.controls{margin:16px 0;padding:clamp(12px,2vw,22px);background:var(--card);border:1px solid var(--line);border-radius:7px}
+.controls{position:relative;margin-top:-21px;display:flex;flex-wrap:wrap;gap:12px 20px}label{display:grid;gap:4px;color:var(--muted);font-size:13px;font-weight:650}
+select{font:inherit;font-size:15px;padding:7px 9px;background:white;color:var(--ink);border:1px solid #aebcb0;border-radius:4px}
+select:focus-visible,a:focus-visible{outline:3px solid #365a91;outline-offset:3px}
+.chart svg{display:block;max-width:100%}.note{color:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;font-size:13px}
+.legend i{width:10px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:530px;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}th:first-child,td:first-child{text-align:left}
+</style>
+<!--REPORT STYLE-->
+</head>
+<body>
+<!--REPORT NAV-->
+<header class="mast"><div class="wrap">
+
+<h1>Five commit case studies</h1>
+<p>Explore Apache HTTP Server, LAPACK, FFmpeg, Node.js, and the Boost superproject through %THROUGH%.</p>
+</div></header>
+<main class="wrap">
+<p id="problem" role="alert" hidden></p>
+<div class="controls" id="filters">
+<label>Project<select id="project"></select></label>
+<label>Compare with<select id="compare"><option value="">No comparison</option></select></label>
+<label>Date range<select id="range"><option value="2024">2024 onward</option><option value="2016">2016 onward</option><option value="%RECENT_MONTH%">Latest twelve months</option></select></label>
+<label>Through<input id="through" type="month"></label>
+<label>Chart window<select id="window"><option value="1">Monthly</option><option value="12">Trailing 12 months</option></select></label>
+<button type="button" id="reset-filters">Reset filters</button>
+<span id="view-actions"></span>
+</div>
+<!--SECTION NAV-->
+<section class="card" id="activity">
+<h2>Commit activity</h2>
+<div class="legend" id="commits-legend"></div><div class="chart" id="commits"></div>
+<p class="note" id="context"></p>
+</section>
+<section class="card" id="attribution">
+<h2>Visible AI attribution</h2>
+<div class="legend" id="markers-legend"></div><div class="chart" id="markers"></div>
+<p class="note">AI-naming Assisted-by is one form of visible attribution. Other signals include coauthor trailers. Counts reflect recorded signals in commits.</p>
+</section>
+<section class="card" id="entry">
+<h2>First-time Git authors</h2>
+<div class="legend" id="newcomers-legend"></div><div class="chart" id="newcomers"></div>
+<p class="note">Counts use alias matching within each project. An author enters on their first observed qualifying commit.</p>
+</section>
+<section class="card" id="annual">
+<h2>Latest twelve months versus the prior year</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Project</th><th scope="col">Prior commits</th><th scope="col">Latest commits</th><th scope="col">New authors</th><th scope="col">AI markers</th><th scope="col">AI-naming Assisted-by</th></tr></thead>
+<tbody id="summary"></tbody></table></div>
+<p class="note">Commits exclude merges, recognized bots, and Boost pointer-only changes. New authors use project-level alias matching. The Boost row describes the superproject.</p>
+</section>
+</main>
+<script>
+"use strict";
+(async()=>{
+const $=id=>document.getElementById(id);
+const unpack=table=>table.rows.map(values=>Object.fromEntries(table.columns.map((k,i)=>[k,values[i]])));
+const data = await ReportUI.data();
+const iso=key=>new Date(key+"T00:00:00Z");
+const until=iso(data.freeze);
+const shift=(date,months)=>new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+months,1));
+const wholeEnd=shift(until,0); // comparisons end with the last whole month
+const recent=shift(until,-12), previous=shift(until,-24);
+const fmt=d3.format(",d"), formatDate=d3.utcFormat("%b %Y");
+const activity=d3.group(unpack(data.project_month),d=>d.project);
+const authors=d3.group(unpack(data.git_contributor_month),d=>d.project);
+const projects=new Map(unpack(data.projects).map(p=>[p.project,p.name]));
+const order=["httpd","lapack","ffmpeg","nodejs","boost"];
+const notes={
+  httpd:["October 26, 2026 marks the move from SVN to GitHub merging. Recovered trailers include attribution preceding SVN metadata.","https://httpd.apache.org/dev/devnotes.html"],
+  lapack:["First-parent events and GitHub PR totals also grew. The recorded AI attribution came through coauthor trailers.","https://github.com/Reference-LAPACK/lapack/commits"],
+  ffmpeg:["The restriction on AI-generated patches applies to vulnerability reports. FFmpeg’s general developer documentation allows an optional LLM reviewer.","https://ffmpeg.org/security.html"],
+  nodejs:["The project’s August 2026 AI guidelines call for disclosure and verification when contributors submit AI-generated work.","https://github.com/nodejs/node/blob/main/doc/contributing/ai-guidelines.md"],
+  boost:["The Boost charts cover the superproject. Individual Boost libraries have their own repositories.","https://github.com/boostorg/boost"],
+};
+const transition={httpd:"2026-10-26",nodejs:"2026-08-12"};
+const c=ReportUI.color;
+const commitSeries=[{key:"commits",label:"Human-classified commits",color:c.green},
+  {key:"bot_commits",label:"Bot-classified commits",color:c.gold}];
+const markerSeries=[{key:"visible_ai",label:"Any visible AI marker",color:c.blue},
+  {key:"assisted_ai",label:"AI-naming Assisted-by",color:c.green}];
+for(const key of order){
+  $("project").add(new Option(projects.get(key),key));
+  $("compare").add(new Option(projects.get(key),key));
+}
+function period(rows,begin,end,key){return d3.sum(rows.filter(d=>iso(d.month)>=begin&&iso(d.month)<end),d=>d[key]);}
+for(const key of order){
+  const row=$("summary").insertRow(), m=activity.get(key);
+  const name=document.createElement("th");name.scope="row";name.textContent=projects.get(key);row.append(name);
+  for(const n of [period(m,previous,recent,"commits"),period(m,recent,wholeEnd,"commits"),
+    period(authors.get(key)||[],recent,wholeEnd,"new_alias"),period(m,recent,wholeEnd,"visible_ai"),period(m,recent,wholeEnd,"assisted_ai")]){
+    row.insertCell().textContent=fmt(n);
+  }
+}
+function plot(id,series,rows,guide){
+  const chart=$(id);
+  series=ReportUI.filterSeries(id,series,render);
+  if(!rows.length){
+    chart.textContent="No months in this date range.";
+    ReportUI.chartValues(id,[],[]);
+    return;
+  }
+  const marks=[Plot.ruleY([0]),...ReportUI.releaseMarks(rows[0].date,rows.at(-1).date)];
+  if(guide && rows[0].date<=guide && guide<shift(rows.at(-1).date,1))marks.push(Plot.ruleX([guide],{stroke:c.gold}));
+  for(const {key,color} of series){
+    marks.push(Plot.lineY(rows,{x:"date",y:key,stroke:color,strokeWidth:2.3,strokeDasharray:key==="comparison"?"4 3":null}),
+      Plot.dot(rows,{x:"date",y:key,fill:color,r:1.6}));
+  }
+  const tooltipRows=rows.filter(row=>series.some(s=>Number.isFinite(row[s.key])));
+  marks.push(Plot.tip(tooltipRows,Plot.pointerX({x:"date",y:row=>row[series.find(s=>Number.isFinite(row[s.key])).key],
+    title:d=>[formatDate(d.date),...series.map(({key,label})=>label+" · "+(d[key]==null?"—":fmt(d[key])))].join("\n")+ReportUI.releaseNote(d.date)})));
+  chart.replaceChildren(ReportUI.timePlot({width:Math.max(240,chart.clientWidth),height:236,marginLeft:54,
+    ariaLabel:chart.previousElementSibling.previousElementSibling.textContent,
+    x:{type:"utc",label:null,ticks:chart.clientWidth<460?4:8},y:{label:null,grid:true,tickFormat:"~s"},marks}));
+  ReportUI.timeValues(id,rows,series);
+}
+const start=()=>iso($("range").value.length===4?$("range").value+"-01-01":$("range").value+"-01");
+const through=ReportUI.dateEnd("through",start,ReportUI.partialMonth()?.month??shift(until,-1));
+const syncView=ReportUI.bindView({project:"project",compare:"compare",from:"range",through:"through",window:"window"},$("view-actions"));
+function timeline(key,keys,span){
+  const newcomers=new Map((authors.get(key)||[]).map(d=>[d.month,d.new_alias]));
+  const m=activity.get(key).map(r=>({...r,new_alias:newcomers.get(r.month)||0}));
+  return m.map((r,i)=>({date:iso(r.month),...Object.fromEntries(keys.map(k=>
+    [k,i+1<span?null:d3.sum(m.slice(i+1-span,i+1),item=>item[k])]))}));
+}
+function render(){
+  const key=$("project").value, span=Number($("window").value), floor=start(), end=through();
+  for(const option of $("compare").options)option.disabled=option.value===key;
+  if($("compare").value===key)$("compare").value="";
+  const target=$("compare").value, guide=transition[key]?iso(transition[key]):null;
+  const newcomers=[{key:"new_alias",label:"First-time authors",color:c.green}];
+  const keys=[...commitSeries,...markerSeries,...newcomers].map(s=>s.key);
+  const rows=timeline(key,keys,span).filter(r=>r.date>=floor&&r.date<=end);
+  const comparator=target?new Map(timeline(target,keys,span).map(r=>[+r.date,r])):null;
+  for(const [id,series,metric] of [["commits",commitSeries,"commits"],["markers",markerSeries,"visible_ai"],["newcomers",newcomers,"new_alias"]]){
+    const plotted=series.map(s=>({...s,label:target?s.label+" · "+projects.get(key):s.label}));
+    if(comparator)plotted.push({key:"comparison",label:series[0].label+" · "+projects.get(target),color:c.red});
+    plot(id,plotted,rows.map(r=>({...r,comparison:comparator?.get(+r.date)?.[metric]})),guide);
+  }
+  syncView();
+  const link=document.createElement("a");
+  link.textContent="Project source";link.href=notes[key][1];
+  $("context").replaceChildren(notes[key][0]+" ",link);
+}
+render();
+for(const id of ["project","compare","range","through","window","model-releases","hidden-companies"])$(id).addEventListener("change",render);
+$("reset-filters").addEventListener("click",()=>{syncView.reset();render();});
+window.addEventListener("resize",render);
+})().catch(error=>{
+ const message=document.getElementById("problem");
+ message.hidden=false;message.textContent="The report could not load its embedded data.";console.error(error);
+});
+</script>
+</body>
+</html>
