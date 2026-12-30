@@ -12,7 +12,7 @@ from pathlib import Path
 
 import polars as pl
 
-from little_helper import freeze
+from little_helper import freeze, paths
 from publish import PR_SHAPE, check_public, project_selection
 
 ORIGINAL = ("projects", "project_month", "assisted_by_tool_month", "project_selection")
@@ -36,7 +36,7 @@ RELEASES = Path(__file__).parents[2] / "config" / "model_releases.csv"
 LOGOS = Path(__file__).parent / "company_logos.json"
 MONTHLY_KEY = ("project", "month")
 SUPPLEMENT_REPORTS = ("census", "review", "pr-shape")  # the case and policy studies are about chosen census projects
-LABELS = {"census": {}, "supplement": {"census": "Commits", "shipping": "Changed files"}}
+LABELS = {"census": {}, "supplement": {"census": "Commits", "shipping": "Changed files"}, "complete": {}}
 CASES = ("httpd", "lapack", "ffmpeg", "nodejs", "boost")
 CASE_FIELDS = ("commits", "bot_commits", "visible_ai", "assisted_ai", "prs_opened")
 REPORTS = {
@@ -53,6 +53,8 @@ REPORTS = {
         ("methods", "Methods"), ("downloads", "Data"))),
     "cases": ("Case studies", (("filters", "Filters"), ("activity", "Activity"), ("attribution", "Attribution"),
         ("entry", "New authors"), ("annual", "Annual comparison"))),
+    "methodology": ("Methodology", (("question", "Scope"), ("signals", "Evidence of use"), ("census", "Original census"),
+        ("supplement", "Supplement"), ("collection", "Collection"), ("limits", "Limits"))),
 }
 
 
@@ -140,6 +142,51 @@ def supplement_edition(report, text, facts):
     return text
 
 
+def complete_edition(report, text, facts):
+    """The census page reworded for the census and supplement together."""
+    changes = {
+        "census": [("The full census has 1,179 projects.", "The complete set has {total} projects: the original census and the supplement."),
+                   ("PR throughput covers 1,020 projects. Issue counts cover 972.", "PR throughput covers {pr_projects} projects. Issue counts cover {issue_projects}."),
+                   ("Choose Full census to include", "Choose Full set to include"),
+                   ("documented AI assistance in the frozen census.</p>", "documented AI assistance in the census and supplement.</p>")],
+        "pr-shape": [("<option>Established before Dec 2022</option><option>Census</option>",
+                      '<option>Established before Dec 2022</option><option value="Census">All projects</option>')],
+        "followup": [('<section id="policy">', '<section id="policy"><p><strong>Policy changes and agent files cover the original census only.</strong></p>')],
+        "methodology": [],
+    }
+    for old, new in changes.get(report, []):
+        if text.count(old) != 1:
+            raise ValueError(f"{report}: expected one match, found {text.count(old)}: {old[:60]}")
+        text = text.replace(old, new.format(**facts))
+    if report == "methodology":
+        for key in ("total", "census", "supplement", "tracks"):
+            text = text.replace("{" + key + "}", str(facts[key]))
+        return text
+    text = text.replace('<option value="all">Full census</option>', '<option value="all">Full set</option>')
+    # The census downloads do not hold the combined tables.
+    return re.sub(r'<footer id="(\w+)">.*?</footer>', r'<footer id="\1"><div class="wrap">Use the CSV buttons on the page. '
+                  r'Downloadable datasets are in <a href="census.html">the census report</a> and cover that set only.</div></footer>',
+                  text, count=1, flags=re.S)
+
+
+def complete_facts(data):
+    projects = pl.read_parquet(data / "projects.parquet")
+    chosen = pl.read_csv(paths.published_dir("selection", "supplement_candidates.csv"), infer_schema_length=None)
+    added = projects.join(chosen.select("project", "track_label", "panel"), on="project")
+    rules = {"dominant package": "Tier 1 on one language-package measure, a single kind of evidence",
+             "developer tool": "Passes the census significance rule once Homebrew requested installs are added (top 100 dominant, top 500 high)",
+             "quiet core": "Under 300 commits, admitted with three channels of evidence or Debian's top 0.5% in 2022",
+             "new project, 2020 to 2022": "Top 0.1% on a package measure with three kinds of use, or passes with Homebrew",
+             "new project, since December 2022": "Top 0.1% on a package measure, then a hand check",
+             "pending project from the original census": "Held back from the census over metadata, accepted on review",
+             "successor of an original candidate": "Replaces a candidate whose development had moved"}
+    counts = added.group_by("track_label", "panel").len().sort("len", descending=True)
+    tracks = "".join(f"<tr><td>{escape(r['track_label'][0].upper() + r['track_label'][1:])}</td><td>{r['len']}</td><td>{escape(rules[r['track_label']])}</td>"
+                     f"<td>{escape(r['panel'])}</td></tr>" for r in counts.to_dicts())
+    return {"total": f"{projects.height:,}", "census": f"{projects.height - added.height:,}", "supplement": f"{added.height:,}",
+            "tracks": tracks, "pr_projects": f"{projects['github_prs'].sum():,}", "issue_projects": f"{projects['github_issues'].sum():,}"}
+
+
 def supplement_facts(data):
     snap = json.loads((data / "ready.json").read_text())
     projects = pl.read_parquet(data / "projects.parquet")
@@ -209,6 +256,8 @@ def report_navigation(report, included, edition="census"):
 
 
 def report_tables(report, data, edition="census"):
+    if report == "methodology":
+        return {}
     if report == "review":
         return review_tables(data, ("panel",) if edition == "supplement" else ())
     if report == "cases":
@@ -240,6 +289,8 @@ def report_markup(report, included, css, edition="census", facts=None):
     text = dated((TEMPLATES / f"{report}.html").read_text(), freeze.study_freeze().at.date())
     if edition == "supplement":
         text = supplement_edition(report, text, facts)
+    elif edition == "complete":
+        text = complete_edition(report, text, facts)
     navigation, sections = report_navigation(report, included, edition)
     body = between(text, "<!--REPORT NAV-->", "<script>").replace("<!--SECTION NAV-->", sections, 1)
     return (f'<template id="report-{report}" data-title="{between(text, "<title>", "</title>")}">'
@@ -256,9 +307,10 @@ def main():
                         help="include only this report (repeatable), e.g. before the follow-up tables exist")
     parser.add_argument("--edition", choices=tuple(LABELS), default="census")
     args = parser.parse_args()
-    available = SUPPLEMENT_REPORTS if args.edition == "supplement" else tuple(REPORTS)
+    available = {"supplement": SUPPLEMENT_REPORTS, "complete": tuple(REPORTS),
+                 "census": tuple(name for name in REPORTS if name != "methodology")}[args.edition]
     included = [name for name in available if not args.report or name in args.report]
-    facts = supplement_facts(args.data) if args.edition == "supplement" else None
+    facts = {"supplement": supplement_facts, "complete": complete_facts}.get(args.edition, lambda data: None)(args.data)
     output = args.output or args.data / f"{args.edition}.html"
     directory = Path(__file__).parent
     scripts = [(args.libraries or args.data) / "d3-7.9.0.min.js", (args.libraries or args.data) / "plot-0.6.19.min.js",

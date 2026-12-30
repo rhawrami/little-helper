@@ -71,6 +71,12 @@ replacing the scratch directories with `data/analysis/census-2026-12`, `.../foll
 `.../pr-shape` under it, and passing `--base data/analysis/census-2026-12` to `pr_shape.py`.
 Publishing overwrites `analysis/census/public/`; the November files remain in Git.
 
+Then the combined page:
+
+```bash
+uv run --frozen python analysis/census/complete.py data/analysis/census-2026-12 data/analysis/supplement-2026-12 data/analysis/complete-2026-12
+```
+
 ## Check before reading results
 
 - Responses within 7 days and merges within 30 days are incomplete for late December until

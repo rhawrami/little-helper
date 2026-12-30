@@ -100,6 +100,17 @@ uv run --frozen python analysis/census/supplement.py data/analysis/supplement
 
 Commit history covers all supplement projects. PR and issue figures use only projects whose crawl is complete, and the rest count as missing. The page opens on the main groups; quiet core and new projects are separate choices in its group filter. When the crawl is finished, run it with `--fresh`, because prior-issue links depend on which projects are included. The release-tag, contributor and policy follow-up, and case-study parts cover chosen census projects, so the supplement page leaves them out.
 
+## Complete set
+
+`public/complete.html` shows the original census and the supplement together, with a methodology tab. Build it
+after both sets:
+
+```bash
+uv run --frozen python analysis/census/complete.py data/analysis/census-2026-12 data/analysis/supplement-2026-12 data/analysis/complete-2026-12
+```
+
+Policy changes, agent-instruction files, release tags and the case studies still cover the original census only.
+
 ## Model release lines
 
 The time charts in both pages can mark AI model releases with dashed lines, chosen under "Model releases". `config/model_releases.csv` holds the list, read from the [Epoch Capabilities Index](https://epoch.ai/eci) (Epoch AI, CC BY 4.0) on December 22, 2026, with December releases added on December 30. It covers OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot and Z.ai.

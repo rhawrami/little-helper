@@ -16,12 +16,13 @@ def test_reports_share_one_file_and_store_common_tables_once(tmp_path, monkeypat
     render.main()
     html = (tmp_path / "census.html").read_text()
     catalog = json.loads(re.search(r'id="catalog"[^>]*>(.*?)</script>', html)[1])
-    assert list(catalog["reports"]) == list(render.REPORTS)
+    combined = [name for name in render.REPORTS if name != "methodology"]  # only the complete page has it
+    assert list(catalog["reports"]) == combined
     assert len({tables["projects"] for tables in catalog["reports"].values()}) == 1
     assert html.count('type="text/plain" id="code-') == 5
     assert len(re.findall(r'<script id="table-', html)) == 6
     assert not re.search(r"<!--(REPORT|SECTION|DATA|LIBRARIES)", html)
-    for report, (_, sections) in render.REPORTS.items():
+    for report, (_, sections) in ((name, render.REPORTS[name]) for name in combined):
         body = re.search(rf'<template id="report-{report}".*?</template>', html, re.S)[0]
         for key, _ in sections:
             assert f'id="{key}"' in body, (report, key)

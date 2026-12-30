@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Helper · Methodology</title>
+<style>
+:root{background:#f3f1e8;color:#182622;font:15px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}
+.wrap{width:min(900px,calc(100% - 40px));margin:auto}header{background:#132c26;color:#fbf9ea;border-bottom:5px solid #bbcbae;padding:26px 0 34px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(36px,5vw,58px);margin:8px 0}h2{font-size:29px;margin:0 0 10px}h3{margin:18px 0 6px;font-size:16px}
+section{margin:36px 0}p,li{max-width:780px}table{width:100%;border-collapse:collapse;font-size:14px;background:#fffef8}th,td{border:1px solid #d5dbd1;padding:7px 10px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}a{color:#126759}footer{border-top:1px solid #d5dbd1;padding:18px 0 36px;color:#52615a}
+</style>
+<!--REPORT STYLE-->
+</head>
+<body>
+<!--REPORT NAV-->
+<header><div class="wrap">
+<h1>How the projects were chosen</h1>
+<p>{total} projects: {census} in the original census and {supplement} in the supplement. Inclusion follows written rules based on evidence that software is used, not on how fast a project has grown.</p>
+</div></header>
+<!--SECTION NAV-->
+<main class="wrap">
+<section id="question"><h2>What we were looking for</h2>
+<p>Established, widely used open source: projects that a large share of deployed software relies on, whether it is built from them (libraries, compilers, build tools) or runs on them (kernels, runtimes, databases, servers). The unit is the <em>project</em>, one development community, not a repository or package. Each signal takes the highest value over a project's packages, so splitting a project into many packages cannot raise it.</p>
+</section>
+<section id="signals"><h2>Evidence of use</h2>
+<p>Signals are grouped into channels, so that several measures from one source cannot corroborate each other.</p>
+<div class="scroll"><table><thead><tr><th>Channel</th><th>Dominant (tier 1)</th><th>High (tier 2)</th></tr></thead><tbody>
+<tr><td>Language packages: dependent packages, dependent repositories or downloads</td><td>top 0.1% of registry</td><td>top 1%</td></tr>
+<tr><td>Containers: official image pulls, or images containing the package</td><td>1 billion pulls or 20,000 images</td><td>100 million pulls or 2,000 images</td></tr>
+<tr><td>Debian dependency graph (PageRank)</td><td>top 0.5%</td><td>top 2%</td></tr>
+<tr><td>Debian installs (popularity contest)</td><td>top 0.5%</td><td>top 2%</td></tr>
+<tr><td>Packaging across distributions (Repology families)</td><td>100 or more</td><td>70 or more</td></tr>
+<tr><td>Managed cloud services running the software</td><td>AWS, Azure and Google</td><td>two of them</td></tr>
+</tbody></table></div>
+<p>Stars, forks, the OpenSSF Criticality Score and any activity after 2022 were not used as evidence of significance: they measure attention, or the very outcomes under study.</p>
+</section>
+<section id="census"><h2>Original census: {census} projects</h2>
+<p>The candidate pool was every package or repository reaching tier 2 on some signal, grouped into projects by shared upstream repository. A project was included if it passed all of these:</p>
+<ol>
+<li><strong>Significance.</strong> Either <em>dominant</em> (tier 1 in one channel and tier 2 or better in a second) or <em>broad</em> (tier 2 or better in three channels).</li>
+<li><strong>History.</strong> A public repository with at least 300 commits on its default branch before December 2022.</li>
+<li><strong>Licence.</strong> Not under a known restrictive licence.</li>
+</ol>
+<p>Recorded project-level decisions could override the rules; each is written down with its reason (MySQL was removed this way).</p>
+</section>
+<section id="supplement"><h2>Supplement: {supplement} projects</h2>
+<p>Added after the original results were seen, to cover what the first rule missed, so these rules also rest on use rather than growth. The list was frozen on December 22, 2026, before collection.</p>
+<div class="scroll"><table><thead><tr><th>Route in</th><th>Projects</th><th>Rule</th><th>Group</th></tr></thead><tbody>{tracks}</tbody></table></div>
+<p>Cleanup rules removed pieces of larger projects, repositories that are not software (icons, fonts, data, documentation), one restrictively licensed project, duplicates of the census and projects under 300 commits (quiet core exempt). New projects need 300 commits in total, so that one rule does count recent activity. The licence rule accepts OSI-approved, FSF-free or Debian main.</p>
+</section>
+<section id="collection"><h2>Collection and measurement</h2>
+<ul>
+<li>Commit history comes from full clones; pull requests and issues from the GitHub API. Projects reviewed elsewhere (mailing lists, Gerrit, other forges, or a GitHub mirror) have commit data only, and count as missing in PR and issue figures, never as zero.</li>
+<li>Bots are classified by rule. AI markers are only what is visible in commits and pull requests, so unlabelled AI use is not detected.</li>
+<li>Year-over-year comparisons use whole months. A partial month is shaded on charts.</li>
+<li>The default cohort, "active before Dec 2022", requires at least 12 active months between January 2019 and November 2022, which leaves out newer projects.</li>
+<li>Policy changes, agent-instruction files, release tags and the case studies cover the original census only.</li>
+</ul>
+</section>
+<section id="limits"><h2>Limits</h2>
+<ul>
+<li>This is not a random sample of open source. It describes widely used projects that survived to 2026.</li>
+<li>Significance was measured in 2026, partly after the changes being studied.</li>
+<li>Applications and developer tools are under-represented, since little declares a dependency on them. .NET and PHP are thin.</li>
+<li>New projects passed looser rules and include only successes. Do not read them as evidence that new projects are more active.</li>
+<li>Quiet core projects have too few commits for reliable activity trends.</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">Full rules: docs/sample_selection.md, docs/census_extension_proposal.md and the tables in data/selection/.</div></footer>
+<script></script>
+</body>
+</html>
