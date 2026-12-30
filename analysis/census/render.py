@@ -89,10 +89,12 @@ def cut(text, pattern):
 
 def dated(text, at):
     """Fill the date placeholders in a template from the study freeze."""
+    through = at - timedelta(days=1)
+    at = at.replace(day=1)  # the comparison windows end with the last whole month
     last = at - timedelta(days=1)
     recent, previous = at.replace(year=at.year - 1), at.replace(year=at.year - 2)
     span = lambda start, end: f"{start:%B %Y}–{end - timedelta(days=1):%B %Y}"
-    for name, value in {"THROUGH": f"{last:%B %Y}", "LAST_MONTH": f"{last:%B}", "RECENT_MONTH": f"{recent:%Y-%m}",
+    for name, value in {"THROUGH": f"{through:%B %Y}", "LAST_MONTH": f"{last:%B}", "RECENT_MONTH": f"{recent:%Y-%m}",
                         "LATEST_YEAR": span(recent, at), "PREVIOUS_YEAR": span(previous, recent),
                         "YEAR_WINDOWS": f"{at:%B}–{last:%B}"}.items():
         text = text.replace(f"%{name}%", value)

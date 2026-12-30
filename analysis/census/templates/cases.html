@@ -72,6 +72,7 @@ const data = await ReportUI.data();
 const iso=key=>new Date(key+"T00:00:00Z");
 const until=iso(data.freeze);
 const shift=(date,months)=>new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+months,1));
+const wholeEnd=shift(until,0); // comparisons end with the last whole month
 const recent=shift(until,-12), previous=shift(until,-24);
 const fmt=d3.format(",d"), formatDate=d3.utcFormat("%b %Y");
 const activity=d3.group(unpack(data.project_month),d=>d.project);
@@ -99,8 +100,8 @@ function period(rows,begin,end,key){return d3.sum(rows.filter(d=>iso(d.month)>=b
 for(const key of order){
   const row=$("summary").insertRow(), m=activity.get(key);
   const name=document.createElement("th");name.scope="row";name.textContent=projects.get(key);row.append(name);
-  for(const n of [period(m,previous,recent,"commits"),period(m,recent,until,"commits"),
-    period(authors.get(key)||[],recent,until,"new_alias"),period(m,recent,until,"visible_ai"),period(m,recent,until,"assisted_ai")]){
+  for(const n of [period(m,previous,recent,"commits"),period(m,recent,wholeEnd,"commits"),
+    period(authors.get(key)||[],recent,wholeEnd,"new_alias"),period(m,recent,wholeEnd,"visible_ai"),period(m,recent,wholeEnd,"assisted_ai")]){
     row.insertCell().textContent=fmt(n);
   }
 }
@@ -127,7 +128,7 @@ function plot(id,series,rows,guide){
   ReportUI.timeValues(id,rows,series);
 }
 const start=()=>iso($("range").value.length===4?$("range").value+"-01-01":$("range").value+"-01");
-const through=ReportUI.dateEnd("through",start,shift(until,-1));
+const through=ReportUI.dateEnd("through",start,ReportUI.partialMonth()?.month??shift(until,-1));
 const syncView=ReportUI.bindView({project:"project",compare:"compare",from:"range",through:"through",window:"window"},$("view-actions"));
 function timeline(key,keys,span){
   const newcomers=new Map((authors.get(key)||[]).map(d=>[d.month,d.new_alias]));

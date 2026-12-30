@@ -259,13 +259,16 @@ const metrics = data.project_month.columns.slice(2);
 const parse = (value) => new Date(`${value}T00:00:00Z`);
 const strDate = (date) => date.toISOString().slice(0, 10);
 const offset = (date, months) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + months, 1));
-const until = parse(data.freeze);
+const freezeDate = parse(data.freeze);
+const until = offset(freezeDate, 0); // comparisons end with the last whole month
 const latest = offset(until, -1);
+const partial = ReportUI.partialMonth();
+const chartEnd = partial ? partial.month : latest;
 const recent = strDate(offset(until, -12));
 const previous = strDate(offset(until, -24));
 const comparisonEnd = strDate(latest);
 const previousComparisonEnd = strDate(offset(latest, -12));
-const dates = Array.from({length: (until.getUTCFullYear()-2016)*12+until.getUTCMonth()}, (_, i) =>
+const dates = Array.from({length: (chartEnd.getUTCFullYear()-2016)*12+chartEnd.getUTCMonth()+1}, (_, i) =>
   new Date(Date.UTC(2016, i, 1)));
 const dateStrings = dates.map(strDate);
 const dateIndex = new Map(dateStrings.map((d,i) => [d, i]));
@@ -274,7 +277,7 @@ const groupsByProject = new Map(projects.map(p => [p.project, p]));
 const history = d3.group(panel, d => d.project);
 const totalsFor = new Map(projects.map(p => {
   const records = history.get(p.project) || [];
-  const last = records.filter(row => row.month >= recent);
+  const last = records.filter(row => row.month >= recent && row.month < strDate(until));
   const sum = (records, col) => d3.sum(records, item => item[col] || 0);
   const current = sum(last, "commits");
   const prior = sum(records.filter(row => row.month >= previous && row.month < recent), "commits");
@@ -290,7 +293,7 @@ const matchingFilters = () => projects.filter(p =>
   ($("type-source").value === "all" || p.genre_source === $("type-source").value));
 const getSelection = () => ReportUI.projectMatches(matchingFilters(),$("search").value);
 const visibleFrom = () => parse(`${$("from").value}-01-01`);
-const visibleTo = ReportUI.dateEnd("through",visibleFrom,latest);
+const visibleTo = ReportUI.dateEnd("through",visibleFrom,chartEnd);
 function fillSelectors() {
   for (const key of selectorKeys) {
     $(key).append(new Option("All", ""));
@@ -435,7 +438,7 @@ function render() {
   const inferred = chosen.filter(p=>p.genre_source==="Description match").length;
   $("type-coverage").textContent = chosen.length ?
     `${fmtCount(curated)} curated · ${fmtCount(inferred)} description matches · ${fmtCount(chosen.length-curated-inferred)} unclassified in this selection.` : "";
-  const now = rows.filter(row=>row.month>=recent);
+  const now = rows.filter(row=>row.month>=recent&&row.month<strDate(until));
   const then = rows.filter(row=>row.month>=previous&&row.month<recent);
   const sum = (items,key)=>d3.sum(items,d=>d[key] || 0);
   const newcomers = sum(now,"new_contributors");
@@ -472,7 +475,7 @@ function render() {
     [{key:"value",label:"Returned",color:palette.green}],{percent:true,domain:[0,1],context:r=>`${fmtCount(r.n)} eligible newcomer records`});
   seriesChart("assisted-chart",metricRows.map(row=>({date:row.date,assisted_ai:row.assisted_ai,
     other:row.assisted_any-row.assisted_ai})),charts.assisted);
-  const toolCount = d3.rollups(tools.filter(d=>ids.has(d.project)&&d.month>=recent), v=>d3.sum(v,d=>d.commits),d=>d.tool)
+  const toolCount = d3.rollups(tools.filter(d=>ids.has(d.project)&&d.month>=recent&&d.month<strDate(until)), v=>d3.sum(v,d=>d.commits),d=>d.tool)
     .map(([name,value])=>({name: ["ai","llm"].includes(name) ? `${name.toUpperCase()} (generic)` : name,value}))
     .sort((a,b)=>b.value-a.value).slice(0,12);
   barChart("tools-chart",toolCount,{label:"Tools named in Assisted-by trailers",
@@ -551,7 +554,7 @@ fillSelectors();
 ReportUI.search("search",matchingFilters);
 const syncView=ReportUI.bindView({project:"search",cohort:"cohort",genre:"genre",stack:"stack",age:"age_at_baseline",
   ecosystem:"ecosystem",from:"from",through:"through",window:"window",group:"group-by",evidence:"type-source",sort:"sort"},$("view-actions"));
-$("period").textContent = `2016–${latest.getUTCFullYear()} · data through ${monthFormat.format(latest)}`;
+$("period").textContent = `2016–${latest.getUTCFullYear()} · data through ${monthFormat.format(chartEnd)}${partial?" (partial)":""}`;
 $("group-period").textContent = `${monthFormat.format(parse(recent))}–${monthFormat.format(latest)} versus the previous twelve months`;
 $("filters").addEventListener("submit",event=>event.preventDefault());
 $("filters").addEventListener("input",scheduleRender);

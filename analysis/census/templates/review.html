@@ -232,6 +232,9 @@ const unpack = table => table.rows.map(values => Object.fromEntries(table.column
 const data = await ReportUI.data();
 const cutoff = parse(data.freeze);
 const lastMonth = shift(cutoff,-1);
+const partial = ReportUI.partialMonth();
+const chartEnd = partial ? partial.month : lastMonth;
+const wholeEnd = iso(shift(cutoff,0)); // comparisons end with the last whole month
 const recent = iso(shift(cutoff,-12)), previous = iso(shift(cutoff,-24));
 const projects = unpack(data.projects);
 const monthly = unpack(data.project_month);
@@ -242,7 +245,7 @@ const dateIndex = new Map(dates.map((date,i) => [iso(date),i]));
 const dimensions = ["genre","stack","age_at_baseline","ecosystem"];
 const colors = ReportUI.color;
 const visibleFrom = () => parse($("from").value+"-01-01");
-const visibleTo = ReportUI.dateEnd("through",visibleFrom,lastMonth);
+const visibleTo = ReportUI.dateEnd("through",visibleFrom,chartEnd);
 const rangeText = monthName.format(shift(cutoff,-12)) + " to " + monthName.format(lastMonth);
 const venue = {
   httpd:{date:"2026-10-26",text:"Apache HTTP Server moved from a read-only GitHub mirror to GitHub merging on October 26, 2026. Earlier PRs could land in SVN without a recorded GitHub merge. Issues are tracked in Bugzilla."},
@@ -262,6 +265,7 @@ function add(target,row) {
 function periods(rows) {
   const current = total(), prior = total();
   for (const row of rows) {
+    if (row.month >= wholeEnd) continue;
     if (row.month >= recent) add(current,row);
     else if (row.month >= previous) add(prior,row);
   }
@@ -461,7 +465,7 @@ for (const p of [...projects].sort((a,b)=>a.name.localeCompare(b.name))) {
   item.label=p.name;
   $("project-names").append(item);
 }
-$("period").textContent="Data through "+monthName.format(lastMonth);
+$("period").textContent="Data through "+monthName.format(chartEnd)+(partial?" (partial)":"");
 ReportUI.search("search",matchingFilters);
 const syncView=ReportUI.bindView({project:"search",cohort:"cohort",genre:"genre",stack:"stack",age:"age_at_baseline",
   ecosystem:"ecosystem",coverage:"coverage",from:"from",through:"through",window:"window",scale:"rate-scale",

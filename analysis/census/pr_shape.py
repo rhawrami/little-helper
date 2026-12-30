@@ -50,7 +50,8 @@ TITLE_HINTS = (
     ("Performance", re.compile(r"^\s*(?:optimi[sz]e\b|speed up\b|improve performance\b)", re.I)),
     ("Other maintenance", re.compile(r"^\s*(?:revert\b|clean up\b)", re.I)),
 )
-_UNTIL = freeze.study_freeze().at.date()
+# Comparisons use whole months; a mid-month freeze only extends the charts.
+_UNTIL = freeze.study_freeze().at.date().replace(day=1)
 # The two years being compared, counted back from the study freeze.
 COMPARE_STARTS = (_UNTIL.replace(year=_UNTIL.year - 2), _UNTIL.replace(year=_UNTIL.year - 1))
 AUTHOR_COHORTS = {"First PR": "first_pr", "Returning": "returning"}

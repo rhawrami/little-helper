@@ -31,6 +31,14 @@ const ReportUI = (() => {
     return {freeze:catalog.freeze,...Object.fromEntries(entries)};
   }
 
+  // A mid-month freeze leaves the last charted month incomplete: {month, note}, else null.
+  function partialMonth() {
+    const freeze=new Date(JSON.parse(get("catalog").textContent).freeze+"T00:00:00Z");
+    if(freeze.getUTCDate()===1)return null;
+    const last=new Date(freeze-86400000);
+    return {month:new Date(Date.UTC(last.getUTCFullYear(),last.getUTCMonth(),1)),
+      note:"Partial month: through "+d3.utcFormat("%b %-d")(last)};
+  }
   function dateEnd(id, min, max) {
     const input = get(id);
     const earliest = typeof min==="function" ? min : ()=>min;
@@ -165,12 +173,18 @@ const ReportUI = (() => {
       const other=seen.get(+x);
       seen.set(+x,{x,weights:other&&other.weights!==r.weights?"both":r.weights});
     }
-    return seen.size?[Plot.ruleX([...seen.values()],{x:"x",stroke:r=>tierColor[r.weights],strokeWidth:1.1,strokeDasharray:"4 4",
+    const marks=seen.size?[Plot.ruleX([...seen.values()],{x:"x",stroke:r=>tierColor[r.weights],strokeWidth:1.1,strokeDasharray:"4 4",
       strokeOpacity:.6,className:"model-releases"})]:[];
+    const partial=unit==="month"?partialMonth():null;
+    if(partial&&partial.month>=from&&partial.month<=to)
+      marks.push(Plot.ruleX([partial.month],{stroke:"#8a8f98",strokeWidth:9,strokeOpacity:.18}));
+    return marks;
   }
   function releaseNote(date, unit="month") {
     const found=chosenReleases().filter(r=>+period(r.at,unit)===+period(date,unit));
-    return found.length?"\nReleased: "+found.map(r=>r.model).join("\nReleased: "):"";
+    const partial=unit==="month"?partialMonth():null;
+    return (partial&&+partial.month===+period(date,unit)?"\n"+partial.note:"")
+      +(found.length?"\nReleased: "+found.map(r=>r.model).join("\nReleased: "):"");
   }
   // Names go above the lines, upright, wherever neighboring lines leave room. A period with several releases
   // names its highest-scoring model and counts the rest, or names more of them if there is space.
@@ -467,5 +481,5 @@ const ReportUI = (() => {
     chartValues(id,rows.filter(row=>series.some(s=>Number.isFinite(row[s.key]))),columns);
   }
 
-  return {color,fills,data,month,dateEnd,projectMatches,search,bindView,releaseMarks,releaseNote,timePlot,filterSeries,download,pager,chartValues,timeValues};
+  return {color,fills,data,month,partialMonth,dateEnd,projectMatches,search,bindView,releaseMarks,releaseNote,timePlot,filterSeries,download,pager,chartValues,timeValues};
 })();

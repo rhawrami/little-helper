@@ -153,6 +153,8 @@ $("event-group").value="kind:Disclosure introduced";
 const finalDate=parse(data.freeze);
 const months=d3.utcMonths(parse("2015-01-01"),finalDate);
 const monthKey=d3.utcFormat("%Y-%m-%d");
+// Comparisons end with the last whole month.
+const wholeEnd=monthKey(d3.utcMonth.floor(finalDate)), wholeMonths=months.filter(m=>monthKey(m)<wholeEnd);
 const fields=keys=>keys.map(([key,label],i)=>({key,label,color:colors[i%colors.length]}));
 const matchingFilters=()=>projects.filter(p=>($("cohort").value==="all"||p.fixed_cohort)&&category.every(k=>!$(k).value||p[k]===$(k).value));
 const selected=()=>ReportUI.projectMatches(matchingFilters(),$("project").value);
@@ -206,8 +208,8 @@ function patch(){
  const rows=[...pairs].map(([k,v])=>({date:parse(k),first:v.find(x=>x.tenure==="First commit")?.[measure],
   established:v.find(x=>x.tenure==="Established")?.[measure]})).sort((a,b)=>a.date-b.date);
  line("patch-chart",rows,fields([["first","First commits"],["established","Established commits"]]));
- const current=months.slice(-12).map(monthKey)[0];
- const dirs=d3.rollups((grouped.patch_directory_month.get(pid)||[]).filter(r=>r.month>=current&&r.tenure==="First commit"),
+ const current=wholeMonths.slice(-12).map(monthKey)[0];
+ const dirs=d3.rollups((grouped.patch_directory_month.get(pid)||[]).filter(r=>r.month>=current&&r.month<wholeEnd&&r.tenure==="First commit"),
    v=>d3.sum(v,r=>r.commits_touching_directory),r=>r.top_directory).map(([path,value])=>({path,value}))
    .sort((a,b)=>b.value-a.value).slice(0,9);
  if(!dirs.length){empty("directory-chart");return;}
@@ -276,10 +278,10 @@ function render(){
  const cm=sums(ci,["prior_issue_mention","prior_issue_close_intent","eligible_commits"]);
  line("commit-chart",pooled(cm,[["mention","prior_issue_mention","eligible_commits"],["intent","prior_issue_close_intent","eligible_commits"]]),
     fields([["mention","Any verified mention"],["intent","Explicit closing keyword"]]),true);
- const latest=months.slice(-12).map(monthKey)[0],prior=months.slice(-24).map(monthKey)[0];
+ const latest=wholeMonths.slice(-12).map(monthKey)[0],prior=wholeMonths.slice(-24).map(monthKey)[0];
  const share=(start,end)=>{const rows=known.filter(r=>r.month>=start&&r.month<end);
    return rate(d3.sum(rows,r=>r[field]),d3.sum(rows,r=>r.archived_text));};
- const old=share(prior,latest),now=share(latest,"9999-01-01");
+ const old=share(prior,latest),now=share(latest,wholeEnd);
  $("link-finding").textContent=old!==null&&now!==null?`Selected PR link rate: ${pct(now)} in the latest twelve months and ${pct(old)} in the prior twelve months.`:"";
  patch();
  eventView();

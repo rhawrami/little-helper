@@ -25,7 +25,8 @@ START = date(2016, 1, 1)
 BASELINE = date(2019, 1, 1)
 CHANGES = date(2022, 12, 1)
 # The latest year and the one before it, counted back from the study freeze.
-_UNTIL = freeze.study_freeze().at.date()
+# Comparisons use whole months; a mid-month freeze only extends the charts.
+_UNTIL = freeze.study_freeze().at.date().replace(day=1)
 RECENT = _UNTIL.replace(year=_UNTIL.year - 1)
 PREVIOUS = _UNTIL.replace(year=_UNTIL.year - 2)
 
@@ -470,7 +471,7 @@ def assemble(output, selected, results, at, project_set="census"):
     project_frame = pl.DataFrame(projects, infer_schema_length=None)
     panel_frame = pl.DataFrame(panel, infer_schema_length=None).sort("project", "month")
     joined = panel_frame.join(project_frame, on="project")
-    periods = joined.filter(pl.col("month") >= BASELINE).with_columns(
+    periods = joined.filter(pl.col("month") >= BASELINE, pl.col("month") < _UNTIL).with_columns(
         pl.when(pl.col("month") < CHANGES).then(pl.lit(f"2019–{CHANGES - timedelta(days=1):%b %Y}"))
         .when(pl.col("month") < PREVIOUS).then(pl.lit(period_label(CHANGES, PREVIOUS)))
         .when(pl.col("month") < RECENT).then(pl.lit(period_label(PREVIOUS, RECENT)))
