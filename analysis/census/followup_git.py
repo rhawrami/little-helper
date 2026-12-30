@@ -6,54 +6,17 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 import json
 from pathlib import Path
-import re
-import subprocess
 import tempfile
 
 import polars as pl
 
 from aggregate import Census, PR_START, assistance_tool, month, write_atomic
-from git_measurements import assisted_trailers, submodule_only_ids
+from git_measurements import aliases, assisted_trailers, submodule_only_ids
 from little_helper import config, freeze
 
 DETAIL = {"linux", "llvm", "mesa", "gcc", "ffmpeg", "glibc", "postgresql", "numpy"}
 START = date(2015, 1, 1)
 ROLLUP_START = date(2019, 1, 1)
-ADDR = re.compile(r"(.*?)\s*<([^<>]+)>")
-VALID_NAME = re.compile(r"[^<>\r\n\x00]+")
-
-
-def aliases(pairs, mailmap=None):
-    """Group exact normalized emails and name aliases within a single project."""
-    parent = list(range(len(pairs)))
-
-    def root(index):
-        while parent[index] != index:
-            parent[index] = parent[parent[index]]
-            index = parent[index]
-        return index
-
-    mapped = {}
-    if mailmap:
-        valid = [(n, e) for n,e in pairs if VALID_NAME.fullmatch(n or " ") and VALID_NAME.fullmatch(e)]
-        request = "".join(f"{n or ''} <{e}>\n" for n,e in valid)
-        result = subprocess.run(["git","-c",f"mailmap.file={mailmap.resolve()}","check-mailmap","--stdin"],
-                                input=request,capture_output=True,text=True,check=True)
-        for pair, line in zip(valid,result.stdout.splitlines(),strict=True):
-            match = ADDR.fullmatch(line)
-            if match:
-                mapped[pair] = match.groups()
-    index = {}
-    for i,(name,email) in enumerate(pairs):
-        canonical_name, canonical_email = mapped.get((name,email),(name,email))
-        for key in [("email",email),("email",canonical_email),("name",name),("name",canonical_name)]:
-            kind,value = key
-            value = " ".join((value or "").casefold().split())
-            if not value or (kind == "name" and not mailmap and len(value.split()) < 2):
-                continue
-            previous = index.setdefault((kind,value), i)
-            parent[root(i)] = root(previous)
-    return [root(i) for i in range(len(pairs))]
 
 
 def cohort_frame(commits, until, mailmap, windows=(30,60)):

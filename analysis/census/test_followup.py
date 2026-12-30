@@ -2,6 +2,7 @@ from datetime import date, datetime, timezone
 
 import polars as pl
 
+from aggregate import identify
 from followup_git import aliases
 from git_measurements import submodule_only_ids
 from issue_activity import summarize_issues
@@ -81,6 +82,14 @@ def test_aliases_join_names_and_emails_but_skip_single_token_names():
                    ("J Smith","two@example.com"),("Jane","three@example.com"),("Jane","four@example.com")])
     assert ids[0] == ids[1] == ids[2]
     assert len(set(ids)) == 3
+
+
+def test_census_identities_follow_names_and_emails_and_leave_missing_emails_out():
+    commits = pl.DataFrame({"author_name": ["Jane Smith", "Jane Smith", "Jane Smith", "Sam"],
+                            "email": ["one@example.com", "two@example.com", "one@example.com", ""]})
+    ids = identify(commits).sort("author_name", "email")["identity"].to_list()
+    assert ids[0] == ids[1] == ids[2] is not None
+    assert ids[3] is None
 
 
 def test_policy_landing_follows_topology_not_commit_timestamp():

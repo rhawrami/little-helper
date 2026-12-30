@@ -16,7 +16,7 @@ from botocore.config import Config
 import polars as pl
 import yaml
 
-from git_measurements import assisted_trailers, submodule_only_ids
+from git_measurements import aliases, assisted_trailers, submodule_only_ids
 from little_helper import config, freeze, objects, paths
 from little_helper.classify import ai_markers, bots
 from little_helper.normalize import partition_path
@@ -204,8 +204,15 @@ def type_and_ecosystem(project: config.Project, candidate: dict, curated: dict):
     return genre, source, ecosystem
 
 
-def commit_metrics(read, at: datetime, pid: str):
-    c = read("commits", ["sha", "committer_time", "author_time", "author_email", "author_is_bot",
+def identify(commits, mailmap=None):
+    """Number each author, joining commits that share an email or a name. Missing emails stay unidentified."""
+    pairs = commits.filter(pl.col("email").str.len_bytes() > 0).select("author_name", "email").unique(maintain_order=True)
+    ids = pairs.with_columns(pl.Series("identity", aliases(pairs.rows(), mailmap), dtype=pl.Int64))
+    return commits.join(ids, on=["author_name", "email"], nulls_equal=True, how="left")
+
+
+def commit_metrics(read, at: datetime, pid: str, mailmap=None):
+    c = read("commits", ["sha", "committer_time", "author_time", "author_name", "author_email", "author_is_bot",
                          "on_default", "first_parent", "is_merge"])
     if c.is_empty():
         raise ValueError("missing canonical commit rows")
@@ -213,7 +220,7 @@ def commit_metrics(read, at: datetime, pid: str):
          .filter(pl.col("on_default"), pl.col("clock") < at, pl.col("clock").dt.year() >= 1980)
          .sort("clock").unique("sha", keep="first")
          .with_columns(month("clock").alias("month"),
-                       pl.col("author_email").str.strip_chars().str.to_lowercase().alias("identity")))
+                       pl.col("author_email").str.strip_chars().str.to_lowercase().alias("email")))
     if pid == "boost":
         updates = submodule_only_ids(read, pid)
         pointers = (c.join(updates, on="sha", how="semi").filter(~pl.col("is_merge"))
@@ -230,7 +237,7 @@ def commit_metrics(read, at: datetime, pid: str):
         (~pl.col("is_merge") & pl.col("author_is_bot")).sum().alias("bot_commits"),
         (pl.col("first_parent") & ~pl.col("author_is_bot")).sum().alias("first_parent_events"),
     )
-    person = (human.filter(pl.col("identity").str.len_bytes() > 0)
+    person = (identify(human, mailmap).filter(pl.col("identity").is_not_null())
               .group_by("identity", "month").agg(pl.len().alias("authored"))
               .sort("month")
               .with_columns(pl.col("month").min().over("identity").alias("first_month"),
@@ -360,7 +367,7 @@ def pr_metrics(read, at: datetime):
     return [cohorts, integrated]
 
 
-def calculate(census, project, at):
+def calculate(census, project, at, mailmap=None):
     pid = project.id
     with tempfile.TemporaryDirectory(prefix="lh-census-") as tmp:
         directory = Path(tmp)
@@ -368,7 +375,7 @@ def calculate(census, project, at):
         def read(table, columns, predicate=None):
             return census.read(pid, table, columns, directory, predicate)
 
-        base, commits, first = commit_metrics(read, at, pid)
+        base, commits, first = commit_metrics(read, at, pid, mailmap if pid == "linux" else None)
         assisted, tools = assistance_metrics(read, commits, at)
         files = file_metrics(read, commits)
         metrics = [base, assisted, files]
@@ -407,10 +414,10 @@ def calculate(census, project, at):
             "baseline_commits": frames["baseline_commits"], "months": safe_rows, "tools": tool_rows}
 
 
-def checkpoint(census, project, at, directory):
+def checkpoint(census, project, at, directory, mailmap=None):
     file = directory / f"{project.id}.json"
     if not file.exists():
-        result = calculate(census, project, at)
+        result = calculate(census, project, at, mailmap)
         tmp = file.with_suffix(".tmp")
         tmp.write_text(json.dumps(result, separators=(",", ":")))
         tmp.replace(file)
@@ -520,6 +527,7 @@ def main():
     parser.add_argument("--projects", nargs="+", help="Explicit subset for development")
     add_set_options(parser)
     parser.add_argument("--assemble-only", action="store_true", help="Rebuild the tables from existing checkpoints")
+    parser.add_argument("--linux-mailmap", type=Path, help="The kernel's .mailmap; required when Linux is selected")
     args = parser.parse_args()
     fr = freeze.study_freeze()
     selected = list(projects_for(args).values())
@@ -530,10 +538,12 @@ def main():
         results = {p.id: json.loads((checkpoints / f"{p.id}.json").read_text()) for p in selected}
         assemble(args.output, selected, results, fr.at, args.project_set)
         return
+    if any(p.id == "linux" for p in selected) and not (args.linux_mailmap and args.linux_mailmap.is_file()):
+        parser.error("Linux is selected: pass --linux-mailmap")
     census = Census(args.workers)
     results, failed = {}, []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(checkpoint, census, p, fr.at, checkpoints): p.id for p in selected}
+        futures = {pool.submit(checkpoint, census, p, fr.at, checkpoints, args.linux_mailmap): p.id for p in selected}
         for i, future in enumerate(as_completed(futures), start=1):
             pid = futures[future]
             try:

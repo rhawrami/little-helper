@@ -27,7 +27,7 @@ The default cohort requires at least 12 active months between January 2019 and N
 
 Boost's scope is the superproject. The pipeline uses gitlink paths from its tree snapshots to count pointer-only commits separately and excludes them from project changes and contributor cohorts. Archived SVN-era messages are reparsed where the normalized trailer index recorded the migration footer. The parser recognizes the original trailer block before the footer and separate review metadata.
 
-Contributors use normalized Git email within a project. Missing emails are omitted from contributor counts, while their commits remain in activity counts. “New” means the first observed qualifying commit month, including history before 2016. Return counts require a later commit within six calendar months and a full observation window. The sum across projects represents contributor–project pairs. The outputs omit identities, GitHub logins, message text, raw labels, and credentials.
+Contributors are alias-matched within a project: a shared normalized email or multi-part name joins commits, and Linux also applies its `.mailmap`. Missing emails are omitted from contributor counts, while their commits remain in activity counts. “New” means the first observed qualifying commit month, including history before 2016. Return counts require a later commit within six calendar months and a full observation window. The sum across projects represents contributor–project pairs. The outputs omit identities, GitHub logins, message text, raw labels, and credentials.
 
 PR counts refer to the observed GitHub venue. A human response is a qualifying review or comment from a user account other than the PR author, excluding recognized bots. Merge and response rate denominators use PR opening cohorts with the full stated follow-up. A null denotes an unsupported metric, for example PRs on a mailing-list project. `release_tags` counts annotated stable tags in four projects with checked naming conventions. These are evidence of tag activity. Use separately verified release publication dates to measure shipping at scale.
 
@@ -40,7 +40,7 @@ The selection table preserves the recorded evidence for the sample. Use `pre_cut
 From the repo root, follow the normal Spaces setup, then run:
 
 ```bash
-POLARS_MAX_THREADS=4 uv run --frozen python analysis/census/aggregate.py data/analysis --workers 10
+POLARS_MAX_THREADS=4 uv run --frozen python analysis/census/aggregate.py data/analysis --workers 10 --linux-mailmap data/analysis/followup/linux.mailmap
 ```
 
 This reads from Spaces and saves only aggregate output and aggregate per-project checkpoints. A retry reuses completed checkpoints for the configured freeze. Use a new output directory if changing metric definitions. For a small trial, pass `--projects` with project IDs and a separate output directory. Rebuild the Parquets from finished checkpoints with `--assemble-only`.

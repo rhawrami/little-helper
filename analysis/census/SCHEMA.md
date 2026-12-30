@@ -121,7 +121,7 @@ See the [report and rebuild guide](README.md), [freeze rules](../../src/little_h
 | `pr_shape_project_year` | Established-cohort project and annual window | Exact project medians used for paired project comparisons |
 | `pr_size_project_year_by_cohort` | Project, annual window start, and author cohort | PR counts and exact p50/p90 estimates for description size, changed files, total diff lines, and source-file diff lines |
 
-Use `project` to join project metadata and `(project, month)` for the undifferentiated monthly series. Filter or aggregate `cohort`, `tenure`, and directory before joining their respective detailed tables to the base panel. The follow-up Git panes use name/email sensitivity estimates. The original panel retains its original email-based counts.
+Use `project` to join project metadata and `(project, month)` for the undifferentiated monthly series. Filter or aggregate `cohort`, `tenure`, and directory before joining their respective detailed tables to the base panel. The follow-up Git panes use name/email sensitivity estimates. The base panel's contributor counts use the same name and email matching.
 
 `issue_outcome_month` includes issues opened from January 2016 through the freeze. The close date and reason come from the archived issue record, which can omit earlier closures of reopened issues. `issues_closed_30d` uses `issues_mature_30d` as its denominator. An absent project-month indicates unavailable coverage.
 

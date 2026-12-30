@@ -63,6 +63,9 @@ td:first-child{white-space:nowrap}footer{border-top:1px solid var(--line);paddin
   <p class="intro">Epoch counts people using name, email, and upstream aliases. The three lines show Epoch’s published series, our email-only count, and our alias-matched count using the kernel’s captured mailmap.</p>
   <div class="card"><h3>First-time mainline contributors</h3><p class="note">Monthly · source <a href="https://epoch.ai/data/linux-kernel-new-contributors?view=graph">Epoch AI’s AI Impacts Observatory</a> · Epoch’s downloaded series ends in September 2026.</p><div class="legend" id="epoch-legend"></div><div class="chart" id="epoch-chart"></div></div>
   <p class="insight" id="epoch-finding"></p>
+  <div class="card" style="margin-top:14px"><h3>Linux against every other project</h3><p class="note">The same alias-matched count of first-time Git authors, summed over the projects selected above · 2022–2024 monthly average = 100 · follows the filters and smoothing. Only Linux has an upstream mailmap; elsewhere we match exact emails and multi-part names.</p><div class="legend" id="all-legend"></div><div class="chart" id="all-chart"></div></div>
+  <p class="insight" id="all-finding"></p>
+  <div class="card"><h3>First-time authors by genre</h3><p class="note">Latest twelve whole months against the twelve before · a person new to two projects counts in both</p><div class="table-scroll"><table><thead><tr><th>Genre</th><th>Projects</th><th>Prior year</th><th>Latest year</th><th>Change</th><th>Projects up</th><th>Projects down</th></tr></thead><tbody id="all-genres"></tbody></table></div></div>
  </section>
  <section id="entry">
   <h2>From first contribution to returning</h2>
@@ -253,6 +256,33 @@ function eventView(){
    ...(individual?[{label:"Matched-control change",get:r=>r.matched_change}]:
      [{label:"25th percentile",get:r=>r.p25_difference},{label:"75th percentile",get:r=>r.p75_difference}])]);
 }
+function everyProject(ps){
+ const others=choose("git_contributor_month",ps.filter(p=>p.project!=="linux"));
+ const indexed=rows=>{
+  const base=d3.mean(rows.filter(r=>r.date>=parse("2022-01-01")&&r.date<parse("2025-01-01")),r=>r.new_alias);
+  return running(rows,["new_alias"]).map(r=>base>0?100*r.new_alias/base:null);
+ };
+ const linux=indexed(sums(grouped.git_contributor_month.get("linux")||[],["new_alias"])),rest=indexed(sums(others,["new_alias"]));
+ line("all-chart",months.map((date,i)=>({date,linux:linux[i],rest:rest[i]})),
+    fields([["linux","Linux"],["rest","All other selected projects"]]));
+ const latest=wholeMonths.slice(-12).map(monthKey)[0],prior=wholeMonths.slice(-24).map(monthKey)[0];
+ const totals=ps.map(p=>{
+  const rows=grouped.git_contributor_month.get(p.project)||[];
+  const total=(a,b)=>d3.sum(rows.filter(r=>r.month>=a&&r.month<b),r=>r.new_alias);
+  return {project:p.project,genre:p.genre,old:total(prior,latest),now:total(latest,wholeEnd)};
+ });
+ const summary=(name,v)=>{const old=d3.sum(v,r=>r.old),now=d3.sum(v,r=>r.now);
+  return [name,v.length,number(old),number(now),old?(now>=old?"+":"")+pct(now/old-1):"—",
+    number(v.filter(r=>r.now>r.old).length),number(v.filter(r=>r.now<r.old).length)];};
+ const groups=d3.groups(totals,r=>r.genre).sort((a,b)=>d3.sum(b[1],r=>r.now)-d3.sum(a[1],r=>r.now)).map(([k,v])=>summary(k,v));
+ $("all-genres").replaceChildren(...[...groups,summary("All selected",totals),summary("All selected except Linux",totals.filter(r=>r.project!=="linux"))].map(values=>{
+  const row=document.createElement("tr");
+  for(const value of values){const cell=document.createElement("td");cell.textContent=value;row.append(cell);}
+  return row;
+ }));
+ const all=summary("",totals.filter(r=>r.project!=="linux")),own=summary("",totals.filter(r=>r.project==="linux"));
+ $("all-finding").textContent=totals.length?`Latest twelve whole months: ${all[3]} first-time authors outside Linux (${all[4]}), with more than the year before in ${all[5]} projects and fewer in ${all[6]}.${own[1]?` Linux: ${own[3]} (${own[4]}).`:""}`:"";
+}
 function render(){
  through();syncView();
  $("smoothing-note").textContent=span()===1?"Monthly observations":span()+"-month rolling charts";
@@ -260,6 +290,7 @@ function render(){
  line("epoch-chart",epoch.map(r=>({...r,date:parse(r.month)})),fields([["epoch","Epoch AI"],["new_alias","Our alias-matched"],["new_email","Our email-only"]]));
  const recent=epoch.filter(r=>r.month>="2026-07-01"&&r.month<"2026-10-01");
  $("epoch-finding").textContent=`July–September 2026: ${number(d3.mean(recent,r=>r.epoch))} per month in Epoch and ${number(d3.mean(recent,r=>r.new_alias))} with our alias-matched method.`;
+ everyProject(ps);
  const git=choose("git_contributor_month",ps),gh=choose("github_account_month",ps),link=choose("pr_issue_month",ps),ci=choose("commit_issue_month",ps);
  const g=sums(git,["new_email","new_alias","eligible_30d","eligible_60d","return_30d","return_60d"]);
  const h=sums(gh,["first_pr_accounts","first_merged_pr_accounts","first_issue_accounts",
