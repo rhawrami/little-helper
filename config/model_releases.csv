@@ -80,3 +80,5 @@ date,company,model,eci,weights,frontier
 2026-11-17,OpenAI,GPT-6.2 Astra,171.07,closed,false
 2026-11-18,Google,Gemini 4 Neon,170.9,closed,false
 2026-11-23,Z.ai,GLM-5.4,157.54,closed,false
+2026-12-11,OpenAI,GPT-6.3 Astra,174.5,closed,true
+2026-12-21,Anthropic,Claude Opus 5.6,176.46,closed,true

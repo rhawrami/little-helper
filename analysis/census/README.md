@@ -102,7 +102,7 @@ Commit history covers all supplement projects. PR and issue figures use only pro
 
 ## Model release lines
 
-The time charts in both pages can mark AI model releases with dashed lines, chosen under "Model releases". `config/model_releases.csv` holds the list, read from the [Epoch Capabilities Index](https://epoch.ai/eci) (Epoch AI, CC BY 4.0) on December 22, 2026. It covers OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot and Z.ai.
+The time charts in both pages can mark AI model releases with dashed lines, chosen under "Model releases". `config/model_releases.csv` holds the list, read from the [Epoch Capabilities Index](https://epoch.ai/eci) (Epoch AI, CC BY 4.0) on December 22, 2026, with December releases added on December 30. It covers OpenAI, Anthropic, Google, xAI, DeepSeek, Moonshot and Z.ai.
 
 - `frontier`: the model scored highest among all companies' models of the same weights (open or closed) when it was released. No xAI model has met this.
 - The other rows are releases that were their company's best so far within the same weights. They appear when that company is chosen.
